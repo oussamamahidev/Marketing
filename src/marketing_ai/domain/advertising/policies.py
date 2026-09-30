@@ -9,6 +9,7 @@ TESTED BY: tests/unit/domain/test_budget.py and test_policies.py.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
@@ -267,6 +268,42 @@ def validate_objective_cta(
     if call_to_action not in allowed_combinations.get(objective, frozenset()):
         return _denied(PolicyReasonCode.OBJECTIVE_CTA_NOT_ALLOWED)
     return _allowed()
+
+
+def _canonical_value(value: object) -> object:
+    if value is None or isinstance(value, str) or isinstance(value, bool):
+        return value
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    if isinstance(value, UUID):
+        return str(value)
+    if isinstance(value, tuple) or isinstance(value, list):
+        return [_canonical_value(item) for item in value]
+    if isinstance(value, Mapping):
+        if any(not isinstance(key, str) for key in value):
+            raise DomainError(DomainErrorCode.INVALID_VALUE_OBJECT, "Payload keys must be strings")
+        return {key: _canonical_value(value[key]) for key in sorted(value)}
+    raise DomainError(DomainErrorCode.INVALID_VALUE_OBJECT, "Payload contains unsupported value")
+
+
+def canonical_execution_payload(payload: Mapping[str, object]) -> bytes:
+    """Encode the complete material execution payload deterministically for approval."""
+    if not isinstance(payload, Mapping):
+        raise DomainError(
+            DomainErrorCode.INVALID_VALUE_OBJECT, "Execution payload must be a mapping"
+        )
+    canonical = _canonical_value(payload)
+    return json.dumps(
+        canonical,
+        allow_nan=False,
+        ensure_ascii=False,
+        separators=(",", ":"),
+        sort_keys=True,
+    ).encode("utf-8")
+
+
+def execution_payload_hash(payload: Mapping[str, object]) -> PayloadHash:
+    return PayloadHash.from_canonical_bytes(canonical_execution_payload(payload))
 
 
 def validate_exact_payload_approval(

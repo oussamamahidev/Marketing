@@ -48,6 +48,7 @@ class Settings(BaseSettings):
         default=None, repr=False, exclude=True
     )
     META_OAUTH_STATE_TTL_SECONDS: PositiveInt | None = None
+    META_MCP_BASE_URL: str | None = None
     CATALOG_SERVICE_BASE_URL: str | None = None
     INVENTORY_SERVICE_BASE_URL: str | None = None
     ORDERS_SERVICE_BASE_URL: str | None = None
@@ -128,11 +129,17 @@ class Settings(BaseSettings):
             raise ValueError("Identity issuer and audience cannot be blank")
         return value
 
+    @field_validator("META_MCP_BASE_URL", mode="before")
+    @classmethod
+    def normalize_blank_meta_mcp_url(cls, value: object) -> object:
+        return None if value == "" else value
+
     @field_validator(
         "CATALOG_SERVICE_BASE_URL",
         "INVENTORY_SERVICE_BASE_URL",
         "ORDERS_SERVICE_BASE_URL",
         "CONTENT_HUB_SERVICE_BASE_URL",
+        "META_MCP_BASE_URL",
     )
     @classmethod
     def validate_internal_service_base_url(cls, value: str | None) -> str | None:

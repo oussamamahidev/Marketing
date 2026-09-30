@@ -120,7 +120,7 @@ async def test_context_aggregates_only_typed_seller_scoped_facts() -> None:
         return_rate_pct=Decimal("0"),
     )
     creative = CreativeMetadata(
-        creative_id, seller_id, "Creative", "https://media.test/a.jpg", "image"
+        creative_id, seller_id, "Creative", "https://media.test/a.jpg", "image", "APPROVED"
     )
 
     class Readers:
@@ -204,7 +204,7 @@ async def test_context_rejects_foreign_facts_from_a_replacement_reader() -> None
         return_rate_pct=Decimal("0"),
     )
     creative = CreativeMetadata(
-        creative_id, seller_id, "Creative", "https://media.test/a.jpg", "image"
+        creative_id, seller_id, "Creative", "https://media.test/a.jpg", "image", "APPROVED"
     )
 
     class Readers:
@@ -276,7 +276,7 @@ async def test_context_returns_no_partial_result_when_one_required_read_fails() 
     product = CatalogProduct.from_payload(product_payload(seller_id, product_id))
     inventory = InventorySummary(product_id, seller_id, available_units=1, warehouse_count=1)
     creative = CreativeMetadata(
-        creative_id, seller_id, "Creative", "https://media.test/a.jpg", "image"
+        creative_id, seller_id, "Creative", "https://media.test/a.jpg", "image", "APPROVED"
     )
 
     class Readers:

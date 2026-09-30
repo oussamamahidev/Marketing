@@ -20,6 +20,7 @@ from marketing_ai.domain.advertising.enums import (
     CampaignState,
     DomainError,
     DomainErrorCode,
+    ExecutionStatus,
 )
 from marketing_ai.domain.advertising.value_objects import DailyBudget, Money, PayloadHash
 
@@ -131,19 +132,33 @@ class CampaignDraft:
 
 @dataclass(frozen=True)
 class ApprovalRequest:
+    """Immutable, actor-attributed decision over one exact proposal payload."""
+
     approval_id: UUID
     seller_id: UUID
     campaign_id: UUID
     payload_hash: PayloadHash
     requested_at: datetime
     expires_at: datetime
+    requested_by: UUID | None = None
+    proposal_version: int = INITIAL_CAMPAIGN_VERSION
     status: ApprovalStatus = field(default=ApprovalStatus.PENDING, init=False)
     approved_by: UUID | None = field(default=None, init=False)
+    decided_by: UUID | None = field(default=None, init=False)
+    decided_at: datetime | None = field(default=None, init=False)
 
     def __post_init__(self) -> None:
         _require_uuid(self.approval_id, "approval_id")
         _require_uuid(self.seller_id, "seller_id")
         _require_uuid(self.campaign_id, "campaign_id")
+        if self.requested_by is not None:
+            _require_uuid(self.requested_by, "requested_by")
+        if (
+            isinstance(self.proposal_version, bool)
+            or not isinstance(self.proposal_version, int)
+            or self.proposal_version <= 0
+        ):
+            raise DomainError(DomainErrorCode.INVALID_APPROVAL, "Proposal version must be positive")
         _require_aware_datetime(self.requested_at, "requested_at")
         _require_aware_datetime(self.expires_at, "expires_at")
         if self.expires_at <= self.requested_at:
@@ -151,30 +166,128 @@ class ApprovalRequest:
                 DomainErrorCode.INVALID_APPROVAL, "Approval must expire after it is requested"
             )
 
-    def _approved_by(self, approver_id: UUID) -> "ApprovalRequest":
+    @classmethod
+    def from_persistence(
+        cls,
+        *,
+        approval_id: UUID,
+        seller_id: UUID,
+        campaign_id: UUID,
+        payload_hash: PayloadHash,
+        requested_at: datetime,
+        expires_at: datetime,
+        requested_by: UUID,
+        proposal_version: int,
+        status: ApprovalStatus,
+        decided_by: UUID | None,
+        decided_at: datetime | None,
+    ) -> "ApprovalRequest":
+        request = cls(
+            approval_id=approval_id,
+            seller_id=seller_id,
+            campaign_id=campaign_id,
+            payload_hash=payload_hash,
+            requested_at=requested_at,
+            expires_at=expires_at,
+            requested_by=requested_by,
+            proposal_version=proposal_version,
+        )
+        if not isinstance(status, ApprovalStatus):
+            raise DomainError(DomainErrorCode.INVALID_APPROVAL, "Approval status is invalid")
+        if status is ApprovalStatus.PENDING and (decided_by is not None or decided_at is not None):
+            raise DomainError(
+                DomainErrorCode.INVALID_APPROVAL, "Pending approval cannot be decided"
+            )
+        if status is not ApprovalStatus.PENDING:
+            if decided_by is None or decided_at is None:
+                raise DomainError(DomainErrorCode.INVALID_APPROVAL, "Decision metadata is required")
+            _require_uuid(decided_by, "decided_by")
+            _require_aware_datetime(decided_at, "decided_at")
+        approved_by = decided_by if status is ApprovalStatus.APPROVED else None
+        object.__setattr__(request, "status", status)
+        object.__setattr__(request, "approved_by", approved_by)
+        object.__setattr__(request, "decided_by", decided_by)
+        object.__setattr__(request, "decided_at", decided_at)
+        return request
+
+    def _decide(
+        self, *, approver_id: UUID, approved: bool, decided_at: datetime
+    ) -> "ApprovalRequest":
+        if self.status is not ApprovalStatus.PENDING:
+            raise DomainError(
+                DomainErrorCode.INVALID_APPROVAL, "Only pending approvals may be decided"
+            )
         _require_uuid(approver_id, "approver_id")
-        approved = replace(self)
-        object.__setattr__(approved, "status", ApprovalStatus.APPROVED)
-        object.__setattr__(approved, "approved_by", approver_id)
-        return approved
+        _require_aware_datetime(decided_at, "decided_at")
+        decided = replace(self)
+        object.__setattr__(
+            decided, "status", ApprovalStatus.APPROVED if approved else ApprovalStatus.REJECTED
+        )
+        object.__setattr__(decided, "approved_by", approver_id if approved else None)
+        object.__setattr__(decided, "decided_by", approver_id)
+        object.__setattr__(decided, "decided_at", decided_at)
+        return decided
+
+    def _approved_by(self, approver_id: UUID) -> "ApprovalRequest":
+        return self._decide(approver_id=approver_id, approved=True, decided_at=self.requested_at)
+
+    def _consume(self) -> "ApprovalRequest":
+        if self.status is not ApprovalStatus.APPROVED:
+            raise DomainError(
+                DomainErrorCode.INVALID_APPROVAL, "Only granted approvals may be consumed"
+            )
+        consumed = replace(self)
+        object.__setattr__(consumed, "status", ApprovalStatus.CONSUMED)
+        return consumed
 
 
 @dataclass(frozen=True)
 class CampaignExecution:
+    """One seller-scoped, externally idempotent publication attempt."""
+
     execution_id: UUID
     seller_id: UUID
     campaign_id: UUID
     approval_id: UUID
     idempotency_key: str
+    payload_hash: PayloadHash
+    requested_by: UUID
     requested_at: datetime
+    status: ExecutionStatus = ExecutionStatus.PENDING
+    updated_at: datetime | None = None
+    external_campaign_id: str | None = None
+    external_ad_set_id: str | None = None
+    external_creative_id: str | None = None
+    external_ad_id: str | None = None
+    external_status: str | None = None
+    failure_code: str | None = None
 
     def __post_init__(self) -> None:
         _require_uuid(self.execution_id, "execution_id")
         _require_uuid(self.seller_id, "seller_id")
         _require_uuid(self.campaign_id, "campaign_id")
         _require_uuid(self.approval_id, "approval_id")
+        _require_uuid(self.requested_by, "requested_by")
         _require_text(self.idempotency_key, "idempotency_key")
+        if not isinstance(self.payload_hash, PayloadHash):
+            raise DomainError(
+                DomainErrorCode.INVALID_VALUE_OBJECT, "Execution requires payload hash"
+            )
         _require_aware_datetime(self.requested_at, "requested_at")
+        if self.updated_at is not None:
+            _require_aware_datetime(self.updated_at, "updated_at")
+        if not isinstance(self.status, ExecutionStatus):
+            raise DomainError(DomainErrorCode.INVALID_VALUE_OBJECT, "Execution status is invalid")
+        for value, field_name in (
+            (self.external_campaign_id, "external_campaign_id"),
+            (self.external_ad_set_id, "external_ad_set_id"),
+            (self.external_creative_id, "external_creative_id"),
+            (self.external_ad_id, "external_ad_id"),
+            (self.external_status, "external_status"),
+            (self.failure_code, "failure_code"),
+        ):
+            if value is not None:
+                _require_text(value, field_name)
 
 
 @dataclass(frozen=True)
@@ -223,12 +336,25 @@ class IdempotencyRecord:
     seller_id: UUID
     key: str
     payload_hash: PayloadHash
+    created_at: datetime
     expires_at: datetime
+    execution_id: UUID | None = None
 
     def __post_init__(self) -> None:
         _require_uuid(self.seller_id, "seller_id")
         _require_text(self.key, "key")
+        if not isinstance(self.payload_hash, PayloadHash):
+            raise DomainError(
+                DomainErrorCode.INVALID_VALUE_OBJECT, "Idempotency record needs payload hash"
+            )
+        _require_aware_datetime(self.created_at, "created_at")
         _require_aware_datetime(self.expires_at, "expires_at")
+        if self.expires_at <= self.created_at:
+            raise DomainError(
+                DomainErrorCode.INVALID_VALUE_OBJECT, "Idempotency record must expire later"
+            )
+        if self.execution_id is not None:
+            _require_uuid(self.execution_id, "execution_id")
 
 
 @dataclass(frozen=True)

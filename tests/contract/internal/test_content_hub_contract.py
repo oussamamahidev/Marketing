@@ -29,6 +29,7 @@ def creative_payload(seller_id: object, creative_id: object, media_url: str) -> 
         "name": "Creative",
         "media_url": media_url,
         "media_type": "image",
+        "status": "APPROVED",
     }
 
 
@@ -87,3 +88,22 @@ async def test_content_hub_hides_foreign_creative_existence() -> None:
                 approved_storage_hosts=frozenset({"media.approved.test"}),
             ).get_creative(seller_id=seller_id, creative_id=creative_id)
     assert raised.value.code == ErrorCode.RESOURCE_NOT_FOUND
+
+
+@pytest.mark.anyio
+async def test_content_hub_rejects_creative_without_lifecycle_status() -> None:
+    seller_id, creative_id = uuid4(), uuid4()
+    config = InternalReadClientConfig("https://content.internal.test", "marketing-ai", 1, 0)
+    payload = creative_payload(seller_id, creative_id, "https://media.approved.test/path.jpg")
+    payload.pop("status")
+    async with httpx2.AsyncClient(
+        transport=httpx2.MockTransport(lambda request: httpx2.Response(200, json=payload))
+    ) as http_client:
+        with pytest.raises(ApplicationError) as raised:
+            await ContentHubClient(
+                ReadOnlyInternalClient(
+                    service="content_hub", config=config, http_client=http_client
+                ),
+                approved_storage_hosts=frozenset({"media.approved.test"}),
+            ).get_creative(seller_id=seller_id, creative_id=creative_id)
+    assert raised.value.code == ErrorCode.UPSTREAM_INVALID_RESPONSE

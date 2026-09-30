@@ -98,3 +98,12 @@ def approve_approval_request(request: ApprovalRequest, approver_id: UUID) -> App
     if request.status != ApprovalStatus.PENDING:
         raise DomainError(DomainErrorCode.INVALID_APPROVAL, "Only pending approvals may be granted")
     return request._approved_by(approver_id)
+
+
+def decide_approval_request(
+    request: ApprovalRequest, *, approver_id: UUID, approved: bool, decided_at: datetime
+) -> ApprovalRequest:
+    """Record one immutable human decision; callers provide authenticated actor and time."""
+    if not isinstance(approved, bool):
+        raise DomainError(DomainErrorCode.INVALID_APPROVAL, "Approval decision must be boolean")
+    return request._decide(approver_id=approver_id, approved=approved, decided_at=decided_at)

@@ -53,9 +53,16 @@ def test_database_limits_cannot_be_unbounded(
 
 
 def test_meta_metadata_and_single_head() -> None:
-    assert set(Base.metadata.tables) == {"meta_connections", "meta_ad_account_links"}
+    assert set(Base.metadata.tables) == {
+        "meta_connections",
+        "meta_ad_account_links",
+        "campaign_drafts",
+        "approvals",
+        "campaign_executions",
+        "idempotency_records",
+    }
     config = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
-    assert single_head(config) == "0002_create_meta_connections"
+    assert single_head(config) == "0006_create_campaign_executions"
 
 
 @pytest.mark.anyio

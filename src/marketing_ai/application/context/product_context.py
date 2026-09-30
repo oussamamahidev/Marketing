@@ -82,6 +82,9 @@ class CreativeMetadata(Protocol):
     @property
     def media_type(self) -> str: ...
 
+    @property
+    def status(self) -> str: ...
+
 
 class CatalogProductReader(Protocol):
     async def get_product(self, *, seller_id: UUID, product_id: UUID) -> ProductMetadata: ...

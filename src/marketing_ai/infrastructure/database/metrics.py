@@ -16,3 +16,18 @@ TRANSACTIONS = Counter(
 TRANSACTION_DURATION = Histogram(
     "marketing_ai_database_transaction_duration_seconds", "Transaction context latency", ["outcome"]
 )
+
+
+APPROVAL_REQUESTS = Counter(
+    "marketing_ai_approval_requests_total", "Approval request outcomes", ["outcome"]
+)
+APPROVAL_DECISIONS = Counter(
+    "marketing_ai_approval_decisions_total", "Approval decision outcomes", ["outcome"]
+)
+
+
+PUBLICATION_ATTEMPTS = Counter(
+    "marketing_ai_campaign_publications_total",
+    "Campaign publication workflow outcomes",
+    ["outcome"],
+)

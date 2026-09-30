@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Annotated, cast
 from uuid import UUID
 
@@ -18,12 +18,19 @@ from marketing_ai.api.dependencies import (
 )
 from marketing_ai.application.meta.connect import ConnectMeta
 from marketing_ai.application.meta.disconnect import DisconnectMeta
+from marketing_ai.application.meta.get_campaign_insights import GetCampaignInsights
+from marketing_ai.application.meta.list_ad_accounts import ListAdAccounts
 from marketing_ai.application.meta.list_connections import (
     ListMetaConnections,
     MetaConnectionSummary,
 )
 from marketing_ai.core.config import Settings
 from marketing_ai.core.errors import ApplicationError, ErrorCode
+from marketing_ai.domain.advertising.meta_gateway import (
+    MetaAdAccount,
+    MetaAdsGateway,
+    MetaCampaignInsights,
+)
 from marketing_ai.domain.identity.permissions import Permission
 from marketing_ai.domain.identity.principal import SellerContext
 from marketing_ai.infrastructure.crypto.token_vault import OAuthStateSigner, TokenVault
@@ -90,6 +97,29 @@ async def get_list_service(
     return ListMetaConnections(MetaConnectionRepository(session))
 
 
+async def get_meta_gateway(request: Request) -> MetaAdsGateway:
+    gateway = getattr(request.app.state, "meta_ads_gateway", None)
+    if not callable(getattr(gateway, "list_ad_accounts", None)) or not callable(
+        getattr(gateway, "get_campaign_insights", None)
+    ):
+        raise ApplicationError(ErrorCode.DEPENDENCY_UNAVAILABLE)
+    return cast(MetaAdsGateway, gateway)
+
+
+async def get_ad_accounts_service(
+    session: Annotated[AsyncSession, Depends(get_session)],
+    gateway: Annotated[MetaAdsGateway, Depends(get_meta_gateway)],
+) -> ListAdAccounts:
+    return ListAdAccounts(connections=MetaConnectionRepository(session), gateway=gateway)
+
+
+async def get_campaign_insights_service(
+    session: Annotated[AsyncSession, Depends(get_session)],
+    gateway: Annotated[MetaAdsGateway, Depends(get_meta_gateway)],
+) -> GetCampaignInsights:
+    return GetCampaignInsights(connections=MetaConnectionRepository(session), gateway=gateway)
+
+
 @router.post("/start", status_code=status.HTTP_201_CREATED)
 async def start(
     body: StartBody,
@@ -130,3 +160,31 @@ async def disconnect(
     )
     await session.commit()
     service.revoke_credential(reference)
+
+
+@router.get("/ad-accounts")
+async def list_ad_accounts(
+    _: Annotated[object, Depends(require_permission(Permission.ADS_READ))],
+    context: Annotated[SellerContext, Depends(get_seller_context)],
+    service: Annotated[ListAdAccounts, Depends(get_ad_accounts_service)],
+) -> tuple[MetaAdAccount, ...]:
+    return await service.execute(seller_id=context.seller_id)
+
+
+@router.get("/ad-accounts/{external_account_id}/campaigns/{external_campaign_id}/insights")
+async def get_campaign_insights(
+    external_account_id: str,
+    external_campaign_id: str,
+    date_start: date,
+    date_end: date,
+    _: Annotated[object, Depends(require_permission(Permission.ADS_READ))],
+    context: Annotated[SellerContext, Depends(get_seller_context)],
+    service: Annotated[GetCampaignInsights, Depends(get_campaign_insights_service)],
+) -> MetaCampaignInsights:
+    return await service.execute(
+        seller_id=context.seller_id,
+        external_account_id=external_account_id,
+        external_campaign_id=external_campaign_id,
+        date_start=date_start,
+        date_end=date_end,
+    )

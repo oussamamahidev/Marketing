@@ -42,6 +42,14 @@ class ApprovalStatus(StrEnum):
     CONSUMED = "CONSUMED"
 
 
+class ExecutionStatus(StrEnum):
+    PENDING = "PENDING"
+    EXECUTING = "EXECUTING"
+    PUBLISHED = "PUBLISHED"
+    FAILED = "FAILED"
+    RECONCILIATION_REQUIRED = "RECONCILIATION_REQUIRED"
+
+
 class CampaignObjective(StrEnum):
     SALES = "SALES"
     TRAFFIC = "TRAFFIC"

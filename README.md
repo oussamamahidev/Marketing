@@ -190,3 +190,23 @@ P06 adds read-only, seller-scoped adapters for Catalog, Inventory, Orders, and C
 ## P07 implementation verification
 
 P07 adds a seller-scoped Meta connection lifecycle with signed replay-resistant OAuth state, encrypted-vault references instead of credential plaintext, tenant-scoped listing, and immediate durable local revocation. The runtime requires protected OAuth state configuration and a deployment-composed credential vault; it never supplies a test vault in production. See the [P07 learning document](docs/learning/P07-meta-connection-lifecycle.md).
+
+## P08 implementation verification
+
+P08 adds read-only Meta account discovery and campaign insight retrieval through a typed gateway, an allowlisted MCP transport, validated provider payloads, bounded safe-read retries, and tenant-scoped API routes. It does not add campaign writes. See the [P08 learning document](docs/learning/P08-meta-read-gateway.md).
+
+## P09 implementation verification
+
+P09 adds seller-scoped persistence and authenticated POST/GET/LIST campaign-proposal routes without AI generation, approval, or Meta campaign writes. Creation validates the selected product, creative, and active MAD Meta ad-account link through the existing read boundaries before PostgreSQL persistence. Its budget, instruction, and pagination limits are composed from centralized settings. The idempotency key is unique per seller; matching repeats return the same draft and conflicting repeats return 409. See the [P09 learning document](docs/learning/P09-campaign-proposals.md) for the request flow, security boundary, manual commands, and test evidence.
+
+## P10 implementation verification
+
+P10 adds a bounded LangGraph workflow for structured, seller-authorized AI campaign proposals. It persists only validated unpublished drafts and safe audit metadata. The provider and context loader are deployment-injected; missing composition fails closed. See the [P10 learning document](docs/learning/P10-ai-campaign-proposals.md).
+
+## P11 implementation verification
+
+P11 adds seller-scoped, exact-payload human approvals for AI campaign proposals. It persists an actor-attributed SHA-256 approval snapshot, rechecks deterministic facts when a decision is made, and has no Meta write path. See the [P11 learning document](docs/learning/P11-exact-payload-approvals.md).
+
+## P12 implementation verification
+
+P12 adds idempotent campaign publication through one allowlisted Meta MCP composite operation. An authorized seller must submit an `Idempotency-Key` to `POST /api/v1/campaign-proposals/{draft_id}/publish`. Before the Meta write, the service persists the execution and idempotency record, rechecks the exact approval, stock, policy, creative, account, and connection, then creates the campaign paused. Timeouts, unavailable dependencies, malformed provider responses, and partial external IDs enter `RECONCILIATION_REQUIRED`; P12 never retries an attempted write automatically or reports a transport-level success as a published campaign. See the [P12 learning document](docs/learning/P12-idempotent-campaign-publication.md).

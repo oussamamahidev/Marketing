@@ -28,6 +28,7 @@ class CreativeMetadata:
     name: str
     media_url: str
     media_type: str
+    status: str
 
     @classmethod
     def from_payload(
@@ -38,6 +39,7 @@ class CreativeMetadata:
         name = payload.get("name")
         media_url = payload.get("media_url")
         media_type = payload.get("media_type")
+        status = payload.get("status")
         if (
             not isinstance(creative_id, str)
             or not isinstance(seller_id, str)
@@ -46,6 +48,8 @@ class CreativeMetadata:
             or not isinstance(media_url, str)
             or not isinstance(media_type, str)
             or not media_type.strip()
+            or not isinstance(status, str)
+            or not status.strip()
         ):
             raise _invalid()
         parsed = urlsplit(media_url)
@@ -71,6 +75,7 @@ class CreativeMetadata:
                 name=name,
                 media_url=media_url,
                 media_type=media_type,
+                status=status,
             )
         except ValueError:
             raise _invalid() from None

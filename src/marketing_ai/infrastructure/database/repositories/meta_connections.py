@@ -48,6 +48,44 @@ class MetaConnectionRepository:
             ).all()
         )
 
+    async def get_active_ad_account(
+        self, *, seller_id: UUID, external_account_id: str
+    ) -> MetaAdAccountLinkModel | None:
+        return cast(
+            MetaAdAccountLinkModel | None,
+            await self._session.scalar(
+                select(MetaAdAccountLinkModel).where(
+                    MetaAdAccountLinkModel.seller_id == seller_id,
+                    MetaAdAccountLinkModel.external_account_id == external_account_id,
+                    MetaAdAccountLinkModel.is_active.is_(True),
+                )
+            ),
+        )
+
+    async def get_connected_for_ad_account(
+        self, *, seller_id: UUID, external_account_id: str, now: datetime
+    ) -> MetaConnectionModel | None:
+        return cast(
+            MetaConnectionModel | None,
+            await self._session.scalar(
+                select(MetaConnectionModel)
+                .join(
+                    MetaAdAccountLinkModel,
+                    MetaAdAccountLinkModel.connection_id == MetaConnectionModel.connection_id,
+                )
+                .where(
+                    MetaConnectionModel.seller_id == seller_id,
+                    MetaConnectionModel.status == "CONNECTED",
+                    MetaConnectionModel.credential_reference.is_not(None),
+                    MetaConnectionModel.expires_at.is_not(None),
+                    MetaConnectionModel.expires_at > now,
+                    MetaAdAccountLinkModel.seller_id == seller_id,
+                    MetaAdAccountLinkModel.external_account_id == external_account_id,
+                    MetaAdAccountLinkModel.is_active.is_(True),
+                )
+            ),
+        )
+
     async def connect(
         self,
         *,

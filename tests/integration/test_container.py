@@ -72,8 +72,9 @@ import marketing_ai
 assert os.geteuid() != 0
 assert not any(Path('/app').rglob('.env*'))
 assert not any(Path('/app').rglob('test.key'))
-for module in ('pytest', 'ruff', 'mypy', 'httpx2'):
+for module in ('pytest', 'ruff', 'mypy'):
     assert importlib.util.find_spec(module) is None, module
+assert importlib.util.find_spec('httpx2') is not None
 package = Path(marketing_ai.__file__)
 assert package.stat().st_uid == 0
 assert not os.access(package, os.W_OK)
@@ -152,7 +153,7 @@ while True:
     try:
         with urlopen('http://127.0.0.1:8000/openapi.json', timeout=2) as response:
             assert response.status == 200
-            assert set(json.load(response)['paths']) == {'/health/live', '/health/ready', '/meta/connections', '/meta/connections/start', '/meta/connections/{connection_id}'}
+            assert set(json.load(response)['paths']) == {'/health/live', '/health/ready', '/meta/connections', '/meta/connections/start', '/meta/connections/{connection_id}', '/meta/connections/ad-accounts', '/meta/connections/ad-accounts/{external_account_id}/campaigns/{external_campaign_id}/insights', '/api/v1/campaign-proposals', '/api/v1/campaign-proposals/generate', '/api/v1/campaign-proposals/{draft_id}', '/api/v1/campaign-proposals/{draft_id}/approvals', '/api/v1/campaign-proposals/{draft_id}/approvals/{approval_id}/decision', '/api/v1/campaign-proposals/{draft_id}/publish'}
         break
     except URLError:
         if time.monotonic() >= deadline:

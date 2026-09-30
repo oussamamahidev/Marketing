@@ -49,6 +49,14 @@ async def test_startup_and_openapi_have_no_business_routes(client: AsyncClient) 
         "/meta/connections",
         "/meta/connections/start",
         "/meta/connections/{connection_id}",
+        "/meta/connections/ad-accounts",
+        "/meta/connections/ad-accounts/{external_account_id}/campaigns/{external_campaign_id}/insights",
+        "/api/v1/campaign-proposals",
+        "/api/v1/campaign-proposals/generate",
+        "/api/v1/campaign-proposals/{draft_id}",
+        "/api/v1/campaign-proposals/{draft_id}/approvals",
+        "/api/v1/campaign-proposals/{draft_id}/approvals/{approval_id}/decision",
+        "/api/v1/campaign-proposals/{draft_id}/publish",
     }
     assert (await client.get("/docs")).status_code == 200
     assert (await client.get("/redoc")).status_code == 200
@@ -110,6 +118,14 @@ def test_only_framework_docs_and_health_routes_exist(app: FastAPI) -> None:
         "/meta/connections",
         "/meta/connections/start",
         "/meta/connections/{connection_id}",
+        "/meta/connections/ad-accounts",
+        "/meta/connections/ad-accounts/{external_account_id}/campaigns/{external_campaign_id}/insights",
+        "/api/v1/campaign-proposals",
+        "/api/v1/campaign-proposals/generate",
+        "/api/v1/campaign-proposals/{draft_id}",
+        "/api/v1/campaign-proposals/{draft_id}/approvals",
+        "/api/v1/campaign-proposals/{draft_id}/approvals/{approval_id}/decision",
+        "/api/v1/campaign-proposals/{draft_id}/publish",
     }
     assert app.debug is False
 

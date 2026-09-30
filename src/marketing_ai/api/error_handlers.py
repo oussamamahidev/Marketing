@@ -27,6 +27,9 @@ ERRORS: dict[ErrorCode, tuple[int, str]] = {
     ErrorCode.UPSTREAM_INVALID_RESPONSE: (502, "Invalid upstream response"),
     ErrorCode.DEPENDENCY_UNAVAILABLE: (503, "Required dependency is unavailable"),
     ErrorCode.UPSTREAM_TIMEOUT: (504, "Upstream request timed out"),
+    ErrorCode.INVALID_AI_OUTPUT: (422, "AI output could not be validated"),
+    ErrorCode.AI_BUDGET_EXCEEDED: (429, "AI generation budget reached"),
+    ErrorCode.AI_POLICY_REJECTED: (422, "Generated copy violates advertising policy"),
     ErrorCode.INTERNAL_ERROR: (500, "Internal server error"),
 }
 
