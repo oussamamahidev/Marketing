@@ -1,0 +1,306 @@
+\chapter{System Design and Software Architecture}
+
+\section{Introduction}
+
+A seller who authorizes a daily budget of 75 MAD expects the selected product, audience and creative to reach the advertising platform together. Three events can break that expectation. A model can change an input, inventory can deteriorate and the platform can lose the acknowledgement of a successful request. Each event requires a different response. This chapter models those responses through complementary structural and behavioural views \cite{views}.
+
+\section{Architectural requirements and constraints}
+
+The first design constraint is authority. A seller identifier in a browser request provides a claim about ownership. Only an authenticated principal and a scoped resource lookup can establish permission. The same distinction applies to AI output. A model may suggest copy for a selected asset. The commerce service remains responsible for certifying that the asset is eligible for that product.
+
+The second constraint is time. A PostgreSQL transaction can record an intention and a receipt atomically. The transaction has no control over a remote advertising platform. A timeout leaves two plausible histories, one in which the provider received the request and one in which it did not. The local state must preserve that uncertainty until further evidence is available.
+
+\begin{table}[!htbp]\centering\small\caption{Constraints translated into design tests}
+\begin{tabularx}{\linewidth}{@{}P{.23\linewidth}YY@{}}\toprule
+\textbf{Constraint} & \textbf{Design response} & \textbf{Counterexample to test}\\\midrule
+Shared infrastructure & Seller-qualified reads and links & A valid ID belonging to a different shop.\\
+Mutable inputs & Bind consent to material and recheck current eligibility & Stock falls during review.\\
+Model uncertainty & Typed candidate followed by independent predicates & Schema-valid increase in budget.\\
+External effect & Commit intent before dispatch & Crash after remote creation.\\
+Limited operational capacity & One codebase and a bounded task queue & A stalled synchronizer should leave the API diagnosable.\\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Global system architecture}
+
+Figure~\ref{fig:A03} traces a browser request through the FastAPI process to application services. The team can configure adapters at startup to supply external facts, inference or advertising operations. These interfaces exist in the working tree \cite{code}. The presence of an adapter in this view indicates a callable software boundary. Chapter 4 identifies which providers actually answered requests.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-03-local.pdf}
+\caption{Runtime responsibilities and provider boundaries}\label{fig:A03}
+\end{figure}
+
+The architecture figures use locally rendered views of the accompanying editable Eraser definitions. UML figures were rendered with PlantUML. The distinction matters when reproducing the document because the Eraser web service received no project material.
+
+\section{Architectural style and design decisions}
+
+The modular monolith places the financial state transitions and their repositories in a shared release unit. A developer can trace an approval failure from its HTTP dependency to a domain predicate and SQL transaction within one source tree. A separate approval microservice would need a versioned exchange between the authority that stores the decision and the one that consumes it. Recovering a delayed or duplicated message would become part of the financial protocol.
+
+This arrangement imposes costs. A change to provider handling can require rebuilding the same image as the approval code. A shared database also allows careless imports and joins to undermine the intended module boundaries. Worker replicas already offer a degree of independent scaling. Further extraction would be justified if measurements showed that reporting queries repeatedly exhaust the transactional pool despite indexing and isolated worker capacity.
+
+\section{Layered architecture}
+
+Figure~\ref{fig:A07} assigns transport details to the boundary. The application decides when to load an object and when a decision is complete. A domain function can evaluate a money amount without opening a socket. The repository translates the resulting operation into a database query.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-07-local.pdf}
+\caption{Dependency direction across presentation, application, domain and adapters}\label{fig:A07}
+\end{figure}
+
+Figure~\ref{fig:U08} shows why the dependency direction is an engineering convention with specific exceptions. The HTTP layer constructs concrete dependencies and commits certain transactions. Those imports belong in the composition path. Importing a concrete advertising client inside a budget predicate would prevent the same predicate from running in isolation.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-08.pdf}
+\caption{Package dependencies including composition at the application boundary}\label{fig:U08}
+\end{figure}
+
+\FloatBarrier
+
+\section{Bounded contexts and module design}
+
+Figure~\ref{fig:A08} treats Marketing as a consumer of several host contracts. The identifier for an advertising account belongs to the provider's namespace. The identifier for a draft belongs to Marketing. Treating these identifiers as interchangeable could authorize a read against the wrong external account.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-08-local.pdf}
+\caption{Authority for identity, commercial facts, advertising and delivery outcomes}\label{fig:A08}
+\end{figure}
+
+Catalog describes the offer, Inventory provides current availability, Content Hub supplies the relationship between creative and product, and Orders reports outcomes. Marketing owns the selected combination, the proposed copy, the approval and its execution history. Changes to logistics operations remain outside its mandate. An adapter can reject malformed data without silently creating an alternative version of warehouse truth.
+
+\section{C4 architecture model}
+
+At the system boundary, Figure~\ref{fig:A04} asks who provides each input and who consumes a decision. The seller initiates the work. The platform supplies identity and commercial facts. Even if the assistant becomes unavailable, those authorities remain distinct.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-04-local.pdf}
+\caption{C4 level 1. People, the marketing subsystem and neighbouring systems}\label{fig:A04}
+\end{figure}
+
+At the process boundary, Figure~\ref{fig:A05} separates the synchronous API from the scheduler and task consumers. A schedule may have produced a job while every worker is down. A successful HTTP readiness probe cannot establish that an observation was processed on time.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-05-local.pdf}
+\caption{C4 level 2. Browser, server processes and stores}\label{fig:A05}
+\end{figure}
+
+Inside the API, Figure~\ref{fig:A06} follows two requests separated by human time. A proposal service can finish and release its resources while the reviewer considers the material. A later publication request obtains authority again. This division avoids maintaining a database transaction throughout the review interval.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-06-local.pdf}
+\caption{C4 level 3. Components participating in a proposal and its execution}\label{fig:A06}
+\end{figure}
+
+\FloatBarrier
+
+\section{Functional and behavioural modelling}
+
+Figure~\ref{fig:U02} separates reading an existing campaign from managing it. A reviewer can require a richer view of the material than an analyst needs. Permission to call a read endpoint alone establishes no authority to approve or publish the result.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-02.pdf}
+\caption{Seller use cases and the distinct review capability}\label{fig:U02}
+\end{figure}
+
+Figure~\ref{fig:U03} places emergency control outside ordinary seller management. A global decision affects other tenants. The server checks both platform standing and the administrative advertising capability. A disabled button would provide insufficient protection against a direct HTTP request.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-03.pdf}
+\caption{Administrative use cases and the global scope of write control}\label{fig:U03}
+\end{figure}
+
+Figure~\ref{fig:U27} follows an operator from the list to a specific campaign. A change in delivery state requires an explicit request. A completed publication can therefore appear as a paused campaign. An uncertain response calls for a fresh observation before the interface describes delivery as active.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-27.pdf}
+\caption{Inspection and controlled action on a published campaign}\label{fig:U27}
+\end{figure}
+
+\FloatBarrier
+
+\section{Database design}
+
+In Figure~\ref{fig:U06} a daily budget encapsulates money and a payload digest identifies the material under review. Both are values. A draft and an execution have enduring identities. Two requests can contain exactly the same money value while referring to distinct business decisions.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-06.pdf}
+\caption{Conceptual model of proposal material, value objects and execution}\label{fig:U06}
+\end{figure}
+
+Figure~\ref{fig:A13} shows the relationships that must survive a loss of Redis coordination. A Redis restart can remove a short-lived admission counter. It should leave the ability to identify which proposal received consent intact. The database also preserves reporting dates separately from observation timestamps.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-13-local.pdf}
+\caption{PostgreSQL record families and their business relationships}\label{fig:A13}
+\end{figure}
+
+Figure~\ref{fig:U07} presents the twelve connected tables. Three further tables hold audit events, write controls and seller notifications. The resulting fifteen application tables exclude Alembic's own revision marker. The diagram selects relationships relevant to the workflows and omits secondary attributes.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-07.pdf}
+\caption{Relational model of the linked record families, with selected keys}\label{fig:U07}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small\caption{Persistence decisions and their consequences}
+\begin{tabularx}{\linewidth}{@{}P{.22\linewidth}YY@{}}\toprule
+\textbf{Record family} & \textbf{Binding or access path} & \textbf{Design implication}\\\midrule
+Connections & Connection and seller to external account links & Several links can refer to a connection. A visible account name supplies no proof of ownership.\\
+Drafts & Seller, draft ID and mutable version & Revision checks occur on the row. There is no independent revision archive.\\
+Approvals & Draft reference, version, hash and deadline & A decision can expire even if the material is unchanged.\\
+Executions & Draft and approval references with provider identifiers & Remote references remain associated with the attempt that produced them.\\
+Observations & Campaign, date and observation identity & A later cumulative reading can supersede an earlier one.\\
+Assistant & Thread, operation and message identifiers & Reconnecting clients can recover an operation independently of the socket.\\
+\bottomrule\end{tabularx}\end{table}
+
+The draft identifier also serves as the campaign identifier in the public campaign view. This reduces the mapping required for queries but makes a subtle distinction necessary. A draft can exist without a successful execution. Reporting must first establish that the requested campaign exists for the seller. A separate revision table would make long-term reconstruction easier at the cost of explicit retention and access rules.
+
+\FloatBarrier
+
+\section{Agentic AI architecture}
+
+Figure~\ref{fig:A09} distinguishes the two reasons to invoke a language model. Generation fills a constrained campaign representation. Diagnosis interprets selected observations. In both paths the model has a limited choice of content and the application chooses the next operation.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-09-local.pdf}
+\caption{Creation and analysis workflows sharing a constrained provider boundary}\label{fig:A09}
+\end{figure}
+
+Figure~\ref{fig:U29} shows how a typed state carries the command through the graph. A loader can resolve facts before inference. The provider receives a bounded request. A candidate schema permits runtime checks that an ordinary Python type annotation on a dictionary cannot perform by itself.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-29.pdf}
+\caption{Logical classes and interfaces used to construct the creation graph}\label{fig:U29}
+\end{figure}
+
+The strategy node combines instructions maintained in the repository with data supplied by the seller and the commerce adapters. The model may encounter imperative language inside a product description. Treating that language as data requires several controls. The provider gets no advertising tool, the validator compares the candidate with the command, and only an application service can initiate publication. These controls limit effects even when generated copy still requires editorial review.
+
+Figure~\ref{fig:U28} includes an important exit before inference. If the evidence already determines that a judgement is premature, the graph can supply that assessment directly. A malformed response can consume another attempt. A well-formed recommendation that fails a grounding check terminates through a policy error.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-28.pdf}
+\caption{Analysis graph with early assessment and a bounded repair branch}\label{fig:U28}
+\end{figure}
+
+The graph instances compile without a durable checkpointer. LangGraph also supports interruptions that persist state and later resume execution \cite{lang}. Here the creation graph terminates after signalling the need for approval. Persistence of the draft and the later decision belongs to ordinary application transactions. A failure halfway through inference can therefore lose transient work. A durable approval can survive a server restart.
+
+\section{Campaign generation workflow design}
+
+Figure~\ref{fig:A10} identifies three distinct kinds of input. The seller chooses parameters, commerce services attest facts and a model proposes wording. If the seller changes the creative, the associated constraints must be evaluated again. Reusing a previous answer solely because the product name matches would lose that relationship.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-10-local.pdf}
+\caption{Sources and checks involved in preparing campaign material}\label{fig:A10}
+\end{figure}
+
+Figure~\ref{fig:U11} distinguishes a matching retry from a new request. A retry after a lost response can retrieve a saved draft. Two simultaneous first attempts pose a harder problem because both can arrive before any draft exists. A uniqueness constraint protects the committed identity while inference expenditure needs its own reservation.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-11.pdf}
+\caption{Generation request, earlier receipt and new draft creation}\label{fig:U11}
+\end{figure}
+
+Figure~\ref{fig:U12} traces the recoverable path for malformed output. The loop returns to strategy with an updated attempt count. An unavailable provider takes a separate terminal branch. Conflating those errors would waste scarce attempts trying to repair an unavailable service.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-12.pdf}
+\caption{Creation graph from authorized context to the approval boundary}\label{fig:U12}
+\end{figure}
+
+Figure~\ref{fig:U13} describes persisted transitions. The domain vocabulary also contains a validation concept. In the observed request path, a successfully checked draft can move directly to pending approval. The validation operation and a separately stored validation stage have different persistence requirements.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-13.pdf}
+\caption{Persisted proposal transitions across review and execution}\label{fig:U13}
+\end{figure}
+
+\FloatBarrier
+
+\section{Human oversight and financial safety}
+
+Figure~\ref{fig:A11} separates integrity from permission. The digest detects a difference between two serializations. The authenticated actor supplies authority. A deadline limits the age of the decision. A final policy check answers whether present circumstances still permit the action.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-11-local.pdf}
+\caption{Authority required between a generated proposal and a paused request}\label{fig:A11}
+\end{figure}
+
+Figure~\ref{fig:U14} shows the two transactions separated by a human decision. The application compares identifiers, expected revision and digest while holding the relevant records. An approval referring to an obsolete revision must be refused even if the seller still recognizes the campaign title.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-14.pdf}
+\caption{Request and decision against the same approval material}\label{fig:U14}
+\end{figure}
+
+Review quality has a second requirement. A reviewer opening the application on another device needs the full server-held material, an understandable summary of the effect and enough information to reproduce the binding. The current flow relies on data available in the initiating browser for part of this review. A server-side review projection limited to the authorized revision would enable independent review. It would also need to handle expired and superseded decisions explicitly.
+
+\section{Meta integration architecture}
+
+Figure~\ref{fig:A12} shows the distinction between optional direct Graph reads and the HTTP tools bridge. The read adapter can provide evidence about an account. The write interface requires a separately configured execution path. Supplying credentials for one path cannot establish support for the other.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-12-local.pdf}
+\caption{Two provider access paths and their different scopes}\label{fig:A12}
+\end{figure}
+
+Figure~\ref{fig:U09} locates the missing production handoff. Signed state binds an initiation to the expected seller, session and connection. A trusted component still has to exchange the authorization code, validate the account and arrange protected token custody. A pre-linked demonstration account exercises subsequent reads only.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-09.pdf}
+\caption{Connection initiation and the trusted external completion boundary}\label{fig:U09}
+\end{figure}
+
+A bridge also introduces a second error vocabulary. An upstream rejection can be translated into a local failure when its semantics are known. A timeout after submission supplies no such guarantee. The adapter must preserve provider identifiers and any ambiguity so that the application can decide whether observation, review or a later attempt is appropriate.
+
+\FloatBarrier
+
+\section{Asynchronous processing and reliability design}
+
+Figure~\ref{fig:A14} separates submission of work from admission against an account quota. A fan-out job can enqueue many identifiers quickly. A worker still needs an account-level allowance, even when other workers serve the same seller. A lease reduces overlap while database constraints protect stored observations after a lease expires.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-14-local.pdf}
+\caption{Scheduling, account admission and persisted observations}\label{fig:A14}
+\end{figure}
+
+Figure~\ref{fig:U19} illustrates the evidence required before repeating an external write. Finding all expected objects can establish success. Incomplete evidence should preserve uncertainty. The implementation provides recovery functions. Routine scheduling and operational acceptance of this financial recovery loop remain outstanding.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-19.pdf}
+\caption{Reconciliation after uncertain external completion}\label{fig:U19}
+\end{figure}
+
+A queue is useful for replaceable reads. Retrying a request that may have transferred authority to another system requires a durable business identifier \cite{retry}. The design keeps that information in SQL. Celery provides delivery and retry facilities \cite{cel}. The responsibility for recognizing the same business action after redelivery stays with the application.
+
+\section{Analytics and recommendation architecture}
+
+Figure~\ref{fig:A15} explains why the reporting interval is part of the metric definition. An hourly collection of a daily total creates many observations for one day. The calculation must select a compatible observation before aggregating. Summing the same cumulative amount repeatedly would inflate spend.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-15-local.pdf}
+\caption{Alignment of advertising observations and commerce cohorts}\label{fig:A15}
+\end{figure}
+
+Figure~\ref{fig:A16} places calculations upstream of language generation. When a denominator is missing, a metric can carry an explicit reason. The model should preserve that absence in its advice. Recommendations reference evidence and remain advisory even when their proposed direction appears financially attractive.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-16-local.pdf}
+\caption{Evidence available to an advisory diagnosis}\label{fig:A16}
+\end{figure}
+
+\FloatBarrier
+
+\section{Security architecture}
+
+Figure~\ref{fig:A17} treats the browser, commerce responses and model output as different trust domains. An authentic token can still identify a principal without the requested capability. Resource ownership therefore requires a separate check at the object boundary \cite{owasp}.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-17-local.pdf}
+\caption{Trust boundaries from browser to protected credentials}\label{fig:A17}
+\end{figure}
+
+The user interface omits ambient browser credentials and supplies a bearer through its identity adapter. Exact origins limit cross-origin browser access. An authenticated command still consumes a rate allowance. None of these controls can establish that a warehouse count is current. That property depends on the service responsible for the count and the timing of its retrieval.
+
+\section{Infrastructure and deployment architecture}
+
+Figure~\ref{fig:A19} places migrations before requests that depend on the schema. The normal development stack includes the API, Redis, PostgreSQL and worker processes. The isolated seller demonstration uses separate data and substitutes local providers. In that environment the seeded synchronization path can run without waiting for the production schedule.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-19-local.pdf}
+\caption{Local development topology and the migration dependency}\label{fig:A19}
+\end{figure}
+
+Coordinating process startup and checking a business capability are distinct operations. Compose can wait for a service health check and a migration job \cite{docker}. A functional smoke test must still exercise a seller request, a relevant database read and the required provider contract. An incident response plan should identify which of these dependencies is unavailable.
+
+\section{Architecture decision records}
+
+\begingroup\renewcommand{\arraystretch}{1.02}
+
+The seven decisions in the repository \cite{adr} can be assessed by the circumstances that would justify revisiting them. The final column gives proposed engineering review criteria. No trigger in the table implies that a migration is scheduled.
+
+\begin{table}[!htbp]\centering\small\caption{Decisions, accepted costs and reasons to reopen them}
+\begin{tabularx}{\linewidth}{@{}P{.21\linewidth}YY@{}}\toprule
+\textbf{Decision} & \textbf{Problem, alternative and rationale} & \textbf{Cost and review trigger}\\\midrule
+001. Modular monolith & Keep financial transitions local. Service extraction would add message coordination. & Shared release cadence. Reassess after measured isolation or scaling problems.\\
+002. PostgreSQL & Relational constraints protect bindings across records that a cache would lose. & Migration and pool management. Investigate separate read capacity under contention.\\
+003. LangGraph & Conditional exits and bounded repair paths make model use inspectable compared with open tool selection. & Graph maintenance. Simplify if a single predictable pass becomes sufficient.\\
+004. Celery first & Schedule replaceable reads without deploying a durable workflow service. & Explicit recovery code. Consider Temporal if long-lived compensation becomes routine.\\
+005. Meta gateway & Centralize provider contracts and failure mapping instead of distributing HTTP calls. & Adapter drift. Review when provider changes invalidate current assumptions.\\
+006. Human approval & Require a recorded decision for sensitive effects. Autonomous activation would remove a check. & Review latency. Improve evidence and delegation while retaining explicit authority.\\
+007. Direct facts & Use scoped commerce reads for known IDs. Embedding search would add a second index. & Limited document discovery. Evaluate retrieval only for an approved corpus and measurable need.\\
+\bottomrule\end{tabularx}\end{table}
+
+\FloatBarrier
+
+\endgroup
+
+\section{Conclusion}
+
+Three questions guide implementation. Who authorized the material? What did the provider do? Which delivered outcomes support the next decision? Chapter 3 examines the code that preserves these distinctions.

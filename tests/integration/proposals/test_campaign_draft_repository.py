@@ -246,7 +246,9 @@ async def test_http_creation_commits_only_owned_draft(
     database: Database, database_settings: Settings
 ) -> None:
     seller_a, seller_b = uuid4(), uuid4()
-    app = create_app(database_settings)
+    from tests.support.rate_limit import MemoryRateLimiter
+
+    app = create_app(database_settings, rate_limiter=MemoryRateLimiter(database_settings))
 
     async def references_override() -> References:
         return References()

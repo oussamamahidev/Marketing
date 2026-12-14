@@ -1,0 +1,30 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Market", color: blue] {
+  N0 [label: "Seller", icon: user]
+  N1 [label: "Customer", icon: user]
+  N2 [label: "Advertising"]
+}
+G1 [label: "Maroc Affiliate", color: green] {
+  N3 [label: "Catalog"]
+  N4 [label: "Stock"]
+  N5 [label: "Orders"]
+  N6 [label: "Delivery"]
+  N7 [label: "CRM"]
+  N8 [label: "Wallet"]
+}
+G2 [label: "Marketing project", color: orange] {
+  N9 [label: "Assistant"]
+}
+N0 > N3: offer
+N3 > N4: variants
+N1 > N5: order
+N4 > N5: reserve
+N5 > N6: route
+N5 > N7: follow up
+N6 > N8: settlement
+N0 > N9: request
+N9 > N2: approved intent
+N5 > N9: outcomes

@@ -1,0 +1,14 @@
+{
+  "logical_provider_publications": 6,
+  "keys": [
+    "ambiguous-publication",
+    "concurrent-publication",
+    "invalid-state-publication",
+    "partial-state-publication",
+    "seller-publication",
+    "stock-below-publication"
+  ],
+  "no_stale_zero_stock_write": true,
+  "no_kill_switch_write": true,
+  "stock_below_creation_threshold_had_effect": true
+}

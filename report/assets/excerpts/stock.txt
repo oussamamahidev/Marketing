@@ -1,0 +1,10 @@
+def validate_stock_before_publish(
+    stock_units: int, config: AdvertisingPolicyConfig
+) -> PolicyDecision:
+    if isinstance(stock_units, bool) or not isinstance(stock_units, int):
+        raise DomainError(DomainErrorCode.INVALID_VALUE_OBJECT, "Stock must be an integer")
+    if stock_units <= 0:
+        return _denied(PolicyReasonCode.STOCK_EMPTY_FOR_PUBLISH)
+    if stock_units < config.MIN_STOCK_UNITS_TO_ADVERTISE:
+        return _denied(PolicyReasonCode.INSUFFICIENT_STOCK)
+    return _allowed()

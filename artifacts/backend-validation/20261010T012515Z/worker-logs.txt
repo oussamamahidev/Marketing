@@ -1,0 +1,73 @@
+beat-1  | celery beat v5.6.3 (recovery) is starting.
+beat-1  | __    -    ... __   -        _
+beat-1  | LocalTime -> 2026-10-10 01:25:19
+beat-1  | Configuration ->
+beat-1  |     . broker -> redis://redis:6379/0
+beat-1  |     . loader -> celery.loaders.app.AppLoader
+beat-1  |     . scheduler -> celery.beat.PersistentScheduler
+beat-1  |     . db -> /tmp/schedule
+beat-1  |     . logfile -> [stderr]@%INFO
+beat-1  |     . maxinterval -> 5.00 minutes (300s)
+beat-1  | timestamp=2026-10-10 01:25:19,949 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  |  
+worker-1  |  -------------- celery@918732b25d6c v5.6.3 (recovery)
+worker-1  | --- ***** ----- 
+worker-1  | -- ******* ---- Linux-7.0.0-34-generic-x86_64-with-glibc2.36 2026-10-10 01:25:20
+worker-1  | - *** --- * --- 
+worker-1  | - ** ---------- [config]
+worker-1  | - ** ---------- .> app:         marketing_ai:0x73e2f4743a10
+worker-1  | - ** ---------- .> transport:   redis://redis:6379/0
+worker-1  | - ** ---------- .> results:     disabled://
+worker-1  | - *** --- * --- .> concurrency: 1 (prefork)
+worker-1  | -- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+worker-1  | --- ***** ----- 
+worker-1  |  -------------- [queues]
+worker-1  |                 .> performance      exchange=performance(direct) key=performance
+worker-1  |                 
+worker-1  | 
+worker-1  | [tasks]
+worker-1  |   . marketing_ai.dispatch_performance_sync
+worker-1  |   . marketing_ai.purge_assistant_history
+worker-1  |   . marketing_ai.start_performance_sync
+worker-1  |   . marketing_ai.sync_campaign_performance
+worker-1  | 
+worker-1  | timestamp=2026-10-10 01:25:20,097 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  | timestamp=2026-10-10 01:25:20,101 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  | timestamp=2026-10-10 01:26:18,091 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  | timestamp=2026-10-10 01:26:18,160 level=INFO event=operation_complete request_id=e60497b4-5bcb-41e9-9ec6-cb4268a0eca0 correlation_id=e60497b4-5bcb-41e9-9ec6-cb4268a0eca0 trace_id=0ecf6ab8dcb8124b3506dca8e9eee1e0 span_id=2e44dea0992767f8 operation=worker.task
+worker-1  | timestamp=2026-10-10 01:26:18,160 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  | timestamp=2026-10-10 01:26:18,162 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  | timestamp=2026-10-10 01:26:18,301 level=INFO event=assistant_retention_completed request_id=0c08cfc1-c7da-421d-8b4b-d307fb3323d2 correlation_id=0c08cfc1-c7da-421d-8b4b-d307fb3323d2 trace_id=990f278d1c7b84cadb1ea5f2a8bb0f6c span_id=caf63d9d3e597608 operation=worker.task
+worker-1  | timestamp=2026-10-10 01:26:18,301 level=INFO event=operation_complete request_id=0c08cfc1-c7da-421d-8b4b-d307fb3323d2 correlation_id=0c08cfc1-c7da-421d-8b4b-d307fb3323d2 trace_id=990f278d1c7b84cadb1ea5f2a8bb0f6c span_id=caf63d9d3e597608 operation=worker.task
+worker-1  | timestamp=2026-10-10 01:26:18,301 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  | timestamp=2026-10-10 01:26:18,302 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  | timestamp=2026-10-10 01:26:18,320 level=INFO event=operation_complete request_id=45fa68b9-125f-4f75-a088-9dbd441ce88b correlation_id=45fa68b9-125f-4f75-a088-9dbd441ce88b trace_id=0ecf6ab8dcb8124b3506dca8e9eee1e0 span_id=e326cc0b2e112047 operation=worker.task
+worker-1  | timestamp=2026-10-10 01:26:18,320 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  | 
+worker-1  | worker: Warm shutdown (MainProcess)
+worker-1  |  
+worker-1  |  -------------- celery@918732b25d6c v5.6.3 (recovery)
+worker-1  | --- ***** ----- 
+worker-1  | -- ******* ---- Linux-7.0.0-34-generic-x86_64-with-glibc2.36 2026-10-10 01:26:24
+worker-1  | - *** --- * --- 
+worker-1  | - ** ---------- [config]
+worker-1  | - ** ---------- .> app:         marketing_ai:0x72898e0f7a10
+worker-1  | - ** ---------- .> transport:   redis://redis:6379/0
+worker-1  | - ** ---------- .> results:     disabled://
+worker-1  | - *** --- * --- .> concurrency: 1 (prefork)
+worker-1  | -- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+worker-1  | --- ***** ----- 
+worker-1  |  -------------- [queues]
+worker-1  |                 .> performance      exchange=performance(direct) key=performance
+worker-1  |                 
+worker-1  | 
+worker-1  | [tasks]
+worker-1  |   . marketing_ai.dispatch_performance_sync
+worker-1  |   . marketing_ai.purge_assistant_history
+worker-1  |   . marketing_ai.start_performance_sync
+worker-1  |   . marketing_ai.sync_campaign_performance
+worker-1  | 
+worker-1  | timestamp=2026-10-10 01:26:25,017 level=ERROR event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  | timestamp=2026-10-10 01:26:27,027 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+worker-1  | timestamp=2026-10-10 01:26:27,037 level=INFO event=external_log request_id=None correlation_id=None trace_id=None span_id=None operation=None
+

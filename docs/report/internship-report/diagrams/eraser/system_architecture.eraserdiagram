@@ -1,0 +1,50 @@
+cloud-architecture-diagram
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+
+Seller [icon: user, color: blue]
+PlatformHost [label: "Trusted platform identity and selectors", color: orange]
+Browser [label: "React / TypeScript browser", icon: monitor, color: blue]
+
+Application [label: "Advertising modular monolith", color: green] {
+  Api [label: "FastAPI REST and POST SSE", icon: server]
+  Graph [label: "Bounded LangGraph workflows"]
+  Gateway [label: "MetaAdsGateway and adapters"]
+  Worker [label: "Celery worker"]
+  Beat [label: "Celery Beat"]
+}
+Durable [label: "Local authority", color: green] {
+  Postgres [label: "PostgreSQL decisions and observations", icon: database]
+}
+Coordination [color: blue] {
+  Redis [label: "Redis broker / admission / leases", icon: database]
+}
+External [label: "External contracts: real acceptance incomplete", color: orange] {
+  Commerce [label: "Catalog / Inventory / Orders / Content Hub"]
+  Llm [label: "Configured LLM provider"]
+  Vault [label: "Protected vault / credential resolver"]
+  Bridge [label: "Compatible custom HTTP tool bridge"]
+  Meta [label: "Meta advertising API"]
+}
+
+Seller > Browser: User actions
+Browser > PlatformHost: Session bearer and authorized selectors
+Browser > Api: Bearer REST / authenticated POST SSE
+Api > Postgres: Scoped SQL transactions
+Api > Redis: Shared admission
+Api > Commerce: Authorized read-only HTTP
+Api > Graph: Typed generation or diagnosis
+Graph > Llm: Bounded structured request
+Api > Gateway: Authorized use case
+Gateway > Vault: Protected credential reference
+Gateway > Bridge: HTTP tool and arguments
+Bridge > Meta: Provider requests
+Beat --> Redis: Scheduled JSON dispatch
+Redis --> Worker: Task delivery
+Worker > Postgres: Reload targets and persist observations
+Worker > Redis: Leases and provider quota
+Worker > Gateway: Performance reads
+Worker > Commerce: Orders aggregate reads
+

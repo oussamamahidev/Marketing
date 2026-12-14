@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "http_status": 200,
+  "authorization": "REDACTED",
+  "purpose": "Verify manual identity helper through actual verification without exporting the token."
+}

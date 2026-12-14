@@ -1,0 +1,25 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Evidence", color: blue] {
+  N0 [label: "Campaign age"]
+  N1 [label: "Profitability"]
+  N2 [label: "Inventory"]
+}
+G1 [label: "Analysis", color: green] {
+  N3 [label: "Eligibility"]
+  N4 [label: "Signal"]
+  N5 [label: "Bounded model"]
+  N6 [label: "Grounding"]
+}
+G2 [label: "Output", color: orange] {
+  N7 [label: "Saved advice"]
+}
+N0 > N3: maturity
+N1 > N4: metrics
+N2 > N4: stock
+N3 > N4: eligible
+N4 > N5: facts
+N5 > N6: structured output
+N6 > N7: allowed advice

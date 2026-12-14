@@ -1,0 +1,45 @@
+{
+  "case": "manual-conflict",
+  "phase": "P09",
+  "timestamp": "2026-10-10T00:45:48.970042+00:00",
+  "status": "PASS",
+  "expected_http": [
+    409
+  ],
+  "observed": "HTTP 409",
+  "duration_seconds": 0.01060892300120031,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 11,
+    "body": {
+      "product_id": "49c6c134-a165-5ecb-bfba-dfbe6fc9452c",
+      "creative_id": "106c7eca-a9f6-5146-b988-308edeed9976",
+      "ad_account_id": "act_qa_11",
+      "goal": "SALES",
+      "budget_centimes": 5000,
+      "instructions": "changed"
+    },
+    "headers": {
+      "Idempotency-Key": "manual-key"
+    }
+  },
+  "http_status": 409,
+  "response": {
+    "error": {
+      "code": "STATE_CONFLICT",
+      "message": "Resource state conflicts with this request",
+      "details": []
+    },
+    "request_id": "b0ba8776-51ed-4117-b7b2-0df564f7ac01"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "b0ba8776-51ed-4117-b7b2-0df564f7ac01",
+    "x-correlation-id": "b0ba8776-51ed-4117-b7b2-0df564f7ac01",
+    "content-type": "application/json"
+  },
+  "evidence": "http/manual-conflict.json"
+}

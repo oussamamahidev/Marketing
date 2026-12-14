@@ -1,0 +1,20 @@
+evaluation_interval: 1s
+rule_files:
+- alerts.yml
+tests:
+- alert_rule_test:
+  - alertname: WorkerBacklog
+    eval_time: 3s
+    exp_alerts:
+    - exp_annotations:
+        runbook_url: https://qa-docs.example.test/runbooks/alert-response#worker-backlog
+        summary: Ready Celery broker messages exceed policy
+      exp_labels:
+        owner: platform-oncall
+        severity: warning
+  input_series:
+  - series: marketing_ai_celery_queue_ready{queue="performance"}
+    values: 1+0x10
+  - series: marketing_ai_operational_snapshot_available
+    values: 1+0x10
+  interval: 1s

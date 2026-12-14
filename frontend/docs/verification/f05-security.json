@@ -1,0 +1,52 @@
+{
+  "verified_at": "2026-10-12T14:18:33.553353+00:00",
+  "dependency_audit": {
+    "tool": "npm 10.9.4 audit",
+    "result": "PASS",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "image_scan": {
+    "tool": "checksum-verified Grype v0.120.1",
+    "image_id": "sha256:ee0987589f7eee978514e4d7f3226aff5a3f049c62749e05203600100edba7f3",
+    "result": "FAIL",
+    "policy": "Existing backend policy: fail-on negligible; no exception",
+    "severity_counts": {
+      "Medium": 3
+    },
+    "findings": [
+      {
+        "package": "busybox",
+        "version": "1.37.0-r31",
+        "id": "CVE-2025-60876",
+        "severity": "Medium",
+        "fix_state": "",
+        "fixed_versions": []
+      },
+      {
+        "package": "busybox-binsh",
+        "version": "1.37.0-r31",
+        "id": "CVE-2025-60876",
+        "severity": "Medium",
+        "fix_state": "",
+        "fixed_versions": []
+      },
+      {
+        "package": "ssl_client",
+        "version": "1.37.0-r31",
+        "id": "CVE-2025-60876",
+        "severity": "Medium",
+        "fix_state": "",
+        "fixed_versions": []
+      }
+    ]
+  },
+  "production_readiness": "BLOCKED",
+  "note": "Available zlib fix/removal of unused NGINX modules removed earlier high/TIFF findings. Current image findings remain release-rejecting; no production publication."
+}

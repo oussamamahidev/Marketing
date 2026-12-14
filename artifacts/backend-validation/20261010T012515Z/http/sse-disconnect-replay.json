@@ -1,0 +1,35 @@
+{
+  "case": "sse-disconnect-replay",
+  "phase": "P18",
+  "timestamp": "2026-10-10T01:26:36.221508+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.006899943000462372,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/assistant/threads/e4918760-e890-4bf1-bac8-d5052d4e3492/messages",
+    "seller_index": 0,
+    "body": {
+      "intent": "explain_campaign",
+      "text": "Explain this synthetic campaign",
+      "campaign_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac"
+    },
+    "headers": {
+      "Idempotency-Key": "assistant-explain"
+    }
+  },
+  "http_status": 200,
+  "response": "id: 84408d02-e807-496f-94f4-fc617fa453c9:0\nevent: status\ndata: {\"type\":\"status\",\"operation_id\":\"84408d02-e807-496f-94f4-fc617fa453c9\",\"request_id\":\"6d36549b-ca63-4655-85dd-5dc9258f3d9a\",\"data\":{\"status\":\"COMPLETED\"}}\n\nid: 84408d02-e807-496f-94f4-fc617fa453c9:1\nevent: text\ndata: {\"type\":\"text\",\"operation_id\":\"84408d02-e807-496f-94f4-fc617fa453c9\",\"request_id\":\"6d36549b-ca63-4655-85dd-5dc9258f3d9a\",\"data\":{\"data\":{\"status\":\"PUBLISHING\",\"created_at\":\"2026-10-10T01:25:30.881921+00:00\",\"product_id\":\"67e5e90d-4c5b-5361-a833-17981520d2d9\",\"updated_at\":\"2026-10-10T01:25:31.001678+00:00\",\"campaign_id\":\"dcec10bc-b479-4852-8a1a-6cf377c720ac\",\"failure_code\":null,\"ad_account_id\":\"act_qa_0\",\"external_status\":null,\"external_campaign_id\":null,\"upstream_state_warning\":null},\"event\":\"text\",\"display\":\"Campaign status: PUBLISHING. Status changes and publication require their explicit authorized workflows.\",\"executable\":false,\"approval_required\":false}}\n\nid: 84408d02-e807-496f-94f4-fc617fa453c9:2\nevent: done\ndata: {\"type\":\"done\",\"operation_id\":\"84408d02-e807-496f-94f4-fc617fa453c9\",\"request_id\":\"6d36549b-ca63-4655-85dd-5dc9258f3d9a\",\"data\":{\"status\":\"COMPLETED\",\"poll_required\":false}}\n\n",
+  "response_headers": {
+    "cache-control": "no-store, no-transform",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "6d36549b-ca63-4655-85dd-5dc9258f3d9a",
+    "x-correlation-id": "6d36549b-ca63-4655-85dd-5dc9258f3d9a"
+  },
+  "evidence": "http/sse-disconnect-replay.json"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "seller_id": "69425739-43ca-5d96-835f-3bea0ba7f3fd",
+    "thread_id": "c64a043d-265f-4dc4-aa0c-6c395d8ad281",
+    "operation_id": "e26e6ee0-fc10-42ef-b904-3306777727b2",
+    "idempotency_key": "foreign-explain",
+    "status": "FAILED"
+  },
+  {
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "thread_id": "2e39c03b-1a64-4636-9fcd-f2a37f171d84",
+    "operation_id": "28bf84fc-a68d-4e7a-bf81-53b685312f20",
+    "idempotency_key": "assistant-explain",
+    "status": "COMPLETED"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "case": "assistant-sse",
+  "phase": "P18",
+  "timestamp": "2026-10-10T00:45:44.062859+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.036641728000176954,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/assistant/threads/2e39c03b-1a64-4636-9fcd-f2a37f171d84/messages",
+    "seller_index": 0,
+    "body": {
+      "intent": "explain_campaign",
+      "text": "Explain this synthetic campaign",
+      "campaign_id": "83d2a3eb-9bd4-4c5e-b457-2fd76684a2af"
+    },
+    "headers": {
+      "Idempotency-Key": "assistant-explain"
+    }
+  },
+  "http_status": 200,
+  "response": "id: 28bf84fc-a68d-4e7a-bf81-53b685312f20:0\nevent: status\ndata: {\"type\":\"status\",\"operation_id\":\"28bf84fc-a68d-4e7a-bf81-53b685312f20\",\"request_id\":\"fb75add1-bed1-4c68-a927-5b1586c4133b\",\"data\":{\"status\":\"RUNNING\"}}\n\nid: 28bf84fc-a68d-4e7a-bf81-53b685312f20:1\nevent: text\ndata: {\"type\":\"text\",\"operation_id\":\"28bf84fc-a68d-4e7a-bf81-53b685312f20\",\"request_id\":\"fb75add1-bed1-4c68-a927-5b1586c4133b\",\"data\":{\"event\":\"text\",\"display\":\"Campaign status: PUBLISHING. Status changes and publication require their explicit authorized workflows.\",\"data\":{\"campaign_id\":\"83d2a3eb-9bd4-4c5e-b457-2fd76684a2af\",\"product_id\":\"67e5e90d-4c5b-5361-a833-17981520d2d9\",\"ad_account_id\":\"act_qa_0\",\"status\":\"PUBLISHING\",\"created_at\":\"2026-10-10T00:43:48.791078+00:00\",\"updated_at\":\"2026-10-10T00:43:48.914679+00:00\",\"external_campaign_id\":null,\"external_status\":null,\"failure_code\":null,\"upstream_state_warning\":null},\"executable\":false,\"approval_required\":false}}\n\nid: 28bf84fc-a68d-4e7a-bf81-53b685312f20:2\nevent: done\ndata: {\"type\":\"done\",\"operation_id\":\"28bf84fc-a68d-4e7a-bf81-53b685312f20\",\"request_id\":\"fb75add1-bed1-4c68-a927-5b1586c4133b\",\"data\":{\"status\":\"COMPLETED\",\"poll_required\":false}}\n\n",
+  "response_headers": {
+    "cache-control": "no-store, no-transform",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "fb75add1-bed1-4c68-a927-5b1586c4133b",
+    "x-correlation-id": "fb75add1-bed1-4c68-a927-5b1586c4133b"
+  },
+  "evidence": "http/assistant-sse.json"
+}

@@ -1,0 +1,8 @@
+
+> maroc-affiliate-frontend@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] src/features/auth/Gate.tsx
+[warn] src/features/auth/route-access.ts
+[warn] Code style issues found in 2 files. Run Prettier with --write to fix.

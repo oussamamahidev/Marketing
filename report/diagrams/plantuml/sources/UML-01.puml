@@ -1,0 +1,48 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #17334A
+skinparam ArrowColor #11776D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #D9F1EA
+skinparam ParticipantBorderColor #166859
+skinparam LifeLineBorderColor #65938B
+skinparam classBackgroundColor #E7F5F2
+skinparam classBorderColor #15685C
+skinparam activityBackgroundColor #E5F3EF
+skinparam activityBorderColor #22796C
+skinparam stateBackgroundColor #E5F3EF
+skinparam stateBorderColor #22695D
+skinparam usecaseBackgroundColor #EDF5F6
+skinparam usecaseBorderColor #136C63
+skinparam dpi 205
+left to right direction
+actor Seller
+actor Approver
+actor Administrator
+rectangle Marketing {
+ (Prepare a proposal) as A
+ (Review exact material) as B
+ (Publish paused) as C
+ (Inspect evidence) as D
+ (Control writes) as E
+}
+Seller --> A
+Approver --> B
+Seller --> C
+Seller --> D
+Administrator --> E
+actor Commerce
+actor Model
+actor Meta
+A --> Commerce
+A --> Model
+C --> Meta
+D --> Commerce
+@enduml

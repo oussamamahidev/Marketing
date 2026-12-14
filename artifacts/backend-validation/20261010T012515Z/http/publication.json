@@ -1,0 +1,38 @@
+{
+  "case": "publication",
+  "phase": "P12",
+  "timestamp": "2026-10-10T01:25:31.069510+00:00",
+  "status": "FAIL",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 500",
+  "duration_seconds": 0.07027459799974167,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/dcec10bc-b479-4852-8a1a-6cf377c720ac/publish",
+    "seller_index": 0,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "seller-publication"
+    }
+  },
+  "http_status": 500,
+  "response": {
+    "error": {
+      "code": "INTERNAL_ERROR",
+      "message": "Internal server error",
+      "details": []
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "x-correlation-id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "content-type": "application/json"
+  },
+  "evidence": "http/publication.json"
+}

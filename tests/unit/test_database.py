@@ -60,9 +60,18 @@ def test_meta_metadata_and_single_head() -> None:
         "approvals",
         "campaign_executions",
         "idempotency_records",
+        "campaign_performance_snapshots",
+        "campaign_commerce_snapshots",
+        "campaign_recommendations",
+        "assistant_threads",
+        "assistant_operations",
+        "assistant_messages",
+        "audit_events",
+        "write_controls",
+        "seller_notifications",
     }
     config = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
-    assert single_head(config) == "0006_create_campaign_executions"
+    assert single_head(config) == "0011_audit_notifications"
 
 
 @pytest.mark.anyio

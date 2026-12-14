@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "source_sha": null,
+  "frontend_image": null,
+  "backend_image": null,
+  "frontend_manifest_sha256": null,
+  "backend_contract_sha256": null,
+  "frontend_ci_run_id": null,
+  "backend_staging_run_id": null,
+  "paired_staging_run_id": null,
+  "staging": {
+    "frontend_image": null,
+    "backend_image": null,
+    "result": "BLOCKED"
+  },
+  "security": {
+    "frontend_image": null,
+    "result": "BLOCKED",
+    "evidence": null
+  },
+  "backend_acceptance": {
+    "result": "BLOCKED",
+    "evidence": null
+  },
+  "host_acceptance": {
+    "result": "BLOCKED",
+    "evidence": null
+  },
+  "protected_review": {
+    "environment": "production",
+    "approved": false,
+    "evidence": null
+  },
+  "rollback_pair": {
+    "frontend_image": null,
+    "backend_image": null,
+    "compatibility_evidence": null
+  }
+}

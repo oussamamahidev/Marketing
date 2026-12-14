@@ -1,0 +1,26 @@
+{
+  "status": "FAIL",
+  "exit_codes": [
+    1,
+    1
+  ],
+  "database": [
+    {
+      "execution_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+      "draft_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+      "status": "RECONCILIATION_REQUIRED",
+      "external_campaign_id": null,
+      "failure_code": "UPSTREAM_TIMEOUT"
+    }
+  ],
+  "logical_external_objects": 2,
+  "ambiguity_key_object": {
+    "account_id": "act_qa_13",
+    "campaign_id": "qa_campaign_2",
+    "ad_set_id": "qa_adset_2",
+    "creative_id": "qa_creative_2",
+    "ad_id": "qa_ad_2",
+    "status": "PAUSED"
+  },
+  "limitation": "Two independent real application processes; no registered periodic Celery reconciliation task exists."
+}

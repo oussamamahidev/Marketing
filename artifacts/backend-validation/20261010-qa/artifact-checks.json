@@ -1,0 +1,402 @@
+[
+  {
+    "case": "ADR-ADR-002-postgresql",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-002-postgresql.md"
+  },
+  {
+    "case": "ADR-ADR-001-modular-monolith",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-001-modular-monolith.md"
+  },
+  {
+    "case": "ADR-ADR-006-human-approval",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-006-human-approval.md"
+  },
+  {
+    "case": "ADR-ADR-004-celery-before-temporal",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-004-celery-before-temporal.md"
+  },
+  {
+    "case": "ADR-ADR-007-no-vector-db-mvp",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-007-no-vector-db-mvp.md"
+  },
+  {
+    "case": "ADR-ADR-005-meta-gateway-abstraction",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-005-meta-gateway-abstraction.md"
+  },
+  {
+    "case": "ADR-ADR-003-langgraph-state-machine",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-003-langgraph-state-machine.md"
+  },
+  {
+    "case": "domain-layer-imports",
+    "status": "PASS",
+    "expected": "Domain independent of frameworks/infrastructure",
+    "observed": [],
+    "evidence": "source-manifest.json"
+  },
+  {
+    "case": "business-placeholders",
+    "status": "PASS",
+    "expected": "No unresolved binding business value placeholders",
+    "observed": [],
+    "evidence": "BUSINESS_CONSTANTS.md"
+  },
+  {
+    "case": "architecture-overview",
+    "status": "PASS",
+    "expected": "Required document exists",
+    "observed": {
+      "bytes": 24105
+    },
+    "evidence": "docs/architecture/overview.md"
+  },
+  {
+    "case": "architecture-domain-glossary",
+    "status": "PASS",
+    "expected": "Required document exists",
+    "observed": {
+      "bytes": 6408
+    },
+    "evidence": "docs/architecture/domain-glossary.md"
+  },
+  {
+    "case": "architecture-non-functional-requirements",
+    "status": "PASS",
+    "expected": "Required document exists",
+    "observed": {
+      "bytes": 16905
+    },
+    "evidence": "docs/architecture/non-functional-requirements.md"
+  },
+  {
+    "case": "architecture-campaign-state-machine",
+    "status": "PASS",
+    "expected": "Required document exists",
+    "observed": {
+      "bytes": 1878
+    },
+    "evidence": "docs/architecture/campaign-state-machine.md"
+  },
+  {
+    "case": "architecture-profitability",
+    "status": "PASS",
+    "expected": "Required document exists",
+    "observed": {
+      "bytes": 10044
+    },
+    "evidence": "docs/architecture/profitability.md"
+  },
+  {
+    "case": "native-graph-persistence",
+    "status": "NOT IMPLEMENTED",
+    "expected": "Native persisted LangGraph interrupt/checkpoint/resume",
+    "observed": "Graph compile has no durable checkpointer/interrupt/resume. SQL exact approval boundary exists and was replayed after restart.",
+    "evidence": "src/marketing_ai/ai/graphs/campaign_creation.py"
+  },
+  {
+    "case": "oauth-callback-link-api",
+    "status": "NOT IMPLEMENTED",
+    "expected": "Complete OAuth callback and account-linking routes",
+    "observed": "Running OpenAPI exposes start/list/delete/read accounts, with no callback or account-linking endpoint.",
+    "evidence": "openapi.json"
+  },
+  {
+    "case": "periodic-reconciliation-task",
+    "status": "NOT IMPLEMENTED",
+    "expected": "Registered periodic stale execution recovery",
+    "observed": "Beat registers only retention/performance tasks; reconciliation helpers require an external caller.",
+    "evidence": "worker-send-tasks.txt"
+  },
+  {
+    "case": "real-model-eval",
+    "status": "BLOCKED",
+    "expected": "98% first-attempt schema-validity on full real-model eval dataset",
+    "observed": "No real model credentials/evaluation execution. Network simulator is not model-quality evidence.",
+    "evidence": "results.json"
+  },
+  {
+    "case": "production-alert-policy",
+    "status": "BLOCKED",
+    "expected": "Owner-selected alert thresholds/windows and delivery destinations",
+    "observed": "Owner reply contains P00\u2013P20 constants only. Synthetic policy used for local rule syntax/evaluation only.",
+    "evidence": "monitoring/synthetic-policy.json"
+  },
+  {
+    "case": "safe-media-fetch",
+    "status": "N/A",
+    "expected": "DNS/redirect checks if media download exists",
+    "observed": "Only metadata read exists. Unsafe media references rejected; downloader and redirect fetching do not exist.",
+    "evidence": "src/marketing_ai/infrastructure/integrations/content_hub/client.py"
+  },
+  {
+    "case": "local-sentry-scrubbing",
+    "status": "PASS",
+    "expected": "Safe errors before local SDK envelope transport",
+    "observed": [
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "4fecd191-333b-4c50-b409-ccb37fdfba0a",
+            "correlation_id": "4fecd191-333b-4c50-b409-ccb37fdfba0a",
+            "trace_id": "de376659ecefd73f17296d581c28b46e",
+            "span_id": "b6c5d914a8a84f46"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "1a3279b6f101446f8ded8849630a81ac"
+        },
+        "contains_error_canary": false
+      }
+    ],
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "kill-no-external-write",
+    "status": "PASS",
+    "expected": "No new provider call while SQL kill switch disabled",
+    "observed": {
+      "calls": 0
+    },
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "stock-zero-no-write",
+    "status": "PASS",
+    "expected": "Stock rejection before any provider creation",
+    "observed": {
+      "logical_objects_with_key": 0
+    },
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "commerce-reads-only",
+    "status": "PASS",
+    "expected": "Commerce adapters issue only GET reads",
+    "observed": {
+      "commerce_requests": 318
+    },
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "llm-no-credentials",
+    "status": "PASS",
+    "expected": "Credential material excluded from LLM requests",
+    "observed": {
+      "requests": 33
+    },
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "collected-proposal-trace",
+    "status": "PASS",
+    "expected": "Real HTTP/application/graph/LLM/DB trace",
+    "observed": [
+      {
+        "trace_id": "ebcc67f03d14c6c828db1c49b1ebc931",
+        "operations": [
+          "application.propose",
+          "database.query",
+          "graph.proposal",
+          "http.request",
+          "llm.generate"
+        ]
+      },
+      {
+        "trace_id": "519f44eb91accdaa8d16513bfe7f4fdd",
+        "operations": [
+          "application.propose",
+          "database.query",
+          "graph.proposal",
+          "http.request",
+          "llm.generate"
+        ]
+      },
+      {
+        "trace_id": "ac74f7f61aeeb7a617cee0c939decd8e",
+        "operations": [
+          "application.propose",
+          "database.query",
+          "graph.proposal",
+          "http.request",
+          "llm.generate"
+        ]
+      }
+    ],
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "worker-parent-trace",
+    "status": "PASS",
+    "expected": "Parent trace observed in real broker-consumed task",
+    "observed": "Fixed synthetic parent observed in worker log; no eager task",
+    "evidence": "worker-logs-final.txt"
+  },
+  {
+    "case": "metric-label-keys",
+    "status": "PASS",
+    "expected": "No resource/caller/secret metric labels",
+    "observed": {
+      "labels": [
+        "component",
+        "direction",
+        "generation",
+        "implementation",
+        "kind",
+        "le",
+        "major",
+        "method",
+        "minor",
+        "operation",
+        "outcome",
+        "patchlevel",
+        "queue",
+        "service",
+        "status",
+        "version"
+      ],
+      "forbidden": []
+    },
+    "evidence": "metrics.prom"
+  },
+  {
+    "case": "atomic-ai-cost-cap",
+    "status": "FAIL",
+    "expected": "Persisted cost not above configured cap for concurrent runs",
+    "observed": {
+      "configured_cap_centimes": 1000,
+      "concurrent_cap_respected": false,
+      "rows": [
+        {
+          "seller_id": "0e2f5bfd-4f33-57ad-96db-0683f2a25560",
+          "runs": 2,
+          "recorded_cost": 1400
+        },
+        {
+          "seller_id": "bdd8b2b5-0916-5545-9be2-5a3cf5a019eb",
+          "runs": 1,
+          "recorded_cost": 500
+        }
+      ]
+    },
+    "evidence": "cost-cap-result.json"
+  },
+  {
+    "case": "two-process-recovery",
+    "status": "FAIL",
+    "expected": "One resolved persisted publication after provider fingerprint lookup",
+    "observed": {
+      "status": "FAIL",
+      "exit_codes": [
+        1,
+        1
+      ],
+      "database": [
+        {
+          "execution_id": "ff643b83-77a1-436c-a7d8-be791e1804a4",
+          "draft_id": "20b31d46-40a4-4bc6-b3f4-5e51c4940e95",
+          "status": "RECONCILIATION_REQUIRED",
+          "external_campaign_id": null,
+          "failure_code": "UPSTREAM_TIMEOUT"
+        }
+      ],
+      "logical_external_objects": 2,
+      "ambiguity_key_object": {
+        "account_id": "act_qa_13",
+        "campaign_id": "qa_campaign_2",
+        "ad_set_id": "qa_adset_2",
+        "creative_id": "qa_creative_2",
+        "ad_id": "qa_ad_2",
+        "status": "PAUSED"
+      },
+      "limitation": "Two independent real application processes; no registered periodic Celery reconciliation task exists."
+    },
+    "evidence": "recovery-result.json"
+  },
+  {
+    "case": "concurrent-idempotent-create",
+    "status": "PASS",
+    "expected": "One logical draft for five concurrent identical requests",
+    "observed": {
+      "one_logical_draft": true,
+      "draft_ids": [
+        "e127482d-cfd8-438d-ab41-1303df310aee"
+      ]
+    },
+    "evidence": "concurrent-creation.json"
+  },
+  {
+    "case": "dependency-audit",
+    "status": "PASS",
+    "expected": "All locked groups audited with no known advisories or skips",
+    "observed": {
+      "audited": 116,
+      "affected": []
+    },
+    "evidence": "dependency-audit.json"
+  },
+  {
+    "case": "ruff",
+    "status": "PASS",
+    "expected": "Existing source/test quality tool succeeds",
+    "observed": "All checks passed!",
+    "evidence": "ruff.txt"
+  },
+  {
+    "case": "format",
+    "status": "PASS",
+    "expected": "Existing source/test quality tool succeeds",
+    "observed": "278 files already formatted",
+    "evidence": "format.txt"
+  },
+  {
+    "case": "mypy",
+    "status": "PASS",
+    "expected": "Existing source/test quality tool succeeds",
+    "observed": "Success: no issues found in 276 source files",
+    "evidence": "mypy.txt"
+  }
+]

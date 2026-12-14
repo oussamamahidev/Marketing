@@ -1,0 +1,156 @@
+\chapter{Requirements Analysis and Specification}
+\label{ch:requirements}
+
+\section{Introduction}
+The requirements combine seller-facing functionality with constraints on authority, money, ownership and uncertain external effects. Their purpose is to define admissible behavior before describing implementation details. A requirement is not an accomplished guarantee: this chapter states the intended contract and identifies the main acceptance boundaries later assessed in Chapter~\ref{ch:implementation}.
+
+\section{Stakeholder and Actor Identification}
+The principal application actors are advertising viewers, managers and approvers within a seller scope, together with a platform administrator for global control. Platform identity and commerce service owners provide trusted integration contracts. Operations and security owners supply protected deployment, credential custody and release acceptance.
+
+Capabilities are explicit: \code{ads.read}, \code{ads.manage}, \code{ads.approve} and \code{ads.admin}. Roles group capabilities, but resource ownership and current business state remain additional conditions. Global control additionally requires platform-admin authority. The current contract does not universally require that the approver be a different human from the requester; that policy must not be invented in the report.
+
+External systems are supporting actors, not independent sources of application permission. Meta credentials authorize provider activity under their own scope, while the platform identity establishes which seller/principal may request the application operation.
+
+\section{Functional Requirements}
+\begin{longtable}{P{0.10\linewidth}P{0.43\linewidth}P{0.36\linewidth}}
+\caption{Functional requirements and their acceptance boundaries}\label{tab:functional-requirements}\\
+\toprule\textbf{ID}&\textbf{Requirement}&\textbf{Acceptance boundary}\\\midrule\endfirsthead
+\toprule\textbf{ID}&\textbf{Requirement}&\textbf{Acceptance boundary}\\\midrule\endhead
+FR01 & Consume trusted platform identity and enforce seller scope & Verified bearer, capabilities and object-level authorization\\
+FR02 & Start, list and disconnect Meta connections & Expiring session-bound state and protected credentials; complete handoff required\\
+FR03 & Select authorized product, creative and compatible account & Host selectors and authoritative server validation\\
+FR04 & Persist manual campaign drafts & Base draft creation with stable intent/digest behavior\\
+FR05 & Generate a structured AI proposal & Authorized context, bounded graph, output validation and metered admission\\
+FR06 & Request and decide exact-material approval & Bound version/hash, actor, expiry and durable decision\\
+FR07 & Publish paused campaigns & Fresh revalidation, durable execution identity and observed provider result\\
+FR08 & Recover ambiguous external writes & Scoped observation before another financial send\\
+FR09 & List/detail campaigns and request safe actions & Seller projection, documented filters and action-specific authority\\
+FR10 & Synchronize ad and commerce observations & Bounded background jobs, provenance and deduplication\\
+FR11 & Calculate truthful profitability metrics & Exact units, compatible cohorts and explicit missing-data reasons\\
+FR12 & Generate evidence-based diagnosis & Maturity/sample checks, grounded advice and no direct execution\\
+FR13 & Expose four constrained assistant intents & Authorized typed dispatch, durable receipt and POST SSE\\
+FR14 & Provide notifications and global control & Seller feed, explicit acknowledgment and privileged versioned barrier\\
+FR15 & Supply operational documentation and recovery tooling & Reproducible commands, evidence and scoped restore verification\\
+\bottomrule
+\end{longtable}
+
+These requirements are derived from the project context and prompt specification. The implementation status matrix in Chapter~\ref{ch:implementation} prevents a row in Table~\ref{tab:functional-requirements} from being read as an unconditional completion claim.\citep{project-context,understanding}
+
+\section{Non-Functional Requirements}
+\subsection{Security}
+Seller A must not access seller B's data, credentials, creatives, campaigns, metrics or decisions. Financial mutations must fail closed when authoritative persistence or required facts are unavailable. Secrets must remain outside model prompts, browser bundles, screenshots and ordinary logs. Capability checks, ownership and selected state/fact conditions jointly determine admissibility.
+
+Browser origin control is distinct from authentication. Exact CORS configuration supports legitimate host integration; it does not authorize arbitrary clients. The public API must return canonical safe errors without disclosing raw driver or provider content.
+
+\subsection{Reliability}
+A logical operation must retain stable identity across client retries, provider timeouts and process failures. Unknown external results must remain unknown until authoritative observation resolves them. At-least-once background delivery requires duplicate-safe business processing rather than reliance on a worker PID or temporary lease.
+
+Approval validity is time- and material-bound. Revalidation is required before dispatch because facts can change after review. Durable decisions and executions must survive process restarts, and recovery must account for remote effects that occur after a restored database point.
+
+\subsection{Performance and scalability}
+The design requires bounded request size, provider waits, graph steps, worker concurrency, pool usage and queue dispatch. These bounds reduce runaway resource use; they do not establish a production throughput or latency guarantee. No approved production load envelope or current populated staging dataset is available.
+
+Scaling must consider API/worker process counts, SQL connections, provider quota and seller fairness. More replicas can amplify pressure rather than increase useful throughput. Measurements should report workload, duration, error rate and latency distribution before any capacity claim.
+
+\subsection{Maintainability}
+Business rules belong to named centralized configuration and deterministic policies. Gateway/repository contracts isolate technology translation, while migrations own schema evolution. Public schemas, source-derived contract checks, ADRs and test fixtures support controlled changes.
+
+The implemented layering has residual coupling. Maintainability therefore includes identifying concrete imports and composition ownership instead of assuming the directory structure enforces architecture automatically.
+
+\subsection{Usability and accessibility}
+Every route must expose a distinct workflow or meaningful route-specific blocked state. Loading, empty, denied, estimated, unavailable and uncertain outcomes must be understandable. Financial labels require explicit currency/units and must not infer activation from HTTP success.
+
+Keyboard interaction, visible focus, semantic labels, non-color-only states, reduced motion and table alternatives to charts are relevant acceptance criteria. Existing accessibility tests are evidence for exercised states, not a universal certification.
+
+\section{Technical and Business Constraints}
+\subsection{Central policy and monetary representation}
+The binding constants are owner-approved initial MVP assumptions. They must be revisited against real operational data before production. The report describes their values without turning them into new literals in application logic.\citep{project-constants}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Representative centrally approved constraints}
+\label{tab:policy}
+\begin{tabularx}{\linewidth}{P{0.45\linewidth}Y}
+\toprule\textbf{Constraint}&\textbf{Approved value / interpretation}\\\midrule
+Currency and storage & MAD, integer centimes; no automatic FX\\
+Daily campaign budget & 50--500 MAD\\
+Seller daily budget ceiling & 2,000 MAD\\
+Minimum advertising stock & 20 units\\
+Gross margin minimum & 30 percent\\
+Initial delivery-cost assumption & 35 MAD per counted delivered order\\
+Rate-confidence minimum & 30 eligible events in the relevant denominator\\
+Attribution window / maturity & 14 days / 3 days before performance judgment\\
+Approval validity & 30 minutes\\
+Idempotency-key lifetime & 72 hours; expiry does not erase remote effects\\
+Generation graph / retries & 12 steps; 2 additional structured-output retries\\
+LLM request / intended cost ceiling & 60 seconds; 10 MAD per seller/day\\
+API admission & 120 authenticated and 5 AI requests per minute\\
+SSE duration & 300 seconds\\
+Recovery objectives & RTO 60 minutes; RPO 15 minutes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The cancellation and return thresholds identify risk under the documented policy; they should not become new arbitrary bans. The low-stock pause threshold leads to advice, not automatic unapproved action. A configured maximum is a requirement whose enforcement must be traced in each execution path.
+
+\subsection{External and deployment constraints}
+The existing platform retains data ownership. Protected internal service identity, authorized origin contracts, Meta app/scopes, credential resolution and an approved LLM tariff are prerequisites for live composition. Numeric provider quotas must be explicit rather than inferred from local demonstration settings.
+
+The selected production delivery policy is a Docker host with protected GitHub environments and manual promotion of the same staging-tested image digest. It is a delivery contract whose missing verification/rollout tools remain blockers. Managed PostgreSQL/Redis are a stated deployment intention, not evidence of provisioned infrastructure.
+
+\section{Use Case Analysis}
+\subsection{UC01: Generate an authorized proposal}
+\textbf{Actor:} advertising manager. \textbf{Preconditions:} valid platform identity, management permission, authorized product/creative/account, required service composition and accepted AI admission.
+
+\textbf{Main scenario:}
+\begin{enumerate}
+\item The actor selects authorized references and enters objective, daily budget, locations and instructions.
+\item The client assigns stable logical-operation identity and submits the exact generation contract.
+\item The server authenticates, admits, validates references and retrieves required facts.
+\item The bounded graph checks eligibility, generates, validates and marks human approval required.
+\item A new enriched draft and selected provenance/usage metadata are persisted.
+\item The client validates and renders the returned material.
+\end{enumerate}
+
+\textbf{Alternatives:} a foreign reference yields scoped rejection; insufficient stock or invalid material blocks the proposal; unavailable context/provider returns a safe error; invalid structured output exhausts bounded retries. A same-key/different-input request conflicts. A client timeout after possible persistence requires observation rather than an unrelated retry.
+
+\textbf{Postcondition:} an unpublished proposal exists, or an explicit failure/uncertainty is retained. No financial provider write is authorized by this use case alone. Production generation remains gated pending provider and cost acceptance.
+
+\subsection{UC02: Approve and publish exact material}
+\textbf{Actors:} manager and authorized approver. \textbf{Preconditions:} persisted AI material, canonical independent review capability, compatible account and valid current facts.
+
+The manager requests review. The server binds a version, payload hash, requester and expiry. The approver explicitly decides after reviewing authoritative material. Publication then prepares and claims durable execution, revalidates authority/facts, checks the barrier and requests paused creation. Complete observation is persisted separately from human decision.
+
+\textbf{Alternatives:} changed material, expiry or stale version conflicts; unavailable stock or budget prevents dispatch; an ambiguous provider result enters reconciliation; a duplicate intent replays the durable receipt. A lost response never grants permission for a new unrelated publication.
+
+The current independent-review contract is incomplete. The scenario therefore specifies the necessary authority while Chapter~\ref{ch:implementation} identifies which local mechanics exist and which acceptance prerequisites remain open.
+
+\subsection{UC03: Inspect profitability and request diagnosis}
+\textbf{Actor:} authorized viewer, with additional management permission where required for analysis. The actor chooses a campaign and half-open UTC window. The server loads the seller projection and compatible observations, computes exact metrics and returns availability/provenance. An analysis request reserves its run before bounded model processing.
+
+\textbf{Alternatives:} missing COGS produces unavailable contribution; a zero denominator prevents a fabricated ratio; incompatible attribution or timezone prevents unsupported cross-source comparison; insufficient maturity/sample yields insufficient-data treatment. Recommendations remain advisory.
+
+\subsection{UC04: Send an assistant message and recover its outcome}
+\textbf{Actor:} authorized seller user. The client creates/loads a thread, selects one of four permitted intents and submits a typed message with a stable key. The server commits a receipt, starts newly admitted work and returns a POST SSE stream.
+
+The client validates event framing and operation identity, then renders result/error and terminal state. On early EOF or disconnection, it retrieves the durable operation. Closing the browser does not prove server cancellation. A RUNNING receipt is not a completed answer and must not be automatically redispatched.
+
+\section{Functional Modeling}
+\subsection{Actor-capability model}
+The use-case model follows the capability boundaries described above. Viewing does not imply management, management does not imply approval, and seller administration does not imply platform-global control. The API independently enforces these distinctions even when the UI hides an unavailable button.
+
+The native Eraser actor-capability source accompanies this report as an additional editable view. It represents application capabilities and documented gates rather than claiming that absent provider handoffs are already operational.
+
+\reportfigure{actor_capabilities}{Actor-capability view and explicit acceptance gates}{fig:actors}{The native Eraser capability view separates seller read, management and decision authority from platform-global control. It is an interaction aid, not evidence of live integration or complete formal UML use-case notation.}
+
+\subsection{Activity model}
+Figure~\ref{fig:generation} models generation as a bounded activity: input, authorization/admission, required context, generation, deterministic validation, bounded retry and draft persistence. Error exits terminate explicitly. The approval marker ends the graph; the human decision is a later application workflow.
+
+\reportfigure{proposal_workflow}{Authorized proposal-generation activity and its explicit exits}{fig:generation}{The editable flow describes source-level generation, including authorization, required facts, bounded validation retries and creation of an unpublished draft. Live acceptance and paid-generation UI gates remain separate.}
+
+\subsection{Interaction model}
+The publication sequence in Figure~\ref{fig:publication} in Chapter~\ref{ch:architecture} separates local commits, remote dispatch and outcome observation. Its failure branch preserves ambiguity. The asynchronous observation topology is documented separately because a queue dispatch is not a response to an already completed business operation.
+
+\section{Conclusion}
+The requirements establish who may request an operation, which facts it needs, how monetary and temporal meaning is preserved, and what uncertainty must remain visible. They also define the limits of the available evidence. The following chapter maps those contracts to implemented components and explicit design trade-offs.
+

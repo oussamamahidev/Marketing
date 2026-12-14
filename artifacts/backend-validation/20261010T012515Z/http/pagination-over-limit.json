@@ -1,0 +1,36 @@
+{
+  "case": "pagination-over-limit",
+  "phase": "P09",
+  "timestamp": "2026-10-10T01:25:36.353830+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.006243333999009337,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals?limit=101",
+    "seller_index": 11,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "VALIDATION_FAILED",
+      "message": "Request validation failed",
+      "details": []
+    },
+    "request_id": "cf13fb36-bcb9-41de-ac50-1fffcc976130"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "cf13fb36-bcb9-41de-ac50-1fffcc976130",
+    "x-correlation-id": "cf13fb36-bcb9-41de-ac50-1fffcc976130",
+    "content-type": "application/json"
+  },
+  "evidence": "http/pagination-over-limit.json"
+}

@@ -1,0 +1,47 @@
+sequence-diagram
+colorMode pastel
+styleMode plain
+typeface clean
+autoNumber on
+
+User [label: "Authorized manager / approver", color: blue]
+Api [label: "HTTP boundary", color: blue]
+UseCase [label: "Approval / publication use cases", color: green]
+Sql [label: "PostgreSQL", color: green]
+Facts [label: "Authorized context and account", color: orange]
+Gateway [label: "Meta gateway / bridge", color: orange]
+
+// Source-level mechanics. Canonical independent public review remains blocked.
+User > Api: Request approval for persisted material
+Api > UseCase: RequestApproval
+UseCase > Facts: Revalidate references stock and budget
+UseCase > Sql: Bind version hash requester expiry
+Api > Sql: Commit approval request
+User > Api: Explicit privileged APPROVE or REJECT
+Api > UseCase: DecideApproval
+UseCase > Sql: Lock request validate version expiry and hash
+UseCase > Sql: Persist actor time decision and draft version
+Api > Sql: Commit decision
+User > Api: Bodyless publish with original stable key
+Api > UseCase: Prepare publication
+UseCase > Sql: Lock draft and bind durable execution / key
+Api > Sql: Commit A
+Api > UseCase: Claim pending execution
+UseCase > Sql: Set EXECUTING under row lock
+Api > Sql: Commit B
+Api > UseCase: Dispatch
+UseCase > Facts: Fresh approval stock budget currency and account checks
+UseCase > Sql: Consult authoritative write barrier
+UseCase > Gateway: Create composite campaign in PAUSED state
+alt [label: "Complete paused observation"] {
+  Gateway > UseCase: Validated complete external IDs
+  UseCase > Sql: PUBLISHED and consumed approval
+}
+else [label: "Timeout or incomplete observation"] {
+  Gateway > UseCase: Unknown outcome or partial IDs
+  UseCase > Sql: RECONCILIATION_REQUIRED and known progress
+}
+Api > Sql: Commit C; failure can preserve local uncertainty
+Api > User: Execution projection 201 / 200 / 202
+// No automatic new-key write. Scoped observation precedes safe recovery.
+

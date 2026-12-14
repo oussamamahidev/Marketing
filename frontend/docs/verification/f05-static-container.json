@@ -1,0 +1,16 @@
+{
+  "verified_at": "2026-10-12T14:16:25.350Z",
+  "result": "PASS",
+  "track": "Actual Docker static host and synthetic read/SSE proxy fixture, not real business integration",
+  "image_id": "sha256:ee0987589f7eee978514e4d7f3226aff5a3f049c62749e05203600100edba7f3",
+  "source_sha": "caef04cf1e5594144823e13b5da6b9c429a76cce",
+  "manifest_sha256": "15890ce5c553188bfba1ae0ae498027e27bf0a619ca142f2282263afc005385c",
+  "checks": [
+    "UI deep links and document headers",
+    "API, Meta and health routes/errors never fall back to SPA",
+    "All served bytes match manifest; hashed assets immutable; missing assets/config absent",
+    "SSE first frame arrives before upstream completion; Origin/bearer/key preserved",
+    "Actual static document boots in Chrome without observed CSP violations",
+    "Nonroot readonly runtime excludes application source/test harness"
+  ]
+}

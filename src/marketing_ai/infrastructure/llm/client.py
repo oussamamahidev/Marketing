@@ -6,6 +6,7 @@ import asyncio
 from time import perf_counter
 from typing import Protocol
 
+from marketing_ai.core.telemetry import traced
 from marketing_ai.infrastructure.llm.metrics import REQUEST_DURATION, REQUESTS
 from marketing_ai.infrastructure.llm.provider import (
     LlmFailure,
@@ -14,6 +15,7 @@ from marketing_ai.infrastructure.llm.provider import (
     LlmResponse,
     StructuredLlmProvider,
 )
+from marketing_ai.observability.metrics import record_usage
 
 
 class StructuredLlmTransport(Protocol):
@@ -28,6 +30,7 @@ class LlmClient(StructuredLlmProvider):
     def __init__(self, transport: StructuredLlmTransport) -> None:
         self._transport = transport
 
+    @traced("llm.generate")
     async def generate(self, request: LlmRequest) -> LlmResponse:
         if any(tool.access != "read" for tool in request.tool_registry):
             raise ValueError("LLM tool registry must be read-only")
@@ -65,9 +68,14 @@ class LlmClient(StructuredLlmProvider):
                 or input_tokens > request.max_input_tokens
                 or output_tokens > request.max_output_tokens
             ):
+                outcome = "invalid_response"
                 raise LlmProviderError(LlmFailure.INVALID_RESPONSE)
             outcome = "success"
+            record_usage(input_tokens, output_tokens, cost)
             return LlmResponse(content, input_tokens, output_tokens, cost, model)
+        except asyncio.CancelledError:
+            outcome = "cancelled"
+            raise
         finally:
             REQUESTS.labels(outcome).inc()
             REQUEST_DURATION.labels(outcome).observe(perf_counter() - started)

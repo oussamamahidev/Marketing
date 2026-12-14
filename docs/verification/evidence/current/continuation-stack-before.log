@@ -1,0 +1,11 @@
+{"failed_command": ["./scripts/dev-up.sh"], "exit_code": 1}
+{"worker_unregistered_task": false, "worker_exception_types": [], "probe_timed_out": false}
+Traceback (most recent call last):
+  File "/home/oussama/Documents/marketing_ai/scripts/verification/local_stack.py", line 285, in <module>
+    main()
+    ~~~~^^
+  File "/home/oussama/Documents/marketing_ai/scripts/verification/local_stack.py", line 83, in main
+    startup = run(["./scripts/dev-up.sh"], timeout=600)
+  File "/home/oussama/Documents/marketing_ai/scripts/verification/local_stack.py", line 51, in run
+    raise RuntimeError("Isolated audit command failed")
+RuntimeError: Isolated audit command failed

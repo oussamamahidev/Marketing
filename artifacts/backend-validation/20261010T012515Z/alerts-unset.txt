@@ -1,0 +1,9 @@
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from marketing_ai.core.config import load_settings; load_settings()
+                                                        ~~~~~~~~~~~~~^^
+  File "/app/.venv/lib/python3.14/site-packages/marketing_ai/core/config.py", line 581, in load_settings
+    raise ConfigurationError("Invalid configuration: " + "; ".join(failures)) from None
+marketing_ai.core.config.ConfigurationError: Invalid configuration: Missing observability configuration: ALERT_AI_FAILURE_RATIO, ALERT_DB_SATURATION_RATIO, ALERT_FOR_SECONDS, ALERT_LLM_COST_SPIKE_MAD, ALERT_META_RATE_LIMIT_EVENTS, ALERT_MIN_EVENTS, ALERT_PUBLISH_FAILURE_RATIO, ALERT_RECONCILIATION_BACKLOG, ALERT_WINDOW_SECONDS, ALERT_WORKER_BACKLOG, MONITORING_RUNBOOK_BASE_URL, PROMETHEUS_METRICS_TARGET, PROMETHEUS_SCRAPE_INTERVAL_SECONDS, PROMETHEUS_SCRAPE_TIMEOUT_SECONDS
+

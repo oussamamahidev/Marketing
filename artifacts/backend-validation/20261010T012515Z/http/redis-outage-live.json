@@ -1,0 +1,31 @@
+{
+  "case": "redis-outage-live",
+  "phase": "P15",
+  "timestamp": "2026-10-10T01:26:24.109337+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.002783137999358587,
+  "request": {
+    "method": "GET",
+    "path": "/health/live",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "status": "alive"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "e8172b81-bd3c-472b-843a-1aed823dc96e",
+    "x-correlation-id": "e8172b81-bd3c-472b-843a-1aed823dc96e"
+  },
+  "evidence": "http/redis-outage-live.json"
+}

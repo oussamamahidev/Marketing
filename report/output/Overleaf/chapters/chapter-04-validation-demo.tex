@@ -1,0 +1,313 @@
+\chapter{Testing, Application Demonstration and Results}
+
+\section{Introduction}
+
+The evaluation asks whether the system keeps the seller in control, preserves evidence across failures and explains commercial results that can be independently reproduced. The protocol combines deterministic tests with a browser session on a running deployment. All commercial records, identities and advertising effects in the demonstration belong to an isolated environment.
+
+\section{Testing strategy}
+
+Figure~\ref{fig:U26} starts with a property that can fail. Suppose changing an approved headline must prevent dispatch. A pure test can detect a changed digest. A service test can verify zero gateway calls. A database test can establish that a record survives a new session. A browser test can examine what the seller sees.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-26.pdf}
+\caption{From a business invariant to an observation in the browser}\label{fig:U26}
+\end{figure}
+
+Contract tests constrain incoming data. Security cases vary permissions and resource identifiers. The browser suite exercises the built application with isolated responses. The additional demonstration uses the React client, API, database and local provider substitutes together. These two browser exercises supply different evidence.
+
+\section{Test environment}
+
+\begin{table}[!htbp]\centering\small\caption{Environment observed on 14 December 2026}
+\begin{tabularx}{\linewidth}{@{}P{.27\linewidth}Y@{}}\toprule
+\textbf{Resource} & \textbf{Observation}\\\midrule
+Host & Ubuntu 26.04.1, sixteen logical processors and approximately 30 GiB of memory.\\
+Toolchain & Python 3.14.4, Node.js 22.22.1 and Docker 29.1.3.\\
+Local services & PostgreSQL 17.11 and Redis 7.4.11. Infrastructure tests used disposable services.\\
+Normal stack & FastAPI on port 8000, Vite on 5173, worker and scheduler present. Schema at revision 0011.\\
+Demo stack & Loopback port 5174 with its own seller, database, Redis and provider substitutes.\\
+Browser & Chrome driven by Playwright, 1440 by 900 CSS pixels at device scale two.\\
+\bottomrule\end{tabularx}\end{table}
+
+The existing local stacks were inspected in place. The normal service exposed health and schema information. The demo supplied a synthetic identity, catalogue and model responses. A seeded historical campaign supplied the reporting cohort. The capture script created a separate campaign. This avoids attributing past results to an advertisement created during the demonstration.
+
+\section{Automated test execution}
+
+\begin{table}[!htbp]\centering\small\caption{Final, non-overlapping automated test selections}
+\begin{tabularx}{\linewidth}{@{}P{.32\linewidth}rrrrl@{}}\toprule
+\textbf{Test category} & \textbf{Executed} & \textbf{Passed} & \textbf{Failed} & \textbf{Skipped} & \textbf{Result}\\\midrule
+Default Python selection & 1,078 & 1,078 & 0 & 0 & Pass\\
+Database or container & 134 & 134 & 0 & 0 & Pass\\
+Frontend Vitest & 189 & 189 & 0 & 0 & Pass\\
+Playwright fixture suite & 43 & 43 & 0 & 0 & Pass\\
+Total & 1,444 & 1,444 & 0 & 0 & Pass\\
+\bottomrule\end{tabularx}\end{table}
+
+The default Python run took 34.80 seconds. Its 134 deselected cases ran in the second selection in 91.73 seconds. The frontend unit run took 7.03 seconds and the browser suite took 25.3 seconds. Counts include parametrized cases. They describe execution and do not measure the percentage of behaviour covered.
+
+An earlier database-only attempt from the tools container returned 89 passes and 32 setup errors in the restore suite. A dependency command failed in that environment. The final infrastructure run used host Python with access to disposable Docker resources and completed those cases. The earlier attempt is excluded from the total to avoid counting the same assertions twice.
+
+Ruff lint succeeded, mypy reported no issues in 299 files and frontend type checking and compilation succeeded. The Ruff formatting check flagged two pre-existing Markdown masterclass documents. The documents were left unchanged.
+
+\section{Business and financial safety validation}
+
+For a rejected request the decisive observation is often the absence of a downstream effect. Evidence identifiers map to test functions in the accompanying register. Case B06 was an additional isolated probe excluded from the suite count.
+
+\begin{table}[!htbp]\centering\small\caption{Expected and observed outcomes at the safety boundary}
+\begin{tabularx}{\linewidth}{@{}P{.08\linewidth}P{.26\linewidth}YY@{}}\toprule
+\textbf{ID} & \textbf{Condition} & \textbf{Expected} & \textbf{Observed}\\\midrule
+B01 & Invalid generation input & Reject before generation & Boundary cases stopped before work.\\
+B02 & Seller visits administration & Deny global control & Page displayed restricted access.\\
+B03 & Foreign seller reference & Hide resource existence & Missing and foreign references followed the same failure path.\\
+B04 & Amount above maximum & Reject the budget & Named upper bound enforced.\\
+B05 & Stock falls after preparation & Stop at final check & Gateway received no write.\\
+B06 & No matching decision & Block preparation & No execution or gateway call. Missing binding reported.\\
+B07 & Changed headline & Invalidate commitment & Execution failed with a conflict before dispatch.\\
+B08 & Two requests with one key & Dispatch once locally & One stored execution. Session replay made no second call.\\
+B09 & Expired credential & Block transport & No outgoing provider call.\\
+B10 & Timeout after creation & Observe before retry & Fixture recovered one existing campaign.\\
+B11 & Only campaign ID returned & Preserve partial success & ID retained for reconciliation.\\
+B12 & Database unreachable & Degrade readiness & Readiness returned 503 while liveness remained 200.\\
+\bottomrule\end{tabularx}\end{table}
+
+The partial-success test retained an external identifier and consumed the approval while leaving a reconciliation obligation. A separate timeout case retained an approved decision. These histories place different restrictions on recovery. An operator should inspect the evidence and decision state before treating them as equivalent retry candidates.
+
+\FloatBarrier
+
+\section{AI system evaluation}
+
+The default run included forty cases under the AI evaluation directory. The proposal harness combines a controlled context loader with deterministic responses. It checks termination and input preservation under conditions such as unavailable stock, low margin and missing optional context. The analysis harness challenges the system with unsupported assertions and attempts to redirect advice.
+
+A valid JSON response with an unauthorized budget tests a stronger condition than malformed text. The parser can accept the number while the application must reject the candidate. Similarly, a recommendation can refer to evidence that was never supplied. The grounding check must detect that mismatch. The provider tool list removes financial tool selection from the model's decision space.
+
+The template cannot establish language quality, provider latency, token expenditure or the cost of a retry. A later study should stratify cases by product, language and evidence quality, freeze model and prompt versions, and ask independent reviewers to score factual accuracy and usefulness. Reporting disagreement and rejection causes would distinguish editorial uncertainty from software failure.
+
+\section{Performance and reliability evaluation}
+
+A sequential Python client sent requests through the local demonstration origin. It discarded one warm-up per endpoint and timed twenty successful requests per route using a monotonic high-resolution clock. The interval includes HTTP transfer and JSON decoding. The order statistic at rank nineteen supplies the nearest-rank 95th percentile. The summary used one completed UTC day. All sixty samples are preserved with the report.
+
+\begin{table}[!htbp]\centering\small\caption{Warm local request times in milliseconds}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\textbf{Operation} & \textbf{Samples} & \textbf{Median} & \textbf{95th percentile} & \textbf{Maximum}\\\midrule
+Readiness & 20 & 3.783 & 4.516 & 4.654\\
+Campaign list & 20 & 5.858 & 6.706 & 7.185\\
+Daily summary & 20 & 9.656 & 12.054 & 12.425\\
+\bottomrule\end{tabularx}\end{table}
+
+\begin{figure}[htbp]\centering
+\begin{tabular}{@{}lr@{\quad}l}
+Readiness&3.78&\textcolor{Forest}{\rule{30.26mm}{3mm}}\\
+Campaign list&5.86&\textcolor{Forest}{\rule{46.86mm}{3mm}}\\
+Daily summary&9.66&\textcolor{Forest}{\rule{77.24mm}{3mm}}\\
+\end{tabular}
+\caption{Median local elapsed time in milliseconds, with a common zero origin}\label{fig:times}
+\end{figure}
+
+Figure~\ref{fig:times} shows that the summary required the most elapsed time. The experiment did not isolate SQL time from application or proxy time. Small sample size, warm caches and a single client limit interpretation of the tail. These measurements provide a baseline for repetition after a change. Sustained throughput and external latency remain open questions.
+
+\clearpage
+
+\section{Application demonstration}
+
+\subsection{Scenario 1. Authenticated seller workspace}
+
+After the demo host supplied an identity, the browser opened the overview in Figure~\ref{fig:S02-dashboard}. The host owns sign-in. There is no independent login screen to capture here.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.315\textheight,keepaspectratio]{assets/screenshots/02-dashboard.png}
+\caption{Seller dashboard with an explicit simulation indicator}\label{fig:S02-dashboard}
+\end{figure}
+
+\subsection{Scenario 2. Connected account}
+
+Connections returned the existing fixture in Figure~\ref{fig:S03-connection}. The seller can inspect the currency before choosing an account. The pre-linked fixture establishes the read path only.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.315\textheight,keepaspectratio]{assets/screenshots/03-connection.png}
+\caption{Simulated account and connection information}\label{fig:S03-connection}
+\end{figure}
+
+\clearpage
+
+Figure~\ref{fig:S04-account} records the first selection in the wizard. The account determines the destination of any later request. The service verifies it again when it receives the command.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/04-account.png}
+\caption{Selecting the synthetic MAD account}\label{fig:S04-account}
+\end{figure}
+
+\subsection{Scenario 3. Product and creative}
+
+In Figure~\ref{fig:S05-product} the seller selects the travel bag. The form retains its identifier for asset selection. This saves the seller from copying a product identifier manually.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/05-product.png}
+\caption{Choosing the Atlas travel bag from the demo catalogue}\label{fig:S05-product}
+\end{figure}
+
+\clearpage
+
+Figure~\ref{fig:S06-creative} shows the linked asset. Its metadata lets the seller proceed even where the preview is unavailable. A final editorial check requires access to the media itself.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/06-creative.png}
+\caption{Product-specific creative metadata in the selection step}\label{fig:S06-creative}
+\end{figure}
+
+\subsection{Scenario 4. Generating campaign material}
+
+In Figure~\ref{fig:S07-budget} the seller enters 75.00 MAD. The command carries 7,500 centimes. The location and selected creative constrain the proposal returned by the graph.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/07-budget.png}
+\caption{Sales objective and daily amount before generation}\label{fig:S07-budget}
+\end{figure}
+
+\clearpage
+
+After generation the graph returned the checked template response. Figure~\ref{fig:S08-proposal} shows the headline \emph{Made for everyday life} and the material available for review.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/08-proposal.png}
+\caption{Structured campaign material returned by the demo provider}\label{fig:S08-proposal}
+\end{figure}
+
+\subsection{Scenario 5. Policy and human approval}
+
+In Figure~\ref{fig:S09-review} the seller initiates review. Confirming the dialog requests a decision against the saved material. A separate action is required to grant approval.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/09-review.png}
+\caption{Confirmation before requesting a decision}\label{fig:S09-review}
+\end{figure}
+
+\clearpage
+
+Figure~\ref{fig:S10-approval} shows the decision before confirmation. The demo principal holds both capabilities. Access to the next step proves progress beyond review. Independent approval remains unproven.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/10-approval.png}
+\caption{Explicit decision against the displayed commitment}\label{fig:S10-approval}
+\end{figure}
+
+\subsection{Scenario 6. Simulated publication}
+
+In Figure~\ref{fig:S11-confirm} the seller explicitly requests a paused campaign. Only the isolated advertising substitute receives this request. The demonstration incurs no advertising spend.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/11-confirm.png}
+\caption{Final confirmation for paused publication}\label{fig:S11-confirm}
+\end{figure}
+
+\clearpage
+
+Figure~\ref{fig:S12-result} shows the confirmed result. The client distinguishes creation from activation. A seller can inspect the new record before making any further delivery decision.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/12-result.png}
+\caption{Confirmed simulated publication with separate activation}\label{fig:S12-result}
+\end{figure}
+
+\subsection{Scenario 7. Campaign management}
+
+The browser reopened the campaign by identifier. Figure~\ref{fig:S13-detail} shows the paused state retrieved through the detail route. This second read checks persistence independently of the dialog.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/13-detail.png}
+\caption{Read-back of the newly published, paused campaign}\label{fig:S13-detail}
+\end{figure}
+
+\clearpage
+
+Returning to the collection in Figure~\ref{fig:S14-list} makes multiple records visible. The seller can inspect each state. No live pause or resume operation was performed.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/14-list.png}
+\caption{Campaign collection containing paused delivery records}\label{fig:S14-list}
+\end{figure}
+
+\subsection{Scenario 8. Advertising performance and fulfilment}
+
+Figure~\ref{fig:S15-analytics} switches to the historical fixture for 13 December 2026. The service returned 12,400 impressions, 430 clicks and 360 MAD of spend. The click-through rate is about 3.47\%.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/15-analytics.png}
+\caption{One completed UTC day for the seeded historical campaign}\label{fig:S15-analytics}
+\end{figure}
+
+\clearpage
+
+Figure~\ref{fig:S16-profit} reports 3,640 MAD estimated contribution. Forty deliveries and two returns are distinct from the 44 attributed purchases. Section 3.16 reproduces this estimate.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/16-profit.png}
+\caption{Delivered-order economics with estimated contribution}\label{fig:S16-profit}
+\end{figure}
+
+\subsection{Scenario 9. Evidence-based recommendation}
+
+The seller opened the assessment in Figure~\ref{fig:S17-advice}. It advises monitoring with moderate confidence. The seller can review supporting evidence and prepare a new proposal.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/17-advice.png}
+\caption{Saved advisory diagnosis for the historical record}\label{fig:S17-advice}
+\end{figure}
+
+\clearpage
+
+\subsection{Scenario 10. Focused assistant request}
+
+A fresh thread received the request \emph{Explain this campaign}. In Figure~\ref{fig:S18-assistant} the interface reports completion of the scoped operation. The seller can obtain an explanation in context.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.315\textheight,keepaspectratio]{assets/screenshots/18-assistant.png}
+\caption{Completed explanation of the historical campaign}\label{fig:S18-assistant}
+\end{figure}
+
+\subsection{Scenario 11. Denied operation}
+
+The same seller opened the administrative route in Figure~\ref{fig:S19-denied}. The interface explained the restriction. No global control was changed.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.315\textheight,keepaspectratio]{assets/screenshots/19-denied.png}
+\caption{Restricted administration page for the demo seller}\label{fig:S19-denied}
+\end{figure}
+
+\clearpage
+
+\subsection{Scenario 12. Operational inspection}
+
+Figure~\ref{fig:S20-swagger} shows the documented operations on the normal API. The schema allows an engineer to inspect request shapes independently of the demo. Health probes confirmed local availability. A production audit explorer and live monitoring dashboard were unavailable for capture.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.355\textheight,keepaspectratio]{assets/screenshots/20-swagger.png}
+\caption{OpenAPI documentation served by the normal local backend}\label{fig:S20-swagger}
+\end{figure}
+
+The browser run recorded nineteen images at 2,880 by 1,800 pixels. The script checked the demo identity before proceeding with the seller flow. Its second pass repeated creation in the same isolated workspace. The resulting list can contain more than one paused entry. A repeated capture represents a new user intention and uses fresh keys.
+
+\subsection{Reading the two returns}
+
+The historical fixture reports provider-attributed value of 11,000 MAD and net delivered revenue of 10,000 MAD. For a common spend of 360 MAD the two returns are approximately 30.56 and 27.78 respectively. Their difference reflects which events each numerator includes. It cannot identify the effect of advertising on sales that would have occurred anyway. A seller can use this comparison to investigate fulfilment before increasing spend.
+
+\FloatBarrier
+
+\section{Requirements traceability}
+
+A verified row requires executable evidence for the stated local slice. A partial result identifies a missing step within the question itself. The separate implementation matrix assesses broader roadmap phases, including external deployment requirements.
+
+\begin{table}[!htbp]\centering\small\caption{Functional requirements traced to implementation and evaluation}
+\begin{tabularx}{\linewidth}{@{}P{.10\linewidth}P{.18\linewidth}YYP{.14\linewidth}@{}}\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Implementation} & \textbf{Test evidence} & \textbf{Result}\\\midrule
+FR-01 & Seller scope & Principal and repository predicates & B02 and B03 & Verified\\
+FR-02 & Connection & State, vault and read adapters & Linked fixture only & Partial\\
+FR-03 & Selection & Context loader and wizard & Scenario 3 and contract cases & Verified\\
+FR-04 & Drafting & Creation graph and record & Scenario 4 and bounded evaluations & Verified\\
+FR-05 & Policy & Advertising predicates & B04 and B05 & Verified\\
+FR-06 & Review & Hash and SQL decision & B06 and B07. Independent view missing. & Partial\\
+FR-07 & Publication & Claim and recovery services & B08 to B11. Live recovery pending. & Partial\\
+FR-08 & Operations & List, detail and action routes & Scenario 7. Action safety incomplete. & Partial\\
+FR-09 & Reporting & Cohort calculation & Scenario 8 and domain tests & Verified\\
+FR-10 & Diagnosis & Analysis graph and validator & Scenario 9 and evidence cases & Verified\\
+FR-11 & Assistant & Persisted operation and SSE & Scenario 10 and replay cases & Verified\\
+FR-12 & Control & Versioned administration and audit & Isolated API tests and scenario 11 & Verified\\
+\bottomrule\end{tabularx}\end{table}
+
+Eight of twelve questions have local verification at the stated scope. Four remain partial. The internship objective concerns the ability to work without Ads Manager. The demonstration establishes an in-platform navigation path. A production connection and safe operational recovery still require cooperation from the host and provider.
+
+\FloatBarrier
+
+\section{Results and engineering contributions}
+
+The principal software contribution is a traceable chain between a seller choice, a validated candidate, an approval and an observed effect. The AI contribution is the separation of language generation from authority over expenditure and the use of typed evidence in diagnosis. The data contribution is a calculation in which revenue, reversals and estimated costs remain distinguishable. The combination makes it possible to ask which fact would change a recommendation.
+
+The host supplies the business context and underlying fulfilment capabilities. The marketing subsystem is the internship project evaluated here. The available commit history covers only part of the working tree. It does not justify assigning individual modules exclusively to the student or to particular colleagues. The reproducible contribution of this study is the cross-check of source, execution, visual evidence and commercial arithmetic. Personal ownership of tasks should be established through supervisor records.
+
+\section{Critical assessment and limitations}
+
+Production requires trusted host identity, authoritative selection services, protected credential handling, provider permissions and any required Meta App Review. A separate reviewer needs the complete revision. Pause and resume need an action-specific safety analysis, including fresh evidence before reactivation.
+
+A scheduler must detect stale financial work, and operators must demonstrate recovery after a lost response. Shared model expenditure needs concurrent reservation and settlement tests. The release process requires a verified artifact pair, staging evidence, review of outstanding checks and a measured restore on the target infrastructure. Current evidence is insufficient for production release.
+
+\section{Conclusion}
+
+The local results support a usable sequence from selection to paused publication and a separate sequence from measured outcomes to advice. The tests demonstrate specific refusals, including changed material and missing authority. The strongest remaining uncertainties concern external handoffs, independent human review and the economics of fulfilment.

@@ -1,0 +1,164 @@
+entity-relationship-diagram
+colorMode pastel
+styleMode plain
+typeface clean
+notation crows-feet
+
+meta_connections [color: orange] {
+  connection_id uuid pk
+  seller_id uuid
+  status string
+  credential_reference string nullable_unique
+  oauth_state_digest string nullable_unique
+  expires_at timestamp nullable
+}
+meta_ad_account_links [color: orange] {
+  link_id uuid pk
+  connection_id uuid fk
+  seller_id uuid
+  external_account_id string
+  currency string
+  is_active boolean
+}
+campaign_drafts [color: blue] {
+  draft_id uuid pk
+  seller_id uuid composite_unique
+  product_id uuid external_reference
+  creative_id uuid external_reference
+  ad_account_id string
+  budget_centimes integer
+  status string
+  version integer
+  payload_digest string
+  idempotency_key string nullable
+  ai_proposal json nullable
+}
+approvals [color: green] {
+  approval_id uuid pk
+  seller_id uuid
+  draft_id uuid fk
+  requested_by uuid
+  proposal_version integer
+  payload_hash string
+  status string
+  expires_at timestamp
+  decided_by uuid nullable
+}
+campaign_executions [color: green] {
+  execution_id uuid pk
+  seller_id uuid composite_unique
+  draft_id uuid fk
+  approval_id uuid fk
+  idempotency_key string
+  payload_hash string
+  status string
+  external_campaign_id string nullable
+  external_ad_id string nullable
+}
+idempotency_records [color: green] {
+  record_id uuid pk
+  seller_id uuid
+  key string
+  execution_id uuid fk_unique
+  payload_hash string
+  expires_at timestamp
+}
+campaign_performance_snapshots [color: orange] {
+  snapshot_id uuid pk
+  seller_id uuid composite_fk
+  campaign_id uuid composite_fk
+  time_bucket timestamp
+  observed_at timestamp
+  date_start date
+  date_end date
+  spend_centimes bigint
+  reporting_timezone string nullable
+}
+campaign_commerce_snapshots [color: orange] {
+  snapshot_id uuid pk
+  seller_id uuid composite_fk
+  campaign_id uuid composite_fk
+  cohort_date date
+  time_bucket timestamp
+  observed_at timestamp
+  attribution_rule_version string nullable
+  configuration_version string
+  delivered_revenue_centimes bigint nullable
+  returned_revenue_centimes bigint nullable
+  cogs_centimes bigint nullable
+}
+campaign_recommendations [color: orange] {
+  run_id uuid pk
+  seller_id uuid composite_fk
+  campaign_id uuid composite_fk
+  idempotency_key string
+  evidence_snapshot jsonb
+  reserved_cost_centimes bigint
+  cost_centimes bigint
+  status string
+  diagnosis jsonb nullable
+}
+assistant_threads [color: blue] {
+  thread_id uuid pk
+  seller_id uuid composite_unique
+  created_at timestamp
+  expires_at timestamp
+}
+assistant_operations [color: blue] {
+  operation_id uuid pk
+  seller_id uuid composite_fk
+  thread_id uuid composite_fk
+  idempotency_key string
+  request_digest string
+  intent string
+  status string
+  result jsonb nullable
+  failure_code string nullable
+}
+assistant_messages [color: blue] {
+  message_id uuid pk
+  seller_id uuid composite_fk
+  thread_id uuid composite_fk
+  operation_id uuid composite_fk
+  role string
+  text text
+}
+audit_events [color: gray] {
+  event_id uuid pk
+  seller_id uuid nullable
+  actor_id uuid nullable
+  action string
+  object_id uuid nullable
+  before jsonb
+  after jsonb
+  occurred_at timestamp
+}
+write_controls [color: gray] {
+  control_id string pk
+  disabled boolean
+  version integer
+  updated_at timestamp
+}
+seller_notifications [color: gray] {
+  notification_id uuid pk
+  seller_id uuid
+  dedupe_key string
+  kind string
+  object_id uuid
+  read_at timestamp nullable
+}
+
+meta_ad_account_links.connection_id > meta_connections.connection_id
+approvals.draft_id > campaign_drafts.draft_id
+campaign_executions.draft_id > campaign_drafts.draft_id
+campaign_executions.approval_id > approvals.approval_id
+idempotency_records.execution_id - campaign_executions.execution_id
+// Single entity edge represents each composite FK, not independent column FKs.
+campaign_performance_snapshots > campaign_drafts
+campaign_commerce_snapshots > campaign_drafts
+campaign_recommendations > campaign_drafts
+assistant_operations > assistant_threads
+assistant_messages > assistant_operations
+// Unique seller/key, account and snapshot identities are documented in the register.
+// Audit/notification object UUIDs are logical references, not fabricated SQL FKs.
+

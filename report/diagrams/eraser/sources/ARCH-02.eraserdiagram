@@ -1,0 +1,25 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Reference process", color: blue] {
+  N0 [label: "Seller", icon: user]
+  N1 [label: "Shop records"]
+  N2 [label: "Ads Manager"]
+  N3 [label: "Manual comparison"]
+}
+G1 [label: "Proposed process", color: green] {
+  N4 [label: "Seller review"]
+  N5 [label: "Assistant"]
+  N6 [label: "Commerce reads"]
+  N7 [label: "Paused creation"]
+}
+N0 > N1: consult
+N0 > N2: configure
+N1 > N3: outcomes
+N2 > N3: reports
+N4 > N5: request
+N5 > N6: facts
+N6 > N5: evidence
+N5 > N4: proposal
+N4 > N7: confirm

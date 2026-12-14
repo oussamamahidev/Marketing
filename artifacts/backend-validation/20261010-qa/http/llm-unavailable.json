@@ -1,0 +1,51 @@
+{
+  "case": "llm-unavailable",
+  "phase": "P10",
+  "timestamp": "2026-10-10T00:45:44.686008+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422,
+    502,
+    503,
+    429
+  ],
+  "observed": "HTTP 503",
+  "duration_seconds": 0.02209934199890995,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 7,
+    "body": {
+      "product_id": "1dba0c72-ce78-5e04-9ff8-608b307126d5",
+      "creative_id": "94bf8f12-2240-5386-ac0d-780ddf57fccb",
+      "ad_account_id": "act_qa_7",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "fault-unavailable"
+    }
+  },
+  "http_status": 503,
+  "response": {
+    "error": {
+      "code": "DEPENDENCY_UNAVAILABLE",
+      "message": "Required dependency is unavailable",
+      "details": []
+    },
+    "request_id": "fa6a3282-e069-42ee-b0e7-a7ea015f5082"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "fa6a3282-e069-42ee-b0e7-a7ea015f5082",
+    "x-correlation-id": "fa6a3282-e069-42ee-b0e7-a7ea015f5082",
+    "content-type": "application/json"
+  },
+  "evidence": "http/llm-unavailable.json"
+}

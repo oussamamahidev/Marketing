@@ -1,108 +1,212 @@
-# P04 — Identity, Tenant Context, and Authorization
+# P04 — Identity, Seller Scope, and Authorization
+
+Previous: [P03 persistence](P03-postgresql-persistence.md). Next: [P05 domain](P05-advertising-domain.md). See [the walkthrough](MANUAL_WALKTHROUGH.md) for a signed local identity exercise.
 
 ## 1. What We Built
 
-P04 validates signed Maroc Affiliate identities at the entry boundary and turns them into a framework-independent `Principal`. It adds explicit advertising permissions, role mapping, seller context, and a seller-scoped repository lookup convention. No login, password storage, Meta OAuth, database identity tables, or business routes are added.
+P04 verifies Maroc Affiliate signed identity at the HTTP boundary, constructs an immutable framework-independent principal, maps roles to explicit advertising permissions, and supplies verified seller context to owned resource lookups.
 
-## 2. Objective
+It adds no login/password database and no advertising business endpoint of its own. It is the reusable trust boundary later routes depend on.
 
-The phase prevents a caller from choosing another seller through a request value. A verified identity supplies one active seller scope, and application helpers pass that scope to every seller-owned lookup.
+## 2. Objectives of This Phase
 
-## 3. Boundary Diagram
+Reject invalid identity before business work. Distinguish authentication from permission checks. Prevent callers from choosing a different seller through request data. Make foreign and missing owned resources equally absent. Keep JWT/HTTP parsing out of domain rules.
 
-```text
-Authorization: Bearer JWT
-          │
-          ▼
-core.security verifier ──► Principal ──► application authorization
-                                                │
-                                                ▼
-                                      SellerContext(seller_id)
-                                                │
-                                                ▼
-                             repository.get_for_seller(seller_id, resource_id)
+## 3. Files Created
+
+Paths below are relative to `src/marketing_ai/` unless prefixed with `tests/`.
+
+| File | Responsibility |
+|---|---|
+| `core/security.py` | Identity verifier port and fixed HS256 adapter |
+| `domain/identity/principal.py` | Immutable verified principal and seller context |
+| `domain/identity/permissions.py` | Approved role/permission vocabulary and mapping |
+| `application/identity/authorization.py` | Permission checks and scoped lookup helper |
+| `tests/unit/identity/test_permissions.py` | Role mapping and application authorization |
+| `tests/api/test_authentication.py` | Token parsing, claims, signatures and safe responses |
+| `tests/security/test_tenant_isolation.py` | Owned lookup scope and foreign/missing equivalence |
+
+## 4. Files Modified
+
+`api/dependencies.py` composes verification and exposes authenticated-principal, seller-context and permission dependencies. Central settings, environment template and Compose wiring document required identity configuration. Test fixtures use isolated synthetic keys, not deployment secrets.
+
+## 5. Architecture Explanation
+
+```mermaid
+flowchart TD
+    H[Bearer token] --> V[Identity verifier]
+    V --> P[Verified Principal]
+    P --> A[Explicit permission check]
+    P --> S[SellerContext]
+    A --> U[Application use case]
+    S --> U
+    U --> R[Repository query with seller and resource ID]
 ```
 
-## 4. Identity Contract
+The verifier handles cryptographic/parsing details. The principal carries trusted facts. Application authorization decides whether those facts permit a use case. The repository enforces the owned lookup scope before returning resource data.
 
-The default adapter accepts a compact, signed HS256 JWT with `iss`, `aud`, `exp`, `sub`, `seller_id`, `roles`, and `permissions`. `user_id`, when present, must equal `sub`. The platform identity service must issue the active seller membership; no caller-provided seller header, query value, or path component expands scope.
+## 6. Request / Data Flow
 
-## 5. Configuration
+The route dependency extracts one bearer identity, verifies fixed-algorithm signature and approved claims, and constructs `Principal`. Effective permissions combine known direct permissions with explicit role mapping. The route requires its declared permission. `SellerContext.from_principal()` supplies one verified seller ID to the use case.
 
-`IDENTITY_JWT_ISSUER`, `IDENTITY_JWT_AUDIENCE`, and `IDENTITY_JWT_HS256_SECRET` are required protected settings. They have no defaults and remain blank in `.env.example`; absent or blank values fail configuration. The secret is a `SecretStr` excluded from representations and model dumps.
+A later lookup uses `get_for_seller(seller_id=..., resource_id=...)`. It never retrieves a foreign resource by ID first and then checks ownership. Missing/foreign results become scoped 404.
 
-## 6. Verification Adapter
+## 7. Theory You Need to Understand
 
-`IdentityVerifier` is the narrow port. `HmacSha256IdentityVerifier` is the initial adapter selected by the FastAPI dependency. Replacing it for the platform’s final protocol changes the adapter wiring, not `Principal`, permissions, or application use cases.
+### Authentication versus authorization
 
-## 7. JWT Hardening
+Authentication establishes who supplied a valid identity. Authorization decides whether that identity may perform an operation. A valid viewer can authenticate yet be forbidden to publish. These failures must not become the same public error.
 
-The verifier accepts only HS256, verifies an HMAC over the original header and claims segments, checks issuer, audience and expiry, and rejects malformed, duplicate-key, noncanonical-base64url, expired, unknown-role, and unknown-permission inputs. It does not accept an algorithm from the token as configuration.
+### JWT signing
 
-## 8. Authentication Errors
+A compact signed JWT has encoded header/claims/signature segments. HMAC verification checks integrity and possession of the issuer's shared signing key. It does not encrypt claims. The verifier must select its allowed algorithm independently of the token and verify issuer, audience and time as well as signature.
 
-Missing, malformed, invalid, expired, wrongly issued, wrongly addressed, or incorrectly signed bearer credentials become the canonical `401 UNAUTHENTICATED` envelope. Raw tokens and verifier exception details are never included in a response or log event.
+### Canonical base64url
 
-## 9. Principal
+Some changed final characters can decode to identical bytes because unused padding bits differ. Comparing decoded signatures alone misses that textual ambiguity. The verifier decodes and re-encodes segments and requires a canonical representation before comparing the signature.
 
-`Principal` contains UUID `user_id`, UUID `seller_id`, immutable roles, effective permissions, and `is_platform_admin`. It is constructed only after verification. Roles contribute their mapped permissions; explicitly trusted permission claims can add a known permission.
+### RBAC and explicit permissions
 
-## 10. Permissions
+Roles collect permissions; routes should require the permission representing their operation. This avoids scattering assumptions such as “manager always means every mutation” across routes. Unknown roles/permissions are rejected rather than trusted.
 
-The vocabulary is `ads.read`, `ads.manage`, `ads.approve`, and `ads.admin`. Viewer, manager, approver, and ads-admin roles map to explicit sets. `ads_admin` maps to the full set; unrelated or misspelled values invalidate the identity.
+### IDOR and tenant isolation
 
-## 11. Platform Administration
+An insecure direct object reference occurs when possession of an ID substitutes for authorization. A UUID is difficult to guess but is not an access-control rule. Seller scope must be part of the query even when IDs are globally unique.
 
-The platform-admin flag is recorded but grants no implicit route permission or cross-seller access. A later, audited administrative feature must declare its own explicit policy and narrow projection before it can use the flag.
+## 8. Practical Implementation Explanation
 
-## 12. FastAPI Dependencies
+`HmacSha256IdentityVerifier` accepts the fixed HS256 contract. It validates compact structure, canonical encoding and JSON shape, rejects duplicate keys, checks signature through constant-time comparison, then validates issuer, audience, expiry and UUID/role/permission claims. A present alternate `user_id` must agree with `sub`.
 
-`get_authenticated_principal()` performs all token handling. `require_permission(permission)` is a dependency factory, so routes declare their requirement instead of embedding role checks. `get_seller_context()` exposes the verified tenant boundary to use cases.
+Required claims include `iss`, `aud`, `exp`, `sub`, `seller_id`, `roles` and `permissions`. The active seller membership must come from the trusted issuer. The local verifier does not query remote membership revocation on every request; production integration must define that behavior.
 
-## 13. Authorization Layer
+`Principal` is frozen and rejects invalid identifiers/vocabulary. Its admin flag records a fact but does not grant an implicit permission or cross-seller bypass. `authorize()` checks one explicit `Permission`. `get_owned_resource()` supplies trusted scope to the lookup and converts absence to the canonical application error.
 
-`authorize()` belongs to the application layer and returns `FORBIDDEN` when an authenticated principal lacks the requested permission. The domain remains independent of FastAPI, headers, and cryptographic parsing.
+## 9. Important Classes, Functions, Interfaces, and Schemas
 
-## 14. Tenant-Scoped Lookup Convention
+| Symbol | Responsibility |
+|---|---|
+| `IdentityVerifier` | Replaceable trusted identity contract |
+| `HmacSha256IdentityVerifier` | Current local signed-claims adapter |
+| `Principal` | User/seller identity, immutable roles/effective permissions |
+| `SellerContext` | Verified tenant boundary |
+| `Permission`, `Role` | Closed advertising vocabulary |
+| `permissions_for_roles` | Explicit union of mapped permissions |
+| `authorize` | Application permission denial |
+| `SellerScopedLookup`, `get_owned_resource` | Query scope before resource access |
+| `get_authenticated_principal`, `get_seller_context` | FastAPI entry composition |
+| `require_permission` | Route dependency factory |
 
-`SellerScopedLookup` requires `get_for_seller(*, seller_id, resource_id)`. `get_owned_resource()` supplies the verified context’s seller ID and converts a missing result into `RESOURCE_NOT_FOUND`. Future repositories must make the equivalent `WHERE seller_id = :seller_id AND id = :resource_id` predicate part of their boundary.
+| Role | Effective permissions |
+|---|---|
+| `ads_viewer` | `ads.read` |
+| `ads_manager` | `ads.read`, `ads.manage` |
+| `ads_approver` | `ads.read`, `ads.approve` |
+| `ads_admin` | All four known advertising permissions |
 
-## 15. IDOR Protection
+## 10. Database Changes
 
-A foreign resource and a nonexistent resource both produce scoped 404. The lookup never asks a repository to fetch by ID first, so it cannot reveal cross-seller existence or fetch secret-bearing data before scope enforcement.
+None. The service trusts the platform-issued identity contract and does not create its own user/password/membership database. Future owned repositories must include seller predicates; identity validation alone cannot prevent a later unscoped SQL query.
 
-## 16. Logging and Metrics
+## 11. API Changes
 
-Verification is local in this phase and introduces no external call or financially sensitive workflow, so no new metric is needed. Existing structured logging does not allow token text as an event field. Future remote identity adapters need bounded success/failure/latency instrumentation with fixed labels.
+No new P04 business route. Later endpoints declare read/manage/approve requirements using the shared dependencies. Authentication errors use 401, valid identities without the needed permission use 403, and absent owned resources use 404.
 
-## 17. Error Translation
+## 12. Security Considerations
 
-The security adapter raises only a safe internal verification signal. Presentation maps it to the existing application error vocabulary. Authorization denial remains 403, while a seller-scoped absence is 404; these cases are intentionally distinct.
+Never derive tenant scope from untrusted headers/body/query values. Never log bearer tokens, signing keys or raw verifier exceptions. Validate issuer and audience so a token intended for another system cannot be accepted just because its signature is valid.
 
-## 18. Cancellation and Dependencies
+The HS256 key is shared trust material. Secure distribution, rotation, token lifetime and membership-revocation behavior require a production identity contract. An approved replacement verifier can change the adapter while preserving principal/permission/use-case boundaries.
 
-The initial verifier performs no I/O and has no retry loop. A future remote verifier must use an explicit timeout, preserve cancellation, translate dependency failure without logging credentials, and fail closed rather than treating an ambiguous response as identity.
+## 13. Error Handling
 
-## 19. Configuration Safety
+Malformed, expired, wrong-signature, wrong-issuer/audience, unsupported-algorithm and unknown-vocabulary inputs become safe authentication failure. Internal verifier details are not returned. A malformed verifier result must fail closed rather than becoming a partially trusted principal.
 
-Template fields, Compose interpolation, default-test fixtures, and container fixtures were all updated together. Test fixtures use a synthetic signing secret only; no deployment value was selected or written to the developer’s `.env`.
+The adapter performs no network I/O or retries. A future remote identity adapter must apply explicit timeouts, preserve cancellation and reject uncertain identity results.
 
-## 20. Files and Responsibilities
+## 14. Testing Strategy
 
-`core/security.py` verifies signed identities. `domain/identity/principal.py` and `permissions.py` own framework-free identity vocabulary. `application/identity/authorization.py` owns authorization and scoped lookup helpers. `api/dependencies.py` composes them for HTTP.
+Use adversarial tokens as well as a valid token: altered bytes, noncanonical final encoding, duplicate JSON keys, missing/expired claims, wrong issuer/audience and unknown permissions. Unit tests verify the role matrix and frozen context. Security tests verify the repository receives both seller/resource IDs and that foreign and missing resources behave alike.
 
-## 21. Tests
+Live verification additionally requires the real platform issuer and membership behavior. A synthetic local key demonstrates the service boundary without proving production key management.
 
-`tests/unit/identity/test_permissions.py` verifies role mapping, permission denial, and scoped lookup arguments. `tests/api/test_authentication.py` covers valid credentials, missing/malformed tokens, signature/algorithm rejection, issuer/audience/expiry failures, 401/403 translation, and secret exclusion. `tests/security/test_tenant_isolation.py` proves cross-seller and missing references fail alike.
+## 15. Commands Used
 
-## 22. Test Finding
+```bash
+uv run --locked pytest -q tests/unit/identity tests/api/test_authentication.py tests/security/test_tenant_isolation.py
+```
 
-The first adversarial signature test found that a noncanonical base64url final character could decode to unchanged signature bytes. The verifier now re-encodes every segment and requires canonical equality before signature comparison. This rejects ambiguous textual JWT representations.
+For real local HTTP identity, use [walkthrough steps 5–6](MANUAL_WALKTHROUGH.md#5-create-a-local-only-development-identity); it generates a token from the running local app's configuration rather than guessing a key.
 
-## 23. Verification Evidence
+## 16. How to Test It Manually
 
-On 2026-09-22, the supplied formal P04 testing and validation prompts passed: 44 focused identity/permission/tenant tests, 302 default tests, 17 disposable PostgreSQL tests, 3 isolated image tests, Ruff, formatting, and strict mypy. Adversarial testing fixed malformed verifier output and invalid direct seller-context construction; see the P04 validation report.
+Call the real proposal list without a token and with a malformed token: both should return 401. Use a valid local development token: an empty owned list should return 200. Use a signed viewer identity and try a manage operation: authorization should reject it.
 
-## 24. Remaining Integration Work
+With real owned data, use another seller's valid identity against its UUID. Expect scoped 404. Compare a nonexistent UUID under the same identity. Finally, change issuer/audience or expiry in a properly signed local token and verify authentication rejection. Do not use real signing secrets outside the intended identity service.
 
-The platform identity owner must provide the production issuer, audience, secure HS256 key distribution or an approved replacement adapter, membership-revocation behavior, and any required service identity contract. Real seller-owned repositories must use the scoped port when their models arrive. P04 does not grant a production admin bypass or implement the later audit trail for one.
+## 17. Design Decisions
+
+| Decision | Reason |
+|---|---|
+| Fixed algorithm in verifier | Avoid token-selected cryptographic trust |
+| Frozen domain principal | Prevent request code mutating trusted scope |
+| Explicit permission dependency | Keep route intent reviewable |
+| Query seller scope before loading | Prevent foreign data access/existence disclosure |
+| No admin flag bypass | Avoid implicit cross-tenant privileges |
+| Replaceable verifier port | Support the finalized platform identity protocol |
+
+## 18. What I Should Learn From This Phase
+
+- [ ] Distinguish 401, 403 and scoped 404.
+- [ ] Explain why signed claims are not encrypted claims.
+- [ ] Explain canonical base64url validation.
+- [ ] Map the four roles to explicit permissions.
+- [ ] Trace verified seller scope into SQL lookup.
+- [ ] Explain why UUID secrecy and admin flags are not authorization.
+- [ ] Identify production membership/rotation requirements.
+
+## 19. Interview Questions From This Phase
+
+1. **Why check issuer and audience after signature?** A valid signature alone does not establish that this issuer/token was intended for this service.
+2. **Why fix the algorithm?** Untrusted token metadata must not choose the verifier's security policy.
+3. **Why can a viewer get 403 with a valid token?** Authentication succeeded, but authorization for the requested operation did not.
+4. **Why include seller ID in repository calls?** Resource possession does not establish ownership, and scope must apply before reading data.
+5. **Why treat foreign and missing IDs alike?** It avoids revealing cross-tenant resource existence.
+6. **Why is the principal immutable?** Downstream code must not alter verified identity/scope during a request.
+7. **Does platform-admin imply cross-seller access?** Not in this implementation; an explicit audited administrative policy would be required.
+8. **What does local JWT verification not establish?** Live membership revocation, production key management and remote issuer availability.
+
+## 20. Common Mistakes
+
+Checking only signature, accepting unknown roles, using body seller IDs, loading a foreign row before scope validation, returning verifier text, and treating an admin flag as an implicit bypass all weaken the intended boundary.
+
+## 21. Debugging Guide
+
+For 401, check token shape, canonical encoding, configured issuer/audience, local time/expiry, and whether the intended issuer signed it. Do not print the token/key into logs. For 403, inspect the known permission/role mapping. For 404, compare the verified seller and local resource UUID; do not disable scope to “fix” it.
+
+If bare tools cannot import FastAPI/Pydantic, use `uv sync --locked` and `uv run --locked`; that is an environment issue, not an authentication defect.
+
+## 22. Connection to Previous Phases
+
+P02 supplies typed protected settings, safe errors and trace IDs. P03 supplies later query/transaction boundaries. P04 establishes the trusted seller context those persistence operations must carry.
+
+## 23. Preparation for the Next Phase
+
+P05 defines seller-owned advertising entities and policies. Keep authentication parsing outside those modules while passing explicit seller IDs and enforcing ownership invariants where business facts are combined.
+
+## 24. Final Phase Summary
+
+### In one sentence
+
+P04 turns verified platform identity into explicit permission and seller-owned access boundaries.
+
+### Before this phase
+
+The service had HTTP/database foundations without a trusted tenant identity boundary.
+
+### After this phase
+
+Routes and use cases can declare permissions and query only resources owned by the verified seller.
+
+### Most important engineering lesson
+
+Identity, permission and ownership are separate checks; every owned data path needs all applicable boundaries.

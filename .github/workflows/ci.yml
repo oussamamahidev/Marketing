@@ -1,0 +1,168 @@
+# All gates block publication; untrusted PRs never receive registry/deployment credentials.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.11.26"
+          python-version: "3.14"
+          enable-cache: false
+      - name: Deterministic install
+        run: uv sync --locked --all-groups
+      - name: Workflow validation (verified validator)
+        run: |
+          curl --fail --location --silent --show-error https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o /tmp/actionlint.tar.gz
+          echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  /tmp/actionlint.tar.gz' | sha256sum --check
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp actionlint
+          /tmp/actionlint -shellcheck= -pyflakes= .github/workflows/*.yml
+      - name: Format and lint
+        run: |
+          uv run --locked ruff format --check .
+          uv run --locked ruff check .
+      - name: Typecheck
+        run: uv run --locked mypy src tests
+      - name: Unit, API and contract regressions
+        run: uv run --locked pytest -q tests/unit tests/api tests/contract tests/test_*.py
+      - name: Integration and real database/Redis
+        run: uv run --locked pytest -q -m 'not container' tests/integration tests/security tests/resilience tests/dr
+      - name: Deterministic AI regression subset
+        run: uv run --locked pytest -q tests/ai_evals
+      - name: Security, locked dependency and secret gate
+        run: uv run --locked --group security python scripts/security_check.py
+  image:
+    needs: checks
+    runs-on: ubuntu-24.04
+    outputs:
+      image: ${{ steps.metadata.outputs.image }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Image metadata
+        id: metadata
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          echo "image=ghcr.io/${REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+      - name: Build candidate once
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: ${{ steps.metadata.outputs.image }}:sha-${{ github.sha }}
+          build-args: |
+            VCS_REF=${{ github.sha }}
+            BUILD_DATE=${{ steps.metadata.outputs.created }}
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.11.26"
+          python-version: "3.14"
+          enable-cache: false
+      - run: uv sync --locked
+      - name: Real image delivery probes
+        env:
+          IMAGE: ${{ steps.metadata.outputs.image }}:sha-${{ github.sha }}
+        run: uv run --locked python scripts/validate_delivery.py --image "$IMAGE" --output /tmp/delivery-probes.json
+      - name: Download verified scanner
+        run: |
+          curl --fail --location --silent --show-error https://github.com/anchore/grype/releases/download/v0.120.1/grype_0.120.1_linux_amd64.tar.gz -o /tmp/grype.tar.gz
+          echo '0a9ee97ef5ae2ee953b0a80098105052e846cdbe319a57d808b519c33cd1343d  /tmp/grype.tar.gz' | sha256sum --check
+          tar -xzf /tmp/grype.tar.gz -C /tmp grype
+      - name: Scan exact candidate (scanner errors also fail)
+        env:
+          IMAGE: ${{ steps.metadata.outputs.image }}:sha-${{ github.sha }}
+        run: /tmp/grype "docker:$IMAGE" --fail-on negligible --output json > /tmp/container-scan.json
+      - name: Preserve scan evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: container-scan
+          path: /tmp/container-scan.json
+          if-no-files-found: error
+      - name: Export only scanned candidate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          IMAGE: ${{ steps.metadata.outputs.image }}:sha-${{ github.sha }}
+        run: docker save "$IMAGE" --output /tmp/candidate-image.tar
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: scanned-candidate-image
+          path: /tmp/candidate-image.tar
+          compression-level: 0
+          if-no-files-found: error
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [checks, image]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: scanned-candidate-image
+          path: /tmp/scanned-candidate
+      - run: docker load --input /tmp/scanned-candidate/candidate-image.tar
+      - name: Registry login (main push only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push scanned image without rebuilding
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: publish
+        env:
+          IMAGE: ${{ needs.image.outputs.image }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          docker push "$IMAGE:sha-$SOURCE_SHA"
+          digest=$(docker image inspect "$IMAGE:sha-$SOURCE_SHA" --format '{{index .RepoDigests 0}}')
+          echo "digest=${digest#*@}" >> "$GITHUB_OUTPUT"
+      - name: Keyless build provenance
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ needs.image.outputs.image }}
+          subject-digest: ${{ steps.publish.outputs.digest }}
+          push-to-registry: true
+      - name: Release candidate metadata
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          IMAGE: ${{ needs.image.outputs.image }}@${{ steps.publish.outputs.digest }}
+          SOURCE_SHA: ${{ github.sha }}
+          CI_RUN_ID: ${{ github.run_id }}
+        run: |
+          docker run --rm --network none --entrypoint python -e IMAGE -e SOURCE_SHA -e CI_RUN_ID "$IMAGE" -c 'import json,os; from alembic.config import Config; from alembic.script import ScriptDirectory; head=ScriptDirectory.from_config(Config("alembic.ini")).get_current_head(); assert head; print(json.dumps({"image":os.environ["IMAGE"],"source_sha":os.environ["SOURCE_SHA"],"ci_run_id":int(os.environ["CI_RUN_ID"]),"schema_head":head}))' > /tmp/candidate.json
+      - name: Publish verified candidate record
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-candidate
+          path: /tmp/candidate.json
+          if-no-files-found: error

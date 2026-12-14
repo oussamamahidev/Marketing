@@ -1,0 +1,36 @@
+{
+  "case": "meta-429",
+  "phase": "P08",
+  "timestamp": "2026-10-10T00:45:44.718757+00:00",
+  "status": "PASS",
+  "expected_http": [
+    429
+  ],
+  "observed": "HTTP 429",
+  "duration_seconds": 0.008578674000091269,
+  "request": {
+    "method": "GET",
+    "path": "/meta/connections/ad-accounts",
+    "seller_index": 8,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 429,
+  "response": {
+    "error": {
+      "code": "RATE_LIMITED",
+      "message": "Request limit reached",
+      "details": []
+    },
+    "request_id": "a937542f-5b2a-4bb3-96cf-dd4735c5c30b"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "a937542f-5b2a-4bb3-96cf-dd4735c5c30b",
+    "x-correlation-id": "a937542f-5b2a-4bb3-96cf-dd4735c5c30b",
+    "content-type": "application/json"
+  },
+  "evidence": "http/meta-429.json"
+}

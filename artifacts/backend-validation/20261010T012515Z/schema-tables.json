@@ -1,0 +1,50 @@
+[
+  {
+    "tablename": "alembic_version"
+  },
+  {
+    "tablename": "approvals"
+  },
+  {
+    "tablename": "assistant_messages"
+  },
+  {
+    "tablename": "assistant_operations"
+  },
+  {
+    "tablename": "assistant_threads"
+  },
+  {
+    "tablename": "audit_events"
+  },
+  {
+    "tablename": "campaign_commerce_snapshots"
+  },
+  {
+    "tablename": "campaign_drafts"
+  },
+  {
+    "tablename": "campaign_executions"
+  },
+  {
+    "tablename": "campaign_performance_snapshots"
+  },
+  {
+    "tablename": "campaign_recommendations"
+  },
+  {
+    "tablename": "idempotency_records"
+  },
+  {
+    "tablename": "meta_ad_account_links"
+  },
+  {
+    "tablename": "meta_connections"
+  },
+  {
+    "tablename": "seller_notifications"
+  },
+  {
+    "tablename": "write_controls"
+  }
+]

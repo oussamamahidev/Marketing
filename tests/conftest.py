@@ -10,6 +10,7 @@ from httpx2 import ASGITransport, AsyncClient
 
 from marketing_ai.core.config import Settings
 from marketing_ai.main import create_app
+from tests.support.rate_limit import MemoryRateLimiter
 
 pytest_plugins = ("tests.support.postgres",)
 
@@ -24,6 +25,8 @@ def database_test_values() -> dict[str, str]:
         "DATABASE_POOL_TIMEOUT_SECONDS": "1",
         "DATABASE_CONNECT_TIMEOUT_SECONDS": "1",
         "DATABASE_READINESS_TIMEOUT_SECONDS": "1",
+        # Synthetic transport ceiling, not an approved deployment value.
+        "MAX_REQUEST_BODY_BYTES": "65536",
     }
 
 
@@ -64,7 +67,7 @@ def settings(settings_values: dict[str, Any]) -> Settings:
 
 @pytest.fixture
 def app(settings: Settings) -> FastAPI:
-    return create_app(settings)
+    return create_app(settings, rate_limiter=MemoryRateLimiter(settings))
 
 
 @pytest.fixture

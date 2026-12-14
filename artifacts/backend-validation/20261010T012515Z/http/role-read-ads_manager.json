@@ -1,0 +1,43 @@
+{
+  "case": "role-read-ads_manager",
+  "phase": "P04",
+  "timestamp": "2026-10-10T01:26:39.333357+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.007848153998565977,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": [
+    {
+      "draft_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+      "product_id": "67e5e90d-4c5b-5361-a833-17981520d2d9",
+      "creative_id": "2dccd59a-c8ea-5aa7-835e-39ef43458c16",
+      "ad_account_id": "act_qa_0",
+      "goal": "SALES",
+      "budget_centimes": 5000,
+      "instructions": "Synthetic fixture",
+      "status": "EXECUTING",
+      "version": 4,
+      "created_at": "2026-10-10T01:25:30.881921Z",
+      "updated_at": "2026-10-10T01:25:31.001678Z"
+    }
+  ],
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "2b2889d5-8e7c-481c-bc2d-d694e6c56a9f",
+    "x-correlation-id": "2b2889d5-8e7c-481c-bc2d-d694e6c56a9f"
+  },
+  "evidence": "http/role-read-ads_manager.json"
+}

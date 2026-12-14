@@ -1,0 +1,49 @@
+{
+  "case": "cost-failed-run",
+  "phase": "P10",
+  "timestamp": "2026-10-10T00:51:49.876544+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422,
+    502
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.04466053699979966,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 16,
+    "body": {
+      "product_id": "d2218f61-e277-55a3-8f46-700f6177b92f",
+      "creative_id": "fad61734-b770-5737-a94d-d36379672d19",
+      "ad_account_id": "act_qa_16",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "expensive-failed"
+    }
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "INVALID_AI_OUTPUT",
+      "message": "AI output could not be validated",
+      "details": []
+    },
+    "request_id": "94f12522-4e4d-4839-9d59-f76c37804f9c"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "94f12522-4e4d-4839-9d59-f76c37804f9c",
+    "x-correlation-id": "94f12522-4e4d-4839-9d59-f76c37804f9c",
+    "content-type": "application/json"
+  },
+  "evidence": "http/cost-failed-run.json"
+}

@@ -1,0 +1,93 @@
+\chapter{General Project Context}
+\label{ch:context}
+
+\section{Introduction}
+The project concerns a controlled advertising subsystem within an existing commerce environment. Its context determines both the useful role of AI and the limits that software must impose around external actions. This chapter introduces the platform responsibilities, the cash-on-delivery problem, relevant solution categories and the documented development approach.
+
+\section{Host Company Presentation}
+\subsection{Organization and business activities}
+The supplied material identifies Maroc Affiliate as the existing commerce platform into which the subsystem is intended to integrate. It establishes seller-facing identity, product, inventory, order and creative-content responsibilities. These responsibilities support the project context; they do not establish the hosting organization's legal form, founding date, workforce, locations or complete product portfolio.
+
+The official host-company name is \HostCompany. Its approved company profile and organizational details are to be inserted by the author. They have deliberately not been inferred from repository names or developer accounts. This distinction prevents a technically grounded report from becoming unreliable in its institutional presentation.
+
+\subsection{Platform services relevant to the internship}
+Five platform boundaries are relevant. Identity supplies the verified seller/principal relationship. Catalog supplies product metadata; Inventory supplies available stock and warehouse information; Orders supplies commercial outcome summaries and, under a separate contract, campaign-attributed aggregates. Content Hub supplies authorized creative metadata. The assistant consumes these facts through narrow interfaces instead of owning the original records.\citep{project-context,repository}
+
+The proposed subsystem adds advertising-specific state: proposals, decisions, execution receipts, imported observations, recommendations and notifications. This ownership distinction is important because an advertising application must not modify inventory or fabricate order attribution merely to make a proposed campaign appear eligible.
+
+\subsection{Internship environment and factual boundaries}
+The available environment includes Python and TypeScript source, Docker configurations, SQL migrations, automated tests and documentation. Git and GitHub workflow files support versioned development and declared verification gates. They do not establish the internship's calendar, team structure or the author's individual allocation of work. The cover metadata and any personal-contribution statement must be completed from verified information.
+
+\section{Project Background}
+Campaign preparation brings together information that changes at different rates. Product and media ownership may be stable while stock and account availability change rapidly. Approval material must remain understandable even when the underlying source facts evolve. Reporting has another delay: delivery and return events can occur after an advertising interaction.
+
+In cash-on-delivery commerce, three observations must be separated. An advertising provider may report a conversion; the commerce platform may record a placed order; and fulfillment may establish a delivered sale. A later return can reverse revenue already recognized. The project therefore treats delivered commerce outcomes as authoritative for its profitability interpretation, while retaining Meta-reported purchases as informational observations.
+
+The platform-specific motivation is to make these relationships explicit in one seller workflow. The application can reduce fragmentation in preparation and make assumptions visible. The repository does not contain a controlled business study proving improved sales or reduced preparation time; such benefits remain expected rather than measured.
+
+\section{Problem Statement}
+\subsection{Functional fragmentation}
+A seller needs an authorized product, suitable creative, compatible Meta account and a permitted objective/budget. A general text prompt cannot establish ownership or current stock. Manual copying between systems can also lose the relationship between the reviewed material and the material eventually dispatched.
+
+\subsection{Financial uncertainty}
+A remote operation creates a failure boundary outside the local database. If the advertising provider applies a creation but the response disappears, the application cannot conclude that nothing happened. Repeating the request as a new intention can create duplicate effects. An approval system must consequently retain exact material, decision context and execution identity rather than store a generic confirmation flag.
+
+\subsection{Reporting ambiguity}
+Comparing advertising spend with raw placed orders or arbitrary revenue totals can produce misleading ratios. Timezones, interaction cohorts, late delivery, returns, unknown COGS and incomplete source coverage affect interpretation. Missing data should remain missing instead of becoming a convenient zero.
+
+\subsection{Research and engineering question}
+The central engineering question is how an AI-assisted advertising subsystem can combine probabilistic content generation with deterministic business authority, tenant isolation and recoverable external effects. A related question is how to present analytics and UI states truthfully when operational dependencies or evidence are incomplete.
+
+\section{Existing Solutions and Limitations}
+This report compares solution categories rather than asserting unverified details about a competitor or the host company's current internal process. The categories express architectural alternatives supported by the project requirements and ADRs.\citep{adrs}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Conceptual solution categories and their limitations for the stated need}
+\label{tab:alternatives}
+\begin{tabularx}{\linewidth}{P{0.22\linewidth}YY}
+\toprule
+\textbf{Category} & \textbf{Useful capability} & \textbf{Unresolved need in this project}\\
+\midrule
+Provider-native campaign management & Direct access to provider objects and reporting & Does not by itself establish this platform's stock, ownership or delivered-order accounting\\
+Unstructured model prompting & Rapid generation of text and ideas & No independent authorization, exact approval binding or durable execution receipt\\
+Manually coordinated workflow & Human interpretation and flexible handling & Consistent version binding, deduplication and source provenance remain software requirements\\
+Full autonomous advertising agent & Broad automated planning and actions & Conflicts with the MVP requirement that financial authority remain explicit and deterministic\\
+Controlled integrated subsystem & Reuses platform facts and explicit decision boundaries & Adds contract, state-machine and operational complexity that must be verified\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These categories are not evidence that the host organization currently uses spreadsheets or a particular advertising tool. A later market comparison would require separately consulted product sources and a defined evaluation method. The present comparison focuses on the gap between generating a proposal and safely executing it.
+
+\section{Proposed Solution}
+\subsection{General description}
+The proposed solution is a seller-scoped application that prepares structured campaign proposals from authorized context, validates them deterministically, records explicit human decisions and publishes through a typed Meta gateway. Background synchronization imports observations, while analytics and bounded diagnosis expose the available evidence.
+
+\subsection{Objectives}
+The solution aims to:
+\begin{itemize}
+\item preserve platform ownership of identity, products, stock, orders and media;
+\item separate AI suggestion, policy validation, approval and external execution;
+\item bind material changes to reviewed versions and durable operation identity;
+\item retain uncertainty after ambiguous provider outcomes;
+\item interpret advertising observations using explicit commerce and monetary semantics;
+\item provide distinct, accessible UI workflows with honest empty, blocked and unavailable states.
+\end{itemize}
+
+\subsection{Expected benefits and limits}
+Potential benefits include more coherent preparation and clearer accountability for financial actions. They depend on correct integrations and real operational acceptance. The current implementation should not be described as fully operational simply because it serves OpenAPI or passes isolated tests. Missing real-provider composition and unresolved safety controls remain part of the actual project scope.\citep{audit}
+
+\section{Project Management Methodology}
+\subsection{Documented workflow}
+The supplied specification organizes development into implementation, testing and validation prompts. P00--P24 define the core path; optional P25--P28 describe later capabilities. This supports a phased, dependency-aware engineering approach with explicit review artifacts. The source includes ADRs, contract snapshots, regression tests and operational documents.
+
+\subsection{Tools and collaboration evidence}
+Git tracks the application, while GitHub Actions files declare lint, type, test, security and image gates. Local Docker tooling supports reproducible service composition. These artifacts justify discussion of source control, automated checks and documentation-driven handoff. They do not establish that all declared workflows ran successfully or that a protected production environment is configured.
+
+\subsection{Methodological qualifications}
+No evidence confirms Scrum ceremonies, fixed sprint durations, velocity, issue-tracker adoption or a specific team size. The report therefore describes the documented workflow without assigning an invented methodology or calendar. The working tree contains substantial uncommitted implementation; a base commit identifier is insufficient for release reproduction. Source hashes and dated evidence provide a more precise analysis boundary.
+
+\section{Conclusion}
+The project combines a commerce-specific reporting need with a financial-control problem. Its intended value comes from integrating authorized platform facts, bounded AI and recoverable decisions. This context leads directly to requirements that separate user convenience from authority, local correctness from provider acceptance, and expected benefit from measured results.
+

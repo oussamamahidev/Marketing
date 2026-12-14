@@ -103,10 +103,14 @@ def test_low_order_sample_is_insufficient_data_not_a_default_pass(settings: Sett
     assert decision.reason_codes == (PolicyReasonCode.INSUFFICIENT_DATA,)
 
 
-def test_publish_stock_cta_and_tenant_ownership_policies() -> None:
+def test_publish_stock_cta_and_tenant_ownership_policies(settings: Settings) -> None:
     seller_id = uuid4()
-    assert not validate_stock_before_publish(0).allowed
-    assert validate_stock_before_publish(1).allowed
+    config = policy_config(settings)
+    assert not validate_stock_before_publish(0, config).allowed
+    boundary = config.MIN_STOCK_UNITS_TO_ADVERTISE
+    assert not validate_stock_before_publish(boundary - 1, config).allowed
+    assert validate_stock_before_publish(boundary, config).allowed
+    assert validate_stock_before_publish(boundary + 1, config).allowed
     assert validate_objective_cta(
         CampaignObjective.SALES,
         CallToAction.SHOP_NOW,

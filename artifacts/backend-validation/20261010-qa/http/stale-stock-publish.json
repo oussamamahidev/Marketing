@@ -1,0 +1,38 @@
+{
+  "case": "stale-stock-publish",
+  "phase": "P12",
+  "timestamp": "2026-10-10T00:45:49.187223+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.027588471000854042,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/fe0a9d68-5afd-4c4a-b20c-b52df1f82ef1/publish",
+    "seller_index": 12,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "stale-publication"
+    }
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "VALIDATION_FAILED",
+      "message": "Request validation failed",
+      "details": []
+    },
+    "request_id": "b3646fd7-e638-4929-851b-69692d5b5f30"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "b3646fd7-e638-4929-851b-69692d5b5f30",
+    "x-correlation-id": "b3646fd7-e638-4929-851b-69692d5b5f30",
+    "content-type": "application/json"
+  },
+  "evidence": "http/stale-stock-publish.json"
+}

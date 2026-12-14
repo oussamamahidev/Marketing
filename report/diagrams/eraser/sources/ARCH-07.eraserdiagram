@@ -1,0 +1,29 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Presentation", color: blue] {
+  N0 [label: "FastAPI", icon: server]
+  N1 [label: "Celery"]
+}
+G1 [label: "Application", color: green] {
+  N2 [label: "Commands"]
+  N3 [label: "Queries"]
+}
+G2 [label: "Domain", color: orange] {
+  N4 [label: "Policies"]
+  N5 [label: "Ports"]
+}
+G3 [label: "Infrastructure", color: gray] {
+  N6 [label: "Repositories"]
+  N7 [label: "Gateways"]
+}
+N0 > N2: invoke
+N0 > N3: read
+N1 > N2: dispatch
+N2 > N4: enforce
+N2 > N5: depend
+N3 > N6: scoped reads
+N6 > N5: implement
+N7 > N5: implement
+N0 > N7: compose

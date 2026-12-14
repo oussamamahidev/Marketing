@@ -1,0 +1,42 @@
+{
+  "case": "normal-composition-oauth",
+  "phase": "P07",
+  "timestamp": "2026-10-10T01:25:26.087087+00:00",
+  "status": "FAIL",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 503",
+  "duration_seconds": 0.0037914300010015722,
+  "request": {
+    "method": "POST",
+    "path": "/meta/connections/start",
+    "seller_index": 0,
+    "body": {
+      "session_id": "06b1441a-5130-51c8-8efc-2d9caff1d709",
+      "scopes": [
+        "ads_read",
+        "ads_management"
+      ]
+    },
+    "headers": {}
+  },
+  "http_status": 503,
+  "response": {
+    "error": {
+      "code": "DEPENDENCY_UNAVAILABLE",
+      "message": "Required dependency is unavailable",
+      "details": []
+    },
+    "request_id": "3467ad16-a25c-4755-bba4-b62e7ca8c040"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "3467ad16-a25c-4755-bba4-b62e7ca8c040",
+    "x-correlation-id": "3467ad16-a25c-4755-bba4-b62e7ca8c040",
+    "content-type": "application/json"
+  },
+  "evidence": "http/normal-composition-oauth.json"
+}

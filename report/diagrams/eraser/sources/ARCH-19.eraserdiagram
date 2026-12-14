@@ -1,0 +1,26 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Local Docker", color: blue] {
+  N0 [label: "Vite"]
+  N1 [label: "API"]
+  N2 [label: "Worker"]
+  N3 [label: "Beat"]
+  N4 [label: "PostgreSQL", icon: postgresql]
+  N5 [label: "Redis", icon: redis]
+  N6 [label: "Alembic"]
+}
+G1 [label: "Outside", color: green] {
+  N7 [label: "Host browser"]
+  N8 [label: "External adapters"]
+}
+N7 > N0: loopback
+N7 > N1: REST
+N1 > N4: SQL
+N6 > N4: migrate
+N1 > N5: limits
+N3 > N5: publish
+N5 > N2: jobs
+N2 > N4: save
+N1 > N8: optional

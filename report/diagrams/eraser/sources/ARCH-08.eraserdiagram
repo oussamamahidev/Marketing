@@ -1,0 +1,29 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Upstream", color: blue] {
+  N0 [label: "Identity"]
+  N1 [label: "Catalog"]
+  N2 [label: "Inventory"]
+  N3 [label: "Content Hub"]
+  N4 [label: "Orders"]
+}
+G1 [label: "Advertising", color: green] {
+  N5 [label: "Principal"]
+  N6 [label: "Product context"]
+  N7 [label: "Cohort"]
+  N8 [label: "Campaign"]
+}
+G2 [label: "Downstream", color: orange] {
+  N9 [label: "Meta adapter"]
+}
+N0 > N5: claims
+N1 > N6: product
+N2 > N6: stock
+N3 > N6: creative
+N4 > N7: deliveries
+N5 > N8: scope
+N6 > N8: facts
+N7 > N8: metrics
+N8 > N9: intent

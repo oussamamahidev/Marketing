@@ -1,0 +1,36 @@
+{
+  "case": "auth-issuer",
+  "phase": "P04",
+  "timestamp": "2026-10-10T01:25:30.732350+00:00",
+  "status": "PASS",
+  "expected_http": [
+    401
+  ],
+  "observed": "HTTP 401",
+  "duration_seconds": 0.002006526001423481,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 401,
+  "response": {
+    "error": {
+      "code": "UNAUTHENTICATED",
+      "message": "Authentication required",
+      "details": []
+    },
+    "request_id": "c6dc94fc-a5c9-4f26-b223-61fecee5c5bf"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "c6dc94fc-a5c9-4f26-b223-61fecee5c5bf",
+    "x-correlation-id": "c6dc94fc-a5c9-4f26-b223-61fecee5c5bf",
+    "content-type": "application/json"
+  },
+  "evidence": "http/auth-issuer.json"
+}

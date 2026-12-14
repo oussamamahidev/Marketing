@@ -1,0 +1,36 @@
+{
+  "case": "disconnect-foreign",
+  "phase": "P07",
+  "timestamp": "2026-10-10T01:26:16.101933+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.005424212000434636,
+  "request": {
+    "method": "DELETE",
+    "path": "/meta/connections/45f14c28-abf4-5a35-9ff6-b470b106e1df",
+    "seller_index": 19,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "89d433bd-afc8-4ba3-a1aa-f109e7604d05"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "89d433bd-afc8-4ba3-a1aa-f109e7604d05",
+    "x-correlation-id": "89d433bd-afc8-4ba3-a1aa-f109e7604d05",
+    "content-type": "application/json"
+  },
+  "evidence": "http/disconnect-foreign.json"
+}

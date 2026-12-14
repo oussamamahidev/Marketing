@@ -1,0 +1,7 @@
+health-live PASS HTTP 200
+health-ready PASS HTTP 200
+openapi PASS HTTP 200
+normal-composition-oauth FAIL HTTP 503
+normal-composition-ai FAIL HTTP 503
+callback-route-missing FAIL HTTP 405
+Baseline completed. Configure existing composition slots for subsequent workflow checks.

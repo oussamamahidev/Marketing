@@ -1,0 +1,1 @@
+Rendered nine rules with explicit synthetic typed policy and an offline alert evaluation fixture.

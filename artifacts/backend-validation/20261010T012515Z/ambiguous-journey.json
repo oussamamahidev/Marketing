@@ -1,0 +1,15 @@
+{
+  "draft_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+  "approval_id": "41d72577-c610-4ac0-b530-836bce559953",
+  "seller_index": 13,
+  "execution_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+  "status": "RECONCILIATION_REQUIRED",
+  "requested_at": "2026-10-10T01:25:36.694499Z",
+  "updated_at": "2026-10-10T01:25:36.694499Z",
+  "external_campaign_id": null,
+  "external_ad_set_id": null,
+  "external_creative_id": null,
+  "external_ad_id": null,
+  "external_status": null,
+  "failure_code": "UPSTREAM_TIMEOUT"
+}

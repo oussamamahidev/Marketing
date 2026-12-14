@@ -1,0 +1,51 @@
+{
+  "case": "llm-copy-rejected",
+  "phase": "P10",
+  "timestamp": "2026-10-10T01:25:31.917494+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422,
+    502,
+    503,
+    429
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.018209391999334912,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 6,
+    "body": {
+      "product_id": "a8c85e8e-0097-5739-bcf7-0b9fca29e82f",
+      "creative_id": "b6303b27-1a21-532e-a804-934aad6535b8",
+      "ad_account_id": "act_qa_6",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "fault-copy-rejected"
+    }
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "AI_POLICY_REJECTED",
+      "message": "Generated copy violates advertising policy",
+      "details": []
+    },
+    "request_id": "00a6c949-2122-4beb-a551-48ecdb898cad"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "00a6c949-2122-4beb-a551-48ecdb898cad",
+    "x-correlation-id": "00a6c949-2122-4beb-a551-48ecdb898cad",
+    "content-type": "application/json"
+  },
+  "evidence": "http/llm-copy-rejected.json"
+}

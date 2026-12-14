@@ -1,0 +1,78 @@
+{
+  "case": "partial-publication-generate",
+  "phase": "P10",
+  "timestamp": "2026-10-10T01:30:01.198750+00:00",
+  "status": "PASS",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 201",
+  "duration_seconds": 0.050641629999518045,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 10,
+    "body": {
+      "product_id": "fecb651b-0395-5a05-99b4-4eb866f7b9d8",
+      "creative_id": "3bd2b07a-db43-5b4a-ba9b-98893440e903",
+      "ad_account_id": "act_qa_10",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "partial-publication"
+    }
+  },
+  "http_status": 201,
+  "response": {
+    "draft_id": "da426994-96a9-4116-8e4c-3af87a29842c",
+    "product_id": "fecb651b-0395-5a05-99b4-4eb866f7b9d8",
+    "creative_id": "3bd2b07a-db43-5b4a-ba9b-98893440e903",
+    "ad_account_id": "act_qa_10",
+    "goal": "SALES",
+    "budget_centimes": 5000,
+    "instructions": "Synthetic fixture",
+    "status": "DRAFT",
+    "version": 1,
+    "created_at": "2026-10-10T01:30:01.157499Z",
+    "updated_at": "2026-10-10T01:30:01.157499Z",
+    "ai_proposal": {
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "currency": "MAD",
+      "targeting": {
+        "locations": [
+          "MA"
+        ]
+      },
+      "creative_id": "3bd2b07a-db43-5b4a-ba9b-98893440e903",
+      "headline": "Synthetic lamp",
+      "primary_text": "Discover this lamp",
+      "call_to_action": "SHOP_NOW",
+      "explanation": "Fixture product context",
+      "evidence": [
+        "product-title"
+      ],
+      "prompt_version": "p10-campaign-strategy-v1",
+      "model_version": "controlled-network-simulator-v1"
+    },
+    "ai_prompt_version": "p10-campaign-strategy-v1",
+    "ai_model_version": "controlled-network-simulator-v1",
+    "ai_input_tokens": 100,
+    "ai_output_tokens": 100,
+    "ai_estimated_cost_centimes": 1
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "d9c37de5-f333-4038-be5a-9bc371d85a0f",
+    "x-correlation-id": "d9c37de5-f333-4038-be5a-9bc371d85a0f"
+  },
+  "evidence": "http/partial-publication-generate.json"
+}

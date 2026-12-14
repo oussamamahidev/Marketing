@@ -1,0 +1,336 @@
+\chapter{Implementation and Technical Realization}
+
+\section{Introduction}
+
+This chapter follows the executable path from a seller's selection to an observation about a published campaign. A request for a travel bag advertisement at 75 MAD per day serves as the running example. The code excerpts are extracted from the inspected working tree \cite{code}. Their source ranges are listed in the evidence package. The second example uses a different campaign with a completed reporting history.
+
+\section{Development environment and technology stack}
+
+The original internship topic names React and NestJS \cite{brief}. The later project context specifies a Python backend \cite{context}. The application factory, dependency lock and runtime image establish FastAPI as the implementation examined here. The materials supplied do not establish when or why the backend choice changed. Python makes it possible to call the graph runtime and validation functions in the same process as the API.
+
+\begin{table}[!htbp]\centering\small\caption{Selected versions from the locks and local services}
+\begin{tabularx}{\linewidth}{@{}P{.24\linewidth}P{.15\linewidth}YY@{}}\toprule
+\textbf{Technology} & \textbf{Category} & \textbf{Project responsibility} & \textbf{Engineering rationale}\\\midrule
+Python 3.14, FastAPI 0.141.1 & Server & HTTP requests and asynchronous handlers & Typed dependencies and an inspectable OpenAPI contract.\\
+Pydantic 2.13.5 & Validation & Commands and generated responses & Reject invalid fields at process boundaries.\\
+SQLAlchemy 2.0.54, psycopg 3.3.6 & Persistence & Async sessions and PostgreSQL access & Express row locks and explicit transactions.\\
+PostgreSQL 17.11, Alembic 1.20.0 & Data & Business records and schema changes & Use constraints shared by all processes.\\
+LangGraph 1.2.12 & AI runtime & Creation and analysis & Make the conditions for another model call explicit.\\
+Celery 5.6.3, Redis 7.4.11 & Background & Job delivery, leases and admission & Coordinate multiple processes through shared keys.\\
+React 19.3.0, TypeScript 5.9.3 & Client & Route-specific forms and reports & Describe different response states through types.\\
+TanStack Query 5.104.1, Zod 4.6.5 & Client data & Cache and response decoding & Scope cached results and detect unexpected payloads.\\
+Vite 8.3.4 & Tooling & Development and production build & Exercise the compiled static application in browser tests.\\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Repository organization}
+
+\begin{lstlisting}[caption={Selected paths in the inspected working tree}]
+src/marketing_ai/
+  main.py                 application factory
+  api/                    dependencies, errors and routes
+  application/            commands, queries and coordination
+  domain/advertising/     values, entities and policy
+  ai/                     graph state, nodes and schemas
+  infrastructure/         SQL, Redis and provider adapters
+  runtime/                integration composition
+  workers/                synchronization and scheduling
+  operations/             runtime inspection and recovery
+migrations/versions/      schema revisions
+frontend/src/             app, features and shared client code
+demo/                     isolated local provider substitutes
+tests/                    backend and operational verification
+\end{lstlisting}
+
+A useful debugging path starts with the observed HTTP method and follows its registered dependency. For instance, a connection list may succeed while an account request returns 503. Reading the route dependencies reveals which request resolves a provider. Checking the database alone would leave that difference unexplained.
+
+\section{Backend implementation}
+
+The factory \code{create_app} accepts settings and replaceable readiness probes, a limiter and telemetry. It rejects duplicate probe names. During the application lifespan it configures logging, creates the database object, prepares Redis when configured and installs the limiter. An unavailable limiter prevents admission of protected requests. Conditional integration composition determines whether a particular route can obtain a provider. A request can therefore reach a healthy process and still lack a required integration.
+
+FastAPI resolves dependencies before the handler uses them \cite{fast}. A command model validates the body, a principal determines seller scope, and a service applies the policy. The route selects the HTTP representation and controls commits for operations with multiple durable steps. Request middleware attaches identifiers for correlation. Error handlers map known failures to a stable code, message, details and request identifier. A caller can report the identifier without disclosing the original request.
+
+The local OpenAPI snapshot exposes 31 operations. The health resources and \source{/meta/connections} use their own roots. The campaign, analytics, assistant, notification and administration resources use \source{/api/v1}. The browser must preserve this distinction when constructing URLs. A static host that rewrites an API path to its HTML index can otherwise deliver HTTP 200 with an undecodable response.
+
+\section{Database and persistence implementation}
+
+An asynchronous SQLAlchemy session tracks objects during a unit of work. Concurrent tasks require separate sessions \cite{sa}. A query can request a row lock when a decision depends on a read followed by a write. The following excerpt shows that enabling the lock leaves the ownership predicate intact.
+
+\lstinputlisting[language=Python,caption={Draft lookup in the SQL repository}]{assets/excerpts/scope.txt}
+
+The database acquires the requested lock when the statement executes. A competing writer may then wait until the transaction finishes \cite{pg}. A lookup that returns no row cannot lock a future insertion. The unique pair of seller and draft idempotency key handles that separate race. Publication uses its own seller and key constraint and a unique execution reference.
+
+The eleven Alembic revisions end at \code{0011_audit_notifications}. Migration 0004 adds AI proposal fields and indexes generation time. Migration 0006 indexes execution seller, draft and status, and the expiry of idempotency records. These columns support lookups and operational scans. Index maintenance consumes write capacity, and actual query plans would require a representative data distribution. Replaying the migration chain in a disposable database tests the upgrade path \cite{alembic}.
+
+\section{Authentication and multi-tenant authorization}
+
+Figure~\ref{fig:U24} follows a protected request. The identity verifier checks the HS256 signature, issuer, audience and expiry before accepting claims about the principal. Role and permission checks regulate the operation. The repository then constrains the resource by seller. These checks prevent a valid session from granting access to another seller's record.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-24.pdf}
+\caption{Resolution of a principal and seller-qualified resource lookup}\label{fig:U24}
+\end{figure}
+
+Missing authentication yields 401. Missing capability yields 403. A scoped lookup can return 404 for both a missing and an inaccessible object. A caller cannot learn ownership simply by observing two different error messages. The API's Redis admission logic also considers the seller and the combination of seller and principal. A fixed minute boundary permits short bursts across adjacent windows, a limitation of this inexpensive scheme.
+
+\section{Internal commerce integrations}
+
+Figure~\ref{fig:U10} distinguishes the visual selector in the demonstration from the verified references in a submitted command. The normal public API has no general catalogue search resource. A host integration must supply eligible selections. The demo supplies a local catalogue and passes the corresponding identifiers through the campaign form.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-10.pdf}
+\caption{Product and creative selection followed by server-side verification}\label{fig:U10}
+\end{figure}
+
+The product context loader assembles facts from Catalog, Inventory, Orders and Content Hub. Each adapter uses configured service credentials and bounded reads. A response that belongs to a different seller or associates the asset with a different product breaks the binding. The adapters validate identifiers, values and permitted storage hosts before providing context. Unavailable evidence can block the request. Supplying a plausible stock quantity when Inventory times out would invalidate the policy.
+
+Suppose two sellers share a public product description. The pair of seller and product still determines which units can be sold. A cache keyed only by product would merge distinct availability facts. The same reasoning applies to an asset that is publicly accessible through a URL but has no authorization for the current seller.
+
+\section{Meta account integration}
+
+The start use case builds signed state and stores the pending relationship with a digest. The authorization return must bind the same session, seller and connection before protected credentials can be associated with the account. The trusted exchange remains an integration responsibility. When disconnecting, local access to a credential must end even if a later external cleanup encounters an error. Local state alone cannot establish revocation at Meta.
+
+The optional direct Graph read path is restricted to a configured account and principal with an active link and read scope. It needs valid, unexpired authorization. The HTTP bridge client instead resolves an opaque credential reference on the server and sends a POST to \source{/tools/call}. The body contains \code{tool} and \code{arguments}. The bearer travels in the authorization header. Authentication material should never appear in the tool arguments or browser response.
+
+This contract is specific to the integration. Evidence of JSON-RPC initialization, capability negotiation and a compatible MCP transport would be needed to establish general interoperability \cite{mcp}. The configured deadline and error translation constrain how long a caller waits. A repeated read may be safe under a bounded retry policy. An ambiguous write requires the recovery procedure in Section 3.14.
+
+\FloatBarrier
+
+\section{Campaign proposal implementation}
+
+The base creation resource receives the seller's selections and persists a draft. The generation resource creates a new proposal with generated material. A client that called both automatically would create two records for one user intention. A stable key should follow one operation across transport retries. Changing a material field requires a new decision about what the user intends to submit.
+
+The schema stores the selected product, creative, external account, objective and budget. A generated draft adds the structured proposal and generation metadata. The retrieval representation exposes a subset of those fields. Reopening a draft in a fresh browser therefore cannot reproduce every field returned by generation. The approval policy rejects a draft whose AI material is absent. This limits the practical scope of the manual path.
+
+\section{AI campaign generation implementation}
+
+\subsection{Graph state and execution limits}
+
+The creation graph compiles a \code{StateGraph} over \code{CampaignCreationState}. Invocation supplies a command and an attempt count of zero. Nodes return partial updates. A successful load adds authorized context. Strategy records the candidate and latest usage. Validation either produces structured material or sets an error. The graph constructor closes over the loader, provider, eligibility policy and immutable limits, keeping credentials outside the seller's command.
+
+\begin{table}[!htbp]\centering\small\caption{Responsibilities of the seven registered graph nodes}
+\begin{tabularx}{\linewidth}{@{}P{.17\linewidth}P{.16\linewidth}P{.12\linewidth}P{.14\linewidth}P{.12\linewidth}Y@{}}\toprule
+\textbf{Node or role} & \textbf{Responsibility} & \textbf{Input} & \textbf{Output} & \textbf{Tools} & \textbf{Constraint}\\\midrule
+load\_context & Authorize facts & IDs & Context & Loader & Eligibility first\\
+strategy & Compose copy & Facts & Raw JSON & Provider & Token limits\\
+validate & Compare fields & JSON & Proposal & Schema & Exact choices\\
+approval & End creation & Proposal & Review flag & None & No effect\\
+Load metrics & Assess signal & Facts & Early result & Policy & Age and sample\\
+Analyse & Explain signal & Evidence & JSON & Provider & Cost limit\\
+Grounding & Check support & JSON & Advice & Schema & No execution\\
+\bottomrule\end{tabularx}\end{table}
+
+The last three rows correspond to \code{load_campaign_metrics}, \code{analyze_performance} and \code{validate_grounding}. Each graph has a maximum of twelve steps. The creation configuration allows two structured-output retries after the first call. The configured request timeout is 60 seconds and the input and output limits are 20,000 and 2,000 tokens. A provider deadline bounds one request. It does not by itself bound the combined cost or wall time of a complete workflow.
+
+\subsection{Prompt and provider contract}
+
+\lstinputlisting[language=Python,caption={OpenAI request fields in the optional transport}]{assets/excerpts/provider.txt}
+
+The strategy prompt separates authoritative constraints from untrusted product and creative metadata and seller text. The versioned instructions and serialized response schema tell the provider how to format a candidate. The request selects JSON object mode and an empty tool list. Local validation remains necessary because object mode alone cannot enforce equality with the selected values. The provider interface also carries a read-only registry. The observed path obtains commerce facts in the loader. It does not let the model select a financial tool.
+
+\lstinputlisting[language=Python,caption={Parsing a campaign strategy and comparing immutable selections}]{assets/excerpts/candidate.txt}
+
+If the request contains 7,500 centimes and a model responds with 8,000, both amounts fit the permitted daily interval. The equality test still rejects the answer. The location comparison uses tuple equality, so even reordering a multi-location selection can produce a mismatch. The following copy screen checks the text independently. A claim that survives these machine checks can still require human verification.
+
+\lstinputlisting[language=Python,caption={Conditional exit after validation in the creation graph}]{assets/excerpts/branch.txt}
+
+An invalid result on attempts one or two can return to strategy. At attempt three the guard fails. Provider unavailability, timeout and throttling are mapped separately. A recursion error also terminates the graph. This makes the difference between a repairable formatting problem and a provider outage visible to the caller.
+
+The daily seller limits are twenty AI proposals and 10 MAD of model expenditure. A read of accumulated usage followed later by insertion leaves a concurrency window. Two requests may both observe spare capacity. A complete remedy would reserve the worst permissible cost before each billed operation, settle it with verified usage and hold uncertain expenditure pending review. The analysis path offers a precedent for serialized reservation. This study found insufficient evidence of a common atomic budget across all paths.
+
+\section{Deterministic policy validation}
+
+Figure~\ref{fig:U15} separates validity of the request from the quality of generated language. A valid sales campaign uses the shopping call to action. Traffic uses learn more and leads uses contact us. The policy also checks the references and current inventory before proceeding.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-15.pdf}
+\caption{Policy checks applied independently of model confidence}\label{fig:U15}
+\end{figure}
+
+\lstinputlisting[language=Python,caption={Stock validation at the publication boundary}]{assets/excerpts/stock.txt}
+
+The first guard excludes a subtle Python case. A Boolean is an instance of the integer type. Accepting it as a stock count would turn an upstream representation error into a misleading inventory decision. Zero or negative availability and a positive count below the threshold have different reasons. Exactly twenty units satisfy the stock threshold.
+
+\begin{table}[!htbp]\centering\small\caption{Selected MVP parameters and their scope}
+\begin{tabularx}{\linewidth}{@{}P{.27\linewidth}P{.23\linewidth}Y@{}}\toprule
+\textbf{Policy} & \textbf{Value} & \textbf{Interpretation}\\\midrule
+Daily budget & 50 to 500 MAD & Inclusive limits for one proposal.\\
+Seller ceiling & 2,000 MAD & Compare the candidate with reserved amounts excluding its own draft.\\
+Change guidance & 25\% and 24 hours & Maximum increase and minimum interval. No permission for autonomous changes.\\
+Product selection & 20 units and 30\% margin & Minimum availability and gross margin.\\
+Stock warning & 5 units & A warning threshold grants no authority to pause an ad.\\
+Order outcomes & 35\% and 15\% & Cancellation and return ceilings, interpreted with a minimum sample of 30.\\
+\bottomrule\end{tabularx}\end{table}
+
+These values are centralized MVP assumptions \cite{limits}. For a seller with 1,950 MAD already reserved, the proposed 75 MAD passes its individual range and exceeds the seller ceiling by 25 MAD. Serializing two changes on different draft rows would still require care. A row lock on one draft alone cannot enforce a sum across every draft for a seller.
+
+\section{Human approval implementation}
+
+\lstinputlisting[language=Python,caption={Material representation returned by the approval service}]{assets/excerpts/payload.txt}
+
+The service computes a digest over canonical JSON. The serializer normalizes supported values, orders object keys and writes compact UTF-8 bytes. Non-finite values are rejected. If $M$ is the material shown above and $C$ the canonical serialization, the stored commitment is
+\[
+  h = \operatorname{SHA256}\bigl(C(M)\bigr).
+\]
+The payload schema version defines how to interpret the fields. The draft version measures progress through the workflow. Retaining both permits an unchanged payload to be checked after a status update. A matching digest proves neither the identity of the reviewer nor the availability of stock.
+
+Let $v$ denote the version bound to the approval request. The pending transition advances the draft to $v+1$. Approval advances it to $v+2$. Publication preparation expects this offset. Dispatch expects $v+3$ after the transition to executing. An unexpected update can break the version condition. A change to the headline can also break the material hash even when the daily amount is unchanged. The approval lifetime is thirty minutes from request. When an upstream dependency cannot re-establish eligibility, the service should stop before the external effect.
+
+\section{Idempotent campaign publication}
+
+Figure~\ref{fig:U18} illustrates the role of the 72-hour receipt. Preparation locks the scoped draft and validates the material. A current receipt for the same hash identifies an execution. A conflicting hash raises a conflict. An expired key still leaves the proposal subject to its lifecycle and approval checks.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-18.pdf}
+\caption{One seller and key identifying a publication attempt}\label{fig:U18}
+\end{figure}
+
+Figure~\ref{fig:U16} places database commits on either side of the external call. Preparation makes the execution recoverable. The claim determines which request can dispatch it. The final commit records what the gateway returned. Losing the process between those commits leaves a record for recovery.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-16.pdf}
+\caption{Persisted preparation, claim and dispatch of a paused request}\label{fig:U16}
+\end{figure}
+
+\lstinputlisting[language=Python,caption={Claim and dispatch commits in the publication route}]{assets/excerpts/submit.txt}
+
+A caller that loses the claim receives HTTP 202 and the current representation. Clients inspect the execution state even after a successful HTTP response. The dispatch path rechecks the material and approval, obtains a credential reference and builds a paused request carrying the execution key. The gateway can return identifiers for a campaign, ad set, creative and ad. The local service treats these as a composite result. The order of physical requests inside an external bridge remains unverified.
+
+Figure~\ref{fig:U17} preserves evidence when only some identifiers are available. A complete paused result permits publication to be recorded. The delivery status still determines whether the campaign is serving. An incomplete result must remain distinguishable from an explicit rejection.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-17.pdf}
+\caption{Execution states after confirmed, failed and uncertain responses}\label{fig:U17}
+\end{figure}
+
+\FloatBarrier
+
+\section{External failure reconciliation}
+
+The recovery use case looks up a paused campaign through the gateway using the original binding. A complete matching observation can close an attempt whose response was lost. An unexpected account or incomplete set of objects cannot justify success. An error while looking up the result provides weaker evidence than an authoritative absence. A repeat attempt after absence must still satisfy the policy and write control.
+
+\begin{table}[!htbp]\centering\small\caption{Failure analysis at the external boundary}
+\begin{tabularx}{\linewidth}{@{}P{.25\linewidth}YY@{}}\toprule
+\textbf{Observation} & \textbf{Possible history} & \textbf{Required response}\\\midrule
+Lost HTTP reply & Committed success or incomplete dispatch & Recover the existing execution by its key and check evidence.\\
+Timeout after submission & Provider may already have created objects & Retain unresolved state and query the provider.\\
+Partial identifiers & A campaign exists without a complete delivery chain & Preserve known IDs and avoid a second blind creation.\\
+Process stops after claim & An executing row survives the process & Inspect stale work and reconcile before resubmission.\\
+Duplicate command & Another caller already holds the claim & Report the existing attempt or conflict on changed material.\\
+\bottomrule\end{tabularx}\end{table}
+
+The configuration defines a 30-second write deadline, three retries as an upper bound, a ten-minute stale threshold and a five-minute scan interval. These numbers describe the intended bounds. The inspected Beat schedule covers synchronization and retention. A registered periodic financial scanner and an operational exercise of provider consistency remain necessary. Even a provider returning no match can be temporarily stale. Exactly-once external creation has yet to be established.
+
+\section{Background processing}
+
+Figure~\ref{fig:U20} follows the scheduled fan-out of campaign identifiers. The worker obtains a lease and checks the shared account quota. The configured allowance leaves a twenty percent buffer. The effective provider quota still requires an approved deployment value.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-20.pdf}
+\caption{Scheduled work, account allowance and separately persisted observations}\label{fig:U20}
+\end{figure}
+
+A lease owner must release only its own lease \cite{redis}. Otherwise an expired worker could delete a lock that a second worker acquired. Even a correctly implemented lease can expire during a long pause. The database observation key and bucket check therefore matter on redelivery. Retryable reads re-enter admission, keeping retries within the account budget. Worker deadlines and broker visibility must leave sufficient time for a legitimate attempt.
+
+The configured cadence is hourly, the backfill bound is thirty days and observation retention is four hundred days. Commerce data can lag the advertising observation. Saving the latter first preserves knowledge of spend when an Orders read fails. A report in that state must identify the missing information. Interpreting it as zero orders would misrepresent the campaign.
+
+\section{Campaign analytics and business intelligence}
+
+Figure~\ref{fig:U21} follows an interval $[d_0,d_1)$ in UTC. The end date belongs to the next interval. This lets adjacent queries share a boundary without counting a day twice. Provider reporting zones, cohort maturity and observation completeness determine which comparisons are valid.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-21.pdf}
+\caption{Calculation of commercial metrics from compatible reporting days}\label{fig:U21}
+\end{figure}
+
+Let $S$ be spend, $V$ provider-attributed value, $D$ delivered revenue, $R$ booked reversals, $G$ cost of goods and $n$ deliveries. Let $f_i$ be the delivery cost applicable to day $i$. The domain calculation retains integer monetary units and exact fractions until display. For an aligned cohort the definitions are
+\begin{align}
+N &= D-R, & L &= \sum_i n_i f_i,\\
+\mathrm{Contribution} &= N-G-L-S, & \mathrm{CostPerDelivery} &= S/n,\\
+\mathrm{ROAS}_{\mathrm{Meta}} &= V/S, & \mathrm{ROAS}_{\mathrm{delivered}} &= N/S.
+\end{align}
+
+At zero contribution the affordable spend is $N-G-L$. Provided this amount is positive, the estimated break-even return is $N/(N-G-L)$. A non-positive amount gives no viable positive spend under those assumptions. With zero spend a return ratio is unavailable. Zero revenue against positive spend can legitimately yield zero. The difference is carried in the metric's status and reason.
+
+For advertising traffic, the click-through percentage is $100c/i$ for $c$ clicks and $i$ impressions. In commerce, cancellation uses confirmation-eligible orders as its denominator and returns use attempted deliveries. The two populations differ. An order refused at the door can count as a return without reversing previously recognized revenue. A separate reversal field avoids subtracting the retail value twice.
+
+The attribution setting is fourteen days. New outcomes can change a cohort as deliveries settle. Computing a period return by dividing aggregate revenue by aggregate spend appropriately weights the days. Taking an unweighted mean would give a one-dirham day as much influence as a much larger campaign day.
+
+\subsection{Worked cohort and sensitivity to cost allocation}
+
+For the synthetic day in Chapter 4, $N=10{,}000$, $S=360$, $G=4{,}600$ and $n=40$ in MAD units where applicable. At $f=35$, delivery costs 1,400 MAD. Contribution is 3,640 MAD and the estimated break-even return is 2.50. If the entire delivery fee were reimbursed to the party bearing this expense and the net expense were zero, the same calculation would yield 5,040 MAD. This counterfactual isolates the 1,400 MAD sensitivity. Actual settlement terms must determine which cost is appropriate.
+
+\section{AI campaign diagnosis and recommendations}
+
+Figure~\ref{fig:U22} shows why the analytical path reserves capacity before inference. A seller-scoped PostgreSQL advisory lock coordinates admission. The run records usage, a model version history and uncertain cost where relevant. Another request with the same binding should recover the recorded result.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-22.pdf}
+\caption{Measurement, model admission, validation and storage of advice}\label{fig:U22}
+\end{figure}
+
+A campaign younger than three days cannot support a performance judgement under the configured rule. A small order sample also limits the rates available to the evaluator. When evidence is sufficient, the analysis node can propose causes and a recommendation. Validation checks evidence references and allowed changes. Confidence, supporting observations and caveats help the seller prioritize follow-up. The result has no executable authority. The study found no demonstrated ranking model for incremental profit across campaigns.
+
+\section{Conversational assistant}
+
+Figure~\ref{fig:U23} separates the lifetime of a message from that of the browser connection. The client chooses one of four explicit intents. The service authorizes the corresponding operation, records it and returns events over a POST response. A message stating a desire to spend money cannot extend the intent set.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-23.pdf}
+\caption{A persisted assistant operation and recovery after an interrupted stream}\label{fig:U23}
+\end{figure}
+
+The supported intents explain a campaign, inspect dated metrics, list saved recommendations or start a proposal. Required fields vary with the intent. Providing a thread identifier where a campaign identifier is expected can pass UUID parsing and still fail a scoped lookup. The stream may then have an HTTP 200 header, an error event and a final failed state. The successful header only indicates that streaming began.
+
+The browser uses authenticated fetch, incrementally decodes UTF-8 and associates events with the operation identifier. An incomplete final event leaves the outcome uncertain. The operation endpoint can supply durable status. Closing the browser stops observation. It offers no guarantee that processing stopped. The configured maximum stream duration is 300 seconds.
+
+\FloatBarrier
+
+\section{Frontend implementation}
+
+The React entry point composes routing, identity and query state. Feature modules own the campaign wizard, proposals, campaigns, analytics, recommendations, assistant, connections, administration and notifications. A shared layout preserves navigation. The route parameter determines the selected record. A missing host identity may display a common setup state across many routes. Testing through an authorized demo session distinguishes this state from duplicated feature content.
+
+TanStack Query holds server results. Seller and principal context, selected resource and relevant filters determine whether data can be reused. An identity change requires cancellation and removal of obsolete observations. Runtime decoding complements TypeScript because the actual network response can differ from the type expected at build time. An absent metric, an empty collection and an unavailable service each require a different explanation.
+
+The wizard collects choices in sequence. Generation leads to a review view where the user can inspect the returned text. Publication requires another explicit action and sends a stable key. The analytics view interprets decimal ratios and centimes separately. The assistant displays structured progress and a recoverable result. Page reload is particularly important for the review view because transient generated material can disappear even when the draft remains stored.
+
+\section{Audit logging and administration}
+
+Figure~\ref{fig:U25} follows a versioned change to the global Meta write control. The operator needs platform-administrator standing and the advertising administration capability. A stale expected version must surface a conflict. A notification can inform users of the result while the event record supports investigation.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-25.pdf}
+\caption{Privileged control change and associated audit evidence}\label{fig:U25}
+\end{figure}
+
+Migration 0011 introduces audit and notification storage. The append-only protections restrict ordinary updates and deletions. An operator with sufficient database privileges still requires independent oversight. Recording actor, action, outcome and correlation makes the trail useful without retaining reusable credentials. A write control can prevent a future dispatch. It cannot recall a request that an external provider already accepted.
+
+\section{Observability}
+
+Figure~\ref{fig:A18} links request identifiers to structured logs, spans and measurements. Instrumentation covers graph activity, invalid outputs, provider work and backlog observations. A request identifier belongs in a trace or log. Including it as a metric label would create a separate series for almost every observation.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-18-local.pdf}
+\caption{Operational signals and optional collection infrastructure}\label{fig:A18}
+\end{figure}
+
+OpenTelemetry supports signal export \cite{otel}. The repository provides Prometheus-related instrumentation and optional error reporting. Liveness answers whether the service is responsive. Readiness probes the configured dependencies. Neither validates an advertising account. The evaluation did not confirm a running production dashboard, on-call delivery or approved thresholds for all alerts.
+
+\section{Containerization and continuous delivery}
+
+Figure~\ref{fig:A20} represents a release procedure encoded in workflows. The backend Dockerfile installs locked dependencies in a builder and runs the packaged application with a non-root account. Compose supplies local service configuration and a migration step. Private integration settings remain outside the browser build.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-20-local.pdf}
+\caption{Build checks, image identity and protected promotion}\label{fig:A20}
+\end{figure}
+
+Backend CI includes checks, a candidate build, a scan and preservation of the inspected artifact. Frontend CI exercises the static container and records a candidate. Promotion requires staging evidence and manual review in a protected environment. The API digest, corresponding frontend artifact and database revision should travel together. A successful local build provides no evidence that a hosted environment has the required branch protections.
+
+Rollback first requires checking whether the previous image can use the current schema. Restoring an old database to undo an ordinary code change risks losing legitimate newer decisions. Backup and restore scripts support separate disaster recovery work. The targets include thirty days of retention and a restore test every ninety days. Recovery must also reconcile financial attempts near the restore point before writes resume.
+
+\FloatBarrier
+
+\section{Major technical challenges and solutions}
+
+\subsection{Preserving the user's choices through inference}
+
+The model can generate syntactically correct copy that changes the selected audience. Repeating the instruction in a prompt gives no enforcement guarantee. Comparing the typed candidate against the command directly tests the property. The creation evaluations exercise invalid candidates and the bounded retry path. The remaining difficulty is semantic accuracy of free text, which requires representative editorial review.
+
+\subsection{Recovering a lost external acknowledgement}
+
+A single transaction around an HTTP request looks attractive until a remote success survives a local rollback. The execution ledger separates preparation, claim and observation. Duplicate and reconciliation tests exercise recorded responses and incomplete identifiers. The next step is a controlled provider exercise covering visibility delays. Without that evidence an apparent absence can still lead to an unsafe repetition.
+
+\subsection{Reconciling orders with advertising history}
+
+A last-click value can remain high while deliveries deteriorate. Replacing it with an order count would discard cost and reversal information. The implementation keeps both signals, checks reporting compatibility and computes a separate contribution. Domain tests and the synthetic cohort verify arithmetic. Merchant settlement rules and causal advertising impact still require external study.
+
+\section{Conclusion}
+
+The code establishes an inspectable path from a seller's command through bounded generation, deterministic checks, SQL-backed consent and a recoverable execution record. Its strongest guarantees concern local state. The interpretation of external responses, the completeness of independent review and the allocation of delivery expense remain essential qualifications. Chapter 4 tests those distinctions in the running application.

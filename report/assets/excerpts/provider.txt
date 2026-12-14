@@ -1,0 +1,9 @@
+payload: dict[str, object] = {
+    "model": self.settings.OPENAI_MODEL,
+    "instructions": system_prompt + "\nRESPONSE_JSON_SCHEMA=" + json.dumps(schema),
+    "input": [{"role": "user", "content": user_prompt}],
+    "max_output_tokens": max_output_tokens,
+    "store": False,
+    "tools": [],
+    "text": {"format": {"type": "json_object"}},
+}

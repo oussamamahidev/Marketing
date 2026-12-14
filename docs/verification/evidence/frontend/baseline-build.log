@@ -1,0 +1,35 @@
+
+> maroc-affiliate-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 2171 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                            0.75 kB │ gzip:  0.42 kB
+dist/assets/index-BoC9APod.css            43.90 kB │ gzip:  9.95 kB
+dist/assets/plus-BPq2Cobt.js               0.18 kB │ gzip:  0.17 kB
+dist/assets/shield-alert-wAEi6jrK.js       0.38 kB │ gzip:  0.28 kB
+dist/assets/package-yUvBGrCY.js            0.40 kB │ gzip:  0.27 kB
+dist/assets/contracts-DdfMeM1c.js          0.49 kB │ gzip:  0.32 kB
+dist/assets/hooks-BxVJPR_Y.js              0.59 kB │ gzip:  0.37 kB
+dist/assets/CursorControls-s0n__l4J.js     1.11 kB │ gzip:  0.59 kB
+dist/assets/ReportingPeriod-CB2SFDAr.js    1.23 kB │ gzip:  0.63 kB
+dist/assets/useMutation-BcOD5wYp.js        2.34 kB │ gzip:  0.97 kB
+dist/assets/Proposals-BKt9hOF7.js          2.55 kB │ gzip:  1.04 kB
+dist/assets/Selectors-B9NLYtFr.js          4.03 kB │ gzip:  1.58 kB
+dist/assets/Notifications-xr2A2L0S.js      4.31 kB │ gzip:  2.00 kB
+dist/assets/Controls-D_v0kx63.js           4.98 kB │ gzip:  1.97 kB
+dist/assets/Summary-EDEc52bd.js            5.99 kB │ gzip:  1.79 kB
+dist/assets/Connections-CuwfBjSv.js        7.41 kB │ gzip:  2.70 kB
+dist/assets/Wizard-BAq2N2dP.js             9.09 kB │ gzip:  3.34 kB
+dist/assets/Analytics-DA-A9dfV.js         11.26 kB │ gzip:  3.83 kB
+dist/assets/Review-BhVISSea.js            14.59 kB │ gzip:  4.17 kB
+dist/assets/Campaigns-CQDjo_VR.js         18.30 kB │ gzip:  5.54 kB
+dist/assets/Assistant-CJuF9Rju.js         20.69 kB │ gzip:  6.49 kB
+dist/assets/Settings-Dxqqvnwk.js          35.08 kB │ gzip: 12.83 kB
+dist/assets/components-D78XpGzp.js       255.72 kB │ gzip: 79.65 kB
+dist/assets/index-BJJG-Ee3.js            307.16 kB │ gzip: 94.20 kB
+
+✓ built in 348ms

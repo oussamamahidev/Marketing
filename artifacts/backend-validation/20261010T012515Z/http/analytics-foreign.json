@@ -1,0 +1,36 @@
+{
+  "case": "analytics-foreign",
+  "phase": "P16",
+  "timestamp": "2026-10-10T01:25:31.512091+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.0050603460003912915,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/analytics/campaigns/dcec10bc-b479-4852-8a1a-6cf377c720ac?date_start=2026-10-09&date_end=2026-10-10",
+    "seller_index": 1,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "b5927518-1936-4608-a78a-7fc2416dfc7c"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "b5927518-1936-4608-a78a-7fc2416dfc7c",
+    "x-correlation-id": "b5927518-1936-4608-a78a-7fc2416dfc7c",
+    "content-type": "application/json"
+  },
+  "evidence": "http/analytics-foreign.json"
+}

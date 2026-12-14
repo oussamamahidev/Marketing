@@ -13,13 +13,25 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 from marketing_ai.core.config import load_settings
 from marketing_ai.infrastructure.database.base import Base
+from marketing_ai.infrastructure.database.models import analytics as analytics_models  # noqa: F401
 from marketing_ai.infrastructure.database.models import approvals as approvals_models  # noqa: F401
+from marketing_ai.infrastructure.database.models import assistant as assistant_models  # noqa: F401
+from marketing_ai.infrastructure.database.models import audit as audit_models  # noqa: F401
 from marketing_ai.infrastructure.database.models import campaigns as campaigns_models  # noqa: F401
 from marketing_ai.infrastructure.database.models import executions as execution_models  # noqa: F401
 from marketing_ai.infrastructure.database.models import (
     idempotency as idempotency_models,  # noqa: F401
 )
 from marketing_ai.infrastructure.database.models import meta as meta_models  # noqa: F401
+from marketing_ai.infrastructure.database.models import (
+    notifications as notifications_models,  # noqa: F401
+)
+from marketing_ai.infrastructure.database.models import (
+    performance as performance_models,  # noqa: F401
+)
+from marketing_ai.infrastructure.database.models import (
+    recommendations as recommendations_models,  # noqa: F401
+)
 
 settings = load_settings()
 target_metadata = Base.metadata

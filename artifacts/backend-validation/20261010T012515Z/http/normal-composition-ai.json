@@ -1,0 +1,46 @@
+{
+  "case": "normal-composition-ai",
+  "phase": "P10",
+  "timestamp": "2026-10-10T01:25:26.177919+00:00",
+  "status": "FAIL",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 503",
+  "duration_seconds": 0.08489258200097538,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 0,
+    "body": {
+      "product_id": "67e5e90d-4c5b-5361-a833-17981520d2d9",
+      "creative_id": "2dccd59a-c8ea-5aa7-835e-39ef43458c16",
+      "ad_account_id": "act_qa_0",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {}
+  },
+  "http_status": 503,
+  "response": {
+    "error": {
+      "code": "DEPENDENCY_UNAVAILABLE",
+      "message": "Required dependency is unavailable",
+      "details": []
+    },
+    "request_id": "d91c5085-c45c-4eba-b68b-b47e59c86545"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "d91c5085-c45c-4eba-b68b-b47e59c86545",
+    "x-correlation-id": "d91c5085-c45c-4eba-b68b-b47e59c86545",
+    "content-type": "application/json"
+  },
+  "evidence": "http/normal-composition-ai.json"
+}

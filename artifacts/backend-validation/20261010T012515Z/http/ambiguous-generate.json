@@ -1,0 +1,78 @@
+{
+  "case": "ambiguous-generate",
+  "phase": "P10",
+  "timestamp": "2026-10-10T01:25:36.593904+00:00",
+  "status": "PASS",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 201",
+  "duration_seconds": 0.038752091999413096,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 13,
+    "body": {
+      "product_id": "9db98d47-fbd0-5503-b2ca-cf6d5c8175f2",
+      "creative_id": "815c36af-e5d4-5296-8f0b-45067e40fcdf",
+      "ad_account_id": "act_qa_13",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "ambiguous"
+    }
+  },
+  "http_status": 201,
+  "response": {
+    "draft_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+    "product_id": "9db98d47-fbd0-5503-b2ca-cf6d5c8175f2",
+    "creative_id": "815c36af-e5d4-5296-8f0b-45067e40fcdf",
+    "ad_account_id": "act_qa_13",
+    "goal": "SALES",
+    "budget_centimes": 5000,
+    "instructions": "Synthetic fixture",
+    "status": "DRAFT",
+    "version": 1,
+    "created_at": "2026-10-10T01:25:36.563534Z",
+    "updated_at": "2026-10-10T01:25:36.563534Z",
+    "ai_proposal": {
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "currency": "MAD",
+      "targeting": {
+        "locations": [
+          "MA"
+        ]
+      },
+      "creative_id": "815c36af-e5d4-5296-8f0b-45067e40fcdf",
+      "headline": "Synthetic lamp",
+      "primary_text": "Discover this lamp",
+      "call_to_action": "SHOP_NOW",
+      "explanation": "Fixture product context",
+      "evidence": [
+        "product-title"
+      ],
+      "prompt_version": "p10-campaign-strategy-v1",
+      "model_version": "controlled-network-simulator-v1"
+    },
+    "ai_prompt_version": "p10-campaign-strategy-v1",
+    "ai_model_version": "controlled-network-simulator-v1",
+    "ai_input_tokens": 100,
+    "ai_output_tokens": 100,
+    "ai_estimated_cost_centimes": 1
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "13ae2b75-3a58-4d20-b4c5-171ce362b011",
+    "x-correlation-id": "13ae2b75-3a58-4d20-b4c5-171ce362b011"
+  },
+  "evidence": "http/ambiguous-generate.json"
+}

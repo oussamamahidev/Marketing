@@ -1,0 +1,27 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Runtime", color: blue] {
+  N0 [label: "FastAPI", icon: server]
+  N1 [label: "Worker"]
+}
+G1 [label: "Instrumentation", color: green] {
+  N2 [label: "Structured logs"]
+  N3 [label: "OTel spans"]
+  N4 [label: "Metrics"]
+  N5 [label: "Error filtering"]
+}
+G2 [label: "Optional sinks", color: orange] {
+  N6 [label: "Collector"]
+  N7 [label: "Prometheus", icon: prometheus]
+  N8 [label: "Sentry"]
+}
+N0 > N2: request ID
+N0 > N3: trace
+N1 > N3: tasks
+N0 > N4: counters
+N0 > N5: safe event
+N3 > N6: OTLP
+N4 > N7: scrape
+N5 > N8: HTTPS

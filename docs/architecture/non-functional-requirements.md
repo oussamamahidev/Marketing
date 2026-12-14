@@ -71,7 +71,8 @@ Use an application error envelope with `code`, safe `message`, `request_id`, and
 | 409 | `STATE_CONFLICT`, `VERSION_CONFLICT`, `IDEMPOTENCY_CONFLICT`, `APPROVAL_EXPIRED`, `CONNECTION_REAUTH_REQUIRED` | State mismatch or action requiring a new approved state/connection |
 | 429 | `RATE_LIMITED`, `AI_QUOTA_EXCEEDED`, `AI_COST_LIMIT_EXCEEDED` | Authenticated throttling or seller generation limits |
 | 502 | `UPSTREAM_INVALID_RESPONSE`, `INVALID_AI_OUTPUT` | Invalid provider contract/structured output after bounded retries |
-| 503 | `DEPENDENCY_UNAVAILABLE`, `MUTATION_DISABLED` | Required dependency or dispatch gate unavailable |
+| 503 | `DEPENDENCY_UNAVAILABLE`, `MUTATION_DISABLED`, `META_WRITES_DISABLED` | Required dependency or dispatch gate unavailable; P19 uses the last code for an effective administrator disable |
+| 500 | `INTERNAL_ERROR` | Unexpected internal failure; safe generic message without exception text |
 | 504 | `UPSTREAM_TIMEOUT` | Known read/pre-dispatch timeout; must not imply a sent write failed |
 | 202 + operation status | `RECONCILIATION_REQUIRED` | Mutation outcome uncertain; poll/read persisted operation until resolved |
 
@@ -107,3 +108,66 @@ Never log authorization headers, OAuth tokens, encryption keys, unnecessary cust
 P00 introduces no runtime behavior and therefore adds no instrumentation or metrics code. When each operational behavior is introduced, record counters for success/failure, latency histograms for external calls and sensitive steps, and gauges for outstanding reconciliation/backlog. Use bounded labels such as operation, provider, outcome and error class. P21 integrates OpenTelemetry, Prometheus/Grafana-compatible metrics, Sentry and alert definitions; it does not postpone basic mutation logging until then.
 
 Readiness reflects required dependency availability without disclosing secrets. Liveness must distinguish a responsive process from a ready-to-mutate service. PostgreSQL migrations and deploy/rollback procedures must preserve approval/execution semantics; rollback cannot erase remote effects. Backups require controlled access, tested restore, retained key access, and recovery evidence against the configured objectives.
+
+## P23 recovery implementation and acceptance boundary
+
+Recovery automation and operator procedures are implemented in
+[backup](../runbooks/database-backup.md), [restore](../runbooks/database-restore.md),
+[Redis loss](../runbooks/redis-loss.md) and [Meta outage](../runbooks/meta-outage.md).
+The stricter owner-approved section 9 values remain binding: RPO_MINUTES and
+RTO_MINUTES are inclusive upper boundaries; BACKUP_RETENTION_DAYS applies to
+complete recoverable chains and RESTORE_TEST_FREQUENCY_DAYS to successful
+production-representative exercises. Failed drills do not reset the schedule.
+
+NFR-12 local proof is a signed/encrypted consistent logical snapshot restored into
+a new network-disabled disposable PostgreSQL database, exact critical counts,
+revision/schema/constraint/index/function/trigger agreement and a tenant-scoped
+read through the real repository using a read-only role/transaction. The verifier
+accepts no existing target URL and requires explicit RESTORE_COMMAND_TIMEOUT_SECONDS.
+Its receipt measures the isolated verification phase against the incident clock,
+including cleanup; it is not full-service RTO/PITR acceptance.
+
+NFR-16 incident recovery requires an independent mutation fence, remote-effect
+inventory since the recovery point, reconciliation including effects with lost
+local intent history, current authorization/policy checks and explicit incident
+cutover approval. Redis results/queues cannot replace authoritative SQL history.
+Managed PITR/WAL continuity, independent encrypted retention/key recovery and
+representative full-service recovery remain operational proof, documented in
+[P23 validation](p23-validation.md); P22's failed prerequisite gate remains open.
+
+### Recovery operator error vocabulary
+
+These are finite CLI errors (nonzero exit), not seller HTTP responses. The typed
+recovery implementation rejects unknown codes and withholds driver/command output.
+
+| Recovery code | Boundary |
+|---|---|
+| `APPLICATION_SMOKE_FAILED` | Recovery automation fails closed; inspect private operator evidence |
+| `BACKUP_AUTHENTICATION_FAILED` | Recovery automation fails closed; inspect private operator evidence |
+| `BACKUP_CAPTURE_FAILED` | Recovery automation fails closed; inspect private operator evidence |
+| `BACKUP_CHECKSUM_MISMATCH` | Recovery automation fails closed; inspect private operator evidence |
+| `CRITICAL_STATE_MISSING` | Recovery automation fails closed; inspect private operator evidence |
+| `DEPENDENCY_COMMAND_FAILED` | Recovery automation fails closed; inspect private operator evidence |
+| `DEPENDENCY_TIMEOUT` | Recovery automation fails closed; inspect private operator evidence |
+| `EXISTING_PROCESS_WATCHDOG` | Recovery automation fails closed; inspect private operator evidence |
+| `INVALID_BACKUP_BUNDLE` | Recovery automation fails closed; inspect private operator evidence |
+| `INVALID_BACKUP_CONNECTION` | Recovery automation fails closed; inspect private operator evidence |
+| `INVALID_KEY_FINGERPRINT` | Recovery automation fails closed; inspect private operator evidence |
+| `LOCAL_DOCKER_REQUIRED` | Recovery automation requires the dedicated local daemon; remote plaintext artifact transfer is rejected |
+| `INVALID_RECOVERY_TIME` | Recovery automation fails closed; inspect private operator evidence |
+| `ORM_SCHEMA_MISMATCH` | Recovery automation fails closed; inspect private operator evidence |
+| `OUTPUT_ALREADY_EXISTS` | Recovery automation fails closed; inspect private operator evidence |
+| `PINNED_POSTGRES_IMAGE_REQUIRED` | Recovery automation fails closed; inspect private operator evidence |
+| `PRIVATE_INPUT_REQUIRED` | Recovery automation fails closed; inspect private operator evidence |
+| `READ_ONLY_SMOKE_REQUIRED` | Recovery automation fails closed; inspect private operator evidence |
+| `RECOVERY_CANCELLED` | Recovery automation fails closed; inspect private operator evidence |
+| `RECOVERY_VERIFICATION_FAILED` | Recovery automation fails closed; inspect private operator evidence |
+| `RESTORE_COMMAND_TIMEOUT_REQUIRED` | Recovery automation fails closed; inspect private operator evidence |
+| `RPO_EXCEEDED` | Recovery automation fails closed; inspect private operator evidence |
+| `RTO_EXCEEDED` | Recovery automation fails closed; inspect private operator evidence |
+| `SCHEMA_INTEGRITY_FAILED` | Recovery automation fails closed; inspect private operator evidence |
+| `SCHEMA_REVISION_MISMATCH` | Recovery automation fails closed; inspect private operator evidence |
+| `SMOKE_RECORD_NOT_FOUND` | Recovery automation fails closed; inspect private operator evidence |
+| `SNAPSHOT_UNAVAILABLE` | Recovery automation fails closed; inspect private operator evidence |
+| `TABLE_COUNT_MISMATCH` | Recovery automation fails closed; inspect private operator evidence |
+| `TENANT_SMOKE_FAILED` | Recovery automation fails closed; inspect private operator evidence |

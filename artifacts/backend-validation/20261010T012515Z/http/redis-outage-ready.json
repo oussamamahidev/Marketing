@@ -1,0 +1,32 @@
+{
+  "case": "redis-outage-ready",
+  "phase": "P15",
+  "timestamp": "2026-10-10T01:26:24.452799+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.3414101409998693,
+  "request": {
+    "method": "GET",
+    "path": "/health/ready",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "status": "degraded",
+    "background": "unavailable"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "d4ad642e-08d9-4366-a805-2d3674fa7dd2",
+    "x-correlation-id": "d4ad642e-08d9-4366-a805-2d3674fa7dd2"
+  },
+  "evidence": "http/redis-outage-ready.json"
+}

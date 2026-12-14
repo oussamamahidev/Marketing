@@ -1,0 +1,38 @@
+{
+  "case": "resume-unpublished-denied",
+  "phase": "P14",
+  "timestamp": "2026-10-10T00:45:43.918465+00:00",
+  "status": "PASS",
+  "expected_http": [
+    409
+  ],
+  "observed": "HTTP 409",
+  "duration_seconds": 0.010128351001185365,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaigns/83d2a3eb-9bd4-4c5e-b457-2fd76684a2af/resume",
+    "seller_index": 0,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "stuck-resume"
+    }
+  },
+  "http_status": 409,
+  "response": {
+    "error": {
+      "code": "STATE_CONFLICT",
+      "message": "Resource state conflicts with this request",
+      "details": []
+    },
+    "request_id": "6738ebce-f129-4246-97be-e7ddb959fff9"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "6738ebce-f129-4246-97be-e7ddb959fff9",
+    "x-correlation-id": "6738ebce-f129-4246-97be-e7ddb959fff9",
+    "content-type": "application/json"
+  },
+  "evidence": "http/resume-unpublished-denied.json"
+}

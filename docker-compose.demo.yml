@@ -1,0 +1,106 @@
+# Separate fixture world. Only the browser server has a published port.
+x-python: &python
+  image: atlas-simulated-api:local
+  volumes: [./demo:/opt/demo:ro]
+  environment:
+    PYTHONPATH: /opt/demo
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Use scripts/demo.sh}
+    DATABASE_URL: postgresql+psycopg://atlas:${POSTGRES_PASSWORD}@demo-db:5432/atlas_demo
+    REDIS_URL: redis://demo-redis:6379/0
+    IDENTITY_JWT_ISSUER: https://identity.demo.invalid
+    IDENTITY_JWT_AUDIENCE: atlas-simulation
+    IDENTITY_JWT_HS256_SECRET: ${IDENTITY_JWT_HS256_SECRET:?Use scripts/demo.sh}
+    META_OAUTH_STATE_SIGNING_SECRET: ${META_OAUTH_STATE_SIGNING_SECRET:?Use scripts/demo.sh}
+    CORS_ALLOW_ORIGINS: '["http://127.0.0.1:5174"]'
+    CATALOG_SERVICE_BASE_URL: http://providers:9000
+    INVENTORY_SERVICE_BASE_URL: http://providers:9000
+    ORDERS_SERVICE_BASE_URL: http://providers:9000
+    CONTENT_HUB_SERVICE_BASE_URL: http://providers:9000
+    CONTENT_HUB_APPROVED_STORAGE_HOSTS: '["media.demo.invalid"]'
+    INTERNAL_READ_TIMEOUT_SECONDS: "5"
+    INTERNAL_READ_MAX_RETRIES: "0"
+    INTERNAL_SERVICE_IDENTITY: simulator
+    META_MCP_BASE_URL: http://providers:9000
+    META_CREDENTIAL_RESOLVER_FACTORY: fixtures:resolver
+    META_TOKEN_VAULT_FACTORY: ""
+    META_LIVE_WRITES_ENABLED: "false"
+    OPENAI_ENABLED: "false"
+  env_file:
+    - .env.example
+    - scripts/docker/local-defaults.env
+  networks: [private]
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  demo-db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: atlas_demo
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [demo_data:/var/lib/postgresql/data]
+    networks: [private]
+    healthcheck:
+      test: [CMD, pg_isready, -U, atlas, -d, atlas_demo]
+      interval: 3s
+      retries: 20
+  demo-redis:
+    image: redis:7.4-bookworm
+    networks: [private]
+    command: [redis-server, --save, "", --appendonly, "no"]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+  migrate:
+    <<: *python
+    depends_on:
+      demo-db: {condition: service_healthy}
+    command: [alembic, upgrade, head]
+    healthcheck: {disable: true}
+  providers:
+    image: atlas-simulated-api:local
+    volumes: [./demo:/opt/demo:ro]
+    environment: {PYTHONPATH: /opt/demo}
+    networks: [private]
+    command: [uvicorn, providers:app, --host, 0.0.0.0, --port, "9000", --no-access-log]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health')"]
+      interval: 3s
+      retries: 15
+  api:
+    <<: *python
+    build: .
+    command: [uvicorn, workspace:create_demo, --factory, --host, 0.0.0.0, --port, "8000", --no-access-log]
+    depends_on:
+      demo-redis: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+      providers: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -m, marketing_ai.operations.healthcheck, api]
+      interval: 4s
+      retries: 20
+  web:
+    image: atlas-simulated-web:local
+    build: ./frontend
+    ports: ["127.0.0.1:5174:5174"]
+    volumes:
+      - ./demo/main.tsx:/app/src/main.tsx:ro
+      - ./demo/vite.config.ts:/app/vite.config.ts:ro
+    networks: [private, edge]
+    read_only: true
+    tmpfs: [/tmp, /app/node_modules/.vite:mode=1777, /app/node_modules/.vite-temp:mode=1777]
+    depends_on:
+      api: {condition: service_healthy}
+    command: [./node_modules/.bin/vite, --host, 0.0.0.0, --port, "5174", --strictPort]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:5174/health/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 4s
+      retries: 15
+networks:
+  private: {internal: true}
+  edge:
+volumes:
+  demo_data:

@@ -1,0 +1,36 @@
+{
+  "case": "meta-503",
+  "phase": "P08",
+  "timestamp": "2026-10-10T00:45:44.730978+00:00",
+  "status": "PASS",
+  "expected_http": [
+    503
+  ],
+  "observed": "HTTP 503",
+  "duration_seconds": 0.008661087000291445,
+  "request": {
+    "method": "GET",
+    "path": "/meta/connections/ad-accounts",
+    "seller_index": 8,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 503,
+  "response": {
+    "error": {
+      "code": "DEPENDENCY_UNAVAILABLE",
+      "message": "Required dependency is unavailable",
+      "details": []
+    },
+    "request_id": "31e159ae-0066-40ef-9c2d-46fcc3e4bbbd"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "31e159ae-0066-40ef-9c2d-46fcc3e4bbbd",
+    "x-correlation-id": "31e159ae-0066-40ef-9c2d-46fcc3e4bbbd",
+    "content-type": "application/json"
+  },
+  "evidence": "http/meta-503.json"
+}

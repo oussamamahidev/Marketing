@@ -1,0 +1,11 @@
+[
+  {
+    "draft_id": "83d2a3eb-9bd4-4c5e-b457-2fd76684a2af",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "status": "EXECUTING",
+    "version": 4,
+    "budget_centimes": 5000,
+    "ai_prompt_version": "p10-campaign-strategy-v1",
+    "ai_model_version": "controlled-network-simulator-v1"
+  }
+]

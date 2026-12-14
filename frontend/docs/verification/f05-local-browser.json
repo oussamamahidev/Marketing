@@ -1,0 +1,243 @@
+{
+  "verified_at": "2026-10-12T12:22:00.635Z",
+  "track": "Actual Docker frontend/backend; no API interception or campaign seeding",
+  "identity": "Two isolated short-lived local CLI identities through real verifier; session-only host bridge, not genuine platform login",
+  "result": "PASS",
+  "retained_thread_id": "238397f6-c728-4fbf-9973-797a43ea3b2f",
+  "retained_operation_id": "85ee4817-5a0b-4414-b7f2-f49d4e5639de",
+  "observations": [
+    "exact browser Origin admission",
+    "actual authorized empty lists",
+    "actual thread persistence and reload",
+    "supported explain intent error SSE and durable FAILED receipt for verified missing campaign",
+    "actual notifications/control reads; disabled stays disabled",
+    "real viewer GET admin denied 403",
+    "real existing foreign-thread read denied 404 after seller switch",
+    "viewer preparation gate"
+  ],
+  "rows": [
+    {
+      "method": "GET",
+      "path": "/meta/connections",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "c2622cdc-2793-482f-add0-013716153407"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "8f365465-5506-4745-a1e3-5bdb552e9097"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "fcc179e4-3531-4b94-b44e-bf6770b98198"
+    },
+    {
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "745008a9-5d51-41bd-bf79-af8af8cc0409"
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "2e256cf4-a792-484d-b8d2-e0e00dba29c8"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "ac08388d-3f06-4ec1-a9fd-b713480aa38a"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaign-proposals",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "3f8e6852-f0c7-48ba-b913-79c41f9ebbb3"
+    },
+    {
+      "method": "GET",
+      "path": "/meta/connections",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "bf70ebee-a0e9-4d50-bcd7-8c1b0878b5ce"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "2a62eeb9-003e-48e6-a916-6f605672f6c0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/assistant/threads",
+      "status": 201,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "ca742b2e-99a1-4e76-9ca8-d12fc4fdc6ed"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "5725f084-a4a9-48cc-b0f2-5b010acc54bd"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "dd8938dd-178d-4c9d-bcc2-1cc2c0d9fc5a"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/238397f6-c728-4fbf-9973-797a43ea3b2f",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "a505ec68-09b7-45dc-93b4-e53436ea9b67"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "9c948014-83e9-4bd6-95c3-2cf9478750af"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "69799bbc-b7ed-47c7-afbf-f3a1ee949b88"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/238397f6-c728-4fbf-9973-797a43ea3b2f",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "163b163a-6300-4bc0-abde-a7d36470b3c8"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns/40d03592-9621-4761-ba44-70a71c8b3f90",
+      "status": 404,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "a8d0e5c3-8234-499d-b053-95713755969d"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/238397f6-c728-4fbf-9973-797a43ea3b2f/messages",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "4ce1382e-d99a-4eb7-ba18-10c33e7ff964"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/238397f6-c728-4fbf-9973-797a43ea3b2f/operations/85ee4817-5a0b-4414-b7f2-f49d4e5639de",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "6d6aee38-ca76-4771-b761-f8b4454af56f"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "0b8e20c9-f172-4214-bf9e-80ee5e1d9deb"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "27f1e0b7-4540-40a2-b11c-2bfe9b85473d"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "37f2f31c-78df-4c1b-a9c8-978139a90d27"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "6cb19263-b626-4a8d-b989-a1877005e9dc"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "3e81be21-4796-447a-a8a0-1325660d8bf5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "e52951ef-7154-47c4-8774-b90dd7f51dd3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/238397f6-c728-4fbf-9973-797a43ea3b2f",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "45c783c8-2c7a-4972-8d90-759823ca7d86"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/238397f6-c728-4fbf-9973-797a43ea3b2f",
+      "status": 404,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "dbeb281a-cefd-46ef-9b8e-a160522417db"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "d83318b1-fe80-4fd3-8e5d-b784252bb0f6"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "status": 200,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "d6bf2550-6d9a-48fa-bbaf-40ef50747c67"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/238397f6-c728-4fbf-9973-797a43ea3b2f",
+      "status": 404,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "117b8dd6-f2e3-4b4d-b3ef-d72faa07e48c"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "status": 403,
+      "allowed_origin": "http://127.0.0.1:5173",
+      "request_id": "a0502a7c-cdf9-4a96-ad3f-186a4bb1266f"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Successful known-campaign explain/metrics remains BLOCKED: no authorized campaign",
+    "Populated analytics/advice and provider-backed generation remain BLOCKED",
+    "No real platform host-session acceptance, admin PUT, ad action or paid provider request"
+  ]
+}

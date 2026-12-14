@@ -1,0 +1,8 @@
+cost_numerator = (
+    incoming * self.settings.LLM_INPUT_COST_CENTIMES_PER_MILLION_TOKENS
+    + outgoing * self.settings.LLM_OUTPUT_COST_CENTIMES_PER_MILLION_TOKENS
+)
+# Tariff is centimes per million tokens: round the final sum up to a centime.
+cost = (cost_numerator + 1_000_000 - 1) // 1_000_000
+return content, incoming, outgoing, cost, model
+

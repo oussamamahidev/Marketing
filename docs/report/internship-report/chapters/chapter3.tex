@@ -1,0 +1,185 @@
+\chapter{System Design and Software Architecture}
+\label{ch:architecture}
+
+\section{Introduction}
+The design must reconcile three different kinds of state: user intent, application authority and externally observed effects. This chapter explains the implemented components, the contracts between them and the boundaries that local transactions cannot cross. Source-backed figures accompany the prose as editable Eraser files; pending exports are visibly identified rather than presented as rendered evidence.
+
+\section{Global System Architecture}
+\subsection{Logical organization}
+The subsystem is a modular monolith with separate API, worker and scheduler processes. The frontend is a static React application that consumes a trusted host adapter and the backend API. PostgreSQL is the durable local authority. Redis supports admission and message transport, while commerce services, the model and Meta remain external dependencies.\citep{repository,adrs}
+
+As illustrated in Figure~\ref{fig:system}, two distinct external channels exist. Commerce adapters retrieve authorized facts, whereas the Meta gateway performs provider-specific advertising operations. The LLM receives minimized context through its own provider abstraction. No direct browser-to-provider secret channel is part of the design.
+
+\reportfigure{system_architecture}{Logical system architecture and external integration boundaries}{fig:system}{The source-derived view separates browser/host identity, the API/application, SQL/Redis, scheduled workers and external commerce, model and Meta dependencies. External blocks describe integration interfaces, not accepted live connections.}
+
+\subsection{Communication mechanisms}
+Interactive requests use JSON REST. Assistant messages use authenticated POST requests with an SSE response. Internal commerce and provider adapters use bounded HTTP. API/worker persistence uses async SQLAlchemy with psycopg. Beat publishes JSON Celery messages through Redis; workers reload durable facts before processing. Celery acknowledgment and redelivery semantics make repeat-safe task behavior necessary.\citep{celery}
+
+The separation matters because successful transport is weaker than business completion. A published queue message is not a persisted observation, an opened stream is not a completed assistant operation, and an HTTP creation response does not mean an external campaign is active.
+
+\section{Architectural Style and Design Decisions}
+\subsection{Modular monolith and bounded contexts}
+The monolith simplifies selected local transactions and avoids introducing distributed ownership of approval and execution prematurely. API and worker processes can scale independently, but they share business code and database capacity. Catalog, Inventory, Orders, Content Hub and Identity retain their existing platform boundaries.
+
+Service extraction would require demonstrated scaling, ownership or failure-isolation needs, a clear data contract and an explicit consistency/recovery plan. Additional containers alone would not justify microservices. Temporal, Kafka and Kubernetes are therefore outside the established MVP architecture.
+
+\subsection{Ports, adapters and composition}
+The domain defines business values and gateway/repository contracts. Infrastructure translates HTTP, SQL, crypto and Redis into those contracts. Application use cases coordinate decisions. Dependency injection provides instances; dependency inversion concerns which abstraction the use case depends on.
+
+The actual implementation has remaining coupling: route handlers compose repositories/graphs, and some application or graph modules import infrastructure-owned contracts. Figure~\ref{fig:backend} therefore depicts both intended responsibilities and actual composition edges. Directory names alone are insufficient proof of strict architectural isolation.
+
+\reportfigure{backend_architecture}{Backend responsibilities, composition and technology adapters}{fig:backend}{The view maps registered HTTP handlers, use cases, policies, workflow nodes, repositories and integration adapters. Composition-level concrete dependencies remain explicit rather than hidden behind an idealized clean architecture.}
+
+\subsection{Design patterns actually supported}
+Repository and gateway patterns isolate storage and provider operations. Immutable value objects and explicit enums constrain business vocabulary. State-machine transitions prevent arbitrary lifecycle changes. Separate prepare/claim/dispatch phases encode durable execution intent. Adapter factories compose optional capabilities, while frontend workspaces retain logical-operation state.
+
+These patterns are not a complete implementation of every associated architectural theory. The project does not establish a full CQRS/event-sourcing platform, distributed saga engine or transactional outbox. Campaign projections and explicit compensation considerations do not by themselves justify those labels.
+
+\section{Detailed Component Design}
+\begin{table}[htbp]
+\centering\small
+\caption{Principal component responsibilities and inputs/outputs}
+\label{tab:components}
+\begin{tabularx}{\linewidth}{P{0.24\linewidth}YY}
+\toprule\textbf{Component}&\textbf{Input / responsibility}&\textbf{Output / constraint}\\\midrule
+Identity boundary & Trusted bearer and expected issuer/audience & Principal; no resource authority inferred from UUID\\
+Product context service & Seller/product/creative references & Validated required facts from four owners\\
+Proposal workflow & Authorized command and bounded model request & Structured unpublished draft or explicit error\\
+Approval policy & Persisted material and current facts & Canonical hash and admissibility\\
+Publication use case & Approved draft and stable key & Durable execution and external observation\\
+Observation worker & Campaign identity, dates and cadence bucket & Deduplicated provider/commerce snapshot\\
+Analytics domain & Exact facts, availability and provenance & Metrics with units/status/reasons\\
+Diagnosis workflow & Evidence snapshot and reserved allowance & Advisory structured result and settled receipt\\
+Assistant router & Typed intent and authenticated principal & Existing use-case result, no arbitrary tool choice\\
+Frontend workspace & Identity epoch and validated contracts & Honest sending/pending/unknown/confirmed state\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The principal interfaces are deliberately narrow. \code{MetaAdsGateway} expresses accounts, insights, paused publication, status actions and lookup. Context-reader protocols express source facts rather than entire upstream records. The model provider returns content and usage metadata, while deterministic code retains authority over state changes.
+
+\section{Backend Architecture}
+\subsection{HTTP boundary and lifecycle}
+The application factory constructs FastAPI and installs middleware, safe errors and registered routers. Lifespan owns the database, Redis, HTTP clients, optional integration instances and telemetry. Startup configuration validation is distinct from provider reachability and complete journey acceptance.
+
+FastAPI's dependency mechanism composes requirements at the request boundary.\citep{fastapi} Here, it supplies identity verification, capability checks, shared Redis admission and database sessions. Route modules retain concrete composition.
+
+\subsection{Application and domain}
+Application services coordinate a request and its side effects; domain code owns invariants and exact calculations. A positive integer can still be a forbidden budget, and a structurally valid proposal can still reference an unauthorized product. Input validation therefore cannot replace business policy.
+
+The domain uses separate approval, campaign and execution vocabularies. An approval is a human decision about material; an execution is an attempt with an observed result. Maintaining both prevents a consumed decision from being mistaken for reusable permission.
+
+\subsection{Transactions and concurrency}
+The database wrapper creates bounded async engines and fresh sessions. AsyncSession represents mutable transaction state and should not be shared between concurrent tasks.\citep{sqlalchemy} The implementation consequently scopes sessions to requests/tasks and makes critical commits explicit.
+
+Local uniqueness arbitrates races that a preliminary lookup cannot resolve. Row locks serialize selected critical sections, while expected versions reject stale updates. PostgreSQL isolation controls interactions between local transactions; it cannot extend a local commit to Meta.\citep{postgresql}
+
+The approximate maximum pooled connection demand is:
+\begin{equation}
+C_{\max}\approx\sum_{p=1}^{N}
+  \left(\mathrm{pool\_size}_p+\mathrm{max\_overflow}_p\right)
+  + C_{\mathrm{administration}}.
+\end{equation}
+This sizing relationship is illustrative. It is not a measured production capacity, and worker process multiplication must be included.
+
+\section{Frontend Architecture}
+\subsection{Routes and runtime}
+React Router wraps distinct feature pages in a shared shell. The runtime constructs identity, transport, QueryClient and proposal/assistant/monitoring workspaces. Query keys and workspaces must include relevant authority and request parameters.
+
+A historical identical-page defect arose because the identity gate returned the same missing-host session state before rendering distinct feature children. Route context improved that blocked presentation. It did not create real platform login, and a shared shell remains a normal design element.
+
+\subsection{Identity-scoped state}
+Authority changes increment an epoch, abort former reads and clear sensitive memory. Late responses must check that epoch before updating UI. This protects presentation against seller switching while the server continues to enforce ownership independently.
+
+Financial workspaces retain stable logical intent and avoid automatic mutation retries. A failed network request can leave an unknown result; optimistic activation would misrepresent potentially paid state. Memory is useful for continuity within a session, but cannot become canonical durable approval evidence.
+
+\subsection{Contract and presentation semantics}
+TypeScript checks compiled usage; Zod checks received JSON and events. Unsafe integer values are rejected before money is displayed. Formats distinguish centimes, ratios, dates and missing information. The Atlas Studio visual direction uses warm surfaces, forest/saffron accents and restrained typography without making every workflow identical.
+
+Accessibility requires visible focus, labels, keyboard operation, text alongside colors and chart-equivalent information. There is no complete multilingual translation catalog or demonstrated real-model Darija quality in the current evidence.
+
+\section{Database Design}
+\subsection{Durable entities and ownership}
+The inspected model set contains 15 application tables, plus Alembic bookkeeping. Figure~\ref{fig:erd} follows actual foreign keys rather than inferred relationships. Products, sellers and source orders remain outside this database.
+
+\begin{longtable}{P{0.33\linewidth}P{0.57\linewidth}}
+\caption{Durable table groups and their authority}\label{tab:tables}\\
+\toprule\textbf{Tables}&\textbf{Meaning}\\\midrule\endfirsthead
+\toprule\textbf{Tables}&\textbf{Meaning}\\\midrule\endhead
+\source{meta_connections}, \source{meta_ad_account_links} & Connection lifecycle, opaque credential references and linked account facts\\
+\source{campaign_drafts}, \source{approvals} & Proposed material, version/hash and explicit human decision\\
+\source{campaign_executions}, \source{idempotency_records} & Durable intent, dispatch state, external IDs and deduplication receipt\\
+\source{campaign_performance_snapshots}, \source{campaign_commerce_snapshots} & Imported provider observations and commerce cohorts with provenance\\
+\source{campaign_recommendations} & Evidence-bound diagnosis run, reservation and result\\
+\source{assistant_threads}, \source{assistant_operations}, \source{assistant_messages} & History and recoverable typed operation outcomes\\
+\source{audit_events}, \source{write_controls}, \source{seller_notifications} & Selected evidence, authoritative write barrier and seller feed\\
+\bottomrule
+\end{longtable}
+
+\reportfigure{database_erd}{Actual durable entities and foreign-key relationships}{fig:erd}{The editable ERD contains all 15 application tables. Composite tenant keys are distinguished from older single-UUID foreign keys. External product/order ownership is explained in prose rather than fabricated as local SQL tables.}
+
+\subsection{Keys, relationships and constraints}
+Drafts have unique seller/key and seller/draft relationships. Approvals refer to drafts and bind seller, proposal version and hash. Executions refer to draft and approval; idempotency records link a unique seller/key to an execution.
+
+Later observation and assistant relationships use tenant-aware composites. For example, assistant operations reference seller/thread, and messages reference seller/thread/operation. Earlier approval/execution relationships retain single-UUID foreign keys. Application scoping is consequently essential. No general RLS policy is configured.
+
+Audit and notification object references can remain without object foreign keys that would force historical evidence to disappear. Restrictive audit triggers apply to ordinary mutations; DDL-capable owners remain a distinct threat.
+
+\subsection{Representation and evolution}
+Integer minor units avoid floating-point representation errors in money. JSON/JSONB stores structured AI material and evidence while relational constraints protect selected relationships. Exact ratio handling, rounding and safe API numeric representation still require explicit conventions.
+
+Snapshot revisions and configuration versions preserve interpretation when assumptions change. Recomputing history with today's delivery-cost value would silently change its meaning. Migrations therefore evolve schema explicitly; application image rollback must remain compatible with already written data.
+
+\section{External Services and Integrations}
+\subsection{Commerce adapters}
+Catalog, Inventory, Orders and Content Hub adapters are read-only. They validate source responses and scope correspondence. The product-risk summary is different from campaign-attributed commerce outcomes. Orders owns the interaction-cohort attribution rule and its version; a client cannot infer that rule from product totals.
+
+\subsection{LLM abstraction}
+The graph depends on a structured provider contract. A client handles deadlines and error classes; the concrete transport performs provider HTTP. Current transport requests a JSON object and validates after receipt. Schema-looking output does not prove factual grounding, eligibility or financial permission.
+
+Prompts minimize source context and delimit untrusted text. Current transport exposes no executable publication tool. The descriptive read registry is not evidence of an autonomous tool-calling loop.
+
+\subsection{Meta gateway and MCP qualification}
+The domain port exposes business operations. The adapter resolves protected credential references, calls fixed bridge tools and validates returned account/campaign/date correspondence. The inspected wire format is a custom HTTP request containing \code{tool} and \code{arguments}.
+
+Standard MCP defines client-host-server roles and capability negotiation within a JSON-RPC protocol.\citep{mcp} The current client does not establish that complete lifecycle. The report therefore calls it an MCP-named custom bridge adapter, while keeping the provider-independent gateway as a valid design boundary.
+
+\section{Security Architecture}
+The security design combines platform identity, capabilities, ownership, state policy and explicit financial authority. Signature verification alone cannot prevent IDOR; CORS alone cannot authorize requests; and UI confirmation alone cannot bind a durable decision.
+
+The verifier fixes HS256 and expected issuer/audience/expiry. Production distribution, rotation and revocation of signing authority remain integration responsibilities. The vault abstraction separates opaque references from plaintext provider credentials, but a concrete production KMS and key-recovery procedure are not demonstrated.
+
+Request body bounds, safe error mapping, bounded provider waits, Redis admission and output validation constrain resource abuse. Monetary admission remains distinct from request admission. The incomplete shared AI ledger is therefore a substantive safety limitation even when per-minute throttling works.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selected threats, boundaries and residual exposure}
+\label{tab:threats}
+\begin{tabularx}{\linewidth}{P{0.20\linewidth}YY}
+\toprule\textbf{Threat}&\textbf{Boundary}&\textbf{Residual issue}\\\midrule
+Cross-seller access & Verified seller and scoped lookups & Every new path must retain checks; no general RLS\\
+Prompt injection & Minimal input, deterministic validation, no model write authority & No universal immunity or real-model quality claim\\
+Secret leakage & Protected configuration and filtered telemetry & Concrete external tooling/custody needs review\\
+Duplicate spend & Stable identity, local constraints and reconciliation & Remote guarantees and continuous recovery remain incomplete\\
+XSS / CSRF & Escaped content, document CSP, explicit bearer transport & Raw HTML and future cookie auth require reassessment\\
+Resource abuse & Bounds, admission and deadlines & Concurrent/billed-attempt monetary accounting remains open\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{UML and Interaction Diagrams}
+\subsection{Publication sequence}
+Figure~\ref{fig:publication} is an interaction view of an implemented critical path. It shows the decision and the separate prepare, claim and dispatch phases. Complete, partial and uncertain remote results are different branches. The sequence intentionally avoids drawing one transaction across the provider call.
+
+\reportfigure{publication_sequence}{Approval-bound paused publication with explicit commits and ambiguous outcomes}{fig:publication}{The sequence models local intent commits, fresh validation, gateway dispatch and subsequent observation. A lost response preserves reconciliation-required state; it does not authorize a new blind write.}
+
+\subsection{Deployment view}
+Figure~\ref{fig:deployment} follows local Docker composition. API, migration, worker and Beat reuse application packaging, while PostgreSQL/Redis and static frontend retain separate roles. Named-volume persistence is not backup.
+
+\reportfigure{deployment_architecture}{Local Docker process topology and deployment boundaries}{fig:deployment}{The view follows the local service/network/persistence configuration. Production Docker-host promotion and managed dependencies are declared targets with separate acceptance, not an observed cloud deployment.}
+
+The selected production procedure requires staging acceptance, protected reviewer approval and promotion of the same tested digests. Current missing verifier/rollout tools prevent a completed deployment claim. Image rollback differs from database downgrade, and restored SQL must be reconciled with remote effects before financial work resumes.
+
+\section{Conclusion}
+The design places business authority in explicit server-side policies and durable records while isolating external technology behind interfaces. Its strongest contribution is making important boundaries visible: suggestion versus decision, local commit versus remote effect, observation versus revenue, and rendered UI versus actual integration. Remaining coupling and incomplete guarantees are retained in the design account so that implementation evidence can be evaluated accurately.
+

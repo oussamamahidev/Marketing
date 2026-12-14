@@ -1,0 +1,1277 @@
+[
+  {
+    "path": "/dashboard",
+    "heading": "Your next move.",
+    "content": "No campaign selected",
+    "api": "/api/v1/campaigns",
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/dashboard"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/meta/connections"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-italic.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/dashboard"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/meta/connections"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-italic.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      }
+    ]
+  },
+  {
+    "path": "/connections",
+    "heading": "Connected, with care.",
+    "content": "Currency isn’t supported",
+    "api": "/meta/connections/ad-accounts",
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/connections"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Connections-DUxYQkn7.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/useMutation-Du5UqeUS.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/plus-BPq2Cobt.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/meta/connections"
+      },
+      {
+        "method": "GET",
+        "path": "/meta/connections/ad-accounts"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/connections"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Connections-DUxYQkn7.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/useMutation-Du5UqeUS.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/plus-BPq2Cobt.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/meta/connections"
+      },
+      {
+        "method": "GET",
+        "path": "/meta/connections/ad-accounts"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      }
+    ]
+  },
+  {
+    "path": "/campaigns",
+    "heading": "Campaigns, in context.",
+    "content": "Business status",
+    "api": "/api/v1/campaigns",
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Campaigns-BxP89Cgi.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/ReportingPeriod-C4ZyWKnA.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/CursorControls-s0n__l4J.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/contracts-DdfMeM1c.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/meta/connections/ad-accounts"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Campaigns-BxP89Cgi.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/ReportingPeriod-C4ZyWKnA.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/CursorControls-s0n__l4J.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/contracts-DdfMeM1c.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/meta/connections/ad-accounts"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      }
+    ]
+  },
+  {
+    "path": "/campaigns/new",
+    "heading": "An idea, with intention.",
+    "content": "Proposal chapters",
+    "api": "/meta/connections/ad-accounts",
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/campaigns/new"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Wizard-DS38d7aZ.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Selectors-DTnu3FFz.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/package-yUvBGrCY.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/contracts-DdfMeM1c.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/hooks-eywBN9SE.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/meta/connections/ad-accounts"
+      },
+      {
+        "method": "GET",
+        "path": "/campaigns/new"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Wizard-DS38d7aZ.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Selectors-DTnu3FFz.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/package-yUvBGrCY.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/contracts-DdfMeM1c.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/hooks-eywBN9SE.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/meta/connections/ad-accounts"
+      }
+    ]
+  },
+  {
+    "path": "/campaigns/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "heading": "Campaign",
+    "content": "Current state",
+    "api": "/api/v1/campaigns/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/campaigns/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Campaigns-BxP89Cgi.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/ReportingPeriod-C4ZyWKnA.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/CursorControls-s0n__l4J.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/contracts-DdfMeM1c.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/recommendations"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/campaigns/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Campaigns-BxP89Cgi.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/ReportingPeriod-C4ZyWKnA.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/CursorControls-s0n__l4J.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/contracts-DdfMeM1c.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/recommendations"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      }
+    ]
+  },
+  {
+    "path": "/proposals/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "heading": "Read every detail.",
+    "content": "Full proposal review unavailable",
+    "api": "/api/v1/campaign-proposals/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/proposals/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Review-DD5NJ71N.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Selectors-DTnu3FFz.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/package-yUvBGrCY.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/contracts-DdfMeM1c.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/hooks-eywBN9SE.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaign-proposals/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/proposals/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Review-DD5NJ71N.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Selectors-DTnu3FFz.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/package-yUvBGrCY.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/contracts-DdfMeM1c.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/hooks-eywBN9SE.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaign-proposals/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      }
+    ]
+  },
+  {
+    "path": "/analytics",
+    "heading": "Evidence, in perspective.",
+    "content": "Choose a shown authorized campaign",
+    "api": "/api/v1/analytics/campaigns",
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/analytics"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Analytics-RYYAs9br.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/ReportingPeriod-C4ZyWKnA.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/CursorControls-s0n__l4J.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Summary-EDEc52bd.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/analytics/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/analytics"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Analytics-RYYAs9br.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/ReportingPeriod-C4ZyWKnA.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/CursorControls-s0n__l4J.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Summary-EDEc52bd.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/analytics/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      }
+    ]
+  },
+  {
+    "path": "/assistant/dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "heading": "An answer, with context.",
+    "content": "Assistant request controls",
+    "api": "/api/v1/assistant/threads/dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/assistant/dddddddd-dddd-4ddd-8ddd-dddddddddddd"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Assistant-BtPZc0l4.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Selectors-DTnu3FFz.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/package-yUvBGrCY.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/contracts-DdfMeM1c.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/plus-BPq2Cobt.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/ReportingPeriod-C4ZyWKnA.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/CursorControls-s0n__l4J.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Summary-EDEc52bd.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/assistant/threads/dddddddd-dddd-4ddd-8ddd-dddddddddddd"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-italic.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/assistant/dddddddd-dddd-4ddd-8ddd-dddddddddddd"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Assistant-BtPZc0l4.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Selectors-DTnu3FFz.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/package-yUvBGrCY.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/contracts-DdfMeM1c.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/plus-BPq2Cobt.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/ReportingPeriod-C4ZyWKnA.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/CursorControls-s0n__l4J.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Summary-EDEc52bd.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/assistant/threads/dddddddd-dddd-4ddd-8ddd-dddddddddddd"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/campaigns"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-italic.woff2"
+      }
+    ]
+  },
+  {
+    "path": "/notifications",
+    "heading": "The things worth your attention.",
+    "content": "Unread",
+    "api": "/api/v1/notifications",
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Notifications-CcuuIMEt.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/useMutation-Du5UqeUS.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/package-yUvBGrCY.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/shield-alert-wAEi6jrK.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/CursorControls-s0n__l4J.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Notifications-CcuuIMEt.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/useMutation-Du5UqeUS.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/package-yUvBGrCY.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/shield-alert-wAEi6jrK.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/CursorControls-s0n__l4J.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      }
+    ]
+  },
+  {
+    "path": "/settings",
+    "heading": "Your workspace, thoughtfully set.",
+    "content": "Table spacing",
+    "api": null,
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/settings"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Settings-Dxqqvnwk.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/settings"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Settings-Dxqqvnwk.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      }
+    ]
+  },
+  {
+    "path": "/admin",
+    "heading": "Control, with clear boundaries.",
+    "content": "Meta writes",
+    "api": "/api/v1/admin/meta-write-control",
+    "mode": "SIMULATED identities and provider/API fixtures; built production artifact",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/admin"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Controls-FpD6r_37.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/shield-alert-wAEi6jrK.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/meta-write-control"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/admin"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-pfISC-B9.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/components-D78XpGzp.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/index-BoC9APod.css"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/Controls-FpD6r_37.js"
+      },
+      {
+        "method": "GET",
+        "path": "/assets/shield-alert-wAEi6jrK.js"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/manrope-latin-wght-normal.woff2"
+      },
+      {
+        "method": "GET",
+        "path": "/brand-mark.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/meta-write-control"
+      },
+      {
+        "method": "GET",
+        "path": "/fonts/fraunces-latin-wght-normal.woff2"
+      }
+    ]
+  }
+]

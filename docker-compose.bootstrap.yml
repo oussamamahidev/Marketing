@@ -1,0 +1,8 @@
+# No runtime env files are needed to build the local configuration helper.
+services:
+  bootstrap:
+    image: marketing-ai-docker-local:bootstrap
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: bootstrap

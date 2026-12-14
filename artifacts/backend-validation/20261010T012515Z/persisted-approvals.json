@@ -1,0 +1,15 @@
+[
+  {
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "draft_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "requested_by": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "proposal_version": 1,
+    "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+    "status": "APPROVED",
+    "requested_at": "2026-10-10 01:25:30.922216+00:00",
+    "expires_at": "2026-10-10 01:55:30.922216+00:00",
+    "decided_by": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "decided_at": "2026-10-10 01:25:30.945462+00:00"
+  }
+]

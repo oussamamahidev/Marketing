@@ -1,0 +1,36 @@
+{
+  "case": "safe-synthetic-error",
+  "phase": "P21",
+  "timestamp": "2026-10-10T01:26:39.308646+00:00",
+  "status": "PASS",
+  "expected_http": [
+    500
+  ],
+  "observed": "HTTP 500",
+  "duration_seconds": 0.007001260999459191,
+  "request": {
+    "method": "GET",
+    "path": "/qa/synthetic-error",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 500,
+  "response": {
+    "error": {
+      "code": "INTERNAL_ERROR",
+      "message": "Internal server error",
+      "details": []
+    },
+    "request_id": "e7cd9281-f586-4cdc-a33b-9f21dd7a5d83"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "e7cd9281-f586-4cdc-a33b-9f21dd7a5d83",
+    "x-correlation-id": "e7cd9281-f586-4cdc-a33b-9f21dd7a5d83",
+    "content-type": "application/json"
+  },
+  "evidence": "http/safe-synthetic-error.json"
+}

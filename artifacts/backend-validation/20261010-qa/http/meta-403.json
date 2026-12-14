@@ -1,0 +1,36 @@
+{
+  "case": "meta-403",
+  "phase": "P08",
+  "timestamp": "2026-10-10T00:45:44.706654+00:00",
+  "status": "PASS",
+  "expected_http": [
+    403
+  ],
+  "observed": "HTTP 403",
+  "duration_seconds": 0.006075066999983392,
+  "request": {
+    "method": "GET",
+    "path": "/meta/connections/ad-accounts",
+    "seller_index": 8,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 403,
+  "response": {
+    "error": {
+      "code": "FORBIDDEN",
+      "message": "Action is not permitted",
+      "details": []
+    },
+    "request_id": "ce5a8691-3602-4d17-8926-2dcbddeebfa8"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "ce5a8691-3602-4d17-8926-2dcbddeebfa8",
+    "x-correlation-id": "ce5a8691-3602-4d17-8926-2dcbddeebfa8",
+    "content-type": "application/json"
+  },
+  "evidence": "http/meta-403.json"
+}

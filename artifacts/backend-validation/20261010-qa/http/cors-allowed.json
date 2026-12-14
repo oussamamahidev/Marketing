@@ -1,0 +1,34 @@
+{
+  "case": "cors-allowed",
+  "phase": "P20",
+  "timestamp": "2026-10-10T00:43:48.735528+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.0014310070000647102,
+  "request": {
+    "method": "GET",
+    "path": "/health/live",
+    "seller_index": null,
+    "body": null,
+    "headers": {
+      "Origin": "http://qa.frontend.example"
+    }
+  },
+  "http_status": 200,
+  "response": {
+    "status": "alive"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "access-control-allow-origin": "http://qa.frontend.example",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "e22c6f97-f5ec-4344-8be3-6eed0d136b09",
+    "x-correlation-id": "e22c6f97-f5ec-4344-8be3-6eed0d136b09"
+  },
+  "evidence": "http/cors-allowed.json"
+}

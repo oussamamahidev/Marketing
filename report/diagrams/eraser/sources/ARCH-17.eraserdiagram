@@ -1,0 +1,25 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Browser", color: blue] {
+  N0 [label: "Session in memory"]
+  N1 [label: "Request"]
+}
+G1 [label: "API", color: green] {
+  N2 [label: "JWT checks"]
+  N3 [label: "Redis admission"]
+  N4 [label: "Capability"]
+  N5 [label: "Ownership"]
+}
+G2 [label: "Protected", color: orange] {
+  N6 [label: "Seller rows"]
+  N7 [label: "Vault"]
+}
+N0 > N1: bearer
+N1 > N2: HTTPS
+N2 > N3: principal
+N3 > N4: accepted
+N4 > N5: scope
+N5 > N6: SQL predicate
+N5 > N7: scoped reference

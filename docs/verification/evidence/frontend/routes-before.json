@@ -1,0 +1,99 @@
+{
+  "environment": "Built production frontend; no host identity; no intercepted responses",
+  "rows": [
+    {
+      "path": "/dashboard",
+      "url": "/dashboard",
+      "headings": [
+        "Your next move.",
+        "Good ideas.Clear decisions.",
+        "Bring your platform session with you."
+      ],
+      "mainText": "A LITTLE DIRECTION. A CLEARER NEXT STEP.\n\nYour next move.\n\nMake space for good ideas. Let the evidence guide the rest.\n\nTHE CAMPAIGN STUDIO\nGood ideas.\nClear decisions.\n\nShape a campaign with context.\nReview the evidence before you act.\n\nSet up your workspace\nYour existing platform identity belongs here.\n01 / IDEAS TO EVIDENCE\nBring your platform session with you.\nConnect this workspace to your existing Maroc Affiliate sign-in. Your platform administrator can complete the integration; no separate password or advertising credentials are needed here.\nView workspace setup\nIDEAS\nEVIDENCE\nHUMAN DECISIONS"
+    },
+    {
+      "path": "/connections",
+      "url": "/connections",
+      "headings": [
+        "Bring your platform session with you."
+      ],
+      "mainText": "Bring your platform session with you.\nConnect this workspace to your existing Maroc Affiliate sign-in. Your platform administrator can complete the integration; no separate password or advertising credentials are needed here.\nView workspace setup"
+    },
+    {
+      "path": "/campaigns",
+      "url": "/campaigns",
+      "headings": [
+        "Bring your platform session with you."
+      ],
+      "mainText": "Bring your platform session with you.\nConnect this workspace to your existing Maroc Affiliate sign-in. Your platform administrator can complete the integration; no separate password or advertising credentials are needed here.\nView workspace setup"
+    },
+    {
+      "path": "/campaigns/new",
+      "url": "/campaigns/new",
+      "headings": [
+        "Bring your platform session with you."
+      ],
+      "mainText": "Bring your platform session with you.\nConnect this workspace to your existing Maroc Affiliate sign-in. Your platform administrator can complete the integration; no separate password or advertising credentials are needed here.\nView workspace setup"
+    },
+    {
+      "path": "/proposals/66666666-6666-4666-8666-666666666666",
+      "url": "/proposals/66666666-6666-4666-8666-666666666666",
+      "headings": [
+        "Bring your platform session with you."
+      ],
+      "mainText": "Bring your platform session with you.\nConnect this workspace to your existing Maroc Affiliate sign-in. Your platform administrator can complete the integration; no separate password or advertising credentials are needed here.\nView workspace setup"
+    },
+    {
+      "path": "/analytics",
+      "url": "/analytics",
+      "headings": [
+        "Bring your platform session with you."
+      ],
+      "mainText": "Bring your platform session with you.\nConnect this workspace to your existing Maroc Affiliate sign-in. Your platform administrator can complete the integration; no separate password or advertising credentials are needed here.\nView workspace setup"
+    },
+    {
+      "path": "/assistant",
+      "url": "/assistant",
+      "headings": [
+        "Bring your platform session with you."
+      ],
+      "mainText": "Bring your platform session with you.\nConnect this workspace to your existing Maroc Affiliate sign-in. Your platform administrator can complete the integration; no separate password or advertising credentials are needed here.\nView workspace setup"
+    },
+    {
+      "path": "/notifications",
+      "url": "/notifications",
+      "headings": [
+        "Bring your platform session with you."
+      ],
+      "mainText": "Bring your platform session with you.\nConnect this workspace to your existing Maroc Affiliate sign-in. Your platform administrator can complete the integration; no separate password or advertising credentials are needed here.\nView workspace setup"
+    },
+    {
+      "path": "/settings",
+      "url": "/settings",
+      "headings": [
+        "Your workspace, thoughtfully set.",
+        "Display preferences",
+        "Platform identity",
+        "A connected workspace starts with your platform"
+      ],
+      "mainText": "MAKE YOURSELF AT HOME\n\nYour workspace, thoughtfully set.\n\nDisplay preferences stay on this device. Platform access follows your existing identity.\n\nDisplay preferences\nNumber and currency format\nPlatform number format\nEnglish number format\nFrench number format\n\nInterface copy remains English. Financial amounts remain MAD.\n\nTable spacing\nComfortable\nCompact\nSave display preferences\n\nOnly display preferences are stored locally. Identity, advertising credentials and campaign payloads are not stored here.\n\nPlatform identity\nSession\nPlatform integration required\nSeller\nNot available\nAccount\nNot available\nAPI origin\nhttp://127.0.0.1:8000\nReview connections\nA connected workspace starts with your platform\n\nYour platform administrator supplies the existing sign-in integration, browser API access and authorized product/creative selectors. You never need to paste an advertising token or create another password here.\n\nConnection/account reads require configured backend dependencies and your current permissions."
+    },
+    {
+      "path": "/admin",
+      "url": "/admin",
+      "headings": [
+        "Bring your platform session with you."
+      ],
+      "mainText": "Bring your platform session with you.\nConnect this workspace to your existing Maroc Affiliate sign-in. Your platform administrator can complete the integration; no separate password or advertising credentials are needed here.\nView workspace setup"
+    },
+    {
+      "path": "/not-a-route",
+      "url": "/not-a-route",
+      "headings": [
+        "This page wandered off."
+      ],
+      "mainText": "404 / WORKSPACE\nThis page wandered off.\n\nThe requested workspace route could not be found.\n\nBack to overview"
+    }
+  ],
+  "api": []
+}

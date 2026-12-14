@@ -1,0 +1,42 @@
+{
+  "case": "kill-switch-decision",
+  "phase": "P11",
+  "timestamp": "2026-10-10T00:47:52.156185+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.017199574000187567,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/546d9026-9c50-4962-9e50-32f4c796abad/approvals/58e467bc-99ff-4e8f-937a-589bcdb48541/decision",
+    "seller_index": 14,
+    "body": {
+      "decision": "APPROVE"
+    },
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "approval_id": "58e467bc-99ff-4e8f-937a-589bcdb48541",
+    "draft_id": "546d9026-9c50-4962-9e50-32f4c796abad",
+    "proposal_version": 1,
+    "payload_hash": "5be2feb707678067cf2baaa22e2d93b511ad2024a9fec24fc4283f99c183126d",
+    "status": "APPROVED",
+    "requested_by": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "requested_at": "2026-10-10T00:47:52.119897Z",
+    "expires_at": "2026-10-10T01:17:52.119897Z",
+    "decided_by": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "decided_at": "2026-10-10T00:47:52.141880Z"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "6cf5ebb9-e414-4a90-ab1e-f93cf7f6837b",
+    "x-correlation-id": "6cf5ebb9-e414-4a90-ab1e-f93cf7f6837b"
+  },
+  "evidence": "http/kill-switch-decision.json"
+}

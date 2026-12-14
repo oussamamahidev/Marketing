@@ -1,0 +1,27 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "API process", color: blue] {
+  N0 [label: "Routes"]
+  N1 [label: "Identity dependency"]
+  N2 [label: "Proposal services"]
+  N3 [label: "Creation graph"]
+  N4 [label: "Approval policy"]
+  N5 [label: "Publish service"]
+}
+G1 [label: "Ports", color: green] {
+  N6 [label: "Repositories"]
+  N7 [label: "Provider"]
+  N8 [label: "MetaAdsGateway"]
+}
+N0 > N1: authenticate
+N0 > N2: request
+N2 > N3: generate
+N3 > N7: infer
+N2 > N6: save
+N0 > N4: review
+N0 > N5: publish
+N5 > N4: validate
+N5 > N6: commit
+N5 > N8: paused create

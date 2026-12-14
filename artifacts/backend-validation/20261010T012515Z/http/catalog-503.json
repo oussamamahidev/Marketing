@@ -1,0 +1,48 @@
+{
+  "case": "catalog-503",
+  "phase": "P06",
+  "timestamp": "2026-10-10T01:25:32.067996+00:00",
+  "status": "PASS",
+  "expected_http": [
+    503
+  ],
+  "observed": "HTTP 503",
+  "duration_seconds": 0.014975797999795759,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 9,
+    "body": {
+      "product_id": "da1df0b2-ef8f-50f0-8e11-f1af74da7ce8",
+      "creative_id": "3c728a22-e754-52c5-8c70-031d638f71d1",
+      "ad_account_id": "act_qa_9",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "catalog-503"
+    }
+  },
+  "http_status": 503,
+  "response": {
+    "error": {
+      "code": "DEPENDENCY_UNAVAILABLE",
+      "message": "Required dependency is unavailable",
+      "details": []
+    },
+    "request_id": "cc60814d-a382-4f4a-a5e5-f1642173eb87"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "cc60814d-a382-4f4a-a5e5-f1642173eb87",
+    "x-correlation-id": "cc60814d-a382-4f4a-a5e5-f1642173eb87",
+    "content-type": "application/json"
+  },
+  "evidence": "http/catalog-503.json"
+}

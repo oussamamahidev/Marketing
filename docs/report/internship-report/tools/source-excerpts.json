@@ -1,0 +1,38 @@
+[
+  {
+    "name": "graph-routing.txt",
+    "source": "src/marketing_ai/ai/graphs/campaign_creation.py",
+    "first_line": 97,
+    "last_line": 104
+  },
+  {
+    "name": "publication-phases.txt",
+    "source": "src/marketing_ai/api/v1/campaign_proposals.py",
+    "first_line": 449,
+    "last_line": 474
+  },
+  {
+    "name": "identity-epoch.txt",
+    "source": "frontend/src/app/runtime.ts",
+    "first_line": 47,
+    "last_line": 57
+  },
+  {
+    "name": "meta-wire.txt",
+    "source": "src/marketing_ai/infrastructure/integrations/meta/mcp_client.py",
+    "first_line": 139,
+    "last_line": 149
+  },
+  {
+    "name": "llm-payload.txt",
+    "source": "src/marketing_ai/infrastructure/llm/openai_transport.py",
+    "first_line": 41,
+    "last_line": 49
+  },
+  {
+    "name": "tariff-calculation.txt",
+    "source": "src/marketing_ai/infrastructure/llm/openai_transport.py",
+    "first_line": 98,
+    "last_line": 104
+  }
+]

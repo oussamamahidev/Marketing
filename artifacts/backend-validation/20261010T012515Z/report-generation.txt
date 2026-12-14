@@ -1,0 +1,27 @@
+{
+  "run_id": "20261010T012515Z",
+  "verdict": "REJECTED",
+  "http_scenarios": 359,
+  "http_status_counts": {
+    "PASS": 346,
+    "BLOCKED": 2,
+    "NOT IMPLEMENTED": 1,
+    "FAIL": 7,
+    "N/A": 3
+  },
+  "additional_load_requests": 102,
+  "artifact_checks": {
+    "PASS": 28,
+    "NOT IMPLEMENTED": 3,
+    "BLOCKED": 2,
+    "N/A": 1,
+    "FAIL": 3
+  },
+  "extracted_requirement_entries": 3247,
+  "requirement_status_counts": {
+    "BLOCKED": 2386,
+    "PASS": 450,
+    "N/A": 411
+  },
+  "coverage_policy": "Conservative: preserve all original paragraphs/list entries and repetition. Untested multi-clause requirements remain BLOCKED; structural file checks certify existence only."
+}

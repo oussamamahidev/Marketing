@@ -1,0 +1,7 @@
+def after_validation(state: CampaignCreationState) -> str:
+    if (
+        state.get("error_code") == ErrorCode.INVALID_AI_OUTPUT.value
+        and state.get("attempt", 0) <= limits.max_structured_output_retries
+    ):
+        return "strategy"
+    return END if state.get("error_code") is not None else "approval"

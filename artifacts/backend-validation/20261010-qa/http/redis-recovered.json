@@ -1,0 +1,43 @@
+{
+  "case": "redis-recovered",
+  "phase": "P15",
+  "timestamp": "2026-10-10T00:48:20.531866+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.011902833000931423,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": [
+    {
+      "draft_id": "83d2a3eb-9bd4-4c5e-b457-2fd76684a2af",
+      "product_id": "67e5e90d-4c5b-5361-a833-17981520d2d9",
+      "creative_id": "2dccd59a-c8ea-5aa7-835e-39ef43458c16",
+      "ad_account_id": "act_qa_0",
+      "goal": "SALES",
+      "budget_centimes": 5000,
+      "instructions": "Synthetic fixture",
+      "status": "EXECUTING",
+      "version": 4,
+      "created_at": "2026-10-10T00:43:48.791078Z",
+      "updated_at": "2026-10-10T00:43:48.914679Z"
+    }
+  ],
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "24bc74b9-db54-47d7-be0d-5cf007a105fa",
+    "x-correlation-id": "24bc74b9-db54-47d7-be0d-5cf007a105fa"
+  },
+  "evidence": "http/redis-recovered.json"
+}

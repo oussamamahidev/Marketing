@@ -1,0 +1,78 @@
+{
+  "case": "daily-quota-8",
+  "phase": "P10",
+  "timestamp": "2026-10-10T00:52:00.318647+00:00",
+  "status": "PASS",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 201",
+  "duration_seconds": 0.04044642199914961,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 19,
+    "body": {
+      "product_id": "9304dffc-faa8-5509-a3fa-6d1ca8a7e49e",
+      "creative_id": "3587518c-cf79-5018-b8fe-ed6333ad38ef",
+      "ad_account_id": "act_qa_19",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "daily-7"
+    }
+  },
+  "http_status": 201,
+  "response": {
+    "draft_id": "2e52b85a-e6d2-4394-89ca-955bd6045daa",
+    "product_id": "9304dffc-faa8-5509-a3fa-6d1ca8a7e49e",
+    "creative_id": "3587518c-cf79-5018-b8fe-ed6333ad38ef",
+    "ad_account_id": "act_qa_19",
+    "goal": "SALES",
+    "budget_centimes": 5000,
+    "instructions": "Synthetic fixture",
+    "status": "DRAFT",
+    "version": 1,
+    "created_at": "2026-10-10T00:52:00.286779Z",
+    "updated_at": "2026-10-10T00:52:00.286779Z",
+    "ai_proposal": {
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "currency": "MAD",
+      "targeting": {
+        "locations": [
+          "MA"
+        ]
+      },
+      "creative_id": "3587518c-cf79-5018-b8fe-ed6333ad38ef",
+      "headline": "Synthetic lamp",
+      "primary_text": "Discover this lamp",
+      "call_to_action": "SHOP_NOW",
+      "explanation": "Fixture product context",
+      "evidence": [
+        "product-title"
+      ],
+      "prompt_version": "p10-campaign-strategy-v1",
+      "model_version": "controlled-network-simulator-v1"
+    },
+    "ai_prompt_version": "p10-campaign-strategy-v1",
+    "ai_model_version": "controlled-network-simulator-v1",
+    "ai_input_tokens": 100,
+    "ai_output_tokens": 100,
+    "ai_estimated_cost_centimes": 1
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "9beae89c-a20e-4353-a900-e02402f8e828",
+    "x-correlation-id": "9beae89c-a20e-4353-a900-e02402f8e828"
+  },
+  "evidence": "http/daily-quota-8.json"
+}

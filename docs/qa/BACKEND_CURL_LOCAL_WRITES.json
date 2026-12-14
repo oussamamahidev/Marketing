@@ -1,0 +1,224 @@
+{
+  "verified_at": "2026-10-11T20:20:14.273667+00:00",
+  "transport": "real curl against normal local app; no simulator or pytest",
+  "created_thread_id": "e1e701c2-0889-4d32-8211-e52878e1e518",
+  "created_operation_id": "9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6",
+  "limitations": [
+    "SSE was a successful durable missing-resource denial, not a successful populated campaign explanation",
+    "No paid model, OAuth, publication, pause or resume endpoint was called"
+  ],
+  "rows": [
+    {
+      "name": "create-thread",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads",
+      "http_status": 201,
+      "body": {
+        "thread_id": "e1e701c2-0889-4d32-8211-e52878e1e518",
+        "created_at": "2026-10-11T20:20:14.113982Z",
+        "expires_at": "2026-10-14T20:20:14.113982Z"
+      }
+    },
+    {
+      "name": "read-created-thread",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/e1e701c2-0889-4d32-8211-e52878e1e518",
+      "http_status": 200,
+      "body": {
+        "thread": {
+          "thread_id": "e1e701c2-0889-4d32-8211-e52878e1e518",
+          "created_at": "2026-10-11T20:20:14.113982Z",
+          "expires_at": "2026-10-14T20:20:14.113982Z"
+        },
+        "messages": []
+      }
+    },
+    {
+      "name": "assistant-sse-missing-resource",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/e1e701c2-0889-4d32-8211-e52878e1e518/messages",
+      "http_status": 200,
+      "body": "id: 9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6:0\nevent: status\ndata: {\"type\":\"status\",\"operation_id\":\"9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6\",\"request_id\":\"199d20f2-6759-461f-b3f1-7ee01d2dd265\",\"data\":{\"status\":\"RUNNING\"}}\n\nid: 9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6:1\nevent: error\ndata: {\"type\":\"error\",\"operation_id\":\"9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6\",\"request_id\":\"199d20f2-6759-461f-b3f1-7ee01d2dd265\",\"data\":{\"error\":{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"Resource not found\",\"details\":[]},\"request_id\":\"199d20f2-6759-461f-b3f1-7ee01d2dd265\"}}\n\nid: 9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6:2\nevent: done\ndata: {\"type\":\"done\",\"operation_id\":\"9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6\",\"request_id\":\"199d20f2-6759-461f-b3f1-7ee01d2dd265\",\"data\":{\"status\":\"FAILED\",\"poll_required\":false}}\n\n"
+    },
+    {
+      "name": "durable-operation",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/e1e701c2-0889-4d32-8211-e52878e1e518/operations/9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6",
+      "http_status": 200,
+      "body": {
+        "operation_id": "9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6",
+        "thread_id": "e1e701c2-0889-4d32-8211-e52878e1e518",
+        "status": "FAILED",
+        "intent": "explain_campaign",
+        "result": null,
+        "failure_code": "RESOURCE_NOT_FOUND",
+        "cost_allowance_centimes": 0
+      }
+    },
+    {
+      "name": "same-key-sse-replay",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/e1e701c2-0889-4d32-8211-e52878e1e518/messages",
+      "http_status": 200,
+      "body": "id: 9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6:0\nevent: status\ndata: {\"type\":\"status\",\"operation_id\":\"9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6\",\"request_id\":\"954983aa-cf84-41ed-9357-ea9de7c9d994\",\"data\":{\"status\":\"FAILED\"}}\n\nid: 9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6:1\nevent: error\ndata: {\"type\":\"error\",\"operation_id\":\"9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6\",\"request_id\":\"954983aa-cf84-41ed-9357-ea9de7c9d994\",\"data\":{\"error\":{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"Resource not found\",\"details\":[]},\"request_id\":\"954983aa-cf84-41ed-9357-ea9de7c9d994\"}}\n\nid: 9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6:2\nevent: done\ndata: {\"type\":\"done\",\"operation_id\":\"9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6\",\"request_id\":\"954983aa-cf84-41ed-9357-ea9de7c9d994\",\"data\":{\"status\":\"FAILED\",\"poll_required\":false}}\n\n"
+    },
+    {
+      "name": "admin-current-control",
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "body": {
+        "disabled": false,
+        "version": 1,
+        "updated_at": "2026-10-11T15:21:31.206954Z"
+      }
+    },
+    {
+      "name": "admin-disable-writes",
+      "method": "PUT",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "body": {
+        "disabled": true,
+        "version": 2,
+        "updated_at": "2026-10-11T20:20:14.244716Z"
+      }
+    },
+    {
+      "name": "notifications",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "http_status": 200,
+      "body": {
+        "items": [
+          {
+            "notification_id": "083e5ae5-459a-4ba5-a3a2-ac60c317912b",
+            "kind": "ADMIN_DISABLED_WRITES",
+            "object_id": null,
+            "created_at": "2026-10-11T20:20:14.257772Z",
+            "read_at": null,
+            "message": "A platform administrator has temporarily disabled Meta writes. Reads remain available."
+          }
+        ],
+        "next_cursor": null
+      }
+    },
+    {
+      "name": "acknowledge-real-notification",
+      "method": "POST",
+      "path": "/api/v1/notifications/083e5ae5-459a-4ba5-a3a2-ac60c317912b/read",
+      "http_status": 200,
+      "body": {
+        "notification_id": "083e5ae5-459a-4ba5-a3a2-ac60c317912b",
+        "kind": "ADMIN_DISABLED_WRITES",
+        "object_id": null,
+        "created_at": "2026-10-11T20:20:14.257772Z",
+        "read_at": "2026-10-11T20:20:14.268777Z",
+        "message": "A platform administrator has temporarily disabled Meta writes. Reads remain available."
+      }
+    },
+    {
+      "name": "foreign-existing-thread-denied",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/e1e701c2-0889-4d32-8211-e52878e1e518",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "2e1f24a1-17f7-4a84-bcdf-2518ec76a97d"
+      }
+    },
+    {
+      "name": "foreign-existing-operation-denied",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/e1e701c2-0889-4d32-8211-e52878e1e518/operations/9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "54c507bc-e927-429d-8624-d19e65907904"
+      }
+    },
+    {
+      "name": "thread-survives-api-restart",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/e1e701c2-0889-4d32-8211-e52878e1e518",
+      "http_status": 200,
+      "body": {
+        "thread": {
+          "thread_id": "e1e701c2-0889-4d32-8211-e52878e1e518",
+          "created_at": "2026-10-11T20:20:14.113982Z",
+          "expires_at": "2026-10-14T20:20:14.113982Z"
+        },
+        "messages": [
+          {
+            "message_id": "d9d63d9f-2894-4187-84e0-8c7d1ff8b8e8",
+            "role": "user",
+            "text": "Local curl verification of missing campaign handling",
+            "created_at": "2026-10-11T20:20:14.152547Z",
+            "operation_id": "9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6"
+          },
+          {
+            "message_id": "1eaa9703-9eb7-4c35-b733-1903940f0096",
+            "role": "assistant",
+            "text": "The operation could not complete. Check its status before retrying.",
+            "created_at": "2026-10-11T20:20:14.199682Z",
+            "operation_id": "9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6"
+          }
+        ]
+      }
+    },
+    {
+      "name": "operation-survives-api-restart",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/e1e701c2-0889-4d32-8211-e52878e1e518/operations/9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6",
+      "http_status": 200,
+      "body": {
+        "operation_id": "9598f35e-7b29-4c0e-8e3a-d604c9ff1cd6",
+        "thread_id": "e1e701c2-0889-4d32-8211-e52878e1e518",
+        "status": "FAILED",
+        "intent": "explain_campaign",
+        "result": null,
+        "failure_code": "RESOURCE_NOT_FOUND",
+        "cost_allowance_centimes": 0
+      }
+    },
+    {
+      "name": "write-disable-survives-api-restart",
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "body": {
+        "disabled": true,
+        "version": 2,
+        "updated_at": "2026-10-11T20:20:14.244716Z"
+      }
+    },
+    {
+      "name": "notification-ack-survives-api-restart",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "http_status": 200,
+      "body": {
+        "items": [
+          {
+            "notification_id": "083e5ae5-459a-4ba5-a3a2-ac60c317912b",
+            "kind": "ADMIN_DISABLED_WRITES",
+            "object_id": null,
+            "created_at": "2026-10-11T20:20:14.257772Z",
+            "read_at": "2026-10-11T20:20:14.268777Z",
+            "message": "A platform administrator has temporarily disabled Meta writes. Reads remain available."
+          }
+        ],
+        "next_cursor": null
+      }
+    }
+  ],
+  "persistence": "Actual API container restarted; thread, operation, admin disable and acknowledgment persisted"
+}

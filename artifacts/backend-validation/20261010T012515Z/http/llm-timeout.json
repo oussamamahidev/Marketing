@@ -1,0 +1,48 @@
+{
+  "case": "llm-timeout",
+  "phase": "P10",
+  "timestamp": "2026-10-10T01:31:01.914244+00:00",
+  "status": "PASS",
+  "expected_http": [
+    504
+  ],
+  "observed": "HTTP 504",
+  "duration_seconds": 60.04250135900111,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 14,
+    "body": {
+      "product_id": "7b6e1281-1926-5cf4-b59c-da7f97b82fe2",
+      "creative_id": "1f87b202-e91b-5a9f-bf14-7da98fb9bd07",
+      "ad_account_id": "act_qa_14",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "llm-timeout"
+    }
+  },
+  "http_status": 504,
+  "response": {
+    "error": {
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "Upstream request timed out",
+      "details": []
+    },
+    "request_id": "d6192c07-d0db-46ac-b8dd-0e922a81885c"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "d6192c07-d0db-46ac-b8dd-0e922a81885c",
+    "x-correlation-id": "d6192c07-d0db-46ac-b8dd-0e922a81885c",
+    "content-type": "application/json"
+  },
+  "evidence": "http/llm-timeout.json"
+}

@@ -1,0 +1,36 @@
+{
+  "case": "auth-duplicate",
+  "phase": "P04",
+  "timestamp": "2026-10-10T01:25:30.752414+00:00",
+  "status": "PASS",
+  "expected_http": [
+    401
+  ],
+  "observed": "HTTP 401",
+  "duration_seconds": 0.0013171659993531648,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 401,
+  "response": {
+    "error": {
+      "code": "UNAUTHENTICATED",
+      "message": "Authentication required",
+      "details": []
+    },
+    "request_id": "34b0d3cf-ba5c-4322-b05b-10f92e177637"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "34b0d3cf-ba5c-4322-b05b-10f92e177637",
+    "x-correlation-id": "34b0d3cf-ba5c-4322-b05b-10f92e177637",
+    "content-type": "application/json"
+  },
+  "evidence": "http/auth-duplicate.json"
+}

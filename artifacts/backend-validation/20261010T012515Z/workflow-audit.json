@@ -1,0 +1,1133 @@
+[
+  {
+    "event_id": "8bc3af88-9178-4850-a4b3-898e9254012c",
+    "actor_id": null,
+    "seller_id": null,
+    "action": "META_WRITES_INITIALIZED",
+    "object_type": "write_controls",
+    "object_id": null,
+    "before": {},
+    "after": {
+      "version": 1,
+      "disabled": false
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:22.549521+00:00"
+  },
+  {
+    "event_id": "d1841089-98e8-475b-a680-cf8a942398cb",
+    "actor_id": null,
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "dd75734e-ee8c-59aa-a276-cdb0c5d87423",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "ce9e0c295f1a54ad4cea967cdd6745dd1aa681c5013d4157c1d0a127293d5f56"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.619742+00:00"
+  },
+  {
+    "event_id": "3324864c-c785-4c9c-ae43-627273218b44",
+    "actor_id": null,
+    "seller_id": "69425739-43ca-5d96-835f-3bea0ba7f3fd",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "4d579911-9f86-5eb6-94ec-cbc8ad85cb2b",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "8b7639caa9ec1e0a4ded54003582fa9a236d264672f6900ed0981039c0f3cad6"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.622678+00:00"
+  },
+  {
+    "event_id": "62ea9481-1698-456d-94e6-c9fcc62c7a83",
+    "actor_id": null,
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "939e0bbf-3d6a-568e-beff-d7ca3badbaf0",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "92bf7632ff19a0bbc0353115346630aa4fb42e7ff8bee23995ec02a679ebb1b0"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.625019+00:00"
+  },
+  {
+    "event_id": "93cb46bd-0e0e-4723-86cc-a43424e1af0a",
+    "actor_id": null,
+    "seller_id": "0e5a0302-58f7-5749-8acf-33c81b8bbd06",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "e82e91c4-7483-5f00-905c-633ec5477d38",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "4dd32f5fd675e4f3b95bd926fad83ef4d78d38b702662ab85ea5634fced8b8ae"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.626737+00:00"
+  },
+  {
+    "event_id": "5da1b482-31d4-4849-a048-580bef65eac7",
+    "actor_id": null,
+    "seller_id": "69425739-43ca-5d96-835f-3bea0ba7f3fd",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "fdc486e2-8794-5288-8eca-13f44fda4360",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "39381ab240d53fa47dab44a31bb9db3300525277acd739b3e3e5bc609252dd9b"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.627401+00:00"
+  },
+  {
+    "event_id": "74a8353a-faeb-4c15-92f2-d8ecbaa35c6c",
+    "actor_id": null,
+    "seller_id": "6d1a3ef5-30e8-5150-9fa4-aa8ac32763ff",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "37f59bfb-d8a3-5899-aae7-eb4601028960",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "7a7e1ad1ce7cb27fad752b2fcae9acb888d6b0be21fa811276f49ac42b8fd05f"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.628871+00:00"
+  },
+  {
+    "event_id": "73521c5b-75f4-4c6e-8b9d-e15591debfb5",
+    "actor_id": null,
+    "seller_id": "0e5a0302-58f7-5749-8acf-33c81b8bbd06",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "6e7fe777-f615-52c2-b82d-3b937433e2ad",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "5bb43e34a721c2ebacf6d1d5c7d9868738fa8b3a13fd72b447f58011e5be7d3f"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.629302+00:00"
+  },
+  {
+    "event_id": "3afb4ad2-e539-45b4-aee2-7fad60d8ed00",
+    "actor_id": null,
+    "seller_id": "32498029-f132-536d-ae4e-0898ce5270e3",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "102edb95-8e04-56e4-b9ec-1fc12ae0d671",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "937ef41fdd8573f642220b8fa9ffa23ac01d3128bebb93a6db057cda54f7a11f"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.630555+00:00"
+  },
+  {
+    "event_id": "93065bfd-e945-4494-9e3b-7bab7ad283c9",
+    "actor_id": null,
+    "seller_id": "6d1a3ef5-30e8-5150-9fa4-aa8ac32763ff",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "416bb815-b9e6-5b4e-8f07-fa97c0cfcca2",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "1734ac140c717c5fd5635f4578db9451deda010f10963e9702addb80080d6f9b"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.630987+00:00"
+  },
+  {
+    "event_id": "4f4ff89f-f2bd-4e96-9c9d-61178bd4a2db",
+    "actor_id": null,
+    "seller_id": "32fc2eac-bde2-55f3-9659-7c2afffb9d72",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "71b24339-6491-582e-adcb-7da872fbf076",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "06add2104b18e05760c73c467825b4029aea3faea4f972a83fbf69fac0dee4aa"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.632455+00:00"
+  },
+  {
+    "event_id": "158ddb4a-aca3-4086-a40b-91860456a1fb",
+    "actor_id": null,
+    "seller_id": "32498029-f132-536d-ae4e-0898ce5270e3",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "74f4ab23-8f60-5140-8956-fbb3150d2d0d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "97b20e725fc9b86fd0a85070a1842a715dd8dc44e6f39b60bc169b423112ec90"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.632896+00:00"
+  },
+  {
+    "event_id": "147eba94-d3ec-4952-ac40-425f6c5f0c5b",
+    "actor_id": null,
+    "seller_id": "9ccd785c-aea9-508c-bc88-64fd4d1c76a2",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "0687beae-7e52-5551-ba63-15a59b05f859",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "53976c18d0e407ccc70c0500cbc418d9e0046b722a05cdf57d19bfe6eab2c4a4"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.634026+00:00"
+  },
+  {
+    "event_id": "e42cdde2-64a2-4939-9a77-18b38a3a7a4e",
+    "actor_id": null,
+    "seller_id": "32fc2eac-bde2-55f3-9659-7c2afffb9d72",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "1b594619-058b-55d2-b64c-5c62fbd7743c",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "e12e3aa098ec2aadef7b7961a45af9259e97cbc7b8ab8da16aa9b8c087b8b6e8"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.634573+00:00"
+  },
+  {
+    "event_id": "d2874906-3441-4fa1-a3e5-a439cb46649d",
+    "actor_id": null,
+    "seller_id": "2a7aca61-913f-5daf-87a7-44ee5c41f199",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "0dbe6cb6-66e1-581a-9066-6e40656580aa",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "8cfc20c80b8bd283063d5a925be1741bb50f7820a13771fbae716e7fd4d5b831"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.635737+00:00"
+  },
+  {
+    "event_id": "aad8505c-0891-4720-8667-4c1088fd1e18",
+    "actor_id": null,
+    "seller_id": "9ccd785c-aea9-508c-bc88-64fd4d1c76a2",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "02bb1d94-fe4a-57be-9e9c-b00a9042b29d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "b568726988c0420e7f83fe775f985ad2adabd72db27db5b181aa8b2a5ed1d53e"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.636101+00:00"
+  },
+  {
+    "event_id": "dbf6d7c1-787a-44a5-a9b5-8a02614fe268",
+    "actor_id": null,
+    "seller_id": "dbfb9d11-3056-5246-bb8e-45eaeb50f766",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "5efe7e2e-7d6d-5dd0-af39-0f5a7bc08a06",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "abd13b77092ba05596f5d18d32a28b34949feb81fdd8035decc804625256069b"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.637213+00:00"
+  },
+  {
+    "event_id": "bc5c3d91-bf89-46a1-94eb-5182c4318041",
+    "actor_id": null,
+    "seller_id": "2a7aca61-913f-5daf-87a7-44ee5c41f199",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "a78a39b1-50a1-51db-88d1-6af5a0a28cf8",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "44b0e192e8cd122fa9c0a80f261750b44eb68b215b628b2300bd8b14ca6bcd13"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.637590+00:00"
+  },
+  {
+    "event_id": "a1e1ab85-b7d4-4628-af5b-c32db3afd001",
+    "actor_id": null,
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "09c916f3-a915-524a-8d26-8b29a936c715",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "f9b8c1dfb651d58f8fd3a6daf99dbc2004dd29c147b722e96135f9069b53b011"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.638686+00:00"
+  },
+  {
+    "event_id": "73faf051-6f0f-4cf6-934b-0da749aa3bdf",
+    "actor_id": null,
+    "seller_id": "dbfb9d11-3056-5246-bb8e-45eaeb50f766",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "fe910c92-b8af-5ffe-9c2f-d833ed73cd9c",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "1d814c256de169f2fd6edc28107356b8edc1498e8a73df089060a2a39361aea3"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.639041+00:00"
+  },
+  {
+    "event_id": "08b88f95-7f7d-418b-9f67-3cc4a4dc82ac",
+    "actor_id": null,
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "4380b66b-eb58-5f23-9d5d-ff04a48b0478",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "530a03645365c2a78f8cd1a353608f7a8621a3c99d68787043e5ab7090e02afe"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.640194+00:00"
+  },
+  {
+    "event_id": "2cd89fe9-2b84-454e-9970-aa8dfdeeab7f",
+    "actor_id": null,
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "ccb624e8-809b-5f48-b724-952e88e03420",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "107237f6c1557b5a950ad7988b03714b4b2e451911aabd7eb8dec0d3653fdc34"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.640570+00:00"
+  },
+  {
+    "event_id": "de098a45-7317-4c63-9f6f-91a3518d81d7",
+    "actor_id": null,
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "b5963060-d48e-5fdd-9836-476af172d4cb",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "fe28e2a0e71de87c8e16a6d00e535bad63f1039a5356723c0ac8286688c70a62"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.641654+00:00"
+  },
+  {
+    "event_id": "6d2f2f30-56b8-4dec-a9b8-a0e266f599b5",
+    "actor_id": null,
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "9937b24e-7d0f-5bab-82a3-9cd2018aa1f3",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "80d8aef774c905b874b5fb2953f8019dbf1063f3e2855b65fcb199d4dd4e8112"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.642182+00:00"
+  },
+  {
+    "event_id": "d9b17088-b081-4400-a65a-d53c9f451594",
+    "actor_id": null,
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "e0d2eaa7-caa1-53e2-8cfc-7c9b4bc3fa86",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "7ec8b7a2153dc4847f3b1c289205ba790124e97f64da64a9e033749ddb8b634f"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.643428+00:00"
+  },
+  {
+    "event_id": "e1848ca8-396f-40ce-b2ff-91816d13d59d",
+    "actor_id": null,
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "574a6c71-4375-5b66-8a86-9dfbf0f64761",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "37e175a4a08a864e69a7b171bd0784e56813638b0b6c3455d059ea52973b8baa"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.643988+00:00"
+  },
+  {
+    "event_id": "431a45b4-adba-45f1-88a0-84679d412a34",
+    "actor_id": null,
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "84cfe199-920e-5129-bde6-2f0059b273b9",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "5f25c675f0a17b7848a47599fa872d78515176a07f9fb7a263ae1a121b81ac18"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.645225+00:00"
+  },
+  {
+    "event_id": "06fda406-4c35-469e-92bc-1662881e9e9b",
+    "actor_id": null,
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "bf1f960c-97d0-517b-95f2-6f31a827487f",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "3be92797f31180417bcd1bc0f03abff81fa5a2e92971fba4208c641eb5c888a8"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.645725+00:00"
+  },
+  {
+    "event_id": "48c6daa9-05ce-4d3d-b60a-1706083793e0",
+    "actor_id": null,
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "5bede74f-1465-5796-b4be-cfe830d89ea2",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "54eac4c088ed9d0e411d445681cf4cac496c77a2fa59860f02023d932428cd72"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.647068+00:00"
+  },
+  {
+    "event_id": "1d2f668b-37cc-42fb-a673-7a62b159f516",
+    "actor_id": null,
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "6e63b629-9a5d-53c1-a260-53292fa8f2b0",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "93ec070a335dc4bd9d455f70d5853f67cb6527178cd7d6b2a6834f597fc99974"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.647392+00:00"
+  },
+  {
+    "event_id": "90ab90f2-66be-416a-96ce-facce102ee35",
+    "actor_id": null,
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "f90c2f91-35f4-5ea5-9baa-82e9e4adb4ea",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "f87ed6a3141f9d09cf8e1fb1410d5fdc373a842040b9d9764057a66c5e9e2ec4"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.648415+00:00"
+  },
+  {
+    "event_id": "ebc1fb0a-d967-4eb4-975f-af6abb2455e1",
+    "actor_id": null,
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "74218952-36d5-5697-985d-0579d645aeac",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "580ec5f19932cfd2a3420033203ad5ad0f93795b3b512bdec511311372ef83e8"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.648740+00:00"
+  },
+  {
+    "event_id": "37a6b561-4fff-493a-a1ee-81a37fac43ff",
+    "actor_id": null,
+    "seller_id": "bdd8b2b5-0916-5545-9be2-5a3cf5a019eb",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "72cfc272-843a-5a2c-8be6-4897680b4941",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "0f11d26bd1cafabc92ea22c09222f88874fbc4ed736cfb9282c09563b4aed29a"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.649818+00:00"
+  },
+  {
+    "event_id": "7bcd6134-5e75-4754-8666-f496bbe080a7",
+    "actor_id": null,
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "c4cdd360-18d7-5713-9fc8-ed602fda689d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "cb1402aa7470c82f6e2ce14d87aa14e58615e0fcd3eaacc662161916213290c3"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.650173+00:00"
+  },
+  {
+    "event_id": "40e49340-fc3c-4bd4-83bc-8155e8cb1203",
+    "actor_id": null,
+    "seller_id": "0e2f5bfd-4f33-57ad-96db-0683f2a25560",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "7e43e4b8-6dab-55a8-b005-fcc240a9cbef",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "7d692fba89ea5b7e7eb6cc0102548f405ccd021f93752c9d16a594434cc743d6"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.651400+00:00"
+  },
+  {
+    "event_id": "e585dbcf-2034-4fe7-86b5-3efbd8ecee89",
+    "actor_id": null,
+    "seller_id": "bdd8b2b5-0916-5545-9be2-5a3cf5a019eb",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "8fcd1251-1d08-5da5-b4a4-24afb7b0a870",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "5176603b43dcc2a43feb5f42702f46a76659e59d20b75d21f0e630592610de79"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.651758+00:00"
+  },
+  {
+    "event_id": "b344a99a-83fc-434f-8052-dbe8ea412777",
+    "actor_id": null,
+    "seller_id": "af34d528-eaf0-5cc1-bed0-68f591bfe8b0",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "45f14c28-abf4-5a35-9ff6-b470b106e1df",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "dacfe2f960aa4c6663ccb1e5ec3298a1a379885feceb22567d810061311f9a5b"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.652949+00:00"
+  },
+  {
+    "event_id": "89e0f876-c13a-480b-9c02-9800e7b38962",
+    "actor_id": null,
+    "seller_id": "0e2f5bfd-4f33-57ad-96db-0683f2a25560",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "32ac1eba-8962-51f7-b164-8df79a94db46",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "92d8a4c0af700bce3560be253fe1cf487a5fb36b55ae2425d451f59726d48ed3"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.653279+00:00"
+  },
+  {
+    "event_id": "764f3948-9d0d-45e2-88db-f13516e7250b",
+    "actor_id": null,
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "f36eaff1-b243-5e76-84c1-ace929fa55d2",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "e9ffa9e7d2ac5a7faa784cd836dd654f12a533a7831cff67cddf3d44d467f83a"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.654455+00:00"
+  },
+  {
+    "event_id": "cc3929c0-142b-4c02-98a6-a681d91a0be8",
+    "actor_id": null,
+    "seller_id": "af34d528-eaf0-5cc1-bed0-68f591bfe8b0",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "b82de234-434e-56e3-997c-03dcf25b26cc",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "0823c810f75cf37524332462909c43674c5abc49c82c9656709fefcb5b42a48f"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.654818+00:00"
+  },
+  {
+    "event_id": "b395e359-0dbf-48b4-b689-28dc4675bbf3",
+    "actor_id": null,
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "86d9ecc9-62a4-5b50-be92-8b2237c209af",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "ac4ffed892b924444c2eaaa1a250c2e88cac80a121b77ca70f9cbf5acaae17c9"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.655457+00:00"
+  },
+  {
+    "event_id": "4ae6c166-0b5f-4453-a795-99c936d0a691",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "b27d9df9-01c2-423e-a395-e533831a3a0d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": null,
+      "revoked_at": null,
+      "state_hash": "00481155429e96c91a723caf4a0f9247bc49b61348e6d9fd5ee3ed0d0562c978"
+    },
+    "request_id": "6af779af-24cb-4724-9783-051f1b3de6b3",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.871728+00:00"
+  },
+  {
+    "event_id": "7368c669-a110-4663-98b3-4561764fe9bb",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "788f11324d6bb7d92692ea9ae990c95f2232c1f4892517199be5623c5a99611b",
+      "budget_centimes": 5000
+    },
+    "request_id": "9490ed96-4d7e-4006-b56d-0e1c0e2d4a4d",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:30.909149+00:00"
+  },
+  {
+    "event_id": "1baf4fdb-a66b-489f-800c-fb6a58b09054",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "approvals.INSERT",
+    "object_type": "approvals",
+    "object_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T01:55:30.922216+00:00",
+      "state_hash": "9e95b7e768657e944300efc539a8d24f6f3de312f14e2724229e2ddb1f396a2e",
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "proposal_version": 1
+    },
+    "request_id": "e86641ca-645d-46b1-864b-8ba0668143d7",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.935322+00:00"
+  },
+  {
+    "event_id": "47bb6fdd-81d2-4aee-b31a-99acc257810e",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "before": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "788f11324d6bb7d92692ea9ae990c95f2232c1f4892517199be5623c5a99611b",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "a1761f65397f89a40a9ec6dd35dc81a4c0aeaba8965b2e41274082ec5d07847c",
+      "budget_centimes": 5000
+    },
+    "request_id": "e86641ca-645d-46b1-864b-8ba0668143d7",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.938672+00:00"
+  },
+  {
+    "event_id": "e67fe91e-a40f-4dc3-95be-60135635d818",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "approvals.UPDATE",
+    "object_type": "approvals",
+    "object_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "before": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T01:55:30.922216+00:00",
+      "state_hash": "9e95b7e768657e944300efc539a8d24f6f3de312f14e2724229e2ddb1f396a2e",
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "proposal_version": 1
+    },
+    "after": {
+      "status": "APPROVED",
+      "expires_at": "2026-10-10T01:55:30.922216+00:00",
+      "state_hash": "3cce886661d9169e063110e6770aebb0af3a044b57df9b3ffc86d532c10f514d",
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "proposal_version": 1
+    },
+    "request_id": "8baea1a7-a2fb-4b1d-afb7-a7d2c440f438",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.957464+00:00"
+  },
+  {
+    "event_id": "7eb2eaca-2707-4805-aa0d-36050c55028e",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "before": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "a1761f65397f89a40a9ec6dd35dc81a4c0aeaba8965b2e41274082ec5d07847c",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "48018ffe6950413ed9a44bbdc7510706f2de49e3644d2fe723c4f7d40920e7e6",
+      "budget_centimes": 5000
+    },
+    "request_id": "8baea1a7-a2fb-4b1d-afb7-a7d2c440f438",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.958602+00:00"
+  },
+  {
+    "event_id": "27b0701b-2c50-457a-86b4-4647f499fe4c",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "APPROVAL_APPROVED",
+    "object_type": "approvals",
+    "object_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "before": {
+      "status": "PENDING"
+    },
+    "after": {
+      "status": "APPROVED",
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc"
+    },
+    "request_id": "8baea1a7-a2fb-4b1d-afb7-a7d2c440f438",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.945462+00:00"
+  },
+  {
+    "event_id": "c57dab03-5429-43d0-87f2-3d317a1f0a87",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_executions.INSERT",
+    "object_type": "campaign_executions",
+    "object_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "state_hash": "9f2350de7dc0c2a35a3bcf56b668a6db81ed3186476bebf3be2cad6edd8e6082",
+      "failure_code": null,
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "external_status": null
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:31.017810+00:00"
+  },
+  {
+    "event_id": "6eabfdaf-0bd2-4d4a-b726-06962a5226af",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "before": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "48018ffe6950413ed9a44bbdc7510706f2de49e3644d2fe723c4f7d40920e7e6",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "EXECUTING",
+      "version": 4,
+      "state_hash": "b920c0859f8ad212e16babc088e562b2198cb141dd61c8456de333b704b26f40",
+      "budget_centimes": 5000
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:31.022277+00:00"
+  },
+  {
+    "event_id": "c64ec397-dcee-4e18-8d0b-01f58259048e",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_executions.UPDATE",
+    "object_type": "campaign_executions",
+    "object_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "before": {
+      "status": "PENDING",
+      "state_hash": "9f2350de7dc0c2a35a3bcf56b668a6db81ed3186476bebf3be2cad6edd8e6082",
+      "failure_code": null,
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "external_status": null
+    },
+    "after": {
+      "status": "EXECUTING",
+      "state_hash": "e896c43d368d87ebed181eb3cbf2656ab9c0381be9c0dceb26e4c247c36ed683",
+      "failure_code": null,
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "external_status": null
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:31.027008+00:00"
+  },
+  {
+    "event_id": "91951422-a812-49d2-8a3c-6644979ac393",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "PUBLISH_ADMITTED",
+    "object_type": "campaign_drafts",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:31.040683+00:00"
+  },
+  {
+    "event_id": "7fcc05da-e292-4383-b30b-15ff57e89aea",
+    "actor_id": null,
+    "seller_id": null,
+    "action": "META_WRITE_ADMITTED",
+    "object_type": "write_controls",
+    "object_id": null,
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:31.048839+00:00"
+  }
+]

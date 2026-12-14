@@ -237,7 +237,11 @@ class ApprovalRequest:
                 DomainErrorCode.INVALID_APPROVAL, "Only granted approvals may be consumed"
             )
         consumed = replace(self)
+        # dataclasses.replace rebuilds init=False fields from their defaults.
+        # The durable consumed decision must retain its original actor and time.
         object.__setattr__(consumed, "status", ApprovalStatus.CONSUMED)
+        object.__setattr__(consumed, "decided_by", self.decided_by)
+        object.__setattr__(consumed, "decided_at", self.decided_at)
         return consumed
 
 

@@ -1,0 +1,36 @@
+{
+  "case": "account-discovery",
+  "phase": "P08",
+  "timestamp": "2026-10-10T00:43:48.765389+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.016233414000453195,
+  "request": {
+    "method": "GET",
+    "path": "/meta/connections/ad-accounts",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": [
+    {
+      "external_account_id": "act_qa_0",
+      "name": "QA account",
+      "currency": "MAD",
+      "is_active": true
+    }
+  ],
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "872b343b-4d34-4acc-991f-487753d5e7ee",
+    "x-correlation-id": "872b343b-4d34-4acc-991f-487753d5e7ee"
+  },
+  "evidence": "http/account-discovery.json"
+}

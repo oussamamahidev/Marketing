@@ -11,13 +11,21 @@ readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "alembic>=1.13,<2",
+    "celery[redis]>=5.6,<6",
     "fastapi>=0.115,<1",
     "httpx2>=2.13,<3",
     "langgraph>=1.0,<2",
+    "opentelemetry-api>=1.39,<2",
+    "opentelemetry-exporter-otlp-proto-http>=1.39,<2",
+    "opentelemetry-sdk>=1.39,<2",
     "prometheus-client>=0.21,<1",
     "psycopg[binary]>=3.2,<4",
     "pydantic>=2.13,<3",
     "pydantic-settings>=2.10,<3",
+    "pyyaml>=6,<7",
+    "redis>=5.2,<7",
+    "requests>=2.32,<3",
+    "sentry-sdk>=2.70,<3",
     "sqlalchemy[asyncio]>=2.0,<2.1",
     "uvicorn[standard]>=0.34,<1",
 ]
@@ -27,6 +35,12 @@ dev = [
     "mypy>=1.15,<3",
     "pytest>=8.3,<10",
     "ruff>=0.11,<1",
+    "types-pyyaml>=6,<7",
+    "types-requests>=2,<3",
+]
+security = [
+    "pip-audit>=2.10,<3",
+    "detect-secrets>=1.5,<2",
 ]
 
 [tool.uv]
@@ -55,3 +69,14 @@ markers = [
     "database: disposable real PostgreSQL checks; run explicitly with -m database",
 ]
 filterwarnings = ["error"]
+
+[[tool.mypy.overrides]]
+module = ["celery.*", "kombu.*", "billiard.*"]
+ignore_missing_imports = true
+
+# P22 inventory for operators; workflows run these commands without suppressing failures.
+[tool.marketing-ai.delivery]
+image-target = "runtime"
+production-compose = "docker-compose.production.yml"
+smoke-command = "uv run --locked python scripts/smoke_test.py"
+strategy = "protected-environment-manual-digest-promotion"

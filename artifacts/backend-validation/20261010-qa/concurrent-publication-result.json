@@ -1,0 +1,13 @@
+{
+  "one_logical_execution": true,
+  "records": [
+    {
+      "execution_id": "7ebdef3f-75df-4cda-ac71-af875f3fa82e",
+      "status": "EXECUTING",
+      "external_campaign_id": null
+    }
+  ],
+  "response_execution_ids": [
+    "7ebdef3f-75df-4cda-ac71-af875f3fa82e"
+  ]
+}

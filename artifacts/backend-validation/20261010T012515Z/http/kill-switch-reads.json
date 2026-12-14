@@ -1,0 +1,36 @@
+{
+  "case": "kill-switch-reads",
+  "phase": "P19",
+  "timestamp": "2026-10-10T01:26:16.086537+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.00666595800066716,
+  "request": {
+    "method": "GET",
+    "path": "/meta/connections/ad-accounts",
+    "seller_index": 14,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": [
+    {
+      "external_account_id": "act_qa_14",
+      "name": "QA account",
+      "currency": "MAD",
+      "is_active": true
+    }
+  ],
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "515b3235-3155-4ef4-9a49-472113ca4d56",
+    "x-correlation-id": "515b3235-3155-4ef4-9a49-472113ca4d56"
+  },
+  "evidence": "http/kill-switch-reads.json"
+}

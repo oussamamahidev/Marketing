@@ -1,0 +1,53 @@
+\chapter{Public API Contract Inventory}
+\label{app:api}
+This inventory describes the 31 public operations extracted from registered router modules at the source review. It does not claim 31 successful live business journeys. R denotes ads.read, M ads.manage, A ads.approve, and X platform-admin authority together with ads.admin. Every protected route also requires valid identity and configured shared admission; resources remain seller-scoped.
+
+\begingroup\footnotesize
+\begin{longtable}{P{0.035\linewidth}P{0.09\linewidth}P{0.65\linewidth}P{0.11\linewidth}}
+\caption{Registered public HTTP operations}\label{tab:api-inventory}\\
+\toprule\textbf{\#}&\textbf{HTTP}&\textbf{Path}&\textbf{Right}\\\midrule\endfirsthead
+\toprule\textbf{\#}&\textbf{HTTP}&\textbf{Path}&\textbf{Right}\\\midrule\endhead
+1 & GET & \source{/health/live} & Public\\
+2 & GET & \source{/health/ready} & Public\\
+3 & GET & \source{/meta/connections} & R\\
+4 & POST & \source{/meta/connections/start} & M\\
+5 & DELETE & \source{/meta/connections/{connection_id}} & M\\
+6 & GET & \source{/meta/connections/ad-accounts} & R\\
+7 & GET & \source{/meta/connections/ad-accounts/{external_account_id}/campaigns/{external_campaign_id}/insights} & R\\
+8 & POST & \source{/api/v1/campaign-proposals} & M\\
+9 & GET & \source{/api/v1/campaign-proposals} & R\\
+10 & GET & \source{/api/v1/campaign-proposals/{draft_id}} & R\\
+11 & POST & \source{/api/v1/campaign-proposals/generate} & M\\
+12 & POST & \source{/api/v1/campaign-proposals/{draft_id}/approvals} & M\\
+13 & POST & \source{/api/v1/campaign-proposals/{draft_id}/approvals/{approval_id}/decision} & A\\
+14 & POST & \source{/api/v1/campaign-proposals/{draft_id}/publish} & M\\
+15 & GET & \source{/api/v1/campaigns} & R\\
+16 & GET & \source{/api/v1/campaigns/{campaign_id}} & R\\
+17 & POST & \source{/api/v1/campaigns/{campaign_id}/pause} & M\\
+18 & POST & \source{/api/v1/campaigns/{campaign_id}/resume} & M\\
+19 & GET & \source{/api/v1/analytics/campaigns} & R\\
+20 & GET & \source{/api/v1/analytics/campaigns/{campaign_id}} & R\\
+21 & GET & \source{/api/v1/analytics/campaigns/{campaign_id}/daily} & R\\
+22 & POST & \source{/api/v1/campaigns/{campaign_id}/analyze} & R+M\\
+23 & GET & \source{/api/v1/campaigns/{campaign_id}/recommendations} & R\\
+24 & POST & \source{/api/v1/assistant/threads} & R\\
+25 & GET & \source{/api/v1/assistant/threads/{thread_id}} & R\\
+26 & POST & \source{/api/v1/assistant/threads/{thread_id}/messages} & R; proposal also M\\
+27 & GET & \source{/api/v1/assistant/threads/{thread_id}/operations/{operation_id}} & R\\
+28 & GET & \source{/api/v1/notifications} & R\\
+29 & POST & \source{/api/v1/notifications/{notification_id}/read} & R\\
+30 & GET & \source{/api/v1/admin/meta-write-control} & X\\
+31 & PUT & \source{/api/v1/admin/meta-write-control} & X\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Contract details that affect clients}
+Meta routes have no /api/v1 prefix. Connection deletion returns an empty success body. Publication, pause/resume and notification acknowledgment use no JSON body. Approval request/decision do not acquire an invented idempotency-header contract.
+
+Proposal lists are arrays; later collections expose items and next cursor. Analytics requires documented UTC date bounds. Daily pagination uses a date cursor; other specified cursors are UUIDs. Generated proposal responses contain more material than base proposal GET, and generation creates a new draft.
+
+Publication status must be interpreted from the execution result: 201, 200 and 202 are not interchangeable proof of active delivery. POST SSE similarly can open with HTTP 200 and later report a failed business operation.
+
+No public login, complete OAuth callback, proposal editing/autosave, canonical independent approval inbox, standalone execution GET or apply-recommendation mutation was established. Clients must not invent them to fill UI gaps.
+

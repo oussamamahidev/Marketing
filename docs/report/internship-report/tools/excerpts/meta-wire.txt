@@ -1,0 +1,12 @@
+response = await self._http_client.post(
+    self._config.base_url + "/tools/call",
+    json={"tool": tool, "arguments": dict(arguments)},
+    headers={
+        "Accept": "application/json",
+        "Authorization": f"Bearer {token}",
+        **outbound_headers(),
+    },
+    timeout=self._config.timeout_seconds,
+    follow_redirects=False,
+)
+

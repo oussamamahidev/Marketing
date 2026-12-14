@@ -1,0 +1,38 @@
+sequence-diagram
+colorMode pastel
+styleMode plain
+typeface clean
+autoNumber on
+
+Browser [color: blue]
+Api [label: "Assistant HTTP", color: blue]
+Sender [label: "SendMessage / asyncio task", color: green]
+Sql [label: "PostgreSQL", color: green]
+Actions [label: "Typed application actions", color: green]
+
+Browser > Api: POST message bearer body and stable key
+Api > Sender: Authorize four-intent command
+Sender > Sql: Reserve scoped RUNNING receipt and user message
+Sender > Sql: Commit receipt
+Api --> Browser: HTTP 200 operation header and status event
+par [label: "Application work"] {
+  Sender > Actions: Execute exactly one allowed use case for new receipt
+  Actions > Sender: Typed result or classified failure
+  Sender > Sql: Persist COMPLETED or FAILED outcome
+  Sender > Sql: Commit result
+}
+and [label: "Transport / recovery observation"] {
+  opt [label: "Connection remains open"] {
+    Api --> Browser: After stored receipt: typed result or error
+    Api --> Browser: done with persisted business status
+  }
+  opt [label: "EOF timeout abort or navigation"] {
+    Browser > Api: GET existing durable operation identity
+    Api > Sql: Scoped receipt lookup
+    Sql > Api: RUNNING or final stored outcome
+    Api > Browser: Authoritative receipt
+  }
+}
+// Browser abort stops listening, not necessarily committed work.
+// Replaying a RUNNING receipt never automatically starts a second task.
+

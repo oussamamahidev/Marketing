@@ -1,0 +1,36 @@
+{
+  "case": "metrics-protected",
+  "phase": "P21",
+  "timestamp": "2026-10-10T00:43:48.743329+00:00",
+  "status": "PASS",
+  "expected_http": [
+    401
+  ],
+  "observed": "HTTP 401",
+  "duration_seconds": 0.004585593000228982,
+  "request": {
+    "method": "GET",
+    "path": "/internal/metrics",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 401,
+  "response": {
+    "error": {
+      "code": "UNAUTHENTICATED",
+      "message": "Authentication required",
+      "details": []
+    },
+    "request_id": "9c7d6a27-b793-40c0-967d-17a51e34effa"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "9c7d6a27-b793-40c0-967d-17a51e34effa",
+    "x-correlation-id": "9c7d6a27-b793-40c0-967d-17a51e34effa",
+    "content-type": "application/json"
+  },
+  "evidence": "http/metrics-protected.json"
+}

@@ -1,0 +1,44 @@
+{
+  "case": "media-ssrf-0",
+  "phase": "P20",
+  "timestamp": "2026-10-10T00:45:48.841568+00:00",
+  "status": "PASS",
+  "expected_http": [
+    502
+  ],
+  "observed": "HTTP 502",
+  "duration_seconds": 0.017327965000731638,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 10,
+    "body": {
+      "product_id": "fecb651b-0395-5a05-99b4-4eb866f7b9d8",
+      "creative_id": "3bd2b07a-db43-5b4a-ba9b-98893440e903",
+      "ad_account_id": "act_qa_10",
+      "goal": "SALES",
+      "budget_centimes": 5000
+    },
+    "headers": {
+      "Idempotency-Key": "ssrf-0"
+    }
+  },
+  "http_status": 502,
+  "response": {
+    "error": {
+      "code": "UPSTREAM_INVALID_RESPONSE",
+      "message": "Invalid upstream response",
+      "details": []
+    },
+    "request_id": "4c5382ef-b8ee-4b99-877b-5799210c8cee"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "4c5382ef-b8ee-4b99-877b-5799210c8cee",
+    "x-correlation-id": "4c5382ef-b8ee-4b99-877b-5799210c8cee",
+    "content-type": "application/json"
+  },
+  "evidence": "http/media-ssrf-0.json"
+}

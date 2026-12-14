@@ -1,0 +1,36 @@
+{
+  "case": "auth-missing",
+  "phase": "P04",
+  "timestamp": "2026-10-10T01:25:30.748287+00:00",
+  "status": "PASS",
+  "expected_http": [
+    401
+  ],
+  "observed": "HTTP 401",
+  "duration_seconds": 0.0019070110010943608,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 401,
+  "response": {
+    "error": {
+      "code": "UNAUTHENTICATED",
+      "message": "Authentication required",
+      "details": []
+    },
+    "request_id": "be22e8a3-8a1c-476f-b8e2-29ad11d3e6bd"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "be22e8a3-8a1c-476f-b8e2-29ad11d3e6bd",
+    "x-correlation-id": "be22e8a3-8a1c-476f-b8e2-29ad11d3e6bd",
+    "content-type": "application/json"
+  },
+  "evidence": "http/auth-missing.json"
+}

@@ -40,10 +40,13 @@ def test_factory_creates_independent_apps(app: FastAPI, settings: Settings) -> N
 
 
 @pytest.mark.anyio
-async def test_startup_and_openapi_have_no_business_routes(client: AsyncClient) -> None:
+async def test_startup_and_openapi_expose_registered_routes(client: AsyncClient) -> None:
     response = await client.get("/openapi.json")
     assert response.status_code == 200
     assert set(response.json()["paths"]) == {
+        "/api/v1/admin/meta-write-control",
+        "/api/v1/notifications",
+        "/api/v1/notifications/{notification_id}/read",
         "/health/live",
         "/health/ready",
         "/meta/connections",
@@ -57,6 +60,19 @@ async def test_startup_and_openapi_have_no_business_routes(client: AsyncClient) 
         "/api/v1/campaign-proposals/{draft_id}/approvals",
         "/api/v1/campaign-proposals/{draft_id}/approvals/{approval_id}/decision",
         "/api/v1/campaign-proposals/{draft_id}/publish",
+        "/api/v1/analytics/campaigns",
+        "/api/v1/analytics/campaigns/{campaign_id}",
+        "/api/v1/analytics/campaigns/{campaign_id}/daily",
+        "/api/v1/assistant/threads",
+        "/api/v1/assistant/threads/{thread_id}",
+        "/api/v1/assistant/threads/{thread_id}/messages",
+        "/api/v1/assistant/threads/{thread_id}/operations/{operation_id}",
+        "/api/v1/campaigns/{campaign_id}/analyze",
+        "/api/v1/campaigns/{campaign_id}/recommendations",
+        "/api/v1/campaigns",
+        "/api/v1/campaigns/{campaign_id}",
+        "/api/v1/campaigns/{campaign_id}/pause",
+        "/api/v1/campaigns/{campaign_id}/resume",
     }
     assert (await client.get("/docs")).status_code == 200
     assert (await client.get("/redoc")).status_code == 200
@@ -102,7 +118,7 @@ from marketing_ai.main import create_app
     assert result.stdout == ""
 
 
-def test_only_framework_docs_and_health_routes_exist(app: FastAPI) -> None:
+def test_framework_docs_and_registered_routes_exist(app: FastAPI) -> None:
     from starlette.routing import Route
 
     # Included API routers may be stored lazily; OpenAPI is their public contract.
@@ -113,6 +129,9 @@ def test_only_framework_docs_and_health_routes_exist(app: FastAPI) -> None:
         "/redoc",
     }
     assert set(app.openapi()["paths"]) == {
+        "/api/v1/admin/meta-write-control",
+        "/api/v1/notifications",
+        "/api/v1/notifications/{notification_id}/read",
         "/health/live",
         "/health/ready",
         "/meta/connections",
@@ -126,6 +145,19 @@ def test_only_framework_docs_and_health_routes_exist(app: FastAPI) -> None:
         "/api/v1/campaign-proposals/{draft_id}/approvals",
         "/api/v1/campaign-proposals/{draft_id}/approvals/{approval_id}/decision",
         "/api/v1/campaign-proposals/{draft_id}/publish",
+        "/api/v1/analytics/campaigns",
+        "/api/v1/analytics/campaigns/{campaign_id}",
+        "/api/v1/analytics/campaigns/{campaign_id}/daily",
+        "/api/v1/assistant/threads",
+        "/api/v1/assistant/threads/{thread_id}",
+        "/api/v1/assistant/threads/{thread_id}/messages",
+        "/api/v1/assistant/threads/{thread_id}/operations/{operation_id}",
+        "/api/v1/campaigns/{campaign_id}/analyze",
+        "/api/v1/campaigns/{campaign_id}/recommendations",
+        "/api/v1/campaigns",
+        "/api/v1/campaigns/{campaign_id}",
+        "/api/v1/campaigns/{campaign_id}/pause",
+        "/api/v1/campaigns/{campaign_id}/resume",
     }
     assert app.debug is False
 
@@ -134,9 +166,8 @@ def test_only_framework_docs_and_health_routes_exist(app: FastAPI) -> None:
 @pytest.mark.parametrize(
     "method,path",
     [
-        ("GET", "/api/v1/campaigns/foreign-seller-id"),
-        ("POST", "/api/v1/campaigns"),
         ("GET", "/admin"),
+        ("POST", "/internal/unregistered"),
     ],
 )
 async def test_absent_business_routes_do_not_echo_untrusted_input(

@@ -1,0 +1,36 @@
+{
+  "case": "foreign-draft",
+  "phase": "P04",
+  "timestamp": "2026-10-10T00:43:48.898120+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.004892451999694458,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals/83d2a3eb-9bd4-4c5e-b457-2fd76684a2af",
+    "seller_index": 1,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "fe2057a8-867c-45d3-88b1-f9fb20efe002"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "fe2057a8-867c-45d3-88b1-f9fb20efe002",
+    "x-correlation-id": "fe2057a8-867c-45d3-88b1-f9fb20efe002",
+    "content-type": "application/json"
+  },
+  "evidence": "http/foreign-draft.json"
+}

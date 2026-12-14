@@ -1,0 +1,938 @@
+{
+  "src/marketing_ai/main.py": {
+    "sha256": "8154d8eec7f272a25600f49c4b14393092785536c54adee543abb3aa18712c1a",
+    "bytes": 6032
+  },
+  "src/marketing_ai/__init__.py": {
+    "sha256": "ee563719df4e9af779dd0bce0eb8cbaa610b2e4766940ce604f3ae0e2f9e0ebc",
+    "bytes": 77
+  },
+  "src/marketing_ai/ai/schemas.py": {
+    "sha256": "cb9f4950e17ac024d498c108effb106a33496c1f9a396d1816abe567c38e57c7",
+    "bytes": 2614
+  },
+  "src/marketing_ai/ai/state.py": {
+    "sha256": "6908bf3695406bfe978e139a5c1b1dd940f096c0d88887d9718dbe90b07fe39b",
+    "bytes": 538
+  },
+  "src/marketing_ai/ai/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "src/marketing_ai/ai/analysis_schemas.py": {
+    "sha256": "a7c48268dcc835c46e675e75543bc84dfdeb6a5a0827628464eb5fb885e40cbe",
+    "bytes": 6320
+  },
+  "src/marketing_ai/observability/alerts.py": {
+    "sha256": "1f93d82a286980904f7ddfef4e54a3463b1991a53fcc39bb3c761510c25b06f8",
+    "bytes": 1586
+  },
+  "src/marketing_ai/observability/backlog.py": {
+    "sha256": "944b3aa4cfac7adca3bddadb2615ee643f6ed28d9495372f3295ac5620aa937b",
+    "bytes": 3140
+  },
+  "src/marketing_ai/observability/metrics.py": {
+    "sha256": "4b3a3d92dee98c743ae20dfdac8bce38ed1d71bb5bbdc39930bd388505fbb01f",
+    "bytes": 5288
+  },
+  "src/marketing_ai/observability/http.py": {
+    "sha256": "c2b54ff2bf37b61f1b40f753bfcb4bf27719ee38d45ea5c0b21541c5e3be2a1f",
+    "bytes": 3224
+  },
+  "src/marketing_ai/observability/__init__.py": {
+    "sha256": "86f55ed23fbc76987848a3e4c8e6917c68352381bdbb3b2f2487abc73cc647fd",
+    "bytes": 76
+  },
+  "src/marketing_ai/observability/celery.py": {
+    "sha256": "3175141dd33d7448f43f7e9324bc08b4c32735d6d8a8a200b651e2113e979c18",
+    "bytes": 3864
+  },
+  "src/marketing_ai/api/error_handlers.py": {
+    "sha256": "20020e259296bc634fe871d2c5d59108f3cc3d26fa2ec2fce223e76e4670cabe",
+    "bytes": 5196
+  },
+  "src/marketing_ai/api/dependencies.py": {
+    "sha256": "42f6decc9b0ba15fb3c34a91a48e3f6bd968b95d40e3ae5b548201e6e018339b",
+    "bytes": 5770
+  },
+  "src/marketing_ai/api/middleware.py": {
+    "sha256": "e93ba9a309ca2078678d9b8904412ea2749146acacbf87b8384b3482e0dbd829",
+    "bytes": 2758
+  },
+  "src/marketing_ai/api/__init__.py": {
+    "sha256": "7e1053492f933203e0bba542694b7e9de1c3fc01081fb69e554cf0a2957f61b6",
+    "bytes": 71
+  },
+  "src/marketing_ai/security/headers.py": {
+    "sha256": "20cd7c151aa6bc0fdd15446bb0bb1e12176e30d264a3393bd9a0bfabbc30bdfb",
+    "bytes": 5670
+  },
+  "src/marketing_ai/security/rate_limit.py": {
+    "sha256": "f404eefe95ce8ef9c7762739799ed5fb02b0cf24c55a06bf7e7665f3e15f5669",
+    "bytes": 4999
+  },
+  "src/marketing_ai/security/ssrf.py": {
+    "sha256": "881497918e05ec36810966a13731ed58ed55b8fd3484a3740dd3cf8fb16065d7",
+    "bytes": 2415
+  },
+  "src/marketing_ai/security/__init__.py": {
+    "sha256": "3db8d34405ee391de941c23486547aea698059d59e2adbb6ab0506707cd3efe1",
+    "bytes": 82
+  },
+  "src/marketing_ai/core/errors.py": {
+    "sha256": "a968faf9e8c9dff44ecc634e89c496a2cd30a998556d9daabd25de4da93a91f8",
+    "bytes": 1962
+  },
+  "src/marketing_ai/core/security.py": {
+    "sha256": "3560b086f24db99298cdb0fb77f8b32cd2ac77faedcc3fdfec0b9631ffecbaa5",
+    "bytes": 5646
+  },
+  "src/marketing_ai/core/logging.py": {
+    "sha256": "1623bfdbfb1438e9146c8e65f7183edf706fb5244b4ecb6a62664759080c1f32",
+    "bytes": 4664
+  },
+  "src/marketing_ai/core/telemetry.py": {
+    "sha256": "fbe11d0c4d3ae3d9c4ec6feadc80dd614a9cd3b779ef33332caa1bc32dd8e02e",
+    "bytes": 16620
+  },
+  "src/marketing_ai/core/config.py": {
+    "sha256": "602a844e9cc16668438f3bc94253a5be7a7aa20af464c6df8ecfb3ade5a5e11b",
+    "bytes": 25234
+  },
+  "src/marketing_ai/core/__init__.py": {
+    "sha256": "e85d6cd5e9dcd6c71764ecaaa10242f960e84a950cf7852957ebf6cfc15914aa",
+    "bytes": 73
+  },
+  "src/marketing_ai/workers/publish_campaign.py": {
+    "sha256": "ce9cbaf8e7caa13e2d9af780c4130fc8e92115b730ee0e615fe41c20971b1467",
+    "bytes": 954
+  },
+  "src/marketing_ai/workers/campaign_sync.py": {
+    "sha256": "9d13e1343d626d4e635daa8abcc7c8730b7184ba3821f03867ae657126274af9",
+    "bytes": 17161
+  },
+  "src/marketing_ai/workers/assistant_retention.py": {
+    "sha256": "0b72cd97459a096439e7587f989d3d97fb5e3018e6a6a0b81a80c9d9ff1b1438",
+    "bytes": 2476
+  },
+  "src/marketing_ai/workers/reconciliation.py": {
+    "sha256": "e4a5871f7d8495fe5364f8fb995e5d719e676a79c1349f6a6ed7f9cace4ee9ea",
+    "bytes": 5169
+  },
+  "src/marketing_ai/workers/celery_app.py": {
+    "sha256": "b99d7fa15846e163767cf204f53b36815e05de8d5ffafabc9a4ff34a9009af29",
+    "bytes": 5488
+  },
+  "src/marketing_ai/infrastructure/__init__.py": {
+    "sha256": "6c84ef07479074b20f8f028838cd80bc483bcf8bd387e65b6fab0550737e82ef",
+    "bytes": 72
+  },
+  "src/marketing_ai/domain/__init__.py": {
+    "sha256": "beed93c7d0d4be1f8f33372cffd26250602534aef22fae0e8979868b78d73f6d",
+    "bytes": 47
+  },
+  "src/marketing_ai/application/__init__.py": {
+    "sha256": "b8954e664254593d38f429c0196489c01f1745c3ae1ff5199fe8d56d85baeba9",
+    "bytes": 69
+  },
+  "src/marketing_ai/application/assistant/router.py": {
+    "sha256": "fe2fd01f03c5efcf2c549790b20afba12441635b8266792a556457944463b1b2",
+    "bytes": 4615
+  },
+  "src/marketing_ai/application/assistant/get_thread.py": {
+    "sha256": "2b87fa7484d4b57b8b31b6518c65c89f79521289708c72d2c0241f3f5253fa1a",
+    "bytes": 1422
+  },
+  "src/marketing_ai/application/assistant/send_message.py": {
+    "sha256": "c4d3b8521e05bb6547f335900a0432582ec7cec81dfc70c6a73774776ba9b382",
+    "bytes": 7513
+  },
+  "src/marketing_ai/application/assistant/__init__.py": {
+    "sha256": "97a5cb2e952210384d9103e57e5017bc04a3663868b30737a46c35d0f56a72bc",
+    "bytes": 83
+  },
+  "src/marketing_ai/application/assistant/contracts.py": {
+    "sha256": "0d0b3e6cbbd5469148572c973e0b35bb0ee4e2b66604fae18080c2e5d5f4d161",
+    "bytes": 3300
+  },
+  "src/marketing_ai/application/recommendations/list_recommendations.py": {
+    "sha256": "adf9167f4cb305981df0807c61a99769485c0ed13127dc4fa25222f91ab91ca0",
+    "bytes": 1886
+  },
+  "src/marketing_ai/application/recommendations/analyze_campaign.py": {
+    "sha256": "870aa061072a7934444f257da6965e578a0b5ce67ef1c86c4b038c2dc9d16931",
+    "bytes": 7200
+  },
+  "src/marketing_ai/application/recommendations/context.py": {
+    "sha256": "35e53743742e0a47110046d0e79fd8a0b77e5ac696a06c601848ad6026b801d5",
+    "bytes": 5100
+  },
+  "src/marketing_ai/application/recommendations/__init__.py": {
+    "sha256": "8f9cbfebf0a6545923669a39b0d360d33a8986a899bc0f99b609b49e5b2af0ff",
+    "bytes": 77
+  },
+  "src/marketing_ai/application/recommendations/contracts.py": {
+    "sha256": "8b2395bc4a40e62bba8ecbadc22b4954bcf3d49c5bd6b05dc2310833c171041c",
+    "bytes": 3248
+  },
+  "src/marketing_ai/application/meta/connect.py": {
+    "sha256": "d9a6189c9ef76da4f2e8c6d7d28c752b5aab8aab28e8848dac163eed3610d68a",
+    "bytes": 3788
+  },
+  "src/marketing_ai/application/meta/list_connections.py": {
+    "sha256": "5f23df2c65871c0f5d5620d1e8aa846e2955ed4e1efae88feb3f13616809a26d",
+    "bytes": 930
+  },
+  "src/marketing_ai/application/meta/list_ad_accounts.py": {
+    "sha256": "4dbe88e2b6cae80f0ba6e910464e72584f0414b75794353922491bde629980c5",
+    "bytes": 1688
+  },
+  "src/marketing_ai/application/meta/disconnect.py": {
+    "sha256": "135354ca9c4a9b67833ed945cd4c49c6d998fd4ea54cee362e6c6749f20caa0a",
+    "bytes": 1509
+  },
+  "src/marketing_ai/application/meta/__init__.py": {
+    "sha256": "20e7bd8802cb2389a754077c610967eced180a4d66de2f57090c1280a20aef47",
+    "bytes": 43
+  },
+  "src/marketing_ai/application/meta/get_campaign_insights.py": {
+    "sha256": "1b84fbec028308d6fa90b11a57f0c6781ee1dfa50fa73900f40d038ba6c3f010",
+    "bytes": 1888
+  },
+  "src/marketing_ai/application/admin/controls.py": {
+    "sha256": "d7dff7e0106eac7f68fbad029661aded895f9523f90f90897d118e4a4e8dac62",
+    "bytes": 2467
+  },
+  "src/marketing_ai/application/admin/__init__.py": {
+    "sha256": "bf638c10f989a006407917d352f4d41dec18980ef33d61172f2805d858b95e1d",
+    "bytes": 60
+  },
+  "src/marketing_ai/application/campaigns/publish.py": {
+    "sha256": "7fdae0088d9399485a64d75ecd6df50ecbc79e70a6880b86ffa88814271954b0",
+    "bytes": 18826
+  },
+  "src/marketing_ai/application/campaigns/list_campaigns.py": {
+    "sha256": "251efbfe8941c068050c70458ba3c55b2184f26786a38be5ff507b11090d2633",
+    "bytes": 7682
+  },
+  "src/marketing_ai/application/campaigns/get_campaign.py": {
+    "sha256": "516ccb9a40216e164392ccff65196a07a41f48206745a8e1939b0a25ed68c172",
+    "bytes": 1201
+  },
+  "src/marketing_ai/application/campaigns/sync_performance.py": {
+    "sha256": "0d84c32213c3362802dc8f269b9d589bedcdd1187c37e91504e9af9bc8ae9f24",
+    "bytes": 5985
+  },
+  "src/marketing_ai/application/campaigns/reconcile.py": {
+    "sha256": "3be3efb65caf956e0c0f623a9e3d0506e136f40fe936953b645f522bddd6bbe4",
+    "bytes": 21272
+  },
+  "src/marketing_ai/application/campaigns/pause.py": {
+    "sha256": "51f53536cadd46b9d7128c5ab6e10a38abd9291e79c829e72daf107bff356232",
+    "bytes": 11827
+  },
+  "src/marketing_ai/application/campaigns/__init__.py": {
+    "sha256": "e461605c22bad4cc330afd82e20440da08be8a9578e497ce9d3ad98f90817605",
+    "bytes": 48
+  },
+  "src/marketing_ai/application/campaigns/resume.py": {
+    "sha256": "7ebcf865354151fe204256da2df019def18061b0291e30480c447906bc0b1bdc",
+    "bytes": 636
+  },
+  "src/marketing_ai/application/notifications/service.py": {
+    "sha256": "63d70da984ba09f060beea9d2299fe534a567a2141ba01bd77515c91d3902e7b",
+    "bytes": 2833
+  },
+  "src/marketing_ai/application/notifications/__init__.py": {
+    "sha256": "489d7fedb1e4843050e111e1cf2173fb95208a6fc89a739c9e44cbd6a3ad5dd8",
+    "bytes": 47
+  },
+  "src/marketing_ai/application/proposals/get_draft.py": {
+    "sha256": "6e6c32a11b84cca8a5134842e7d96c32b7ed4d3cdac80ad4d39a649780d017c8",
+    "bytes": 704
+  },
+  "src/marketing_ai/application/proposals/decide_approval.py": {
+    "sha256": "65ad650f2a7f30d419cf9d5c644f3b26514f3bd8adecb8433ed55540526aa84f",
+    "bytes": 5190
+  },
+  "src/marketing_ai/application/proposals/create_draft.py": {
+    "sha256": "c2c82d4e65fd898d1129bcd28dd68fdb239727b3258db32f0e192c8c00882f9f",
+    "bytes": 5842
+  },
+  "src/marketing_ai/application/proposals/reference_validation.py": {
+    "sha256": "725af6fc51b1cd5c3d71cc3111ccdf91f0632a55d0dcb7f6c75c13236691d485",
+    "bytes": 2228
+  },
+  "src/marketing_ai/application/proposals/request_approval.py": {
+    "sha256": "706edd9a5f277c9aebfa0d5c5ac908abf6765de4cb8a45912325ccb71f2d4003",
+    "bytes": 9504
+  },
+  "src/marketing_ai/application/proposals/generate_ai_proposal.py": {
+    "sha256": "509487f666e091214af6350259abb70554305462d78cb74bc08c4f207d9bdadd",
+    "bytes": 8429
+  },
+  "src/marketing_ai/application/proposals/list_drafts.py": {
+    "sha256": "faba4e945112a08b4538250741fdeb7a6a4cabb1344869299525b1702d4cb111",
+    "bytes": 1805
+  },
+  "src/marketing_ai/application/identity/authorization.py": {
+    "sha256": "a97bbe7875954f98ac54f716409f32d477eee159c8734665f788255d9eb75378",
+    "bytes": 1721
+  },
+  "src/marketing_ai/application/identity/__init__.py": {
+    "sha256": "8a06b3fee6d0aaee4878e3cb9dad696fc3255f7e4356de752ad7879c7e928040",
+    "bytes": 37
+  },
+  "src/marketing_ai/application/analytics/commerce.py": {
+    "sha256": "57866876a6116c59bfd58dd93c5f4bd8b0b88a132f4bdd3e9dd9fb150d3937ec",
+    "bytes": 7481
+  },
+  "src/marketing_ai/application/analytics/profitability.py": {
+    "sha256": "47a08896220d23e796314b120b6430e34ba3fa13c3337286a558ff0c4c60c3f3",
+    "bytes": 592
+  },
+  "src/marketing_ai/application/analytics/metrics.py": {
+    "sha256": "68a85f4bd6957bfa316e3600a970b3f13e5b03ca88d1cc4e8046e05282812a59",
+    "bytes": 13502
+  },
+  "src/marketing_ai/application/analytics/__init__.py": {
+    "sha256": "7fe3b8de76e2aa0d4561698136a137fd5d0ef636a0b2dd13b9029be336617754",
+    "bytes": 77
+  },
+  "src/marketing_ai/application/audit/service.py": {
+    "sha256": "cde0095df89cf11975190d7089f19ce17b07a3f3f483954fe5a6a07a5e5eb381",
+    "bytes": 2159
+  },
+  "src/marketing_ai/application/audit/__init__.py": {
+    "sha256": "b75a18c3e79710932cf26eeb46b63081d24fe2a009794fc69f815e66d516f839",
+    "bytes": 58
+  },
+  "src/marketing_ai/application/context/product_context.py": {
+    "sha256": "a03635ee590c1434f5ba88ee414437a4fc46095d31cccb07807bc84ceda29c01",
+    "bytes": 4511
+  },
+  "src/marketing_ai/application/context/__init__.py": {
+    "sha256": "76afdc02425f8aad4e8618006dc4b9f39c01eb70b5b222d24032ba6ccb536b64",
+    "bytes": 48
+  },
+  "src/marketing_ai/domain/advertising/value_objects.py": {
+    "sha256": "f200bb415c82564c727dcde7d3718797b27a984e1b656a701f40feb508a8a5cc",
+    "bytes": 3345
+  },
+  "src/marketing_ai/domain/advertising/diagnosis.py": {
+    "sha256": "d309d3d205688833579632212d2f8d8d351dbb80f4bf68c389132d8cb7d66705",
+    "bytes": 15398
+  },
+  "src/marketing_ai/domain/advertising/repositories.py": {
+    "sha256": "51d4b3528b36cd7091d210434f8293ca7c20fa7f9359c6e880b7b7539635a057",
+    "bytes": 5114
+  },
+  "src/marketing_ai/domain/advertising/meta_gateway.py": {
+    "sha256": "f230be12f1a21b93775b1c719fe4c89e67c799116737035d561c6ca96a34cc21",
+    "bytes": 3219
+  },
+  "src/marketing_ai/domain/advertising/analytics.py": {
+    "sha256": "83a11c095432142fd3edc00c5680f1c1c0a48cb85dc035ddbdf27d3364abb4d6",
+    "bytes": 10993
+  },
+  "src/marketing_ai/domain/advertising/enums.py": {
+    "sha256": "5e7eedf8b76a7a89318d30ac9cc631da27141ebf0c71b04194d1717844c1905a",
+    "bytes": 3563
+  },
+  "src/marketing_ai/domain/advertising/policies.py": {
+    "sha256": "566a9c1e6c1ddc8764de45ae36aba6db50f7f97a2ab348418240bb260780731f",
+    "bytes": 12551
+  },
+  "src/marketing_ai/domain/advertising/entities.py": {
+    "sha256": "29d091d80bb2d0ea7ee4f22e83e34c126ad919d2c3432c13c1c7674c475c4d22",
+    "bytes": 14252
+  },
+  "src/marketing_ai/domain/advertising/__init__.py": {
+    "sha256": "79d6d5475dda1e7955fec04a2cba38dad3318fa66e7b57a639721cce5d3e4a2e",
+    "bytes": 57
+  },
+  "src/marketing_ai/domain/advertising/services.py": {
+    "sha256": "29f0bdac0fbef3cafcbb858d5ca76964347a035768f1998f0c70905d18d00957",
+    "bytes": 4592
+  },
+  "src/marketing_ai/domain/identity/permissions.py": {
+    "sha256": "984ec7121c01afeeefd03b92bb52514f61eab2d761559c93b54d67f647938443",
+    "bytes": 1320
+  },
+  "src/marketing_ai/domain/identity/__init__.py": {
+    "sha256": "2bc3ae5621e01745845b67ff1f2f727e943752097c285d878ec59b8fa3d25468",
+    "bytes": 53
+  },
+  "src/marketing_ai/domain/identity/principal.py": {
+    "sha256": "f6c62de30a88fe42a489a91eaa268863df7a91c762d569b288f227cafba50251",
+    "bytes": 2344
+  },
+  "src/marketing_ai/infrastructure/database/session.py": {
+    "sha256": "264cc7f9a81fcc8437733ab1a95c4c17d37146718433d8c01cdc12acaa033ebf",
+    "bytes": 6415
+  },
+  "src/marketing_ai/infrastructure/database/metrics.py": {
+    "sha256": "92a192b1a9c6ee8f10e412afa8443c3c8ab12bb26104f9010b17affe5ed1731d",
+    "bytes": 1148
+  },
+  "src/marketing_ai/infrastructure/database/base.py": {
+    "sha256": "16595d5795f843e4906e841b280724902e990bd81c1572bf228a8d0883fc83c3",
+    "bytes": 677
+  },
+  "src/marketing_ai/infrastructure/database/migrations.py": {
+    "sha256": "4cebb6decce6317a96236cdb0e16d1630833be99431ddb5394befd25609a4f51",
+    "bytes": 2538
+  },
+  "src/marketing_ai/infrastructure/database/__init__.py": {
+    "sha256": "f32c740515d407f214e673e315de2094cd868a157713cec7958a82a42d9d8baa",
+    "bytes": 80
+  },
+  "src/marketing_ai/infrastructure/database/transaction.py": {
+    "sha256": "f886a81539490cb2e390f64b00d6609fa2b2ea34d7db65b09a15eee67eb84e06",
+    "bytes": 1441
+  },
+  "src/marketing_ai/infrastructure/redis/client.py": {
+    "sha256": "647d53c76e8d7a7b76582f62625ac9e8fa7b14dbbf2e5363c343601a5c5944f1",
+    "bytes": 2000
+  },
+  "src/marketing_ai/infrastructure/redis/locks.py": {
+    "sha256": "4cb54b55fb661e3cd862b589a2371e7d236877b63cd4b5f58d97b88b927b0dd9",
+    "bytes": 3724
+  },
+  "src/marketing_ai/infrastructure/redis/__init__.py": {
+    "sha256": "8bad62603ea64f1c0ad30b1a87fef8d54b193a989cf6c801b84aab6f76e6eb37",
+    "bytes": 66
+  },
+  "src/marketing_ai/infrastructure/crypto/token_vault.py": {
+    "sha256": "d2bfd2752c7cef88a77b8ea3142af7dbe0c8c57f751658b7040bf0c059685a3d",
+    "bytes": 4959
+  },
+  "src/marketing_ai/infrastructure/crypto/__init__.py": {
+    "sha256": "a6e655b3c9e0eb39f2e2ebca789e79519725685353813b5610d963e7ee2f327b",
+    "bytes": 38
+  },
+  "src/marketing_ai/infrastructure/llm/provider.py": {
+    "sha256": "5d5c335b606b42b92a86f22302baaa25577a44a82e98941d2eca9dcaef79987f",
+    "bytes": 1335
+  },
+  "src/marketing_ai/infrastructure/llm/client.py": {
+    "sha256": "346a1722439f7371e029e1f0fd8f33cb9f0220e709f20193ac2171121d9fd10a",
+    "bytes": 3146
+  },
+  "src/marketing_ai/infrastructure/llm/metrics.py": {
+    "sha256": "4614f76fc52f8d733d4a416370447cbd280109bbb14ef6eea956592c65a6c4c0",
+    "bytes": 353
+  },
+  "src/marketing_ai/infrastructure/llm/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "src/marketing_ai/infrastructure/integrations/diagnosis.py": {
+    "sha256": "1d78d17f26649b6cd1536631d0f99c7f9836381d7476f1b6a40c1f29aeecacd6",
+    "bytes": 1703
+  },
+  "src/marketing_ai/infrastructure/integrations/common.py": {
+    "sha256": "3e1220b1312cbec790c9f259a72eebdd4e132da112e1df52dc07e7cad82bb757",
+    "bytes": 7779
+  },
+  "src/marketing_ai/infrastructure/integrations/__init__.py": {
+    "sha256": "da4ef10c3fabd18a69b63a5d8d9791f26956f6af7f01616acb08cec137f20e41",
+    "bytes": 45
+  },
+  "src/marketing_ai/infrastructure/integrations/meta/mcp_client.py": {
+    "sha256": "0aa4b4ee1600577d8c47665de040df87e1fafbf9f51e6d2a158999629ed6f070",
+    "bytes": 8744
+  },
+  "src/marketing_ai/infrastructure/integrations/meta/mutations.py": {
+    "sha256": "b0152ae7a9b7d0e975dfa4cf2a28bd0dc609292c2ab005b2a72caafd62c46527",
+    "bytes": 10049
+  },
+  "src/marketing_ai/infrastructure/integrations/meta/gateway.py": {
+    "sha256": "91f6cea58849c5557c6cbbc85916eadaa397bb1e21aa0ce9a0680c66a1c9bf69",
+    "bytes": 9181
+  },
+  "src/marketing_ai/infrastructure/integrations/meta/schemas.py": {
+    "sha256": "4225c2cad918c3b5c7e5f3f78b48103f9001724d649f1cce573e0788abc1958a",
+    "bytes": 2984
+  },
+  "src/marketing_ai/infrastructure/integrations/meta/performance.py": {
+    "sha256": "1ee794d3c2012d20c90679f6f2734d0874cff342a28cd18f398747354bbc96e8",
+    "bytes": 2662
+  },
+  "src/marketing_ai/infrastructure/integrations/meta/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "src/marketing_ai/infrastructure/integrations/content_hub/schemas.py": {
+    "sha256": "136bd52319d16493d1d419c8899f86620811297f3fc6bb9559f91771a9fd0286",
+    "bytes": 2310
+  },
+  "src/marketing_ai/infrastructure/integrations/content_hub/client.py": {
+    "sha256": "c7a9ce1971af2f29cecc31049106983c41f6c6b7d5c440b49808a405a57fbfd4",
+    "bytes": 2454
+  },
+  "src/marketing_ai/infrastructure/integrations/content_hub/__init__.py": {
+    "sha256": "f089b01d561eb1ea68dee210e8f3041987eeb9b40a9c0f58e7e7a44fa3d19fa4",
+    "bytes": 54
+  },
+  "src/marketing_ai/infrastructure/integrations/catalog/schemas.py": {
+    "sha256": "91c38d672db39411a02887a5ec225a4ff114272e448be6db8faf80e512a463d9",
+    "bytes": 2347
+  },
+  "src/marketing_ai/infrastructure/integrations/catalog/client.py": {
+    "sha256": "1711d20a39a676dd951e1f7693ceb18979c93eceedf2772efe602c9cdcd01c03",
+    "bytes": 1958
+  },
+  "src/marketing_ai/infrastructure/integrations/catalog/__init__.py": {
+    "sha256": "f089b01d561eb1ea68dee210e8f3041987eeb9b40a9c0f58e7e7a44fa3d19fa4",
+    "bytes": 54
+  },
+  "src/marketing_ai/infrastructure/integrations/inventory/schemas.py": {
+    "sha256": "4059864cd648cf2b149512cc0096ea8ae6795d9400e621fd18609272a013d318",
+    "bytes": 1910
+  },
+  "src/marketing_ai/infrastructure/integrations/inventory/client.py": {
+    "sha256": "be00aa96420355b721c416195add19c9a79ff88820a108b508a48b670a8c7043",
+    "bytes": 2003
+  },
+  "src/marketing_ai/infrastructure/integrations/inventory/__init__.py": {
+    "sha256": "f089b01d561eb1ea68dee210e8f3041987eeb9b40a9c0f58e7e7a44fa3d19fa4",
+    "bytes": 54
+  },
+  "src/marketing_ai/infrastructure/integrations/orders/analytics.py": {
+    "sha256": "e539adc64b3b70b2cefea2335bc8ea90b42d8f12087eb5ba0ce9d367f57da718",
+    "bytes": 3315
+  },
+  "src/marketing_ai/infrastructure/integrations/orders/schemas.py": {
+    "sha256": "71dd3fa2973d189fae6b37529513783a5cc73b2f987de2c721e7a6fe73e9c502",
+    "bytes": 2223
+  },
+  "src/marketing_ai/infrastructure/integrations/orders/client.py": {
+    "sha256": "0053809b1ed5510ed7e0747e92e78b8980f90cd3ee9cc4c41297d063e41e9e3d",
+    "bytes": 3504
+  },
+  "src/marketing_ai/infrastructure/integrations/orders/__init__.py": {
+    "sha256": "f089b01d561eb1ea68dee210e8f3041987eeb9b40a9c0f58e7e7a44fa3d19fa4",
+    "bytes": 54
+  },
+  "src/marketing_ai/infrastructure/database/models/idempotency.py": {
+    "sha256": "f67c1c7001fe236929a74e2885de4c017ea1ea0f9c8a0926f9b6404fd0e71e0d",
+    "bytes": 1253
+  },
+  "src/marketing_ai/infrastructure/database/models/analytics.py": {
+    "sha256": "fd10f729d296ff5a067d4532b5a3f717ea6dd96e02ef1659ee86469b9a3cb5a6",
+    "bytes": 4223
+  },
+  "src/marketing_ai/infrastructure/database/models/notifications.py": {
+    "sha256": "fb1315e34af15068f09507c833a43acced1ca44325061d68fb1d85a4e13a6adf",
+    "bytes": 1558
+  },
+  "src/marketing_ai/infrastructure/database/models/performance.py": {
+    "sha256": "c304224197ca0ae24c0c1f069e3b63dc622794774de3cd28ed0bde0969a1aab2",
+    "bytes": 2742
+  },
+  "src/marketing_ai/infrastructure/database/models/executions.py": {
+    "sha256": "e61b5ae51c87c8f1b8e5993c40cf3e16593967e0e11e782b2c42a1a282ba84e2",
+    "bytes": 2090
+  },
+  "src/marketing_ai/infrastructure/database/models/campaigns.py": {
+    "sha256": "d898013d6d5a64f56e0b62c714b3465eebb1416d58c155299015e5c080becb2f",
+    "bytes": 2499
+  },
+  "src/marketing_ai/infrastructure/database/models/audit.py": {
+    "sha256": "785d6fca679b0efd5f4c5d09e05b0e7ea23c406347990a6bdbf5f502dc50256d",
+    "bytes": 2315
+  },
+  "src/marketing_ai/infrastructure/database/models/recommendations.py": {
+    "sha256": "e105e6c0a0d7c991d92943a18d5b8f35bc9f3119ba0fcac5da0e712da0c76a83",
+    "bytes": 3647
+  },
+  "src/marketing_ai/infrastructure/database/models/approvals.py": {
+    "sha256": "7dc8fce62b92d20b0f7a1bbcc3543ca5d1765ee7939afc20c3129baf7bf4728b",
+    "bytes": 1753
+  },
+  "src/marketing_ai/infrastructure/database/models/assistant.py": {
+    "sha256": "c3bb498a6907b019f11db41e67c09175746762f6b6f0efb83e08e98b7333970e",
+    "bytes": 4980
+  },
+  "src/marketing_ai/infrastructure/database/models/__init__.py": {
+    "sha256": "9b037aec87a5662385cc231d47c3f52506a9089349028f221a806e83783a4818",
+    "bytes": 676
+  },
+  "src/marketing_ai/infrastructure/database/models/meta.py": {
+    "sha256": "437c26a5bee8bde1e430e19d07aa55cd7192b43b662b84c582ee7c7b268302d6",
+    "bytes": 2757
+  },
+  "src/marketing_ai/infrastructure/database/repositories/idempotency.py": {
+    "sha256": "dc609807c11c5394074f4c6e2c8216be0e639801e86d12fd9ca8d0200e39f344",
+    "bytes": 2653
+  },
+  "src/marketing_ai/infrastructure/database/repositories/analytics.py": {
+    "sha256": "9759b06c74c204c18c8994867981f369f99547c251af65e0c8faf719134bc99e",
+    "bytes": 10469
+  },
+  "src/marketing_ai/infrastructure/database/repositories/notifications.py": {
+    "sha256": "48684c526e5bed56e12cc4c541a806cb0b4b61e27418479e0541d2b23d937561",
+    "bytes": 4704
+  },
+  "src/marketing_ai/infrastructure/database/repositories/campaign_drafts.py": {
+    "sha256": "cd09270a96fbb4916223faba5354addb5f769acab8920fe5df46f1090d09f8b1",
+    "bytes": 7231
+  },
+  "src/marketing_ai/infrastructure/database/repositories/performance.py": {
+    "sha256": "74012667d5e65b094fc260ee04584e83a2b24b2d574ceaa2fab3a12d309f4e17",
+    "bytes": 5265
+  },
+  "src/marketing_ai/infrastructure/database/repositories/executions.py": {
+    "sha256": "d530e84986e1dd00bfcec30b983d2a8f0326106d97f3dd7c1b1d20cb24368db3",
+    "bytes": 5154
+  },
+  "src/marketing_ai/infrastructure/database/repositories/campaigns.py": {
+    "sha256": "4a3179ada59fc3ebf2bf7485732fc32393184fef4b41839c9799641259371a47",
+    "bytes": 7509
+  },
+  "src/marketing_ai/infrastructure/database/repositories/reconciliation.py": {
+    "sha256": "9e3f98c632a9f795705aeb68745fbaa9ca0592fc214259ca23b7148526dec9e6",
+    "bytes": 2336
+  },
+  "src/marketing_ai/infrastructure/database/repositories/audit.py": {
+    "sha256": "ed9ebf5253aa15b4d1ba8db8f2768429012c55771bc499f8a73e481e2151c65f",
+    "bytes": 8400
+  },
+  "src/marketing_ai/infrastructure/database/repositories/recommendations.py": {
+    "sha256": "512a764ec88b081b5b1b2baed6b4c994204623909f4a0e9c40f367650d5c54fa",
+    "bytes": 12346
+  },
+  "src/marketing_ai/infrastructure/database/repositories/approvals.py": {
+    "sha256": "38afe455149a6db3fc816ec652a76d58d5e5aad2a23bca6385912e9db7dbbdcf",
+    "bytes": 4495
+  },
+  "src/marketing_ai/infrastructure/database/repositories/assistant.py": {
+    "sha256": "c77cd420bd14790aef9ba145b0abf09ddbf3abbb5f3befc776c1cd00e08736ff",
+    "bytes": 10451
+  },
+  "src/marketing_ai/infrastructure/database/repositories/meta_connections.py": {
+    "sha256": "5f5637eb7145f880a41c0b42ef8b9133ca5e142c26380bafe439c68539d85d29",
+    "bytes": 4573
+  },
+  "src/marketing_ai/infrastructure/database/repositories/__init__.py": {
+    "sha256": "671a7299badf2afd8b6fcdf04dcddbfdac48649719354a256f3219e19d2a895d",
+    "bytes": 29
+  },
+  "src/marketing_ai/api/schemas/analytics.py": {
+    "sha256": "c4a56d4bacdb4bca3d04b5df0fa8633e51a687b47657bfbea5c3cb17d1a18381",
+    "bytes": 7048
+  },
+  "src/marketing_ai/api/schemas/executions.py": {
+    "sha256": "af590dc62a62b5655a2b4ef3752525dc543ffa398f7814acc84efc338f94e450",
+    "bytes": 534
+  },
+  "src/marketing_ai/api/schemas/campaigns.py": {
+    "sha256": "8448ce3d8c5c0fd5d383385401823577f4de443f0b3aa3fb53fa5f027891c0d5",
+    "bytes": 1174
+  },
+  "src/marketing_ai/api/schemas/campaign_proposals.py": {
+    "sha256": "08b8282e5b4d76edb652a383cb54d87f165d95b1f5871842f1f9fc8ff54e7600",
+    "bytes": 1329
+  },
+  "src/marketing_ai/api/schemas/recommendations.py": {
+    "sha256": "5daee527bc70b6e2ae225892fe70c4256c03ec321255a5b35606ef9f43812e52",
+    "bytes": 1716
+  },
+  "src/marketing_ai/api/schemas/approvals.py": {
+    "sha256": "168a6a5d2a6e81f0c0f8d985f146d63027446b8390c0352879fd543d8f0598ee",
+    "bytes": 549
+  },
+  "src/marketing_ai/api/schemas/assistant.py": {
+    "sha256": "568082bf5155df6213d740d80550e63463653e4ff421ce3f860c8f5b36a24d68",
+    "bytes": 2993
+  },
+  "src/marketing_ai/api/v1/health.py": {
+    "sha256": "bb7ba6782fd947ede4cb5c7b3fdee2f7868ca2d5c1feba01b36c9c241996d7cf",
+    "bytes": 2239
+  },
+  "src/marketing_ai/api/v1/analytics.py": {
+    "sha256": "b7711e3312a3830254bff1dbc783c60f61eb5717a019de3b9a5f4dc295c8827c",
+    "bytes": 5092
+  },
+  "src/marketing_ai/api/v1/notifications.py": {
+    "sha256": "a8e2cf73aa6f409de3b0876166424b5380c0f6626e3b8677a1c0d62799d91e1c",
+    "bytes": 3755
+  },
+  "src/marketing_ai/api/v1/router.py": {
+    "sha256": "a6e935b4326e5756602e9346651e28fbfa3ff4c836aa501171d3bda676c26130",
+    "bytes": 1150
+  },
+  "src/marketing_ai/api/v1/campaigns.py": {
+    "sha256": "e989cbd441acb31ed0696359be83204f96389f88a365c72a11cc1df147fa131f",
+    "bytes": 11473
+  },
+  "src/marketing_ai/api/v1/campaign_proposals.py": {
+    "sha256": "5e465746ba477840fea4107253e6d97f20126bce73e12e01bf664826d8270b1f",
+    "bytes": 20343
+  },
+  "src/marketing_ai/api/v1/admin.py": {
+    "sha256": "6fd2bdc0376b819d3824d988583a0146be51dd7073eb6c6496a7da3e32b88d66",
+    "bytes": 2571
+  },
+  "src/marketing_ai/api/v1/recommendations.py": {
+    "sha256": "d224c17bb5a0673ef1ebf7dab86738f16719b8cc16934f46812db81333fc9730",
+    "bytes": 8173
+  },
+  "src/marketing_ai/api/v1/assistant.py": {
+    "sha256": "cf7b5a964733c5831fb406fd916428e0c8cacef807f7c3920b7c9fdfc800ad50",
+    "bytes": 14219
+  },
+  "src/marketing_ai/api/v1/meta_connections.py": {
+    "sha256": "03a4df41fb83e0e841df65a1e4d7cfc6ff175e3c4a24f74cbe5f2a1f10aa790f",
+    "bytes": 7170
+  },
+  "src/marketing_ai/api/v1/__init__.py": {
+    "sha256": "161d500fdc32b2042c08e848f7da75acd2ba28efdf9cb1274a246094735e3526",
+    "bytes": 58
+  },
+  "src/marketing_ai/ai/graphs/campaign_analysis.py": {
+    "sha256": "9f76a292572c57b64dd27fbdaab649403c1d3041f5ee23743cd3da995481a57c",
+    "bytes": 6053
+  },
+  "src/marketing_ai/ai/graphs/campaign_creation.py": {
+    "sha256": "9b7aea607222ad498ae4ad5bfbb53f82bb47056a23f64c6637770482ce5ec7af",
+    "bytes": 4985
+  },
+  "src/marketing_ai/ai/graphs/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "src/marketing_ai/ai/prompts/campaign_analysis.md": {
+    "sha256": "a8abbbdbd34c0c93f0277efce9638060782f99c5816c1e177af8196e12b8eec8",
+    "bytes": 1375
+  },
+  "src/marketing_ai/ai/prompts/campaign_strategy.md": {
+    "sha256": "6645bbcfc0bc52ec3c9caf5eb978d98ab90b8ea660c266eba5cfd3b114c3a139",
+    "bytes": 373
+  },
+  "src/marketing_ai/ai/nodes/strategy.py": {
+    "sha256": "052c2d124ef43e0f9796597fb413051c14ca9fe2d436cb063eee504e8eb2d65b",
+    "bytes": 3286
+  },
+  "src/marketing_ai/ai/nodes/analyze_performance.py": {
+    "sha256": "cc3e8aaf7299b7edebbce07d8c98dc711ea89a07dbfd6485760442fa78552998",
+    "bytes": 6051
+  },
+  "src/marketing_ai/ai/nodes/validate_proposal.py": {
+    "sha256": "2e03824115d4449ac8e6274d19d8c2c8aa16a05632b23b733e11b453de75f386",
+    "bytes": 1654
+  },
+  "src/marketing_ai/ai/nodes/load_context.py": {
+    "sha256": "7aa8469eaadb8d754569a5e6daa6b8830d32f2ea046c3031073c7973d57ca6e1",
+    "bytes": 2720
+  },
+  "src/marketing_ai/ai/nodes/load_campaign_metrics.py": {
+    "sha256": "705a103378ae27472177c0b870b309e1cfb81a9a33829c51b2d5ac755ae3b1a4",
+    "bytes": 796
+  },
+  "src/marketing_ai/ai/nodes/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "src/marketing_ai/ai/nodes/approval.py": {
+    "sha256": "0fb3cc82d0fbe30b08bb61fe594a693193cc1340375da0fa399ce46a86346d7d",
+    "bytes": 382
+  },
+  "migrations/env.py": {
+    "sha256": "33bf0562cd463b149aabaf0a0c46086628fbfc9df179ff8c748e5f14c78cae5f",
+    "bytes": 2865
+  },
+  "migrations/versions/0008_analytics_performance_snapshots.py": {
+    "sha256": "c825bd5fc69a80ba4f6a8ea242e299e4450bad5839f2ca3d1d2d78bea03ba40d",
+    "bytes": 3948
+  },
+  "migrations/versions/0009_create_recommendations.py": {
+    "sha256": "da923fe5be92cb7cbe7a7187688333672f1fc6377cf0c8c3fbf53fd3643cb95a",
+    "bytes": 3064
+  },
+  "migrations/versions/0005_create_approvals.py": {
+    "sha256": "01cadcd8bbac21cdb5a86846a6c50677b7e5dc66cba55fe260c86524965a74c7",
+    "bytes": 1709
+  },
+  "migrations/versions/0001_persistence_foundation.py": {
+    "sha256": "68ea9d86f06479a499dae34896ca2bf666e24546671fd2ef2b4d7af473c61e3b",
+    "bytes": 420
+  },
+  "migrations/versions/0010_create_assistant_threads.py": {
+    "sha256": "214d65e54f90f00001e05ddc468b8acc774bb0f7d1f28433bda203191983170f",
+    "bytes": 4501
+  },
+  "migrations/versions/0011_create_audit_notifications.py": {
+    "sha256": "af58282c5ff6c9bbe6c9a294c147564d156ff3882c603621baf79a98244bf96f",
+    "bytes": 10800
+  },
+  "migrations/versions/0007_create_performance_snapshots.py": {
+    "sha256": "954c1d465bb9edb429f007a24bc734732f41ad1580a2d8bae52c1bfbacf5217d",
+    "bytes": 2359
+  },
+  "migrations/versions/0003_create_campaign_drafts.py": {
+    "sha256": "7a6a92d71654d279f6d66090e4b7ce50d03406e1f88c1c17f71a78f22d15f5a2",
+    "bytes": 1758
+  },
+  "migrations/versions/0006_create_campaign_executions.py": {
+    "sha256": "7dbe5969d1395bc13a85b8f2d404eeb32dfaba3b0e16f3fb7449d8ce978e6779",
+    "bytes": 3207
+  },
+  "migrations/versions/0002_create_meta_connections.py": {
+    "sha256": "2ca886556745db316a9603e9324cb0a43d7e58207a1ff4a1a344a82ab01e2676",
+    "bytes": 2276
+  },
+  "migrations/versions/0004_add_ai_proposal_fields.py": {
+    "sha256": "aa3138585dfe8f243387b0d260d607f30d6b2872a1347f010c359e7ed64706d9",
+    "bytes": 1356
+  },
+  "docs/architecture/p20-validation.md": {
+    "sha256": "c27ee5ca18dd3ae6c39be9519608e0ddfeee89012f735c34abcfc02ce7cb5bb9",
+    "bytes": 7593
+  },
+  "docs/architecture/non-functional-requirements.md": {
+    "sha256": "1598ac0fc0d50ad3e70e8f35dbdc806a5b92348f4958e177707cd2e2ca0a36ff",
+    "bytes": 16905
+  },
+  "docs/architecture/p18-validation.md": {
+    "sha256": "90b9549a9a7927cec94d53906eb9dbbefcf658946be9af22c7c92846b7ed76c4",
+    "bytes": 5522
+  },
+  "docs/architecture/p15-validation.md": {
+    "sha256": "d3df871dea6ddc965b12cabc6477c3f6162af3552259cefcf69c13449e1c9ee5",
+    "bytes": 10203
+  },
+  "docs/architecture/p19-validation.md": {
+    "sha256": "5580d98e9c7da0c71da35d9745f06361173f620f08ab937202afcd2181745bc7",
+    "bytes": 9344
+  },
+  "docs/architecture/p16-validation.md": {
+    "sha256": "e5952a5cc32545da090e5120858a52c9a7243082a11aba180de968a55f1e2a28",
+    "bytes": 8720
+  },
+  "docs/architecture/p17-validation.md": {
+    "sha256": "7a352ca34c594354a1998dc4fdbc126874820c24e88f2e175bdc301aad8c7c7a",
+    "bytes": 4923
+  },
+  "docs/architecture/campaign-state-machine.md": {
+    "sha256": "aa3363b2454e566cf3cbe1bdbd6181c35a370310ddf8f0819fedaaace717f742",
+    "bytes": 1878
+  },
+  "docs/architecture/p04-validation.md": {
+    "sha256": "f130e5f839a133eff5e729d1bb37d448468dced583648948c5c161304b10b681",
+    "bytes": 3998
+  },
+  "docs/architecture/p03-validation.md": {
+    "sha256": "9c6f0cb61e38344b8f3e241f0a186a395add0228682cb806d276a1dc465991a5",
+    "bytes": 9052
+  },
+  "docs/architecture/profitability.md": {
+    "sha256": "8cbcbfb6bf70cc37d0e9bf5d55abad6f2edd30bfce16b2f2c13823b33e6a0330",
+    "bytes": 10044
+  },
+  "docs/architecture/p00-validation.md": {
+    "sha256": "40731e29c9f5ae92910d29d98215b8a916258831f309637d02f36a53d38c1eec",
+    "bytes": 13536
+  },
+  "docs/architecture/p16-orders-analytics-contract.md": {
+    "sha256": "a918a2967044ab847f495b2af7da92b9751b89c9f9d52429af766c26bf0f42f4",
+    "bytes": 7979
+  },
+  "docs/architecture/p02-validation.md": {
+    "sha256": "c308ff1aa643fb32a344e51f3ba1960ba4598beeee35f1ece80726495a7f22c8",
+    "bytes": 14202
+  },
+  "docs/architecture/p01-validation.md": {
+    "sha256": "052d9ddac0674b5d0b4298c5a040e8b9d02a5dccf59791f12d133bfacf79cc4f",
+    "bytes": 8539
+  },
+  "docs/architecture/domain-glossary.md": {
+    "sha256": "585a23998c521ee9fced9cd036e2569ce2140a52b4fef99cf96741d9b86bc706",
+    "bytes": 6408
+  },
+  "docs/architecture/overview.md": {
+    "sha256": "cac31eef14a443f4e5152ec5d2aaa2002b480c111a3d1b4f5de49da115f09f89",
+    "bytes": 24105
+  },
+  "docs/adr/ADR-002-postgresql.md": {
+    "sha256": "c45842ff9e7e502d95df72a60287a9b4965abfa081ea813297d7d0c358350dbe",
+    "bytes": 3605
+  },
+  "docs/adr/ADR-001-modular-monolith.md": {
+    "sha256": "85d527a967e6a2c19bc81f98f9f93eddcdea196082611e7c7c0d9b5ff2abcc37",
+    "bytes": 2963
+  },
+  "docs/adr/ADR-006-human-approval.md": {
+    "sha256": "befce18cb85c3eb578acd8236f6978546d9f7d96b6297d42a121c119ef07077d",
+    "bytes": 4001
+  },
+  "docs/adr/ADR-004-celery-before-temporal.md": {
+    "sha256": "954e8a9c9535b4b1e4ad4140d4db4bedcb0e06413567c9a31323a0788b4995cc",
+    "bytes": 3339
+  },
+  "docs/adr/ADR-007-no-vector-db-mvp.md": {
+    "sha256": "4b332b6b6985d4b80d9669f27c1287844da3e81c72872d1c5a040fe75d75eda5",
+    "bytes": 2675
+  },
+  "docs/adr/ADR-005-meta-gateway-abstraction.md": {
+    "sha256": "a3fffafc62e8af1989f597a93d8baa756f8738004e5d571757fd073fc854a118",
+    "bytes": 3532
+  },
+  "docs/adr/ADR-003-langgraph-state-machine.md": {
+    "sha256": "5d5f51764be637874650a584c1579cf88fe00fadfa82f58a68f3cd434678091b",
+    "bytes": 3405
+  },
+  "docs/security/threat-model.md": {
+    "sha256": "07276d94c7775d849be53242b6f57def4c52d820210563c396fae72838e06d51",
+    "bytes": 7662
+  },
+  "docs/security/security-controls.md": {
+    "sha256": "568648b82fee7531193e1e3ea40ada94a793d35709ede17c93340fe39079c6ba",
+    "bytes": 9354
+  },
+  "monitoring/alerts.yml": {
+    "sha256": "e8bcb0cdd3ba625467184da9f932fb631994be13c1c6a83059472a1db2fe510d",
+    "bytes": 4848
+  },
+  "monitoring/prometheus.yml": {
+    "sha256": "a22f82acf23b02d45964aa330140ace785251dbe7a51a9f6bd2a7632da5641a2",
+    "bytes": 548
+  },
+  "monitoring/grafana/README.md": {
+    "sha256": "84b96be7f34ff021a6d8a11ea8caab3f120488e029796c0a457decc72c922d6e",
+    "bytes": 5152
+  },
+  "PROJECT_CONTEXT.md": {
+    "sha256": "b1f87285e2a6f98d55ad010e9e88c356d94184ea92c6264fd22214cd3f056206",
+    "bytes": 3430
+  },
+  "BUSINESS_CONSTANTS.md": {
+    "sha256": "0afc8898b83114ae382bf320120ecdf38f739123f0e032c19c61d7b3e9129d03",
+    "bytes": 21264
+  },
+  "README.md": {
+    "sha256": "aea1f850e7cb3ab5ae43ca7a8669364995fe5cde6f73e4ae12051cc600485aeb",
+    "bytes": 34870
+  },
+  "pyproject.toml": {
+    "sha256": "c4ed1d9a81648c3e27a088a1039732e1c85633f900e602b29414d8db4935e5c8",
+    "bytes": 1912
+  },
+  "uv.lock": {
+    "sha256": "2bcbc1f4f422559c04bad75166a211f98e780642f93cb61099cee25c216e1fb0",
+    "bytes": 267311
+  },
+  "Dockerfile": {
+    "sha256": "a6f389c827a3644ad6b242c05412cf8ad962d8c891b19954a73ad9f1f03205bd",
+    "bytes": 1097
+  },
+  "docker-compose.yml": {
+    "sha256": "d1bf6ca53f3da801605a0820458426184d7ff3126f585afe1fc2252d5dfb82bf",
+    "bytes": 8234
+  },
+  "docker-compose.dev.yml": {
+    "sha256": "2b148835032b99313882ca64b9d774db17e53cbd59f2cf26d53b877f068b8c88",
+    "bytes": 3088
+  }
+}

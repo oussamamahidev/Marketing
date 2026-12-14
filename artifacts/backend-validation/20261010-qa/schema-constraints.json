@@ -1,0 +1,398 @@
+[
+  {
+    "table_name": "alembic_version",
+    "conname": "alembic_version_pkc",
+    "contype": "p",
+    "definition": "PRIMARY KEY (version_num)"
+  },
+  {
+    "table_name": "meta_connections",
+    "conname": "pk_meta_connections",
+    "contype": "p",
+    "definition": "PRIMARY KEY (connection_id)"
+  },
+  {
+    "table_name": "meta_connections",
+    "conname": "uq_meta_connections_credential_reference",
+    "contype": "u",
+    "definition": "UNIQUE (credential_reference)"
+  },
+  {
+    "table_name": "meta_connections",
+    "conname": "uq_meta_connections_oauth_state_digest",
+    "contype": "u",
+    "definition": "UNIQUE (oauth_state_digest)"
+  },
+  {
+    "table_name": "meta_ad_account_links",
+    "conname": "fk_meta_ad_account_links_connection_id_meta_connections",
+    "contype": "f",
+    "definition": "FOREIGN KEY (connection_id) REFERENCES meta_connections(connection_id)"
+  },
+  {
+    "table_name": "meta_ad_account_links",
+    "conname": "pk_meta_ad_account_links",
+    "contype": "p",
+    "definition": "PRIMARY KEY (link_id)"
+  },
+  {
+    "table_name": "meta_ad_account_links",
+    "conname": "seller_meta_account",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, external_account_id)"
+  },
+  {
+    "table_name": "campaign_drafts",
+    "conname": "ck_campaign_drafts_campaign_draft_budget_positive",
+    "contype": "c",
+    "definition": "CHECK ((budget_centimes > 0))"
+  },
+  {
+    "table_name": "campaign_drafts",
+    "conname": "ck_campaign_drafts_campaign_draft_version_positive",
+    "contype": "c",
+    "definition": "CHECK ((version > 0))"
+  },
+  {
+    "table_name": "campaign_drafts",
+    "conname": "pk_campaign_drafts",
+    "contype": "p",
+    "definition": "PRIMARY KEY (draft_id)"
+  },
+  {
+    "table_name": "campaign_drafts",
+    "conname": "seller_draft_idempotency",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, idempotency_key)"
+  },
+  {
+    "table_name": "campaign_drafts",
+    "conname": "seller_draft_identity",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, draft_id)"
+  },
+  {
+    "table_name": "approvals",
+    "conname": "approval_exact_payload",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, draft_id, proposal_version, payload_hash)"
+  },
+  {
+    "table_name": "approvals",
+    "conname": "ck_approvals_approval_proposal_version_positive",
+    "contype": "c",
+    "definition": "CHECK ((proposal_version > 0))"
+  },
+  {
+    "table_name": "approvals",
+    "conname": "fk_approvals_draft_id_campaign_drafts",
+    "contype": "f",
+    "definition": "FOREIGN KEY (draft_id) REFERENCES campaign_drafts(draft_id)"
+  },
+  {
+    "table_name": "approvals",
+    "conname": "pk_approvals",
+    "contype": "p",
+    "definition": "PRIMARY KEY (approval_id)"
+  },
+  {
+    "table_name": "campaign_executions",
+    "conname": "ck_campaign_executions_execution_idempotency_key_present",
+    "contype": "c",
+    "definition": "CHECK ((length((idempotency_key)::text) > 0))"
+  },
+  {
+    "table_name": "campaign_executions",
+    "conname": "fk_campaign_executions_approval_id_approvals",
+    "contype": "f",
+    "definition": "FOREIGN KEY (approval_id) REFERENCES approvals(approval_id)"
+  },
+  {
+    "table_name": "campaign_executions",
+    "conname": "fk_campaign_executions_draft_id_campaign_drafts",
+    "contype": "f",
+    "definition": "FOREIGN KEY (draft_id) REFERENCES campaign_drafts(draft_id)"
+  },
+  {
+    "table_name": "campaign_executions",
+    "conname": "pk_campaign_executions",
+    "contype": "p",
+    "definition": "PRIMARY KEY (execution_id)"
+  },
+  {
+    "table_name": "campaign_executions",
+    "conname": "seller_execution_identity",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, execution_id)"
+  },
+  {
+    "table_name": "idempotency_records",
+    "conname": "fk_idempotency_records_execution_id_campaign_executions",
+    "contype": "f",
+    "definition": "FOREIGN KEY (execution_id) REFERENCES campaign_executions(execution_id)"
+  },
+  {
+    "table_name": "idempotency_records",
+    "conname": "pk_idempotency_records",
+    "contype": "p",
+    "definition": "PRIMARY KEY (record_id)"
+  },
+  {
+    "table_name": "idempotency_records",
+    "conname": "seller_idempotency_key",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, key)"
+  },
+  {
+    "table_name": "idempotency_records",
+    "conname": "uq_idempotency_records_execution_id",
+    "contype": "u",
+    "definition": "UNIQUE (execution_id)"
+  },
+  {
+    "table_name": "campaign_performance_snapshots",
+    "conname": "ck_campaign_performance_snapshots_performance_date_order",
+    "contype": "c",
+    "definition": "CHECK ((date_end >= date_start))"
+  },
+  {
+    "table_name": "campaign_performance_snapshots",
+    "conname": "ck_campaign_performance_snapshots_performance_meta_valu_3a00",
+    "contype": "c",
+    "definition": "CHECK (((purchase_value_centimes >= 0) AND (purchases >= 0)))"
+  },
+  {
+    "table_name": "campaign_performance_snapshots",
+    "conname": "ck_campaign_performance_snapshots_performance_metrics_n_cb43",
+    "contype": "c",
+    "definition": "CHECK (((spend_centimes >= 0) AND (impressions >= 0) AND (clicks >= 0)))"
+  },
+  {
+    "table_name": "campaign_performance_snapshots",
+    "conname": "fk_campaign_performance_snapshots_seller_id_campaign_drafts",
+    "contype": "f",
+    "definition": "FOREIGN KEY (seller_id, campaign_id) REFERENCES campaign_drafts(seller_id, draft_id)"
+  },
+  {
+    "table_name": "campaign_performance_snapshots",
+    "conname": "pk_campaign_performance_snapshots",
+    "contype": "p",
+    "definition": "PRIMARY KEY (snapshot_id)"
+  },
+  {
+    "table_name": "campaign_performance_snapshots",
+    "conname": "seller_campaign_bucket",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, campaign_id, time_bucket)"
+  },
+  {
+    "table_name": "campaign_commerce_snapshots",
+    "conname": "ck_campaign_commerce_snapshots_commerce_policy_values",
+    "contype": "c",
+    "definition": "CHECK (((attribution_window_days > 0) AND (delivery_cost_per_order_centimes >= 0)))"
+  },
+  {
+    "table_name": "campaign_commerce_snapshots",
+    "conname": "ck_campaign_commerce_snapshots_commerce_values_nonnegative",
+    "contype": "c",
+    "definition": "CHECK (((placed >= 0) AND (confirmed >= 0) AND (shipped >= 0) AND (delivered >= 0) AND (cancelled >= 0) AND (returned >= 0) AND (pending >= 0) AND (confirmation_eligible >= 0) AND (delivery_attempted >= 0) AND (delivered_revenue_centimes >= 0) AND (returned_revenue_centimes >= 0) AND (cogs_centimes >= 0)))"
+  },
+  {
+    "table_name": "campaign_commerce_snapshots",
+    "conname": "fk_campaign_commerce_snapshots_seller_id_campaign_drafts",
+    "contype": "f",
+    "definition": "FOREIGN KEY (seller_id, campaign_id) REFERENCES campaign_drafts(seller_id, draft_id)"
+  },
+  {
+    "table_name": "campaign_commerce_snapshots",
+    "conname": "pk_campaign_commerce_snapshots",
+    "contype": "p",
+    "definition": "PRIMARY KEY (snapshot_id)"
+  },
+  {
+    "table_name": "campaign_commerce_snapshots",
+    "conname": "seller_campaign_cohort_bucket",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, campaign_id, cohort_date, time_bucket)"
+  },
+  {
+    "table_name": "campaign_recommendations",
+    "conname": "ck_campaign_recommendations_analysis_key_present",
+    "contype": "c",
+    "definition": "CHECK ((length((idempotency_key)::text) > 0))"
+  },
+  {
+    "table_name": "campaign_recommendations",
+    "conname": "ck_campaign_recommendations_analysis_result_state",
+    "contype": "c",
+    "definition": "CHECK (((((status)::text = ANY ((ARRAY['COMPLETED'::character varying, 'INSUFFICIENT_DATA'::character varying])::text[])) AND (diagnosis IS NOT NULL) AND (failure_code IS NULL)) OR (((status)::text = ANY ((ARRAY['RUNNING'::character varying, 'FAILED'::character varying])::text[])) AND (diagnosis IS NULL))))"
+  },
+  {
+    "table_name": "campaign_recommendations",
+    "conname": "ck_campaign_recommendations_analysis_status",
+    "contype": "c",
+    "definition": "CHECK (((status)::text = ANY ((ARRAY['RUNNING'::character varying, 'COMPLETED'::character varying, 'INSUFFICIENT_DATA'::character varying, 'FAILED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "campaign_recommendations",
+    "conname": "ck_campaign_recommendations_analysis_usage_nonnegative",
+    "contype": "c",
+    "definition": "CHECK (((reserved_cost_centimes >= 0) AND (cost_centimes >= 0) AND (input_tokens >= 0) AND (output_tokens >= 0)))"
+  },
+  {
+    "table_name": "campaign_recommendations",
+    "conname": "fk_campaign_recommendations_seller_id_campaign_drafts",
+    "contype": "f",
+    "definition": "FOREIGN KEY (seller_id, campaign_id) REFERENCES campaign_drafts(seller_id, draft_id)"
+  },
+  {
+    "table_name": "campaign_recommendations",
+    "conname": "pk_campaign_recommendations",
+    "contype": "p",
+    "definition": "PRIMARY KEY (run_id)"
+  },
+  {
+    "table_name": "campaign_recommendations",
+    "conname": "seller_analysis_idempotency",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, idempotency_key)"
+  },
+  {
+    "table_name": "assistant_threads",
+    "conname": "ck_assistant_threads_assistant_thread_lifetime",
+    "contype": "c",
+    "definition": "CHECK ((expires_at > created_at))"
+  },
+  {
+    "table_name": "assistant_threads",
+    "conname": "pk_assistant_threads",
+    "contype": "p",
+    "definition": "PRIMARY KEY (thread_id)"
+  },
+  {
+    "table_name": "assistant_threads",
+    "conname": "seller_assistant_thread",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, thread_id)"
+  },
+  {
+    "table_name": "assistant_operations",
+    "conname": "ck_assistant_operations_assistant_intent",
+    "contype": "c",
+    "definition": "CHECK (((intent)::text = ANY ((ARRAY['explain_campaign'::character varying, 'start_proposal'::character varying, 'inspect_metrics'::character varying, 'list_recommendations'::character varying])::text[])))"
+  },
+  {
+    "table_name": "assistant_operations",
+    "conname": "ck_assistant_operations_assistant_key_present",
+    "contype": "c",
+    "definition": "CHECK ((length((idempotency_key)::text) > 0))"
+  },
+  {
+    "table_name": "assistant_operations",
+    "conname": "ck_assistant_operations_assistant_result_state",
+    "contype": "c",
+    "definition": "CHECK (((((status)::text = 'RUNNING'::text) AND (result IS NULL) AND (failure_code IS NULL)) OR (((status)::text = 'COMPLETED'::text) AND (result IS NOT NULL) AND (failure_code IS NULL)) OR (((status)::text = 'FAILED'::text) AND (result IS NULL) AND (failure_code IS NOT NULL))))"
+  },
+  {
+    "table_name": "assistant_operations",
+    "conname": "ck_assistant_operations_assistant_usage",
+    "contype": "c",
+    "definition": "CHECK (((input_units > 0) AND (cost_centimes >= 0)))"
+  },
+  {
+    "table_name": "assistant_operations",
+    "conname": "fk_assistant_operations_seller_id_assistant_threads",
+    "contype": "f",
+    "definition": "FOREIGN KEY (seller_id, thread_id) REFERENCES assistant_threads(seller_id, thread_id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "assistant_operations",
+    "conname": "pk_assistant_operations",
+    "contype": "p",
+    "definition": "PRIMARY KEY (operation_id)"
+  },
+  {
+    "table_name": "assistant_operations",
+    "conname": "seller_assistant_key",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, idempotency_key)"
+  },
+  {
+    "table_name": "assistant_operations",
+    "conname": "seller_thread_operation",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, thread_id, operation_id)"
+  },
+  {
+    "table_name": "assistant_messages",
+    "conname": "assistant_operation_role",
+    "contype": "u",
+    "definition": "UNIQUE (operation_id, role)"
+  },
+  {
+    "table_name": "assistant_messages",
+    "conname": "ck_assistant_messages_assistant_message_role",
+    "contype": "c",
+    "definition": "CHECK (((role)::text = ANY ((ARRAY['user'::character varying, 'assistant'::character varying])::text[])))"
+  },
+  {
+    "table_name": "assistant_messages",
+    "conname": "fk_assistant_messages_seller_id_assistant_operations",
+    "contype": "f",
+    "definition": "FOREIGN KEY (seller_id, thread_id, operation_id) REFERENCES assistant_operations(seller_id, thread_id, operation_id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "assistant_messages",
+    "conname": "pk_assistant_messages",
+    "contype": "p",
+    "definition": "PRIMARY KEY (message_id)"
+  },
+  {
+    "table_name": "audit_events",
+    "conname": "ck_audit_events_audit_source",
+    "contype": "c",
+    "definition": "CHECK (((source)::text = ANY ((ARRAY['AI'::character varying, 'HUMAN'::character varying, 'SYSTEM'::character varying])::text[])))"
+  },
+  {
+    "table_name": "audit_events",
+    "conname": "pk_audit_events",
+    "contype": "p",
+    "definition": "PRIMARY KEY (event_id)"
+  },
+  {
+    "table_name": "write_controls",
+    "conname": "ck_write_controls_control_singleton",
+    "contype": "c",
+    "definition": "CHECK (((control_id)::text = 'META_WRITES'::text))"
+  },
+  {
+    "table_name": "write_controls",
+    "conname": "ck_write_controls_control_version",
+    "contype": "c",
+    "definition": "CHECK ((version > 0))"
+  },
+  {
+    "table_name": "write_controls",
+    "conname": "pk_write_controls",
+    "contype": "p",
+    "definition": "PRIMARY KEY (control_id)"
+  },
+  {
+    "table_name": "seller_notifications",
+    "conname": "ck_seller_notifications_notification_kind",
+    "contype": "c",
+    "definition": "CHECK (((kind)::text = ANY ((ARRAY['CONNECTION_EXPIRED'::character varying, 'PUBLICATION_SUCCEEDED'::character varying, 'PUBLICATION_FAILED'::character varying, 'STOCK_RISK'::character varying, 'RECOMMENDATION_AVAILABLE'::character varying, 'ADMIN_DISABLED_WRITES'::character varying])::text[])))"
+  },
+  {
+    "table_name": "seller_notifications",
+    "conname": "pk_seller_notifications",
+    "contype": "p",
+    "definition": "PRIMARY KEY (notification_id)"
+  },
+  {
+    "table_name": "seller_notifications",
+    "conname": "seller_notification_dedupe",
+    "contype": "u",
+    "definition": "UNIQUE (seller_id, dedupe_key)"
+  }
+]

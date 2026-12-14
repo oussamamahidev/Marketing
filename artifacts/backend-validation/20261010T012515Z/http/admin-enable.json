@@ -1,0 +1,36 @@
+{
+  "case": "admin-enable",
+  "phase": "P19",
+  "timestamp": "2026-10-10T01:26:16.094732+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.006303525000475929,
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/admin/meta-write-control",
+    "seller_index": 0,
+    "body": {
+      "disabled": false,
+      "expected_version": 2
+    },
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "disabled": false,
+    "version": 3,
+    "updated_at": "2026-10-10T01:26:16.090471Z"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "5c98f40b-dc10-461d-ae8c-6ed23571363c",
+    "x-correlation-id": "5c98f40b-dc10-461d-ae8c-6ed23571363c"
+  },
+  "evidence": "http/admin-enable.json"
+}

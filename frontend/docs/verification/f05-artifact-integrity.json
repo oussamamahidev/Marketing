@@ -1,0 +1,13 @@
+{
+  "verified_at": "2026-10-12T14:18:34.261665+00:00",
+  "result": "PASS",
+  "checks": [
+    "wrong source revision rejected",
+    "tampered asset rejected",
+    "missing staging/security/review/rollback pair rejected",
+    "packaged manifest equals browser-tested bytes exactly"
+  ],
+  "manifest_sha256": "15890ce5c553188bfba1ae0ae498027e27bf0a619ca142f2282263afc005385c",
+  "image_id": "sha256:ee0987589f7eee978514e4d7f3226aff5a3f049c62749e05203600100edba7f3",
+  "preflight_is_not_release_authentication": true
+}

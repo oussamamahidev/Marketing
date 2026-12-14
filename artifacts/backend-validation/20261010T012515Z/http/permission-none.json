@@ -1,0 +1,36 @@
+{
+  "case": "permission-none",
+  "phase": "P04",
+  "timestamp": "2026-10-10T01:25:30.757353+00:00",
+  "status": "PASS",
+  "expected_http": [
+    403
+  ],
+  "observed": "HTTP 403",
+  "duration_seconds": 0.004167718998360215,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 403,
+  "response": {
+    "error": {
+      "code": "FORBIDDEN",
+      "message": "Action is not permitted",
+      "details": []
+    },
+    "request_id": "5ba33fc7-8e58-4592-86f4-5cccdfdd72bd"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "5ba33fc7-8e58-4592-86f4-5cccdfdd72bd",
+    "x-correlation-id": "5ba33fc7-8e58-4592-86f4-5cccdfdd72bd",
+    "content-type": "application/json"
+  },
+  "evidence": "http/permission-none.json"
+}

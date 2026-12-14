@@ -1,0 +1,297 @@
+[
+  {
+    "tablename": "alembic_version",
+    "indexname": "alembic_version_pkc",
+    "indexdef": "CREATE UNIQUE INDEX alembic_version_pkc ON public.alembic_version USING btree (version_num)"
+  },
+  {
+    "tablename": "approvals",
+    "indexname": "approval_exact_payload",
+    "indexdef": "CREATE UNIQUE INDEX approval_exact_payload ON public.approvals USING btree (seller_id, draft_id, proposal_version, payload_hash)"
+  },
+  {
+    "tablename": "approvals",
+    "indexname": "ix_approvals_draft_id",
+    "indexdef": "CREATE INDEX ix_approvals_draft_id ON public.approvals USING btree (draft_id)"
+  },
+  {
+    "tablename": "approvals",
+    "indexname": "ix_approvals_seller_id",
+    "indexdef": "CREATE INDEX ix_approvals_seller_id ON public.approvals USING btree (seller_id)"
+  },
+  {
+    "tablename": "approvals",
+    "indexname": "pk_approvals",
+    "indexdef": "CREATE UNIQUE INDEX pk_approvals ON public.approvals USING btree (approval_id)"
+  },
+  {
+    "tablename": "assistant_messages",
+    "indexname": "assistant_operation_role",
+    "indexdef": "CREATE UNIQUE INDEX assistant_operation_role ON public.assistant_messages USING btree (operation_id, role)"
+  },
+  {
+    "tablename": "assistant_messages",
+    "indexname": "ix_assistant_messages_owned_time",
+    "indexdef": "CREATE INDEX ix_assistant_messages_owned_time ON public.assistant_messages USING btree (seller_id, thread_id, created_at, message_id)"
+  },
+  {
+    "tablename": "assistant_messages",
+    "indexname": "pk_assistant_messages",
+    "indexdef": "CREATE UNIQUE INDEX pk_assistant_messages ON public.assistant_messages USING btree (message_id)"
+  },
+  {
+    "tablename": "assistant_operations",
+    "indexname": "ix_assistant_operations_seller_requested",
+    "indexdef": "CREATE INDEX ix_assistant_operations_seller_requested ON public.assistant_operations USING btree (seller_id, requested_at)"
+  },
+  {
+    "tablename": "assistant_operations",
+    "indexname": "pk_assistant_operations",
+    "indexdef": "CREATE UNIQUE INDEX pk_assistant_operations ON public.assistant_operations USING btree (operation_id)"
+  },
+  {
+    "tablename": "assistant_operations",
+    "indexname": "seller_assistant_key",
+    "indexdef": "CREATE UNIQUE INDEX seller_assistant_key ON public.assistant_operations USING btree (seller_id, idempotency_key)"
+  },
+  {
+    "tablename": "assistant_operations",
+    "indexname": "seller_thread_operation",
+    "indexdef": "CREATE UNIQUE INDEX seller_thread_operation ON public.assistant_operations USING btree (seller_id, thread_id, operation_id)"
+  },
+  {
+    "tablename": "assistant_threads",
+    "indexname": "ix_assistant_threads_expiry",
+    "indexdef": "CREATE INDEX ix_assistant_threads_expiry ON public.assistant_threads USING btree (expires_at, thread_id)"
+  },
+  {
+    "tablename": "assistant_threads",
+    "indexname": "ix_assistant_threads_seller_created",
+    "indexdef": "CREATE INDEX ix_assistant_threads_seller_created ON public.assistant_threads USING btree (seller_id, created_at)"
+  },
+  {
+    "tablename": "assistant_threads",
+    "indexname": "pk_assistant_threads",
+    "indexdef": "CREATE UNIQUE INDEX pk_assistant_threads ON public.assistant_threads USING btree (thread_id)"
+  },
+  {
+    "tablename": "assistant_threads",
+    "indexname": "seller_assistant_thread",
+    "indexdef": "CREATE UNIQUE INDEX seller_assistant_thread ON public.assistant_threads USING btree (seller_id, thread_id)"
+  },
+  {
+    "tablename": "audit_events",
+    "indexname": "ix_audit_object",
+    "indexdef": "CREATE INDEX ix_audit_object ON public.audit_events USING btree (object_type, object_id, occurred_at)"
+  },
+  {
+    "tablename": "audit_events",
+    "indexname": "ix_audit_seller_time",
+    "indexdef": "CREATE INDEX ix_audit_seller_time ON public.audit_events USING btree (seller_id, occurred_at, event_id)"
+  },
+  {
+    "tablename": "audit_events",
+    "indexname": "pk_audit_events",
+    "indexdef": "CREATE UNIQUE INDEX pk_audit_events ON public.audit_events USING btree (event_id)"
+  },
+  {
+    "tablename": "campaign_commerce_snapshots",
+    "indexname": "ix_commerce_seller_campaign_cohort",
+    "indexdef": "CREATE INDEX ix_commerce_seller_campaign_cohort ON public.campaign_commerce_snapshots USING btree (seller_id, campaign_id, cohort_date, observed_at)"
+  },
+  {
+    "tablename": "campaign_commerce_snapshots",
+    "indexname": "ix_commerce_time_bucket",
+    "indexdef": "CREATE INDEX ix_commerce_time_bucket ON public.campaign_commerce_snapshots USING btree (time_bucket)"
+  },
+  {
+    "tablename": "campaign_commerce_snapshots",
+    "indexname": "pk_campaign_commerce_snapshots",
+    "indexdef": "CREATE UNIQUE INDEX pk_campaign_commerce_snapshots ON public.campaign_commerce_snapshots USING btree (snapshot_id)"
+  },
+  {
+    "tablename": "campaign_commerce_snapshots",
+    "indexname": "seller_campaign_cohort_bucket",
+    "indexdef": "CREATE UNIQUE INDEX seller_campaign_cohort_bucket ON public.campaign_commerce_snapshots USING btree (seller_id, campaign_id, cohort_date, time_bucket)"
+  },
+  {
+    "tablename": "campaign_drafts",
+    "indexname": "ix_campaign_drafts_ai_generated_at",
+    "indexdef": "CREATE INDEX ix_campaign_drafts_ai_generated_at ON public.campaign_drafts USING btree (ai_generated_at)"
+  },
+  {
+    "tablename": "campaign_drafts",
+    "indexname": "ix_campaign_drafts_seller_id",
+    "indexdef": "CREATE INDEX ix_campaign_drafts_seller_id ON public.campaign_drafts USING btree (seller_id)"
+  },
+  {
+    "tablename": "campaign_drafts",
+    "indexname": "pk_campaign_drafts",
+    "indexdef": "CREATE UNIQUE INDEX pk_campaign_drafts ON public.campaign_drafts USING btree (draft_id)"
+  },
+  {
+    "tablename": "campaign_drafts",
+    "indexname": "seller_draft_idempotency",
+    "indexdef": "CREATE UNIQUE INDEX seller_draft_idempotency ON public.campaign_drafts USING btree (seller_id, idempotency_key)"
+  },
+  {
+    "tablename": "campaign_drafts",
+    "indexname": "seller_draft_identity",
+    "indexdef": "CREATE UNIQUE INDEX seller_draft_identity ON public.campaign_drafts USING btree (seller_id, draft_id)"
+  },
+  {
+    "tablename": "campaign_executions",
+    "indexname": "ix_campaign_executions_draft_id",
+    "indexdef": "CREATE INDEX ix_campaign_executions_draft_id ON public.campaign_executions USING btree (draft_id)"
+  },
+  {
+    "tablename": "campaign_executions",
+    "indexname": "ix_campaign_executions_seller_id",
+    "indexdef": "CREATE INDEX ix_campaign_executions_seller_id ON public.campaign_executions USING btree (seller_id)"
+  },
+  {
+    "tablename": "campaign_executions",
+    "indexname": "ix_campaign_executions_status",
+    "indexdef": "CREATE INDEX ix_campaign_executions_status ON public.campaign_executions USING btree (status)"
+  },
+  {
+    "tablename": "campaign_executions",
+    "indexname": "pk_campaign_executions",
+    "indexdef": "CREATE UNIQUE INDEX pk_campaign_executions ON public.campaign_executions USING btree (execution_id)"
+  },
+  {
+    "tablename": "campaign_executions",
+    "indexname": "seller_execution_identity",
+    "indexdef": "CREATE UNIQUE INDEX seller_execution_identity ON public.campaign_executions USING btree (seller_id, execution_id)"
+  },
+  {
+    "tablename": "campaign_performance_snapshots",
+    "indexname": "ix_campaign_performance_snapshots_seller_id",
+    "indexdef": "CREATE INDEX ix_campaign_performance_snapshots_seller_id ON public.campaign_performance_snapshots USING btree (seller_id)"
+  },
+  {
+    "tablename": "campaign_performance_snapshots",
+    "indexname": "ix_campaign_performance_snapshots_time_bucket",
+    "indexdef": "CREATE INDEX ix_campaign_performance_snapshots_time_bucket ON public.campaign_performance_snapshots USING btree (time_bucket)"
+  },
+  {
+    "tablename": "campaign_performance_snapshots",
+    "indexname": "ix_performance_seller_campaign_reporting",
+    "indexdef": "CREATE INDEX ix_performance_seller_campaign_reporting ON public.campaign_performance_snapshots USING btree (seller_id, campaign_id, date_start, observed_at)"
+  },
+  {
+    "tablename": "campaign_performance_snapshots",
+    "indexname": "pk_campaign_performance_snapshots",
+    "indexdef": "CREATE UNIQUE INDEX pk_campaign_performance_snapshots ON public.campaign_performance_snapshots USING btree (snapshot_id)"
+  },
+  {
+    "tablename": "campaign_performance_snapshots",
+    "indexname": "seller_campaign_bucket",
+    "indexdef": "CREATE UNIQUE INDEX seller_campaign_bucket ON public.campaign_performance_snapshots USING btree (seller_id, campaign_id, time_bucket)"
+  },
+  {
+    "tablename": "campaign_recommendations",
+    "indexname": "ix_analysis_seller_campaign_run",
+    "indexdef": "CREATE INDEX ix_analysis_seller_campaign_run ON public.campaign_recommendations USING btree (seller_id, campaign_id, run_id)"
+  },
+  {
+    "tablename": "campaign_recommendations",
+    "indexname": "ix_analysis_seller_requested",
+    "indexdef": "CREATE INDEX ix_analysis_seller_requested ON public.campaign_recommendations USING btree (seller_id, requested_at)"
+  },
+  {
+    "tablename": "campaign_recommendations",
+    "indexname": "pk_campaign_recommendations",
+    "indexdef": "CREATE UNIQUE INDEX pk_campaign_recommendations ON public.campaign_recommendations USING btree (run_id)"
+  },
+  {
+    "tablename": "campaign_recommendations",
+    "indexname": "seller_analysis_idempotency",
+    "indexdef": "CREATE UNIQUE INDEX seller_analysis_idempotency ON public.campaign_recommendations USING btree (seller_id, idempotency_key)"
+  },
+  {
+    "tablename": "idempotency_records",
+    "indexname": "ix_idempotency_records_expires_at",
+    "indexdef": "CREATE INDEX ix_idempotency_records_expires_at ON public.idempotency_records USING btree (expires_at)"
+  },
+  {
+    "tablename": "idempotency_records",
+    "indexname": "ix_idempotency_records_seller_id",
+    "indexdef": "CREATE INDEX ix_idempotency_records_seller_id ON public.idempotency_records USING btree (seller_id)"
+  },
+  {
+    "tablename": "idempotency_records",
+    "indexname": "pk_idempotency_records",
+    "indexdef": "CREATE UNIQUE INDEX pk_idempotency_records ON public.idempotency_records USING btree (record_id)"
+  },
+  {
+    "tablename": "idempotency_records",
+    "indexname": "seller_idempotency_key",
+    "indexdef": "CREATE UNIQUE INDEX seller_idempotency_key ON public.idempotency_records USING btree (seller_id, key)"
+  },
+  {
+    "tablename": "idempotency_records",
+    "indexname": "uq_idempotency_records_execution_id",
+    "indexdef": "CREATE UNIQUE INDEX uq_idempotency_records_execution_id ON public.idempotency_records USING btree (execution_id)"
+  },
+  {
+    "tablename": "meta_ad_account_links",
+    "indexname": "ix_meta_ad_account_links_seller_id",
+    "indexdef": "CREATE INDEX ix_meta_ad_account_links_seller_id ON public.meta_ad_account_links USING btree (seller_id)"
+  },
+  {
+    "tablename": "meta_ad_account_links",
+    "indexname": "pk_meta_ad_account_links",
+    "indexdef": "CREATE UNIQUE INDEX pk_meta_ad_account_links ON public.meta_ad_account_links USING btree (link_id)"
+  },
+  {
+    "tablename": "meta_ad_account_links",
+    "indexname": "seller_meta_account",
+    "indexdef": "CREATE UNIQUE INDEX seller_meta_account ON public.meta_ad_account_links USING btree (seller_id, external_account_id)"
+  },
+  {
+    "tablename": "meta_connections",
+    "indexname": "ix_meta_connections_seller_id",
+    "indexdef": "CREATE INDEX ix_meta_connections_seller_id ON public.meta_connections USING btree (seller_id)"
+  },
+  {
+    "tablename": "meta_connections",
+    "indexname": "pk_meta_connections",
+    "indexdef": "CREATE UNIQUE INDEX pk_meta_connections ON public.meta_connections USING btree (connection_id)"
+  },
+  {
+    "tablename": "meta_connections",
+    "indexname": "uq_meta_connections_credential_reference",
+    "indexdef": "CREATE UNIQUE INDEX uq_meta_connections_credential_reference ON public.meta_connections USING btree (credential_reference)"
+  },
+  {
+    "tablename": "meta_connections",
+    "indexname": "uq_meta_connections_oauth_state_digest",
+    "indexdef": "CREATE UNIQUE INDEX uq_meta_connections_oauth_state_digest ON public.meta_connections USING btree (oauth_state_digest)"
+  },
+  {
+    "tablename": "seller_notifications",
+    "indexname": "ix_notifications_seller_created",
+    "indexdef": "CREATE INDEX ix_notifications_seller_created ON public.seller_notifications USING btree (seller_id, created_at, notification_id)"
+  },
+  {
+    "tablename": "seller_notifications",
+    "indexname": "ix_notifications_seller_unread",
+    "indexdef": "CREATE INDEX ix_notifications_seller_unread ON public.seller_notifications USING btree (seller_id, read_at, created_at)"
+  },
+  {
+    "tablename": "seller_notifications",
+    "indexname": "pk_seller_notifications",
+    "indexdef": "CREATE UNIQUE INDEX pk_seller_notifications ON public.seller_notifications USING btree (notification_id)"
+  },
+  {
+    "tablename": "seller_notifications",
+    "indexname": "seller_notification_dedupe",
+    "indexdef": "CREATE UNIQUE INDEX seller_notification_dedupe ON public.seller_notifications USING btree (seller_id, dedupe_key)"
+  },
+  {
+    "tablename": "write_controls",
+    "indexname": "pk_write_controls",
+    "indexdef": "CREATE UNIQUE INDEX pk_write_controls ON public.write_controls USING btree (control_id)"
+  }
+]

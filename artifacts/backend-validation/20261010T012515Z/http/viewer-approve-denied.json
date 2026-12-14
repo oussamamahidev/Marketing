@@ -1,0 +1,38 @@
+{
+  "case": "viewer-approve-denied",
+  "phase": "P11",
+  "timestamp": "2026-10-10T01:26:39.363318+00:00",
+  "status": "PASS",
+  "expected_http": [
+    403
+  ],
+  "observed": "HTTP 403",
+  "duration_seconds": 0.00428988599924196,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/dcec10bc-b479-4852-8a1a-6cf377c720ac/approvals/60069acd-da10-4f60-a5ef-138e025c915a/decision",
+    "seller_index": 0,
+    "body": {
+      "decision": "APPROVE"
+    },
+    "headers": {}
+  },
+  "http_status": 403,
+  "response": {
+    "error": {
+      "code": "FORBIDDEN",
+      "message": "Action is not permitted",
+      "details": []
+    },
+    "request_id": "1741393f-d393-421f-b1cd-697e15ff5681"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "1741393f-d393-421f-b1cd-697e15ff5681",
+    "x-correlation-id": "1741393f-d393-421f-b1cd-697e15ff5681",
+    "content-type": "application/json"
+  },
+  "evidence": "http/viewer-approve-denied.json"
+}

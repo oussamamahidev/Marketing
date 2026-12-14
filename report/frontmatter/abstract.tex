@@ -1,0 +1,10 @@
+\front{Abstract}
+A seller can record a conversion on an advertising platform and still lose money on the order. In cash-on-delivery commerce, confirmation, dispatch, delivery and possible return occur at different times. The same delay that complicates measurement also makes campaign automation risky. A proposal prepared against available stock can become unsafe while it awaits approval.
+
+This internship examines how Maroc Affiliate can integrate advertising assistance with the commerce facts it already manages. The implementation combines a React seller interface, a modular FastAPI backend, PostgreSQL records of decisions and executions, and Redis-backed Celery tasks. Two bounded LangGraph workflows generate campaign material and interpret performance. Deterministic code constrains the selected product, creative, budget and audience. An explicit decision binds a proposal revision to a digest of its execution material. Publication records intent before requesting a paused campaign and preserves uncertain outcomes for reconciliation.
+
+The evaluation combined source tracing, isolated infrastructure tests, browser automation and a local demonstration. The final runs passed 1,212 Python tests and 232 frontend tests. A browser session generated and approved a proposal, requested simulated publication and read the resulting paused state. On a separate synthetic reporting day, delivered revenue of 10,000 MAD and spend of 360 MAD produced a delivered return of 27.78 and estimated contribution of 3,640 MAD under the configured cost assumptions.
+
+The demonstration establishes the feasibility of a controlled seller workflow. Production acceptance still requires host identity and credential integration, independent review of complete material, shared accounting for billed model attempts and operational verification of ambiguous writes. The evaluation measures local software behaviour and leaves commercial effectiveness as an empirical question.
+
+\medskip\textbf{Keywords}\quad Affiliate commerce, cash on delivery, agentic workflows, LangGraph, human oversight, Meta advertising, idempotency, attribution.

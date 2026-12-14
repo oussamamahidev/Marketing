@@ -1,0 +1,48 @@
+{
+  "case": "ai-minute-rate-6",
+  "phase": "P20",
+  "timestamp": "2026-10-10T01:31:03.511173+00:00",
+  "status": "PASS",
+  "expected_http": [
+    429
+  ],
+  "observed": "HTTP 429",
+  "duration_seconds": 0.0022723299989593215,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 3,
+    "body": {
+      "product_id": "25d4f7dc-62bf-5419-9220-274733b971d9",
+      "creative_id": "98361680-c81a-54c3-bdd2-a77753acf930",
+      "ad_account_id": "act_qa_3",
+      "objective": "SALES",
+      "daily_budget_centimes": 4999,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "minute-5"
+    }
+  },
+  "http_status": 429,
+  "response": {
+    "error": {
+      "code": "RATE_LIMITED",
+      "message": "Request limit reached",
+      "details": []
+    },
+    "request_id": "7b1e5b8b-5193-4184-95fa-f7ea2890e7d4"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "7b1e5b8b-5193-4184-95fa-f7ea2890e7d4",
+    "x-correlation-id": "7b1e5b8b-5193-4184-95fa-f7ea2890e7d4",
+    "content-type": "application/json"
+  },
+  "evidence": "http/ai-minute-rate-6.json"
+}

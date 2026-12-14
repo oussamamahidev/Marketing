@@ -1,0 +1,25 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Source", color: blue] {
+  N0 [label: "Meta daily totals"]
+  N1 [label: "Order cohorts"]
+  N2 [label: "Cost version"]
+}
+G1 [label: "Processing", color: green] {
+  N3 [label: "Latest observation"]
+  N4 [label: "Period alignment"]
+  N5 [label: "Exact arithmetic"]
+}
+G2 [label: "Read model", color: orange] {
+  N6 [label: "Delivery ROAS"]
+  N7 [label: "Contribution"]
+}
+N0 > N3: select
+N3 > N4: spend
+N1 > N4: net revenue
+N4 > N5: compatible
+N2 > N5: estimated cost
+N5 > N6: ratio
+N5 > N7: centimes

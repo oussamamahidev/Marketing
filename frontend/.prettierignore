@@ -1,0 +1,8 @@
+node_modules
+dist
+test-results
+playwright-report
+docs/openapi.snapshot.json
+docs/backend-contract.snapshot.json
+src/shared/api/generated.ts
+dist-harness

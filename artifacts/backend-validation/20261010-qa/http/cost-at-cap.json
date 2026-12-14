@@ -1,0 +1,78 @@
+{
+  "case": "cost-at-cap",
+  "phase": "P10",
+  "timestamp": "2026-10-10T00:51:50.068769+00:00",
+  "status": "PASS",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 201",
+  "duration_seconds": 0.04031944500093232,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 8,
+    "body": {
+      "product_id": "f8e047e9-d268-5f1f-a448-c8fbd70c7fd5",
+      "creative_id": "deedfbb1-6df9-565f-b809-aea9f201f427",
+      "ad_account_id": "act_qa_8",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "cap-at"
+    }
+  },
+  "http_status": 201,
+  "response": {
+    "draft_id": "175219f8-5abc-4cb1-966d-43859bdad672",
+    "product_id": "f8e047e9-d268-5f1f-a448-c8fbd70c7fd5",
+    "creative_id": "deedfbb1-6df9-565f-b809-aea9f201f427",
+    "ad_account_id": "act_qa_8",
+    "goal": "SALES",
+    "budget_centimes": 5000,
+    "instructions": "Synthetic fixture",
+    "status": "DRAFT",
+    "version": 1,
+    "created_at": "2026-10-10T00:51:50.036620Z",
+    "updated_at": "2026-10-10T00:51:50.036620Z",
+    "ai_proposal": {
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "currency": "MAD",
+      "targeting": {
+        "locations": [
+          "MA"
+        ]
+      },
+      "creative_id": "deedfbb1-6df9-565f-b809-aea9f201f427",
+      "headline": "Synthetic lamp",
+      "primary_text": "Discover this lamp",
+      "call_to_action": "SHOP_NOW",
+      "explanation": "Fixture product context",
+      "evidence": [
+        "product-title"
+      ],
+      "prompt_version": "p10-campaign-strategy-v1",
+      "model_version": "controlled-network-simulator-v1"
+    },
+    "ai_prompt_version": "p10-campaign-strategy-v1",
+    "ai_model_version": "controlled-network-simulator-v1",
+    "ai_input_tokens": 100,
+    "ai_output_tokens": 100,
+    "ai_estimated_cost_centimes": 1000
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "4308f99a-fce8-4263-ad02-adc9f87b2ff2",
+    "x-correlation-id": "4308f99a-fce8-4263-ad02-adc9f87b2ff2"
+  },
+  "evidence": "http/cost-at-cap.json"
+}

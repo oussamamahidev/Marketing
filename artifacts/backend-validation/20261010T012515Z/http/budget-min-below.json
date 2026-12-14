@@ -1,0 +1,44 @@
+{
+  "case": "budget-min-below",
+  "phase": "P05",
+  "timestamp": "2026-10-10T01:26:39.375449+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.007737148000160232,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 11,
+    "body": {
+      "product_id": "49c6c134-a165-5ecb-bfba-dfbe6fc9452c",
+      "creative_id": "106c7eca-a9f6-5146-b988-308edeed9976",
+      "ad_account_id": "act_qa_11",
+      "goal": "SALES",
+      "budget_centimes": 4999
+    },
+    "headers": {
+      "Idempotency-Key": "budget-min-below"
+    }
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "VALIDATION_FAILED",
+      "message": "Request validation failed",
+      "details": []
+    },
+    "request_id": "5302c7e2-191b-4d92-8769-b7530274fb5e"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "5302c7e2-191b-4d92-8769-b7530274fb5e",
+    "x-correlation-id": "5302c7e2-191b-4d92-8769-b7530274fb5e",
+    "content-type": "application/json"
+  },
+  "evidence": "http/budget-min-below.json"
+}

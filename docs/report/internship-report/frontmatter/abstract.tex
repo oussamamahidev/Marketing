@@ -1,0 +1,13 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Advertising automation in a cash-on-delivery commerce environment must account for more than reported conversions. Product ownership, stock, creative authorization, budgets, human decisions, delayed deliveries and returns influence both campaign safety and the interpretation of performance. This report examines the design and implementation of the Maroc Affiliate AI Marketing Assistant, a subsystem intended to connect these concerns within an existing commerce platform.
+
+The backend is organized as a Python/FastAPI modular monolith with application use cases, framework-independent domain policies and infrastructure adapters. PostgreSQL stores proposals, approvals, execution records and observations; Redis and Celery support distributed admission and scheduled background work. LangGraph structures bounded proposal-generation and diagnosis workflows, while a provider abstraction isolates model transport. Meta operations pass through a typed gateway and an inspected custom HTTP bridge. A React/TypeScript frontend validates contracts, isolates identity-scoped state and consumes authenticated POST server-sent events through durable operation receipts.
+
+The main engineering issue is preserving business meaning across uncertain external effects. Local commits, payload-bound approvals and stable operation identities provide useful foundations, but they cannot make a remote advertising write atomic with SQL. Analytics similarly requires explicit source ownership, exact monetary arithmetic, cohort definitions, observation versions and unavailable-data semantics.
+
+The available source implements substantial local behavior and contains dated automated and disposable-infrastructure evidence. Complete trusted host identity, real provider composition, canonical independent review, shared AI cost admission, action-specific recovery and production delivery acceptance remain incomplete. The report distinguishes these limitations from implemented mechanisms and proposes a prioritized continuation rather than asserting production readiness or unmeasured commercial gains.
+
+\medskip
+\textbf{Keywords:} cash-on-delivery; controlled AI workflow; FastAPI; LangGraph; PostgreSQL; Meta advertising; idempotency; reconciliation; human approval; server-sent events.
+

@@ -1,0 +1,38 @@
+{
+  "case": "oauth-start",
+  "phase": "P07",
+  "timestamp": "2026-10-10T01:25:30.874510+00:00",
+  "status": "PASS",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 201",
+  "duration_seconds": 0.009181928999169031,
+  "request": {
+    "method": "POST",
+    "path": "/meta/connections/start",
+    "seller_index": 0,
+    "body": {
+      "session_id": "06b1441a-5130-51c8-8efc-2d9caff1d709",
+      "scopes": [
+        "ads_read",
+        "ads_management"
+      ]
+    },
+    "headers": {}
+  },
+  "http_status": 201,
+  "response": {
+    "connection_id": "b27d9df9-01c2-423e-a395-e533831a3a0d",
+    "state": "[REDACTED]"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "6af779af-24cb-4724-9783-051f1b3de6b3",
+    "x-correlation-id": "6af779af-24cb-4724-9783-051f1b3de6b3"
+  },
+  "evidence": "http/oauth-start.json"
+}

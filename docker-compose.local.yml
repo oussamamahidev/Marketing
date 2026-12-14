@@ -1,0 +1,203 @@
+# Isolated local stack. Start with ./scripts/dev-up.sh; production uses its existing file.
+name: ${DOCKER_LOCAL_PROJECT_NAME:-marketing_ai_docker}
+
+x-backend: &backend
+  image: marketing-ai-docker-local:runtime
+  build:
+    context: .
+    target: runtime
+  env_file:
+    - path: .docker-local/runtime.env
+      format: raw
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  networks: [data]
+  healthcheck: &backend-health
+    test: [CMD, python, -m, marketing_ai.operations.healthcheck, api]
+    interval: ${CONTAINER_HEALTHCHECK_INTERVAL_SECONDS}s
+    timeout: ${CONTAINER_HEALTHCHECK_TIMEOUT_SECONDS}s
+    start_period: ${CONTAINER_HEALTHCHECK_START_PERIOD_SECONDS}s
+    retries: ${CONTAINER_HEALTHCHECK_RETRIES}
+
+x-ready: &ready
+  postgres:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+  migrate:
+    condition: service_completed_successfully
+
+services:
+  postgres:
+    image: postgres:17-bookworm
+    user: postgres
+    env_file:
+      - path: .docker-local/postgres.env
+        format: raw
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    read_only: true
+    tmpfs: [/tmp, /var/run/postgresql:mode=1777]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [data]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7.4-bookworm
+    user: "${LOCAL_UID}:${LOCAL_GID}"
+    command: [redis-server, /run/redis-local.conf]
+    volumes:
+      - ./.docker-local/redis.conf:/run/redis-local.conf:ro
+      - ./.docker-local/redis-password:/run/redis-password:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [data]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH=$$(cat /run/redis-password) redis-cli ping | grep -qx PONG']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  migrate:
+    <<: *backend
+    command: [alembic, upgrade, head]
+    restart: "no"
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app:
+    <<: *backend
+    ports: ["127.0.0.1:${DOCKER_LOCAL_API_PORT}:8000"]
+    networks: [data, outbound]
+    restart: unless-stopped
+    depends_on: *ready
+
+  worker:
+    <<: *backend
+    command: [celery, -A, "marketing_ai.workers.celery_app:app", worker, --loglevel=INFO,
+              --without-gossip, --without-mingle, --without-heartbeat, --pidfile=/tmp/celeryworker.pid, --include=worker_probe]
+    environment:
+      PYTHONPATH: /opt/docker
+    volumes:
+      - ./scripts/docker/worker_probe.py:/opt/docker/worker_probe.py:ro
+    networks: [data, outbound]
+    restart: unless-stopped
+    depends_on: *ready
+    healthcheck:
+      <<: *backend-health
+      test: [CMD, python, -m, marketing_ai.operations.healthcheck, worker]
+
+  beat:
+    <<: *backend
+    command: [celery, -A, "marketing_ai.workers.celery_app:app", beat, --loglevel=INFO,
+              --schedule=/var/lib/marketing-ai/beat/schedule, --pidfile=/tmp/celerybeat.pid]
+    volumes: [beat_state:/var/lib/marketing-ai/beat]
+    restart: unless-stopped
+    depends_on: *ready
+    healthcheck:
+      <<: *backend-health
+      test: [CMD, python, -m, marketing_ai.operations.healthcheck, beat]
+
+  tools:
+    profiles: [tools]
+    image: marketing-ai-docker-local:tools
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: tools
+    user: "${LOCAL_UID}:${LOCAL_GID}"
+    env_file:
+      - path: .docker-local/test.env
+        format: raw
+    environment:
+      HOME: /tmp
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: /app
+      MYPY_CACHE_DIR: /tmp/mypy
+      RUFF_CACHE_DIR: /tmp/ruff
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [data, outbound]
+    command: [python, -m, pytest, -q, -o, "cache_dir=/tmp/pytest"]
+
+  test-postgres:
+    profiles: [tools]
+    image: postgres:17-bookworm
+    user: postgres
+    env_file:
+      - path: .docker-local/test-postgres.env
+        format: raw
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+    read_only: true
+    tmpfs: [/tmp, /var/run/postgresql:mode=1777, /var/lib/postgresql/data:mode=1777]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  test-redis:
+    profiles: [tools]
+    image: redis:7.4-bookworm
+    user: redis
+    command: [redis-server, --save, "", --appendonly, "no", --maxmemory-policy, noeviction]
+    read_only: true
+    tmpfs: [/tmp, /data:mode=1777]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  frontend:
+    profiles: [frontend]
+    build:
+      context: ./frontend
+    image: marketing-ai-docker-local:frontend
+    environment:
+      VITE_API_BASE_URL: "http://127.0.0.1:${DOCKER_LOCAL_API_PORT}"
+    ports: ["127.0.0.1:5173:5173"]
+    read_only: true
+    tmpfs: [/tmp, /app/node_modules/.vite:mode=1777, /app/node_modules/.vite-temp:mode=1777]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [outbound]
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:5173').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+networks:
+  data:
+    internal: true
+  outbound:
+
+volumes:
+  postgres_data:
+  beat_state:

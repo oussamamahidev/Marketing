@@ -1,0 +1,441 @@
+{
+  "info": {
+    "name": "Maroc Affiliate P00\u2013P21 real backend manual replay",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:35457"
+    },
+    {
+      "key": "token_a",
+      "value": ""
+    },
+    {
+      "key": "token_b",
+      "value": ""
+    },
+    {
+      "key": "draft_id",
+      "value": ""
+    },
+    {
+      "key": "approval_id",
+      "value": ""
+    },
+    {
+      "key": "thread_id",
+      "value": ""
+    },
+    {
+      "key": "date_start",
+      "value": ""
+    },
+    {
+      "key": "date_end",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const end = new Date(); const start = new Date(end); start.setUTCDate(start.getUTCDate()-1);",
+          "pm.collectionVariables.set('date_start',start.toISOString().slice(0,10));",
+          "pm.collectionVariables.set('date_end',end.toISOString().slice(0,10));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "health-live",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          }
+        ],
+        "url": "{{base_url}}/health/live",
+        "description": "Expected recorded outcome: HTTP 200. Current failures remain failures; use fresh dynamic IDs."
+      }
+    },
+    {
+      "name": "health-ready",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          }
+        ],
+        "url": "{{base_url}}/health/ready",
+        "description": "Expected recorded outcome: HTTP 200. Current failures remain failures; use fresh dynamic IDs."
+      }
+    },
+    {
+      "name": "account-discovery",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          }
+        ],
+        "url": "{{base_url}}/meta/connections/ad-accounts",
+        "description": "Expected recorded outcome: HTTP 200. Current failures remain failures; use fresh dynamic IDs."
+      }
+    },
+    {
+      "name": "oauth-start",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          }
+        ],
+        "url": "{{base_url}}/meta/connections/start",
+        "description": "Expected recorded outcome: HTTP 201. Current failures remain failures; use fresh dynamic IDs.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"session_id\": \"06b1441a-5130-51c8-8efc-2d9caff1d709\",\n  \"scopes\": [\n    \"ads_read\",\n    \"ads_management\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "seller-journey-generate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "seller-journey"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/campaign-proposals/generate",
+        "description": "Expected recorded outcome: HTTP 201. Current failures remain failures; use fresh dynamic IDs.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_id\": \"67e5e90d-4c5b-5361-a833-17981520d2d9\",\n  \"creative_id\": \"2dccd59a-c8ea-5aa7-835e-39ef43458c16\",\n  \"ad_account_id\": \"act_qa_0\",\n  \"objective\": \"SALES\",\n  \"daily_budget_centimes\": 5000,\n  \"locations\": [\n    \"MA\"\n  ],\n  \"instructions\": \"Synthetic fixture\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) pm.collectionVariables.set(\"draft_id\", pm.response.json().draft_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "seller-journey-get",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/campaign-proposals/{{draft_id}}",
+        "description": "Expected recorded outcome: HTTP 200. Current failures remain failures; use fresh dynamic IDs."
+      }
+    },
+    {
+      "name": "seller-journey-approval",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/campaign-proposals/{{draft_id}}/approvals",
+        "description": "Expected recorded outcome: HTTP 201. Current failures remain failures; use fresh dynamic IDs."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) pm.collectionVariables.set(\"approval_id\", pm.response.json().approval_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "seller-journey-decision",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/campaign-proposals/{{draft_id}}/approvals/{{approval_id}}/decision",
+        "description": "Expected recorded outcome: HTTP 200. Current failures remain failures; use fresh dynamic IDs.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"APPROVE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "publication",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "seller-publication"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/campaign-proposals/{{draft_id}}/publish",
+        "description": "Expected recorded outcome: HTTP 500. Current failures remain failures; use fresh dynamic IDs."
+      }
+    },
+    {
+      "name": "publication-replay",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "seller-publication"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/campaign-proposals/{{draft_id}}/publish",
+        "description": "Expected recorded outcome: HTTP 200. Current failures remain failures; use fresh dynamic IDs."
+      }
+    },
+    {
+      "name": "foreign-draft",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_b}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/campaign-proposals/{{draft_id}}",
+        "description": "Expected recorded outcome: HTTP 404. Current failures remain failures; use fresh dynamic IDs."
+      }
+    },
+    {
+      "name": "thread-create-A",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/assistant/threads",
+        "description": "Expected recorded outcome: HTTP 201. Current failures remain failures; use fresh dynamic IDs."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) pm.collectionVariables.set(\"thread_id\", pm.response.json().thread_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "assistant-sse",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "assistant-explain"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/assistant/threads/{{thread_id}}/messages",
+        "description": "Expected recorded outcome: HTTP 200. Current failures remain failures; use fresh dynamic IDs.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"intent\": \"explain_campaign\",\n  \"text\": \"Explain this synthetic campaign\",\n  \"campaign_id\": \"{{draft_id}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "analytics-missing-data-corrected",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/analytics/campaigns/{{draft_id}}?date_start={{date_start}}&date_end={{date_end}}",
+        "description": "Expected recorded outcome: HTTP 200. Current failures remain failures; use fresh dynamic IDs."
+      }
+    },
+    {
+      "name": "young-diagnosis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "young-diagnosis"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/campaigns/{{draft_id}}/analyze",
+        "description": "Expected recorded outcome: HTTP 201. Current failures remain failures; use fresh dynamic IDs.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date_start\": \"{{date_start}}\",\n  \"date_end\": \"{{date_end}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "notifications",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/notifications",
+        "description": "Expected recorded outcome: HTTP 200. Current failures remain failures; use fresh dynamic IDs."
+      }
+    }
+  ]
+}

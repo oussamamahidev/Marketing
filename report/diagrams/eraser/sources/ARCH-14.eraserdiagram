@@ -1,0 +1,26 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Scheduling", color: blue] {
+  N0 [label: "Beat"]
+  N1 [label: "Redis broker"]
+}
+G1 [label: "Tasks", color: green] {
+  N2 [label: "Page targets"]
+  N3 [label: "Sync one bucket"]
+  N4 [label: "Redis lease"]
+}
+G2 [label: "IO", color: orange] {
+  N5 [label: "PostgreSQL", icon: postgresql]
+  N6 [label: "Meta insights"]
+  N7 [label: "Orders"]
+}
+N0 > N1: timer
+N1 > N2: queued scan
+N2 > N1: IDs
+N1 > N3: delivery
+N3 > N4: compare lease
+N3 > N5: deduplicate
+N3 > N6: read
+N3 > N7: cohort

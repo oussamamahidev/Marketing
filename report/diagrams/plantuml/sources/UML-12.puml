@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #17334A
+skinparam ArrowColor #11776D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #D9F1EA
+skinparam ParticipantBorderColor #166859
+skinparam LifeLineBorderColor #65938B
+skinparam classBackgroundColor #E7F5F2
+skinparam classBorderColor #15685C
+skinparam activityBackgroundColor #E5F3EF
+skinparam activityBorderColor #22796C
+skinparam stateBackgroundColor #E5F3EF
+skinparam stateBorderColor #22695D
+skinparam usecaseBackgroundColor #EDF5F6
+skinparam usecaseBorderColor #136C63
+skinparam dpi 205
+start
+:load_context;
+if (Context accepted?) then (yes)
+repeat
+:strategy;
+if (Provider error?) then (yes)
+:Return controlled error;
+stop
+endif
+:validate;
+repeat while (Invalid output and retries left?) is (yes) not (no)
+if (Valid proposal?) then (yes)
+:approval sets approval_required;
+else (no)
+:Return validation error;
+endif
+else (no)
+:Return context error;
+endif
+stop
+@enduml

@@ -9,8 +9,10 @@ from typing import Protocol, cast
 from uuid import UUID, uuid4
 
 from marketing_ai.ai.schemas import CampaignProposal
+from marketing_ai.application.admin.controls import WriteAuditContext, WriteControl, require_writes
 from marketing_ai.application.proposals.request_approval import ProposalApprovalPolicy
 from marketing_ai.core.errors import ApplicationError, ErrorCode
+from marketing_ai.core.telemetry import traced
 from marketing_ai.domain.advertising.entities import (
     ApprovalRequest,
     CampaignExecution,
@@ -98,6 +100,7 @@ class PublishCampaign:
         policy: ProposalApprovalPolicy,
         gateway: MetaAdsGateway,
         idempotency_ttl_hours: int,
+        writes: WriteControl | None = None,
     ) -> None:
         if isinstance(idempotency_ttl_hours, bool) or idempotency_ttl_hours <= 0:
             raise ValueError("Publication idempotency TTL must be positive")
@@ -109,7 +112,9 @@ class PublishCampaign:
         self._policy = policy
         self._gateway = gateway
         self._idempotency_ttl_hours = idempotency_ttl_hours
+        self._writes = writes
 
+    @traced("application.publish.prepare")
     async def prepare(
         self,
         *,
@@ -192,6 +197,7 @@ class PublishCampaign:
             raise ApplicationError(ErrorCode.STATE_CONFLICT) from None
         return PublicationPreparation(execution=execution, created=True)
 
+    @traced("application.publish.claim")
     async def claim(
         self, *, seller_id: UUID, execution_id: UUID, now: datetime
     ) -> PublicationClaim:
@@ -207,6 +213,7 @@ class PublishCampaign:
         )
         return PublicationClaim(execution=claimed, claimed=True)
 
+    @traced("application.publish.dispatch")
     async def dispatch(
         self, *, seller_id: UUID, execution_id: UUID, now: datetime
     ) -> CampaignExecution:
@@ -239,6 +246,28 @@ class PublishCampaign:
                 ambiguity=False,
             )
         try:
+            await require_writes(
+                self._writes,
+                context=WriteAuditContext(
+                    "PUBLISH",
+                    seller_id,
+                    execution.requested_by,
+                    execution.campaign_id,
+                    execution.approval_id,
+                    execution.execution_id,
+                ),
+            )
+        except ApplicationError as error:
+            if error.code is not ErrorCode.META_WRITES_DISABLED:
+                raise
+            return await self._finish_failure(
+                execution=execution,
+                draft=draft,
+                error=error,
+                now=now,
+                ambiguity=False,
+            )
+        try:
             result = await self._gateway.create_paused_campaign(
                 seller_id=seller_id,
                 credential_reference=credential_reference,
@@ -255,6 +284,7 @@ class PublishCampaign:
                     ErrorCode.UPSTREAM_TIMEOUT,
                     ErrorCode.DEPENDENCY_UNAVAILABLE,
                     ErrorCode.UPSTREAM_INVALID_RESPONSE,
+                    ErrorCode.RATE_LIMITED,
                 },
             )
         if not result.is_complete_paused:
@@ -409,7 +439,7 @@ class PublishCampaign:
         approval = await self._approvals.get(
             seller_id=execution.seller_id, approval_id=execution.approval_id, lock_for_update=True
         )
-        if approval is not None and approval.status is ApprovalStatus.APPROVED:
+        if not ambiguity and approval is not None and approval.status is ApprovalStatus.APPROVED:
             await self._approvals.save(approval._consume())
         return saved
 

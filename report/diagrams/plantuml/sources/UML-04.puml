@@ -1,0 +1,11 @@
+@startgantt
+skinparam dpi 200
+printscale daily
+[Context and tooling P00 to P03] lasts 3 days
+then [Identity and policy P04 to P06] lasts 2 days
+then [Connections and drafts P07 to P09] lasts 3 days
+then [Generation to recovery P10 to P13] lasts 4 days
+then [Operations and analytics P14 to P17] lasts 3 days
+then [Assistant and controls P18 to P21] lasts 3 days
+then [Delivery and handoff P22 to P24] lasts 2 days
+@endgantt

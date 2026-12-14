@@ -30,10 +30,52 @@ services:
   app:
     profiles: ["app"]
     build: .
-    environment:
+    image: marketing_ai-app
+    environment: &app-environment
+      CONTAINER_HEALTHCHECK_TIMEOUT_SECONDS: ${CONTAINER_HEALTHCHECK_TIMEOUT_SECONDS:-}
       ENVIRONMENT: ${ENVIRONMENT:-}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      MAX_REQUEST_BODY_BYTES: ${MAX_REQUEST_BODY_BYTES:-}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-[]}
+      METRICS_ENABLED: ${METRICS_ENABLED:-false}
+      ALERTS_ENABLED: ${ALERTS_ENABLED:-false}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
+      OTEL_TRACES_SAMPLE_RATE: ${OTEL_TRACES_SAMPLE_RATE:-}
+      TELEMETRY_MAX_QUEUE_SIZE: ${TELEMETRY_MAX_QUEUE_SIZE:-}
+      TELEMETRY_MAX_EXPORT_BATCH_SIZE: ${TELEMETRY_MAX_EXPORT_BATCH_SIZE:-}
+      TELEMETRY_SCHEDULE_DELAY_SECONDS: ${TELEMETRY_SCHEDULE_DELAY_SECONDS:-}
+      TELEMETRY_EXPORT_TIMEOUT_SECONDS: ${TELEMETRY_EXPORT_TIMEOUT_SECONDS:-}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_SAMPLE_RATE: ${SENTRY_SAMPLE_RATE:-}
+      METRICS_BEARER_TOKEN: ${METRICS_BEARER_TOKEN:-}
+      OBSERVABILITY_COLLECTION_INTERVAL_SECONDS: ${OBSERVABILITY_COLLECTION_INTERVAL_SECONDS:-}
+      OBSERVABILITY_COLLECTION_TIMEOUT_SECONDS: ${OBSERVABILITY_COLLECTION_TIMEOUT_SECONDS:-}
+      ALERT_WINDOW_SECONDS: ${ALERT_WINDOW_SECONDS:-}
+      ALERT_FOR_SECONDS: ${ALERT_FOR_SECONDS:-}
+      ALERT_MIN_EVENTS: ${ALERT_MIN_EVENTS:-}
+      ALERT_PUBLISH_FAILURE_RATIO: ${ALERT_PUBLISH_FAILURE_RATIO:-}
+      ALERT_RECONCILIATION_BACKLOG: ${ALERT_RECONCILIATION_BACKLOG:-}
+      ALERT_META_RATE_LIMIT_EVENTS: ${ALERT_META_RATE_LIMIT_EVENTS:-}
+      ALERT_DB_SATURATION_RATIO: ${ALERT_DB_SATURATION_RATIO:-}
+      ALERT_WORKER_BACKLOG: ${ALERT_WORKER_BACKLOG:-}
+      ALERT_AI_FAILURE_RATIO: ${ALERT_AI_FAILURE_RATIO:-}
+      ALERT_LLM_COST_SPIKE_MAD: ${ALERT_LLM_COST_SPIKE_MAD:-}
+      PROMETHEUS_SCRAPE_INTERVAL_SECONDS: ${PROMETHEUS_SCRAPE_INTERVAL_SECONDS:-}
+      PROMETHEUS_SCRAPE_TIMEOUT_SECONDS: ${PROMETHEUS_SCRAPE_TIMEOUT_SECONDS:-}
+      PROMETHEUS_METRICS_TARGET: ${PROMETHEUS_METRICS_TARGET:-}
+      MONITORING_RUNBOOK_BASE_URL: ${MONITORING_RUNBOOK_BASE_URL:-}
       DATABASE_URL: ${COMPOSE_DATABASE_URL:-}
+      REDIS_URL: ${COMPOSE_REDIS_URL:-}
+      REDIS_SOCKET_TIMEOUT_SECONDS: ${REDIS_SOCKET_TIMEOUT_SECONDS:-}
+      REDIS_LOCK_TTL_SECONDS: ${REDIS_LOCK_TTL_SECONDS:-}
+      CELERY_WORKER_CONCURRENCY: ${CELERY_WORKER_CONCURRENCY:-}
+      CELERY_TASK_SOFT_TIME_LIMIT_SECONDS: ${CELERY_TASK_SOFT_TIME_LIMIT_SECONDS:-}
+      CELERY_TASK_TIME_LIMIT_SECONDS: ${CELERY_TASK_TIME_LIMIT_SECONDS:-}
+      CELERY_VISIBILITY_TIMEOUT_SECONDS: ${CELERY_VISIBILITY_TIMEOUT_SECONDS:-}
+      PERFORMANCE_SYNC_BATCH_SIZE: ${PERFORMANCE_SYNC_BATCH_SIZE:-}
+      META_READ_REQUESTS_PER_ACCOUNT_PER_MINUTE: ${META_READ_REQUESTS_PER_ACCOUNT_PER_MINUTE:-}
+      META_CREDENTIAL_RESOLVER_FACTORY: ${META_CREDENTIAL_RESOLVER_FACTORY:-}
+      META_MCP_BASE_URL: ${META_MCP_BASE_URL:-}
       DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE:-}
       DATABASE_MAX_OVERFLOW: ${DATABASE_MAX_OVERFLOW:-}
       DATABASE_POOL_TIMEOUT_SECONDS: ${DATABASE_POOL_TIMEOUT_SECONDS:-}
@@ -92,6 +134,39 @@ services:
     read_only: true
     tmpfs:
       - /tmp
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+  worker:
+    profiles: ["background"]
+    build: .
+    image: marketing_ai-app
+    environment: *app-environment
+    healthcheck:
+      disable: true  # Local background probes are opt-in; production defines worker-specific probes.
+    command: ["celery", "-A", "marketing_ai.workers.celery_app:app", "worker", "--loglevel=INFO", "--without-gossip", "--without-mingle", "--without-heartbeat"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+  beat:
+    profiles: ["background"]
+    image: marketing_ai-app
+    environment: *app-environment
+    healthcheck:
+      disable: true
+    command: ["celery", "-A", "marketing_ai.workers.celery_app:app", "beat", "--loglevel=INFO", "--schedule=/tmp/celerybeat-schedule", "--pidfile=/tmp/celerybeat.pid"]
+    depends_on:
+      redis:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
     cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
 

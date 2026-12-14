@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #17334A
+skinparam ArrowColor #11776D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #D9F1EA
+skinparam ParticipantBorderColor #166859
+skinparam LifeLineBorderColor #65938B
+skinparam classBackgroundColor #E7F5F2
+skinparam classBorderColor #15685C
+skinparam activityBackgroundColor #E5F3EF
+skinparam activityBorderColor #22796C
+skinparam stateBackgroundColor #E5F3EF
+skinparam stateBorderColor #22695D
+skinparam usecaseBackgroundColor #EDF5F6
+skinparam usecaseBorderColor #136C63
+skinparam dpi 205
+participant "API" as P0
+participant "Publication service" as P1
+participant "SQL" as P2
+participant "Gateway" as P3
+participant "Meta bridge" as P4
+autonumber
+P0 -> P1 : prepare
+P1 -> P2 : lock draft and bind receipt
+P0 -> P2 : commit intent
+P0 -> P1 : claim
+P1 -> P2 : transition to executing
+P0 -> P2 : commit claim
+P0 -> P1 : dispatch
+P1 -> P2 : check approval, account and controls
+P1 -> P3 : create paused
+P3 -> P4 : POST composite tool
+P4 --> P3 : provider observation
+P3 --> P1 : IDs or ambiguity
+P1 -> P2 : record outcome
+P0 -> P2 : final commit
+@enduml

@@ -1,0 +1,36 @@
+{
+  "case": "postgres-outage-ready",
+  "phase": "P03",
+  "timestamp": "2026-10-10T00:48:08.890288+00:00",
+  "status": "PASS",
+  "expected_http": [
+    503
+  ],
+  "observed": "HTTP 503",
+  "duration_seconds": 0.28041515900076774,
+  "request": {
+    "method": "GET",
+    "path": "/health/ready",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 503,
+  "response": {
+    "error": {
+      "code": "DEPENDENCY_UNAVAILABLE",
+      "message": "Required dependency is unavailable",
+      "details": []
+    },
+    "request_id": "116561af-3f4f-48de-af29-9a59a25703ba"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "116561af-3f4f-48de-af29-9a59a25703ba",
+    "x-correlation-id": "116561af-3f4f-48de-af29-9a59a25703ba",
+    "content-type": "application/json"
+  },
+  "evidence": "http/postgres-outage-ready.json"
+}

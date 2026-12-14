@@ -1,0 +1,132 @@
+{
+  "verified_at": "2026-10-12T11:09:17.391Z",
+  "runtime": "Actual Docker frontend and backend, no route interception or seeded campaign",
+  "identity": "Short-lived local CLI bearer through actual verifier; host bridge injected for this browser session, not real platform login",
+  "created_thread_id": "26e2b32b-19fa-4979-a930-c74b8a816589",
+  "results": [
+    "thread creation and authorized reload verified",
+    "missing campaign prevents sending",
+    "actual notification feed read",
+    "actual platform-admin control read; no PUT",
+    "paid proposal generation remains gated"
+  ],
+  "integration_inventory": {
+    "environment": "local",
+    "note": "Configuration inventory only. Successful live requests require reachable providers, authorized resources and operational acceptance.",
+    "browser_origins": ["http://127.0.0.1:5173", "http://localhost:5173"],
+    "openai_enabled": false,
+    "llm_cost_tariff_version": null,
+    "meta_live_writes_enabled": false,
+    "meta_oauth_callback": "Not implemented; external trusted code-exchange/account-linking handoff required",
+    "commerce_context": {
+      "missing_settings": [
+        "CATALOG_SERVICE_BASE_URL",
+        "INVENTORY_SERVICE_BASE_URL",
+        "ORDERS_SERVICE_BASE_URL",
+        "CONTENT_HUB_SERVICE_BASE_URL",
+        "INTERNAL_SERVICE_IDENTITY",
+        "INTERNAL_READ_TIMEOUT_SECONDS",
+        "INTERNAL_READ_MAX_RETRIES",
+        "CONTENT_HUB_APPROVED_STORAGE_HOSTS"
+      ]
+    },
+    "openai": {
+      "missing_settings": [
+        "OPENAI_API_KEY",
+        "OPENAI_MODEL",
+        "LLM_INPUT_COST_CENTIMES_PER_MILLION_TOKENS",
+        "LLM_OUTPUT_COST_CENTIMES_PER_MILLION_TOKENS",
+        "LLM_COST_TARIFF_VERSION"
+      ]
+    },
+    "meta_reads": {
+      "missing_settings": ["META_MCP_BASE_URL", "META_CREDENTIAL_RESOLVER_FACTORY"]
+    },
+    "meta_vault": {
+      "missing_settings": ["META_TOKEN_VAULT_FACTORY"]
+    }
+  },
+  "rows": [
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications?unread_only=true",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/assistant/threads",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/26e2b32b-19fa-4979-a930-c74b8a816589",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications?unread_only=true",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/26e2b32b-19fa-4979-a930-c74b8a816589",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications?unread_only=true",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications?unread_only=true",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications?unread_only=true",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/26e2b32b-19fa-4979-a930-c74b8a816589",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/meta/connections/ad-accounts",
+      "status": 503
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "No existing authorized campaign; successful explain/metrics SSE remains unverified",
+    "Provider-backed proposal generation and real platform host-session integration remain blocked",
+    "No real administrative toggle, ad mutation or paid model call performed"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "case": "health-ready",
+  "phase": "P02",
+  "timestamp": "2026-10-10T01:25:25.968483+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.0024656980003783247,
+  "request": {
+    "method": "GET",
+    "path": "/health/ready",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "status": "ready",
+    "background": "available"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "deae6c7c-367d-4f46-9a02-2f666dbdca0b",
+    "x-correlation-id": "deae6c7c-367d-4f46-9a02-2f666dbdca0b"
+  },
+  "evidence": "http/health-ready.json"
+}

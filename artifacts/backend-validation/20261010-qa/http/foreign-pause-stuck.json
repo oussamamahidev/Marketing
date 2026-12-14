@@ -1,0 +1,38 @@
+{
+  "case": "foreign-pause-stuck",
+  "phase": "P14",
+  "timestamp": "2026-10-10T00:45:43.892714+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.011767133000830654,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaigns/83d2a3eb-9bd4-4c5e-b457-2fd76684a2af/pause",
+    "seller_index": 1,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "foreign-action"
+    }
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "60fc5491-36ce-4c09-a88e-9d7fbd79cc4a"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "60fc5491-36ce-4c09-a88e-9d7fbd79cc4a",
+    "x-correlation-id": "60fc5491-36ce-4c09-a88e-9d7fbd79cc4a",
+    "content-type": "application/json"
+  },
+  "evidence": "http/foreign-pause-stuck.json"
+}

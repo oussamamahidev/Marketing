@@ -1,0 +1,32 @@
+{
+  "case": "notifications-populate-own",
+  "phase": "P19",
+  "timestamp": "2026-10-10T01:31:03.529117+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.006967879000512767,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/notifications",
+    "seller_index": 14,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "items": [],
+    "next_cursor": null
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "bf96f029-a29e-413e-8d64-d75d756d6b69",
+    "x-correlation-id": "bf96f029-a29e-413e-8d64-d75d756d6b69"
+  },
+  "evidence": "http/notifications-populate-own.json"
+}

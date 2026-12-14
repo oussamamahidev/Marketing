@@ -1,0 +1,36 @@
+{
+  "case": "callback-route-missing",
+  "phase": "P07",
+  "timestamp": "2026-10-10T01:25:26.180798+00:00",
+  "status": "FAIL",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 405",
+  "duration_seconds": 0.002120838000337244,
+  "request": {
+    "method": "GET",
+    "path": "/meta/connections/callback?code=synthetic&state=synthetic",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 405,
+  "response": {
+    "error": {
+      "code": "METHOD_NOT_ALLOWED",
+      "message": "Method not allowed",
+      "details": []
+    },
+    "request_id": "b7b10d0a-9d6d-43d1-986f-ab80b6683db3"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "b7b10d0a-9d6d-43d1-986f-ab80b6683db3",
+    "x-correlation-id": "b7b10d0a-9d6d-43d1-986f-ab80b6683db3",
+    "content-type": "application/json"
+  },
+  "evidence": "http/callback-route-missing.json"
+}

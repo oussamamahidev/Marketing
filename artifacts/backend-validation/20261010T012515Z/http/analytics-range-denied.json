@@ -1,0 +1,37 @@
+{
+  "case": "analytics-range-denied",
+  "phase": "P16",
+  "timestamp": "2026-10-10T01:25:31.515712+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422,
+    400
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.0024875790004443843,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/analytics/campaigns/dcec10bc-b479-4852-8a1a-6cf377c720ac?date_start=2025-01-01&date_end=2026-10-10",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "VALIDATION_FAILED",
+      "message": "Request validation failed",
+      "details": []
+    },
+    "request_id": "f4b13459-e4f9-4b37-878c-0c6131151d2b"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "f4b13459-e4f9-4b37-878c-0c6131151d2b",
+    "x-correlation-id": "f4b13459-e4f9-4b37-878c-0c6131151d2b",
+    "content-type": "application/json"
+  },
+  "evidence": "http/analytics-range-denied.json"
+}

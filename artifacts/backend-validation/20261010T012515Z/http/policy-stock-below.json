@@ -1,0 +1,48 @@
+{
+  "case": "policy-stock-below",
+  "phase": "P05",
+  "timestamp": "2026-10-10T01:25:31.537807+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.018551896999269957,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 2,
+    "body": {
+      "product_id": "cca15176-a0e3-5b8b-bad8-65c59dbf7721",
+      "creative_id": "630310a7-094c-566b-9060-6225c2bf1714",
+      "ad_account_id": "act_qa_2",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "stock-below"
+    }
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "AI_POLICY_REJECTED",
+      "message": "Generated copy violates advertising policy",
+      "details": []
+    },
+    "request_id": "0db024ec-19a9-4a51-85cb-c09a2a00129d"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "0db024ec-19a9-4a51-85cb-c09a2a00129d",
+    "x-correlation-id": "0db024ec-19a9-4a51-85cb-c09a2a00129d",
+    "content-type": "application/json"
+  },
+  "evidence": "http/policy-stock-below.json"
+}

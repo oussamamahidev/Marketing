@@ -1,0 +1,41 @@
+{
+  "case": "foreign-diagnosis",
+  "phase": "P17",
+  "timestamp": "2026-10-10T01:25:31.498426+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.0051536289993237006,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaigns/dcec10bc-b479-4852-8a1a-6cf377c720ac/analyze",
+    "seller_index": 1,
+    "body": {
+      "date_start": "2026-10-09",
+      "date_end": "2026-10-10"
+    },
+    "headers": {
+      "Idempotency-Key": "foreign-diagnosis"
+    }
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "703f9f68-b387-49c2-9d0a-34db67a2dd64"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "703f9f68-b387-49c2-9d0a-34db67a2dd64",
+    "x-correlation-id": "703f9f68-b387-49c2-9d0a-34db67a2dd64",
+    "content-type": "application/json"
+  },
+  "evidence": "http/foreign-diagnosis.json"
+}

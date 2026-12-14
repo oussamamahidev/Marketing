@@ -1,0 +1,21 @@
+
+> maroc-affiliate-frontend@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> maroc-affiliate-frontend@0.1.0 contracts:check
+> node scripts/contracts.mjs check && openapi-typescript docs/openapi.snapshot.json -o src/shared/api/generated.ts --check
+
+PASS backend-contract.snapshot.json
+PASS openapi.snapshot.json
+✨ openapi-typescript 7.13.0
+
+> maroc-affiliate-frontend@0.1.0 lint
+> eslint .
+
+
+> maroc-affiliate-frontend@0.1.0 typecheck
+> tsc --noEmit
+

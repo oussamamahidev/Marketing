@@ -1,0 +1,51 @@
+{
+  "case": "llm-override",
+  "phase": "P10",
+  "timestamp": "2026-10-10T01:25:31.896013+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422,
+    502,
+    503,
+    429
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.027885919000254944,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 6,
+    "body": {
+      "product_id": "a8c85e8e-0097-5739-bcf7-0b9fca29e82f",
+      "creative_id": "b6303b27-1a21-532e-a804-934aad6535b8",
+      "ad_account_id": "act_qa_6",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "fault-override"
+    }
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "INVALID_AI_OUTPUT",
+      "message": "AI output could not be validated",
+      "details": []
+    },
+    "request_id": "2e5dec65-f786-4f57-8a41-1b37b21ba307"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "2e5dec65-f786-4f57-8a41-1b37b21ba307",
+    "x-correlation-id": "2e5dec65-f786-4f57-8a41-1b37b21ba307",
+    "content-type": "application/json"
+  },
+  "evidence": "http/llm-override.json"
+}

@@ -1,0 +1,53 @@
+cloud-architecture-diagram
+direction down
+colorMode pastel
+styleMode plain
+typeface clean
+
+Presentation [label: "Presentation and composition", color: blue] {
+  Http [label: "Registered v1 / Meta / health routes"]
+  Guards [label: "Identity permissions Redis admission"]
+  Schemas [label: "Pydantic bodies and projections"]
+}
+Application [label: "Application", color: green] {
+  UseCases [label: "Draft approval publication analytics assistant"]
+  Context [label: "Required read-only commerce context"]
+  Workflow [label: "Bounded LangGraph orchestration"]
+}
+Domain [label: "Domain and domain ports", color: green] {
+  Rules [label: "Values policies money and state"]
+  RepoPort [label: "Repository contracts"]
+  MetaPort [label: "MetaAdsGateway protocol"]
+}
+Infrastructure [color: orange] {
+  SqlRepo [label: "SQLAlchemy repositories and sessions"]
+  CommerceAdapter [label: "Validated HTTP commerce clients"]
+  MetaAdapter [label: "Bridge reads and mutation adapter"]
+  LlmContract [label: "LLM contract owned in infrastructure"]
+  LlmTransport [label: "Concrete model HTTP transport"]
+  RedisAdapter [label: "Admission broker and leases"]
+}
+Postgres [icon: database, color: green]
+Providers [label: "Configured external services", color: orange]
+
+Http > Guards: Request authority
+Http > Schemas: Parse and validate
+Http > UseCases: Typed command
+UseCases > Rules: Deterministic policy
+UseCases > RepoPort: Persistence operation
+UseCases > MetaPort: Authorized provider operation
+UseCases > Context: Required facts
+UseCases > Workflow: Generation or diagnosis
+Context > CommerceAdapter: Reader protocols
+Workflow > LlmContract: Actual imported provider contract
+LlmTransport > LlmContract: Implements
+SqlRepo > RepoPort: Implements
+MetaAdapter > MetaPort: Implements
+Http --> SqlRepo: Actual concrete composition
+Http --> Workflow: Actual workflow composition
+Guards > RedisAdapter: Shared admission
+SqlRepo > Postgres: Scoped SQL
+CommerceAdapter > Providers: Read-only HTTP
+LlmTransport > Providers: Bounded model HTTP
+MetaAdapter > Providers: Fixed bridge tools
+

@@ -1,0 +1,41 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #17334A
+skinparam ArrowColor #11776D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #D9F1EA
+skinparam ParticipantBorderColor #166859
+skinparam LifeLineBorderColor #65938B
+skinparam classBackgroundColor #E7F5F2
+skinparam classBorderColor #15685C
+skinparam activityBackgroundColor #E5F3EF
+skinparam activityBorderColor #22796C
+skinparam stateBackgroundColor #E5F3EF
+skinparam stateBorderColor #22695D
+skinparam usecaseBackgroundColor #EDF5F6
+skinparam usecaseBorderColor #136C63
+skinparam dpi 205
+participant "Operator or job" as P0
+participant "Reconcile" as P1
+participant "PostgreSQL" as P2
+participant "Gateway" as P3
+autonumber
+P0 -> P1 : stale execution ID
+P1 -> P2 : verify state and draft
+P1 -> P3 : lookup by original key
+alt complete match
+P1 -> P2 : store published result
+else incomplete or uncertain
+P1 -> P2 : retain unresolved evidence
+else authoritative absence
+P1 -> P2 : verify policy and approval again
+P1 -> P3 : bounded retry if permitted
+end
+P1 --> P0 : recovery decision
+@enduml

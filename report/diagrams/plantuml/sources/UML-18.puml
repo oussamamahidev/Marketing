@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #17334A
+skinparam ArrowColor #11776D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #D9F1EA
+skinparam ParticipantBorderColor #166859
+skinparam LifeLineBorderColor #65938B
+skinparam classBackgroundColor #E7F5F2
+skinparam classBorderColor #15685C
+skinparam activityBackgroundColor #E5F3EF
+skinparam activityBorderColor #22796C
+skinparam stateBackgroundColor #E5F3EF
+skinparam stateBorderColor #22695D
+skinparam usecaseBackgroundColor #EDF5F6
+skinparam usecaseBorderColor #136C63
+skinparam dpi 205
+participant "Caller" as P0
+participant "prepare" as P1
+participant "SQL" as P2
+autonumber
+P0 -> P1 : seller, draft and key
+P1 -> P2 : lock draft and validate material
+P1 -> P2 : read scoped key
+alt same valid binding
+P2 --> P1 : existing execution
+P1 --> P0 : replay
+else conflicting material
+P1 --> P0 : state conflict
+else new or expired
+P1 -> P2 : create execution and insert receipt
+alt another insert wins
+P1 -> P2 : remove losing execution and reload
+end
+P1 --> P0 : execution identity
+end
+@enduml

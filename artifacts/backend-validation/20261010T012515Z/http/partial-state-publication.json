@@ -1,0 +1,38 @@
+{
+  "case": "partial-state-publication",
+  "phase": "P12",
+  "timestamp": "2026-10-10T01:30:01.416286+00:00",
+  "status": "FAIL",
+  "expected_http": [
+    202
+  ],
+  "observed": "HTTP 500",
+  "duration_seconds": 0.11543791499934741,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/da426994-96a9-4116-8e4c-3af87a29842c/publish",
+    "seller_index": 10,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "partial-state-publication"
+    }
+  },
+  "http_status": 500,
+  "response": {
+    "error": {
+      "code": "INTERNAL_ERROR",
+      "message": "Internal server error",
+      "details": []
+    },
+    "request_id": "6c9a73a4-56cd-4f27-a838-1c4e6f8bbd61"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "6c9a73a4-56cd-4f27-a838-1c4e6f8bbd61",
+    "x-correlation-id": "6c9a73a4-56cd-4f27-a838-1c4e6f8bbd61",
+    "content-type": "application/json"
+  },
+  "evidence": "http/partial-state-publication.json"
+}

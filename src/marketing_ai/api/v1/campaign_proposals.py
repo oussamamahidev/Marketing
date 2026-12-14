@@ -28,6 +28,7 @@ from marketing_ai.api.schemas.campaign_proposals import (
     GenerateAiCampaignProposalBody,
 )
 from marketing_ai.api.schemas.executions import CampaignExecutionOut
+from marketing_ai.application.audit.service import AuditService
 from marketing_ai.application.campaigns.publish import PublishCampaign
 from marketing_ai.application.proposals.create_draft import (
     CreateDraft,
@@ -62,6 +63,10 @@ from marketing_ai.infrastructure.database.metrics import (
     PUBLICATION_ATTEMPTS,
 )
 from marketing_ai.infrastructure.database.repositories.approvals import ApprovalRepository
+from marketing_ai.infrastructure.database.repositories.audit import (
+    AuditRepository,
+    ControlRepository,
+)
 from marketing_ai.infrastructure.database.repositories.campaign_drafts import (
     CampaignDraftRepository,
 )
@@ -146,8 +151,23 @@ async def get_ai_generate_service(
     references: Annotated[DraftReferenceValidator, Depends(get_draft_references)],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> GenerateAiProposal:
-    provider = getattr(request.app.state, "llm_provider", None)
-    loader = getattr(request.app.state, "ai_context_loader", None)
+    return compose_ai_generate_service(
+        session,
+        references,
+        settings,
+        getattr(request.app.state, "llm_provider", None),
+        getattr(request.app.state, "ai_context_loader", None),
+    )
+
+
+def compose_ai_generate_service(
+    session: AsyncSession,
+    references: DraftReferenceValidator,
+    settings: Settings,
+    provider: object,
+    loader: object,
+) -> GenerateAiProposal:
+    """Reuse P10 composition without retaining an authenticated HTTP request."""
     if not callable(getattr(provider, "generate", None)) or not callable(
         getattr(loader, "load", None)
     ):
@@ -223,6 +243,8 @@ async def decide_approval_service(
         policy=_approval_policy(
             request=request, session=session, references=references, settings=settings
         ),
+        audit=AuditService(AuditRepository(session)),
+        request_id=UUID(request.state.request_id),
     )
 
 
@@ -246,6 +268,7 @@ async def publish_service(
         ),
         gateway=cast(MetaAdsGateway, gateway),
         idempotency_ttl_hours=settings.IDEMPOTENCY_KEY_TTL_HOURS,
+        writes=ControlRepository(session, settings.DATABASE_READINESS_TIMEOUT_SECONDS),
     )
 
 
@@ -421,6 +444,7 @@ async def publish(
     idempotency_key: Annotated[str, Header(alias="Idempotency-Key", min_length=1, max_length=255)],
 ) -> CampaignExecutionOut:
     now = datetime.now(UTC)
+    outcome = "failure"
     try:
         preparation = await service.prepare(
             seller_id=context.seller_id,
@@ -429,31 +453,35 @@ async def publish(
             idempotency_key=idempotency_key,
             now=now,
         )
-    except ApplicationError:
-        PUBLICATION_ATTEMPTS.labels("failure").inc()
-        raise
-    await session.commit()
-    if not preparation.created:
-        PUBLICATION_ATTEMPTS.labels("replayed").inc()
-        response.status_code = status.HTTP_200_OK
-        return execution_output(preparation.execution)
-    claim = await service.claim(
-        seller_id=context.seller_id, execution_id=preparation.execution.execution_id, now=now
-    )
-    await session.commit()
-    if not claim.claimed:
-        PUBLICATION_ATTEMPTS.labels("already_claimed").inc()
-        response.status_code = status.HTTP_202_ACCEPTED
-        return execution_output(claim.execution)
-    result = await service.dispatch(
-        seller_id=context.seller_id, execution_id=claim.execution.execution_id, now=now
-    )
-    await session.commit()
-    result_status = getattr(getattr(result, "status"), "value", getattr(result, "status"))
-    PUBLICATION_ATTEMPTS.labels(str(result_status).lower()).inc()
-    if result_status != "PUBLISHED":
-        response.status_code = status.HTTP_202_ACCEPTED
-    return execution_output(result)
+        await session.commit()
+        if not preparation.created:
+            response.status_code = status.HTTP_200_OK
+            output = execution_output(preparation.execution)
+            outcome = "replayed"
+            return output
+        claim = await service.claim(
+            seller_id=context.seller_id, execution_id=preparation.execution.execution_id, now=now
+        )
+        await session.commit()
+        if not claim.claimed:
+            response.status_code = status.HTTP_202_ACCEPTED
+            output = execution_output(claim.execution)
+            outcome = "already_claimed"
+            return output
+        result = await service.dispatch(
+            seller_id=context.seller_id, execution_id=claim.execution.execution_id, now=now
+        )
+        await session.commit()
+        result_status = getattr(getattr(result, "status"), "value", getattr(result, "status"))
+        if result_status != "PUBLISHED":
+            response.status_code = status.HTTP_202_ACCEPTED
+        output = execution_output(result)
+        outcome = str(result_status).lower()
+        return output
+    finally:
+        # One observation per request, including claim/dispatch/final-commit failures.
+        # This metric never turns an unknown external result into a safe write retry.
+        PUBLICATION_ATTEMPTS.labels(outcome).inc()
 
 
 @router.get("/{draft_id}", response_model=CampaignProposalOut)

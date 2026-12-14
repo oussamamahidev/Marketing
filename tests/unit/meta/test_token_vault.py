@@ -211,3 +211,13 @@ async def test_connection_failure_after_vault_store_revokes_new_reference() -> N
             now=now,
         )
     assert vault.revoked == ["vault-ref"]
+
+
+def test_oauth_state_rejects_noncanonical_signature_aliases() -> None:
+    signer = OAuthStateSigner("state-test-secret", 1)
+    now = datetime.now(UTC)
+    state = signer.issue(seller_id=uuid4(), session_id=uuid4(), connection_id=uuid4(), now=now)
+    for character in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_":
+        if character != state[-1]:
+            with pytest.raises(ValueError):
+                signer.verify(state[:-1] + character, now=now)

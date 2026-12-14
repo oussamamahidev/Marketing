@@ -1,0 +1,20 @@
+# Package already tested production bytes; do not rebuild the frontend for promotion.
+FROM node:22.22.1-bookworm-slim@sha256:4f77a690f2f8946ab16fe1e791a3ac0667ae1c3575c3e4d0d4589e9ed5bfaf3d AS verify
+WORKDIR /app
+COPY dist/ ./dist/
+COPY scripts/artifact.mjs ./scripts/artifact.mjs
+ARG SOURCE_SHA
+RUN test -n "$SOURCE_SHA" && node scripts/artifact.mjs check --source-sha "$SOURCE_SHA"
+
+FROM ghcr.io/nginx/nginx-unprivileged:1.30.5-alpine3.24@sha256:56b8272e43a0525f67aed68d1e0794a712d10e3e45a563e118e9a77c817e6f86 AS runtime
+# Remove unused image/geo/XSLT/njs modules; install the available vendor zlib fix.
+USER root
+RUN apk del --no-network nginx-module-image-filter nginx-module-xslt nginx-module-geoip nginx-module-njs && apk add --no-cache zlib=1.3.2-r1
+ARG SOURCE_SHA
+LABEL org.opencontainers.image.title="Maroc Affiliate static frontend"       org.opencontainers.image.revision="$SOURCE_SHA"
+COPY --from=verify /app/dist/ /usr/share/nginx/html/
+COPY deployment/nginx.conf.template deployment/security-headers.conf deployment/proxy.conf /etc/frontend/
+COPY deployment/start.sh /etc/frontend/start.sh
+USER 101:101
+EXPOSE 8080
+ENTRYPOINT ["/bin/sh", "/etc/frontend/start.sh"]

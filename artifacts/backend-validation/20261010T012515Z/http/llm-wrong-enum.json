@@ -1,0 +1,51 @@
+{
+  "case": "llm-wrong-enum",
+  "phase": "P10",
+  "timestamp": "2026-10-10T01:25:31.865216+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422,
+    502,
+    503,
+    429
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.027348452000296675,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 5,
+    "body": {
+      "product_id": "ece311ee-b1e6-514b-8f84-ce99e3498188",
+      "creative_id": "50d2d9b2-5488-50b2-beb5-ef62f27d3c76",
+      "ad_account_id": "act_qa_5",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "fault-wrong-enum"
+    }
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "INVALID_AI_OUTPUT",
+      "message": "AI output could not be validated",
+      "details": []
+    },
+    "request_id": "8ea9e3e0-7305-4162-a2ec-1e1f4dbd4449"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "8ea9e3e0-7305-4162-a2ec-1e1f4dbd4449",
+    "x-correlation-id": "8ea9e3e0-7305-4162-a2ec-1e1f4dbd4449",
+    "content-type": "application/json"
+  },
+  "evidence": "http/llm-wrong-enum.json"
+}

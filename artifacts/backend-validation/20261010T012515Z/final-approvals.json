@@ -1,0 +1,54 @@
+[
+  {
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "draft_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "requested_by": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "proposal_version": 1,
+    "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+    "status": "APPROVED",
+    "requested_at": "2026-10-10 01:25:30.922216+00:00",
+    "expires_at": "2026-10-10 01:55:30.922216+00:00",
+    "decided_by": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "decided_at": "2026-10-10 01:25:30.945462+00:00"
+  },
+  {
+    "approval_id": "3d7eaccd-7738-4e78-a3a6-a38b9f904184",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "draft_id": "3156ab6c-0f78-41cf-9206-b72d7888ef95",
+    "requested_by": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "proposal_version": 1,
+    "payload_hash": "0d1d3d7a4d8c33893d839a23362104910e39c0f5c289686f7bdf10742d996a5a",
+    "status": "APPROVED",
+    "requested_at": "2026-10-10 01:25:36.439508+00:00",
+    "expires_at": "2026-10-10 01:55:36.439508+00:00",
+    "decided_by": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "decided_at": "2026-10-10 01:25:36.481361+00:00"
+  },
+  {
+    "approval_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "draft_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+    "requested_by": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "proposal_version": 1,
+    "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e",
+    "status": "APPROVED",
+    "requested_at": "2026-10-10 01:25:36.613243+00:00",
+    "expires_at": "2026-10-10 01:55:36.613243+00:00",
+    "decided_by": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "decided_at": "2026-10-10 01:25:36.652067+00:00"
+  },
+  {
+    "approval_id": "7bd073fa-6179-41d6-862a-b1c6e60ba5b5",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "draft_id": "ff6e77da-2f46-46a9-b898-d1064a188f93",
+    "requested_by": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "proposal_version": 1,
+    "payload_hash": "484eeb26803c78894d398096061f4f6eefba16147f1c736ece1bd46fb1347ea6",
+    "status": "APPROVED",
+    "requested_at": "2026-10-10 01:26:15.980376+00:00",
+    "expires_at": "2026-10-10 01:56:15.980376+00:00",
+    "decided_by": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "decided_at": "2026-10-10 01:26:16.003393+00:00"
+  }
+]

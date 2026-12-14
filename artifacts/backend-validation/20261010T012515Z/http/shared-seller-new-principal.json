@@ -1,0 +1,36 @@
+{
+  "case": "shared-seller-new-principal",
+  "phase": "P20",
+  "timestamp": "2026-10-10T01:31:03.452314+00:00",
+  "status": "PASS",
+  "expected_http": [
+    429
+  ],
+  "observed": "HTTP 429",
+  "duration_seconds": 0.002472121001119376,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 2,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 429,
+  "response": {
+    "error": {
+      "code": "RATE_LIMITED",
+      "message": "Request limit reached",
+      "details": []
+    },
+    "request_id": "94d7fe95-b0dd-4b0b-be4f-bcfa4c856181"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "94d7fe95-b0dd-4b0b-be4f-bcfa4c856181",
+    "x-correlation-id": "94d7fe95-b0dd-4b0b-be4f-bcfa4c856181",
+    "content-type": "application/json"
+  },
+  "evidence": "http/shared-seller-new-principal.json"
+}

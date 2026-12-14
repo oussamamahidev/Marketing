@@ -1,5 +1,7 @@
 # P02 — Configuration, Logging, Request Context, Errors and Health
 
+> Current checkpoint: the project now contains code through P15. This chapter explains its original phase; use the [project guide](PROJECT_GUIDE.md) for current composition and gaps, the [learning index](README.md) for all chapters, and the [manual walkthrough](MANUAL_WALKTHROUGH.md) for running-stack commands. Historical validation counts below are checkpoint evidence, not a new live integration result.
+
 ## 1. What We Built
 
 P02 gives the FastAPI foundation a predictable runtime contract. The app validates its settings before serving, associates requests with safe identifiers, emits controlled operational logs, translates errors consistently and exposes separate liveness/readiness endpoints.

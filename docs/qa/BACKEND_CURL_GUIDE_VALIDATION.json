@@ -1,0 +1,3019 @@
+{
+  "verified_at": "2026-10-11T21:27:23.178177+00:00",
+  "transport": "104 actual curl requests against normal Docker app; no pytest, provider simulator, dependency overrides or business data seeding",
+  "curl_call_count": 104,
+  "all_documented_operations_exercised_at_http_boundary": 31,
+  "authentication_denials": 29,
+  "full_business_workflow_accepted": false,
+  "runtime_restored": true,
+  "meta_writes_disabled": true,
+  "integration_inventory": {
+    "environment": "local",
+    "note": "Configuration inventory only. Successful live requests require reachable providers, authorized resources and operational acceptance.",
+    "browser_origins": ["http://127.0.0.1:5173", "http://localhost:5173"],
+    "openai_enabled": false,
+    "llm_cost_tariff_version": null,
+    "meta_live_writes_enabled": false,
+    "meta_oauth_callback": "Not implemented; external trusted code-exchange/account-linking handoff required",
+    "commerce_context": {
+      "missing_settings": [
+        "CATALOG_SERVICE_BASE_URL",
+        "INVENTORY_SERVICE_BASE_URL",
+        "ORDERS_SERVICE_BASE_URL",
+        "CONTENT_HUB_SERVICE_BASE_URL",
+        "INTERNAL_SERVICE_IDENTITY",
+        "INTERNAL_READ_TIMEOUT_SECONDS",
+        "INTERNAL_READ_MAX_RETRIES",
+        "CONTENT_HUB_APPROVED_STORAGE_HOSTS"
+      ]
+    },
+    "openai": {
+      "missing_settings": [
+        "OPENAI_API_KEY",
+        "OPENAI_MODEL",
+        "LLM_INPUT_COST_CENTIMES_PER_MILLION_TOKENS",
+        "LLM_OUTPUT_COST_CENTIMES_PER_MILLION_TOKENS",
+        "LLM_COST_TARIFF_VERSION"
+      ]
+    },
+    "meta_reads": {
+      "missing_settings": [
+        "META_MCP_BASE_URL",
+        "META_CREDENTIAL_RESOLVER_FACTORY"
+      ]
+    },
+    "meta_vault": {
+      "missing_settings": ["META_TOKEN_VAULT_FACTORY"]
+    }
+  },
+  "database_counts_before_additional_checks": {
+    "campaign_drafts": 0,
+    "campaign_executions": 0,
+    "campaign_performance_snapshots": 0,
+    "campaign_commerce_snapshots": 0,
+    "assistant_threads": 4,
+    "assistant_operations": 6
+  },
+  "created_thread_id": "c9c218da-95fd-40f8-a804-8a404b43f7db",
+  "created_operation_id": "9620da26-7402-4248-93bd-58131e65e3b6",
+  "worker_probe": "/health/live: PASS\n/health/ready: PASS\nOpenAPI: PASS\nMissing bearer token rejected: PASS\nAuthenticated /meta/connections: PASS\nAuthenticated /api/v1/campaign-proposals: PASS\nAuthenticated /api/v1/campaigns: PASS\nRegistered core tasks: marketing_ai.dispatch_performance_sync, marketing_ai.purge_assistant_history, marketing_ai.start_performance_sync, marketing_ai.sync_campaign_performance\nRegistered schedules: assistant-history-retention, campaign-performance-sync\nReal Redis \u2192 Celery prefork worker \u2192 ephemeral receipt: PASS\nNo Meta or LLM request was sent. Provider integrations remain separate.\n",
+  "notes": [
+    "Browser preflight returns the exact permitted Origin and Authorization header.",
+    "Live browser health response includes CORS, security and tracing headers.",
+    "Global Meta-write control remains disabled.",
+    "Repeated disable with the current version is a no-op. The first supposed stale probe actually supplied the current version and correctly returned 200. The follow-up uses a genuinely conflicting future version.",
+    "Global Meta-write control remains disabled.",
+    "inspect_metrics opens SSE and preserves the missing-resource error and terminal failure.",
+    "inspect_metrics failure is durably readable.",
+    "list_recommendations opens SSE and preserves the missing-resource error and terminal failure.",
+    "list_recommendations failure is durably readable.",
+    "Actual assistant message history is saved in the thread.",
+    "Existing thread and message history survived an actual API container restart.",
+    "Existing operation survived an actual API container restart.",
+    "Persisted write-disable control survived the API restart.",
+    "Actual notification acknowledgment survived the API restart.",
+    "Redis outage is explicitly reported as degraded/background unavailable even though HTTP is 200."
+  ],
+  "limitations": [
+    "Covering 31 routes includes authentication denials; it does not mean 31 successful business workflows.",
+    "SSE 200 plus RESOURCE_NOT_FOUND/FAILED is a verified transport/error path, not a successful campaign explanation.",
+    "No successful model, OAuth connection, draft generation, approval, publication, pause/resume or populated commerce/analytics/diagnosis journey was executed.",
+    "Missing providers/data and the missing trusted Meta OAuth handoff remain blockers.",
+    "Earlier financial/recovery findings are not closed by this curl run.",
+    "The local identity is signed through the actual verifier but does not validate real Maroc Affiliate login.",
+    "The worker diagnostic uses the real broker/prefork worker; it does not prove real campaign synchronization with missing providers."
+  ],
+  "operations": [
+    {
+      "method": "GET",
+      "route": "/health/live",
+      "observed_http_statuses": [200],
+      "feature_outcome": "Actual local functionality verified with existing/created records or infrastructure."
+    },
+    {
+      "method": "GET",
+      "route": "/health/ready",
+      "observed_http_statuses": [200, 403, 503],
+      "feature_outcome": "Actual local functionality verified with existing/created records or infrastructure."
+    },
+    {
+      "method": "POST",
+      "route": "/meta/connections/start",
+      "observed_http_statuses": [401],
+      "feature_outcome": "Blocked: protected vault/OAuth composition absent."
+    },
+    {
+      "method": "GET",
+      "route": "/meta/connections",
+      "observed_http_statuses": [200, 401],
+      "feature_outcome": "SQL collection read verified; currently empty."
+    },
+    {
+      "method": "DELETE",
+      "route": "/meta/connections/{connection_id}",
+      "observed_http_statuses": [401],
+      "feature_outcome": "Blocked: no real connection or protected vault."
+    },
+    {
+      "method": "GET",
+      "route": "/meta/connections/ad-accounts",
+      "observed_http_statuses": [401, 503],
+      "feature_outcome": "Blocked: Meta gateway/resolver absent; observed 503."
+    },
+    {
+      "method": "GET",
+      "route": "/meta/connections/ad-accounts/{external_account_id}/campaigns/{external_campaign_id}/insights",
+      "observed_http_statuses": [401, 503],
+      "feature_outcome": "Blocked: Meta gateway/resolver and linked account absent; observed 503."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/campaign-proposals",
+      "observed_http_statuses": [401, 403],
+      "feature_outcome": "Blocked: real product/creative/account references and commerce adapters absent."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/campaign-proposals",
+      "observed_http_statuses": [200, 401],
+      "feature_outcome": "SQL collection read verified; currently empty."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/campaign-proposals/generate",
+      "observed_http_statuses": [401],
+      "feature_outcome": "Blocked: commerce/Meta references and OpenAI key/model/tariff absent."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/campaign-proposals/{draft_id}/approvals",
+      "observed_http_statuses": [401],
+      "feature_outcome": "Blocked: no real draft or authoritative context."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/campaign-proposals/{draft_id}/approvals/{approval_id}/decision",
+      "observed_http_statuses": [401],
+      "feature_outcome": "Blocked: no real draft/approval or authoritative context."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/campaign-proposals/{draft_id}/publish",
+      "observed_http_statuses": [401],
+      "feature_outcome": "Blocked: no approved draft, gateway or real account; write gates remain disabled."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/campaign-proposals/{draft_id}",
+      "observed_http_statuses": [401, 404],
+      "feature_outcome": "Missing-resource denial only; no existing draft."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/campaigns",
+      "observed_http_statuses": [200, 401, 422, 503],
+      "feature_outcome": "SQL collection read verified; currently empty."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/campaigns/{campaign_id}",
+      "observed_http_statuses": [401, 404],
+      "feature_outcome": "Missing-resource denial only; no existing campaign."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/campaigns/{campaign_id}/pause",
+      "observed_http_statuses": [401],
+      "feature_outcome": "Blocked: no real campaign or gateway."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/campaigns/{campaign_id}/resume",
+      "observed_http_statuses": [401],
+      "feature_outcome": "Blocked: no real campaign or gateway; ad-spend activation not exercised."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/analytics/campaigns",
+      "observed_http_statuses": [200, 401, 422],
+      "feature_outcome": "SQL collection read verified; currently empty."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/analytics/campaigns/{campaign_id}",
+      "observed_http_statuses": [401, 404],
+      "feature_outcome": "Missing-resource denial only; campaign and observations absent."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/analytics/campaigns/{campaign_id}/daily",
+      "observed_http_statuses": [401, 404],
+      "feature_outcome": "Missing-resource denial only; campaign and observations absent."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/campaigns/{campaign_id}/analyze",
+      "observed_http_statuses": [401],
+      "feature_outcome": "Blocked: no real campaign, observations or enabled AI provider."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/campaigns/{campaign_id}/recommendations",
+      "observed_http_statuses": [401, 404],
+      "feature_outcome": "Missing-resource denial only; no real campaign/advice."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/assistant/threads",
+      "observed_http_statuses": [201, 401],
+      "feature_outcome": "Actual local functionality verified with existing/created records or infrastructure."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/assistant/threads/{thread_id}",
+      "observed_http_statuses": [200, 401, 404],
+      "feature_outcome": "Actual local functionality verified with existing/created records or infrastructure."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/assistant/threads/{thread_id}/operations/{operation_id}",
+      "observed_http_statuses": [200, 401, 404],
+      "feature_outcome": "Actual local functionality verified with existing/created records or infrastructure."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/assistant/threads/{thread_id}/messages",
+      "observed_http_statuses": [200, 401, 409, 422],
+      "feature_outcome": "SSE/durable failure/replay verified; successful populated explanation/generation not verified."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/admin/meta-write-control",
+      "observed_http_statuses": [200, 401, 403],
+      "feature_outcome": "Actual local functionality verified with existing/created records or infrastructure."
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/admin/meta-write-control",
+      "observed_http_statuses": [200, 401, 403, 409],
+      "feature_outcome": "Actual local functionality verified with existing/created records or infrastructure."
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/notifications",
+      "observed_http_statuses": [200, 401],
+      "feature_outcome": "Actual local functionality verified with existing/created records or infrastructure."
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/notifications/{notification_id}/read",
+      "observed_http_statuses": [200, 401, 404],
+      "feature_outcome": "Actual local functionality verified with existing/created records or infrastructure."
+    }
+  ],
+  "rows": [
+    {
+      "name": "live",
+      "method": "GET",
+      "path": "/health/live",
+      "http_status": 200,
+      "body": {
+        "status": "alive"
+      },
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "ready",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 200,
+      "body": {
+        "status": "ready",
+        "background": "available"
+      },
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "openapi",
+      "method": "GET",
+      "path": "/openapi.json",
+      "http_status": 200,
+      "body": {
+        "title": "Maroc Affiliate AI Marketing Assistant",
+        "public_operations": 31
+      },
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "browser-health",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 200,
+      "body": {
+        "status": "ready",
+        "background": "available"
+      },
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "browser-campaigns",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 200,
+      "body": {
+        "items": [],
+        "next_cursor": null
+      },
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "unapproved-origin",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Action is not permitted",
+          "details": []
+        },
+        "request_id": "c8753583-db3a-4e29-a170-e9672029a76f"
+      },
+      "expected_http_status": 403,
+      "expected_error_code": "FORBIDDEN",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "missing-token",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "14d5ff18-3823-40f7-b70d-80c5bbb5beb6"
+      },
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "meta-connections",
+      "method": "GET",
+      "path": "/meta/connections",
+      "http_status": 200,
+      "body": [],
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "meta-ad-accounts",
+      "method": "GET",
+      "path": "/meta/connections/ad-accounts",
+      "http_status": 503,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependency is unavailable",
+          "details": []
+        },
+        "request_id": "79a9e6bc-9943-4677-9c1e-ef4dec6e6ff6"
+      },
+      "expected_http_status": 503,
+      "expected_error_code": "DEPENDENCY_UNAVAILABLE",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "meta-insights",
+      "method": "GET",
+      "path": "/meta/connections/ad-accounts/act_manual_unlinked/campaigns/manual_missing/insights?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 503,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependency is unavailable",
+          "details": []
+        },
+        "request_id": "105bfceb-9a39-434a-8728-f34af535a49d"
+      },
+      "expected_http_status": 503,
+      "expected_error_code": "DEPENDENCY_UNAVAILABLE",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "proposal-list",
+      "method": "GET",
+      "path": "/api/v1/campaign-proposals",
+      "http_status": 200,
+      "body": [],
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "proposal-missing",
+      "method": "GET",
+      "path": "/api/v1/campaign-proposals/0ee653ea-adf0-44c8-806a-19351ee07bae",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "d0404282-d911-4d8b-9019-4fd984c5bea4"
+      },
+      "expected_http_status": 404,
+      "expected_error_code": "RESOURCE_NOT_FOUND",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "campaign-list",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 200,
+      "body": {
+        "items": [],
+        "next_cursor": null
+      },
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "campaign-filters",
+      "method": "GET",
+      "path": "/api/v1/campaigns?status=ACTIVE&limit=2",
+      "http_status": 200,
+      "body": {
+        "items": [],
+        "next_cursor": null
+      },
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "campaign-missing",
+      "method": "GET",
+      "path": "/api/v1/campaigns/0ee653ea-adf0-44c8-806a-19351ee07bae",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "c6677c2f-c821-417f-a9e2-0fbee41e4a9f"
+      },
+      "expected_http_status": 404,
+      "expected_error_code": "RESOURCE_NOT_FOUND",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "analytics-list",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 200,
+      "body": {
+        "items": [],
+        "next_cursor": null
+      },
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "analytics-missing",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns/0ee653ea-adf0-44c8-806a-19351ee07bae?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "9d311460-7a16-44ab-8624-3bdf60372f35"
+      },
+      "expected_http_status": 404,
+      "expected_error_code": "RESOURCE_NOT_FOUND",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "analytics-daily-missing",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns/0ee653ea-adf0-44c8-806a-19351ee07bae/daily?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "6b410a9d-8d7e-4d3d-8ffa-132e3789ac29"
+      },
+      "expected_http_status": 404,
+      "expected_error_code": "RESOURCE_NOT_FOUND",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "recommendations-missing",
+      "method": "GET",
+      "path": "/api/v1/campaigns/0ee653ea-adf0-44c8-806a-19351ee07bae/recommendations",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "7b1ae6de-54bf-4a57-8f6e-7144ab41dbed"
+      },
+      "expected_http_status": 404,
+      "expected_error_code": "RESOURCE_NOT_FOUND",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "assistant-thread-missing",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/0ee653ea-adf0-44c8-806a-19351ee07bae",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "4c19f5db-8c94-4b54-90ab-e139b038b8d2"
+      },
+      "expected_http_status": 404,
+      "expected_error_code": "RESOURCE_NOT_FOUND",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "assistant-operation-missing",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/0ee653ea-adf0-44c8-806a-19351ee07bae/operations/0ee653ea-adf0-44c8-806a-19351ee07bae",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "02e6038b-ef47-45af-ae81-268dbe546440"
+      },
+      "expected_http_status": 404,
+      "expected_error_code": "RESOURCE_NOT_FOUND",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "admin-control",
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "body": {
+        "disabled": true,
+        "version": 2,
+        "updated_at": "2026-10-11T20:20:14.244716Z"
+      },
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "notifications",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "http_status": 200,
+      "body": {
+        "items": [
+          {
+            "notification_id": "083e5ae5-459a-4ba5-a3a2-ac60c317912b",
+            "kind": "ADMIN_DISABLED_WRITES",
+            "object_id": null,
+            "created_at": "2026-10-11T20:20:14.257772Z",
+            "read_at": "2026-10-11T20:20:14.268777Z",
+            "message": "A platform administrator has temporarily disabled Meta writes. Reads remain available."
+          }
+        ],
+        "next_cursor": null
+      },
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "invalid-dates",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns?date_start=2026-10-12&date_end=2026-10-11",
+      "http_status": 422,
+      "body": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "Request validation failed",
+          "details": []
+        },
+        "request_id": "762194aa-2ad0-4023-8d0d-c0b967fb36ef"
+      },
+      "expected_http_status": 422,
+      "expected_error_code": "VALIDATION_FAILED",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "invalid-page-limit",
+      "method": "GET",
+      "path": "/api/v1/campaigns?limit=101",
+      "http_status": 422,
+      "body": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "Request validation failed",
+          "details": []
+        },
+        "request_id": "f034e5ca-b7f0-4857-8ff6-d599d30b9096"
+      },
+      "expected_http_status": 422,
+      "expected_error_code": "VALIDATION_FAILED",
+      "passed": true,
+      "source": "curl_readonly.py"
+    },
+    {
+      "name": "create-thread",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads",
+      "http_status": 201,
+      "body": {
+        "thread_id": "c9c218da-95fd-40f8-a804-8a404b43f7db",
+        "created_at": "2026-10-11T21:17:33.813932Z",
+        "expires_at": "2026-10-14T21:17:33.813932Z"
+      },
+      "expected_http_status": 201,
+      "passed": true,
+      "source": "curl_local_writes.py"
+    },
+    {
+      "name": "read-created-thread",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db",
+      "http_status": 200,
+      "body": {
+        "thread": {
+          "thread_id": "c9c218da-95fd-40f8-a804-8a404b43f7db",
+          "created_at": "2026-10-11T21:17:33.813932Z",
+          "expires_at": "2026-10-14T21:17:33.813932Z"
+        },
+        "messages": []
+      },
+      "expected_http_status": 200,
+      "passed": true,
+      "source": "curl_local_writes.py"
+    },
+    {
+      "name": "assistant-sse-missing-resource",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/messages",
+      "http_status": 200,
+      "body": "id: 9620da26-7402-4248-93bd-58131e65e3b6:0\nevent: status\ndata: {\"type\":\"status\",\"operation_id\":\"9620da26-7402-4248-93bd-58131e65e3b6\",\"request_id\":\"60067c0a-257b-45ac-a5cc-18eb6496385a\",\"data\":{\"status\":\"RUNNING\"}}\n\nid: 9620da26-7402-4248-93bd-58131e65e3b6:1\nevent: error\ndata: {\"type\":\"error\",\"operation_id\":\"9620da26-7402-4248-93bd-58131e65e3b6\",\"request_id\":\"60067c0a-257b-45ac-a5cc-18eb6496385a\",\"data\":{\"error\":{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"Resource not found\",\"details\":[]},\"request_id\":\"60067c0a-257b-45ac-a5cc-18eb6496385a\"}}\n\nid: 9620da26-7402-4248-93bd-58131e65e3b6:2\nevent: done\ndata: {\"type\":\"done\",\"operation_id\":\"9620da26-7402-4248-93bd-58131e65e3b6\",\"request_id\":\"60067c0a-257b-45ac-a5cc-18eb6496385a\",\"data\":{\"status\":\"FAILED\",\"poll_required\":false}}\n\n",
+      "expected_http_status": 200,
+      "passed": true,
+      "source": "curl_local_writes.py"
+    },
+    {
+      "name": "durable-operation",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/operations/9620da26-7402-4248-93bd-58131e65e3b6",
+      "http_status": 200,
+      "body": {
+        "operation_id": "9620da26-7402-4248-93bd-58131e65e3b6",
+        "thread_id": "c9c218da-95fd-40f8-a804-8a404b43f7db",
+        "status": "FAILED",
+        "intent": "explain_campaign",
+        "result": null,
+        "failure_code": "RESOURCE_NOT_FOUND",
+        "cost_allowance_centimes": 0
+      },
+      "expected_http_status": 200,
+      "passed": true,
+      "source": "curl_local_writes.py"
+    },
+    {
+      "name": "same-key-sse-replay",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/messages",
+      "http_status": 200,
+      "body": "id: 9620da26-7402-4248-93bd-58131e65e3b6:0\nevent: status\ndata: {\"type\":\"status\",\"operation_id\":\"9620da26-7402-4248-93bd-58131e65e3b6\",\"request_id\":\"4e9e8995-31e2-4504-b90a-398d4ac2cee1\",\"data\":{\"status\":\"FAILED\"}}\n\nid: 9620da26-7402-4248-93bd-58131e65e3b6:1\nevent: error\ndata: {\"type\":\"error\",\"operation_id\":\"9620da26-7402-4248-93bd-58131e65e3b6\",\"request_id\":\"4e9e8995-31e2-4504-b90a-398d4ac2cee1\",\"data\":{\"error\":{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"Resource not found\",\"details\":[]},\"request_id\":\"4e9e8995-31e2-4504-b90a-398d4ac2cee1\"}}\n\nid: 9620da26-7402-4248-93bd-58131e65e3b6:2\nevent: done\ndata: {\"type\":\"done\",\"operation_id\":\"9620da26-7402-4248-93bd-58131e65e3b6\",\"request_id\":\"4e9e8995-31e2-4504-b90a-398d4ac2cee1\",\"data\":{\"status\":\"FAILED\",\"poll_required\":false}}\n\n",
+      "expected_http_status": 200,
+      "passed": true,
+      "source": "curl_local_writes.py"
+    },
+    {
+      "name": "admin-current-control",
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "body": {
+        "disabled": true,
+        "version": 2,
+        "updated_at": "2026-10-11T20:20:14.244716Z"
+      },
+      "expected_http_status": 200,
+      "passed": true,
+      "source": "curl_local_writes.py"
+    },
+    {
+      "name": "admin-disable-writes",
+      "method": "PUT",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "body": {
+        "disabled": true,
+        "version": 2,
+        "updated_at": "2026-10-11T20:20:14.244716Z"
+      },
+      "expected_http_status": 200,
+      "passed": true,
+      "source": "curl_local_writes.py"
+    },
+    {
+      "name": "notifications",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "http_status": 200,
+      "body": {
+        "items": [
+          {
+            "notification_id": "083e5ae5-459a-4ba5-a3a2-ac60c317912b",
+            "kind": "ADMIN_DISABLED_WRITES",
+            "object_id": null,
+            "created_at": "2026-10-11T20:20:14.257772Z",
+            "read_at": "2026-10-11T20:20:14.268777Z",
+            "message": "A platform administrator has temporarily disabled Meta writes. Reads remain available."
+          }
+        ],
+        "next_cursor": null
+      },
+      "expected_http_status": 200,
+      "passed": true,
+      "source": "curl_local_writes.py"
+    },
+    {
+      "name": "acknowledge-real-notification",
+      "method": "POST",
+      "path": "/api/v1/notifications/083e5ae5-459a-4ba5-a3a2-ac60c317912b/read",
+      "http_status": 200,
+      "body": {
+        "notification_id": "083e5ae5-459a-4ba5-a3a2-ac60c317912b",
+        "kind": "ADMIN_DISABLED_WRITES",
+        "object_id": null,
+        "created_at": "2026-10-11T20:20:14.257772Z",
+        "read_at": "2026-10-11T20:20:14.268777Z",
+        "message": "A platform administrator has temporarily disabled Meta writes. Reads remain available."
+      },
+      "expected_http_status": 200,
+      "passed": true,
+      "source": "curl_local_writes.py"
+    },
+    {
+      "name": "current-openapi",
+      "method": "GET",
+      "path": "/openapi.json",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "content-length": "50062",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "8a592d64-0c18-4488-a8af-210b990992dc",
+        "x-correlation-id": "8a592d64-0c18-4488-a8af-210b990992dc"
+      },
+      "body": {
+        "title": "Maroc Affiliate AI Marketing Assistant",
+        "operation_count": 31
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /meta/connections/start",
+      "method": "POST",
+      "path": "/meta/connections/start",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "d87ba51d-e431-4428-be92-208331cd5625",
+        "x-correlation-id": "d87ba51d-e431-4428-be92-208331cd5625",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "d87ba51d-e431-4428-be92-208331cd5625"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /meta/connections",
+      "method": "GET",
+      "path": "/meta/connections",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "45d8cd02-4991-4435-a937-b026494be58b",
+        "x-correlation-id": "45d8cd02-4991-4435-a937-b026494be58b",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "45d8cd02-4991-4435-a937-b026494be58b"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer DELETE /meta/connections/{connection_id}",
+      "method": "DELETE",
+      "path": "/meta/connections/54c670cb-9ec1-4230-9a3c-d3975a599a63",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "6893c4f9-779e-4621-b10f-7eb0a8530252",
+        "x-correlation-id": "6893c4f9-779e-4621-b10f-7eb0a8530252",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "6893c4f9-779e-4621-b10f-7eb0a8530252"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /meta/connections/ad-accounts",
+      "method": "GET",
+      "path": "/meta/connections/ad-accounts",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "668240c8-abe6-41eb-a1d6-76e56827217b",
+        "x-correlation-id": "668240c8-abe6-41eb-a1d6-76e56827217b",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "668240c8-abe6-41eb-a1d6-76e56827217b"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /meta/connections/ad-accounts/{external_account_id}/campaigns/{external_campaign_id}/insights",
+      "method": "GET",
+      "path": "/meta/connections/ad-accounts/54c670cb-9ec1-4230-9a3c-d3975a599a63/campaigns/54c670cb-9ec1-4230-9a3c-d3975a599a63/insights?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "75c3c108-8e33-48b5-8ed1-32f750a94905",
+        "x-correlation-id": "75c3c108-8e33-48b5-8ed1-32f750a94905",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "75c3c108-8e33-48b5-8ed1-32f750a94905"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/campaign-proposals",
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "32f8a619-8169-4deb-8246-c45db49f2e9e",
+        "x-correlation-id": "32f8a619-8169-4deb-8246-c45db49f2e9e",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "32f8a619-8169-4deb-8246-c45db49f2e9e"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/campaign-proposals",
+      "method": "GET",
+      "path": "/api/v1/campaign-proposals",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "08d3d251-95a3-4cad-b01c-b9d71b426197",
+        "x-correlation-id": "08d3d251-95a3-4cad-b01c-b9d71b426197",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "08d3d251-95a3-4cad-b01c-b9d71b426197"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/campaign-proposals/generate",
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals/generate",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "7aeb72af-d693-40b2-8ddc-43fbb41b790a",
+        "x-correlation-id": "7aeb72af-d693-40b2-8ddc-43fbb41b790a",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "7aeb72af-d693-40b2-8ddc-43fbb41b790a"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/campaign-proposals/{draft_id}/approvals",
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals/54c670cb-9ec1-4230-9a3c-d3975a599a63/approvals",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "1004b35a-c634-4256-872c-421338652566",
+        "x-correlation-id": "1004b35a-c634-4256-872c-421338652566",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "1004b35a-c634-4256-872c-421338652566"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/campaign-proposals/{draft_id}/approvals/{approval_id}/decision",
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals/54c670cb-9ec1-4230-9a3c-d3975a599a63/approvals/54c670cb-9ec1-4230-9a3c-d3975a599a63/decision",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "ae5fe92e-3300-49f9-8622-264b176794cb",
+        "x-correlation-id": "ae5fe92e-3300-49f9-8622-264b176794cb",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "ae5fe92e-3300-49f9-8622-264b176794cb"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/campaign-proposals/{draft_id}/publish",
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals/54c670cb-9ec1-4230-9a3c-d3975a599a63/publish",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "cd490784-a870-4368-8cc1-47adf19c29be",
+        "x-correlation-id": "cd490784-a870-4368-8cc1-47adf19c29be",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "cd490784-a870-4368-8cc1-47adf19c29be"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/campaign-proposals/{draft_id}",
+      "method": "GET",
+      "path": "/api/v1/campaign-proposals/54c670cb-9ec1-4230-9a3c-d3975a599a63",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "c1c0119d-8be7-43b9-8f45-787d43632255",
+        "x-correlation-id": "c1c0119d-8be7-43b9-8f45-787d43632255",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "c1c0119d-8be7-43b9-8f45-787d43632255"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/campaigns",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "8e490f17-a54c-424d-be28-8a2006f3214d",
+        "x-correlation-id": "8e490f17-a54c-424d-be28-8a2006f3214d",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "8e490f17-a54c-424d-be28-8a2006f3214d"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/campaigns/{campaign_id}",
+      "method": "GET",
+      "path": "/api/v1/campaigns/54c670cb-9ec1-4230-9a3c-d3975a599a63",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "15c3d56b-fbc3-45d0-831e-af0e00bf45fa",
+        "x-correlation-id": "15c3d56b-fbc3-45d0-831e-af0e00bf45fa",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "15c3d56b-fbc3-45d0-831e-af0e00bf45fa"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/campaigns/{campaign_id}/pause",
+      "method": "POST",
+      "path": "/api/v1/campaigns/54c670cb-9ec1-4230-9a3c-d3975a599a63/pause",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "cc8b9ea8-6170-4e66-a4e3-b2023175888c",
+        "x-correlation-id": "cc8b9ea8-6170-4e66-a4e3-b2023175888c",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "cc8b9ea8-6170-4e66-a4e3-b2023175888c"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/campaigns/{campaign_id}/resume",
+      "method": "POST",
+      "path": "/api/v1/campaigns/54c670cb-9ec1-4230-9a3c-d3975a599a63/resume",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "15f23954-7e50-4803-b87b-598849e45cd8",
+        "x-correlation-id": "15f23954-7e50-4803-b87b-598849e45cd8",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "15f23954-7e50-4803-b87b-598849e45cd8"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/analytics/campaigns",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "2f484f30-09bf-41bb-9f7e-168a1b56e5d8",
+        "x-correlation-id": "2f484f30-09bf-41bb-9f7e-168a1b56e5d8",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "2f484f30-09bf-41bb-9f7e-168a1b56e5d8"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/analytics/campaigns/{campaign_id}",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns/54c670cb-9ec1-4230-9a3c-d3975a599a63?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "5a8c5150-4d0d-4acf-87de-52e21fcebe53",
+        "x-correlation-id": "5a8c5150-4d0d-4acf-87de-52e21fcebe53",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "5a8c5150-4d0d-4acf-87de-52e21fcebe53"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/analytics/campaigns/{campaign_id}/daily",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns/54c670cb-9ec1-4230-9a3c-d3975a599a63/daily?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "ba3ce10b-6e98-4c50-93f5-030bd99868c4",
+        "x-correlation-id": "ba3ce10b-6e98-4c50-93f5-030bd99868c4",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "ba3ce10b-6e98-4c50-93f5-030bd99868c4"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/campaigns/{campaign_id}/analyze",
+      "method": "POST",
+      "path": "/api/v1/campaigns/54c670cb-9ec1-4230-9a3c-d3975a599a63/analyze",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "ae871e58-355c-4821-af2d-7df941e264ad",
+        "x-correlation-id": "ae871e58-355c-4821-af2d-7df941e264ad",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "ae871e58-355c-4821-af2d-7df941e264ad"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/campaigns/{campaign_id}/recommendations",
+      "method": "GET",
+      "path": "/api/v1/campaigns/54c670cb-9ec1-4230-9a3c-d3975a599a63/recommendations",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "6bb6f08c-22a9-4e96-95ca-2ea5c9cbd36b",
+        "x-correlation-id": "6bb6f08c-22a9-4e96-95ca-2ea5c9cbd36b",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "6bb6f08c-22a9-4e96-95ca-2ea5c9cbd36b"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/assistant/threads",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "15c08bfb-19b1-43be-b190-4ba847a078c3",
+        "x-correlation-id": "15c08bfb-19b1-43be-b190-4ba847a078c3",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "15c08bfb-19b1-43be-b190-4ba847a078c3"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/assistant/threads/{thread_id}",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/54c670cb-9ec1-4230-9a3c-d3975a599a63",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "d9ddbec1-57b1-4802-bc1d-2a2fdd11cbf1",
+        "x-correlation-id": "d9ddbec1-57b1-4802-bc1d-2a2fdd11cbf1",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "d9ddbec1-57b1-4802-bc1d-2a2fdd11cbf1"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/assistant/threads/{thread_id}/operations/{operation_id}",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/54c670cb-9ec1-4230-9a3c-d3975a599a63/operations/54c670cb-9ec1-4230-9a3c-d3975a599a63",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "f3911b0d-430d-4c2a-a573-be462149b9ac",
+        "x-correlation-id": "f3911b0d-430d-4c2a-a573-be462149b9ac",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "f3911b0d-430d-4c2a-a573-be462149b9ac"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/assistant/threads/{thread_id}/messages",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/54c670cb-9ec1-4230-9a3c-d3975a599a63/messages",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "e1a89d1a-6c01-4ef3-a64b-e1b20cd7fae0",
+        "x-correlation-id": "e1a89d1a-6c01-4ef3-a64b-e1b20cd7fae0",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "e1a89d1a-6c01-4ef3-a64b-e1b20cd7fae0"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/admin/meta-write-control",
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "2ba4babc-768d-4896-8313-56b61487d67c",
+        "x-correlation-id": "2ba4babc-768d-4896-8313-56b61487d67c",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "2ba4babc-768d-4896-8313-56b61487d67c"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer PUT /api/v1/admin/meta-write-control",
+      "method": "PUT",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "26d8daab-2419-4b26-95fc-46d55e59e8db",
+        "x-correlation-id": "26d8daab-2419-4b26-95fc-46d55e59e8db",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "26d8daab-2419-4b26-95fc-46d55e59e8db"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer GET /api/v1/notifications",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "6700a5b8-e9bb-4142-8e23-c0f7bf644ae5",
+        "x-correlation-id": "6700a5b8-e9bb-4142-8e23-c0f7bf644ae5",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "6700a5b8-e9bb-4142-8e23-c0f7bf644ae5"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "missing-bearer POST /api/v1/notifications/{notification_id}/read",
+      "method": "POST",
+      "path": "/api/v1/notifications/54c670cb-9ec1-4230-9a3c-d3975a599a63/read",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "0c947f96-027c-4069-a9b4-836a4f92fb52",
+        "x-correlation-id": "0c947f96-027c-4069-a9b4-836a4f92fb52",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "0c947f96-027c-4069-a9b4-836a4f92fb52"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "browser-preflight",
+      "method": "OPTIONS",
+      "path": "/api/v1/campaigns",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "vary": "Origin",
+        "access-control-allow-methods": "GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS",
+        "access-control-max-age": "0",
+        "access-control-allow-headers": "Accept, Accept-Language, Authorization, Content-Language, Content-Type, Idempotency-Key, X-Correlation-ID, X-Request-ID",
+        "access-control-allow-origin": "http://127.0.0.1:5173",
+        "content-length": "2",
+        "content-type": "text/plain; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "d973b575-f194-4606-85a2-895c61a8be67",
+        "x-correlation-id": "d973b575-f194-4606-85a2-895c61a8be67"
+      },
+      "body": "OK",
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "unapproved-browser-preflight",
+      "method": "OPTIONS",
+      "path": "/api/v1/campaigns",
+      "http_status": 403,
+      "expected_http_status": 403,
+      "expected_error_code": "FORBIDDEN",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "c855c053-b401-4381-977c-35fce3deb2c6",
+        "x-correlation-id": "c855c053-b401-4381-977c-35fce3deb2c6",
+        "content-length": "131",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Action is not permitted",
+          "details": []
+        },
+        "request_id": "c855c053-b401-4381-977c-35fce3deb2c6"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "browser-health-headers",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:20:59 GMT",
+        "server": "uvicorn",
+        "content-length": "43",
+        "content-type": "application/json",
+        "access-control-expose-headers": "X-Request-ID, X-Correlation-ID, X-Assistant-Operation-ID",
+        "access-control-allow-origin": "http://127.0.0.1:5173",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "eae3bf99-f6f8-4f1d-bbfc-54029b5f4d58",
+        "x-correlation-id": "eae3bf99-f6f8-4f1d-bbfc-54029b5f4d58"
+      },
+      "body": {
+        "status": "ready",
+        "background": "available"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "seller-is-not-platform-admin",
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 403,
+      "expected_http_status": 403,
+      "expected_error_code": "FORBIDDEN",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:21:03 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "27670a80-c0e6-412a-8800-ccffdbf48b6b",
+        "x-correlation-id": "27670a80-c0e6-412a-8800-ccffdbf48b6b",
+        "content-length": "131",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Action is not permitted",
+          "details": []
+        },
+        "request_id": "27670a80-c0e6-412a-8800-ccffdbf48b6b"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "seller-admin-write-denied",
+      "method": "PUT",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 403,
+      "expected_http_status": 403,
+      "expected_error_code": "FORBIDDEN",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:21:03 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "1b85218b-2ce8-4a6e-94cd-b4b13cc2b687",
+        "x-correlation-id": "1b85218b-2ce8-4a6e-94cd-b4b13cc2b687",
+        "content-length": "131",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Action is not permitted",
+          "details": []
+        },
+        "request_id": "1b85218b-2ce8-4a6e-94cd-b4b13cc2b687"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "foreign-existing-thread",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db",
+      "http_status": 404,
+      "expected_http_status": 404,
+      "expected_error_code": "RESOURCE_NOT_FOUND",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:21:03 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "cfad6046-9dd9-4f63-b5d3-b0347bba22fc",
+        "x-correlation-id": "cfad6046-9dd9-4f63-b5d3-b0347bba22fc",
+        "content-length": "135",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "cfad6046-9dd9-4f63-b5d3-b0347bba22fc"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "foreign-existing-operation",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/operations/9620da26-7402-4248-93bd-58131e65e3b6",
+      "http_status": 404,
+      "expected_http_status": 404,
+      "expected_error_code": "RESOURCE_NOT_FOUND",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:21:03 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "5a1f5e8a-9025-4bbd-bef6-aec525e92556",
+        "x-correlation-id": "5a1f5e8a-9025-4bbd-bef6-aec525e92556",
+        "content-length": "135",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "5a1f5e8a-9025-4bbd-bef6-aec525e92556"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "foreign-existing-notification-ack",
+      "method": "POST",
+      "path": "/api/v1/notifications/083e5ae5-459a-4ba5-a3a2-ac60c317912b/read",
+      "http_status": 404,
+      "expected_http_status": 404,
+      "expected_error_code": "RESOURCE_NOT_FOUND",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:21:03 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "fd4aca60-21ff-4779-b061-100d8b5ed792",
+        "x-correlation-id": "fd4aca60-21ff-4779-b061-100d8b5ed792",
+        "content-length": "135",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "fd4aca60-21ff-4779-b061-100d8b5ed792"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "viewer-campaign-read",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:21:03 GMT",
+        "server": "uvicorn",
+        "content-length": "31",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "627b3f15-5ea2-4cc5-bee2-021714953117",
+        "x-correlation-id": "627b3f15-5ea2-4cc5-bee2-021714953117"
+      },
+      "body": {
+        "items": [],
+        "next_cursor": null
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "viewer-proposal-create-denied",
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals",
+      "http_status": 403,
+      "expected_http_status": 403,
+      "expected_error_code": "FORBIDDEN",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:21:03 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "0f29d8b8-a938-45c0-b86d-226ef532cae2",
+        "x-correlation-id": "0f29d8b8-a938-45c0-b86d-226ef532cae2",
+        "content-length": "131",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Action is not permitted",
+          "details": []
+        },
+        "request_id": "0f29d8b8-a938-45c0-b86d-226ef532cae2"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "tampered-signature",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 401,
+      "expected_http_status": 401,
+      "expected_error_code": "UNAUTHENTICATED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:21:03 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "9ede77e0-49fc-4fc7-9c4c-3e7842052b6e",
+        "x-correlation-id": "9ede77e0-49fc-4fc7-9c4c-3e7842052b6e",
+        "content-length": "137",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "9ede77e0-49fc-4fc7-9c4c-3e7842052b6e"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "current-disabled-control",
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:21:03 GMT",
+        "server": "uvicorn",
+        "content-length": "72",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "891585c9-5a15-4c70-9e6d-e8cd1facd975",
+        "x-correlation-id": "891585c9-5a15-4c70-9e6d-e8cd1facd975"
+      },
+      "body": {
+        "disabled": true,
+        "version": 2,
+        "updated_at": "2026-10-11T20:20:14.244716Z"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "same-state-control-update",
+      "method": "PUT",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:21:03 GMT",
+        "server": "uvicorn",
+        "content-length": "72",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "00278e89-9b85-4d21-bab3-34b8409522ac",
+        "x-correlation-id": "00278e89-9b85-4d21-bab3-34b8409522ac"
+      },
+      "body": {
+        "disabled": true,
+        "version": 2,
+        "updated_at": "2026-10-11T20:20:14.244716Z"
+      },
+      "original_check_expectation": {
+        "http_status": 409,
+        "error_code": "STATE_CONFLICT"
+      },
+      "evaluation_correction": "The submitted version equaled the current version; repeated disable is a no-op and does not increment it. This was a check expectation error, not a server defect.",
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "current-disabled-control",
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:19 GMT",
+        "server": "uvicorn",
+        "content-length": "72",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "08231508-d526-4015-895b-e8cf10493193",
+        "x-correlation-id": "08231508-d526-4015-895b-e8cf10493193"
+      },
+      "body": {
+        "disabled": true,
+        "version": 2,
+        "updated_at": "2026-10-11T20:20:14.244716Z"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "conflicting-control-version",
+      "method": "PUT",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 409,
+      "expected_http_status": 409,
+      "expected_error_code": "STATE_CONFLICT",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:19 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "7716e18a-3742-4006-9e2b-11001862ed57",
+        "x-correlation-id": "7716e18a-3742-4006-9e2b-11001862ed57",
+        "content-length": "155",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "STATE_CONFLICT",
+          "message": "Resource state conflicts with this request",
+          "details": []
+        },
+        "request_id": "7716e18a-3742-4006-9e2b-11001862ed57"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "assistant-malformed-json",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/messages",
+      "http_status": 422,
+      "expected_http_status": 422,
+      "expected_error_code": "VALIDATION_FAILED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:19 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "072a6455-1724-436a-b9ea-edde75841898",
+        "x-correlation-id": "072a6455-1724-436a-b9ea-edde75841898",
+        "content-length": "185",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "Request validation failed",
+          "details": [
+            {
+              "location": "body",
+              "reason": "Invalid value"
+            }
+          ]
+        },
+        "request_id": "072a6455-1724-436a-b9ea-edde75841898"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "assistant-missing-campaign-field",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/messages",
+      "http_status": 422,
+      "expected_http_status": 422,
+      "expected_error_code": "VALIDATION_FAILED",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:19 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "4e1c39b7-0d7d-4fed-bf19-57e3b7f4bd35",
+        "x-correlation-id": "4e1c39b7-0d7d-4fed-bf19-57e3b7f4bd35",
+        "content-length": "185",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "Request validation failed",
+          "details": [
+            {
+              "location": "body",
+              "reason": "Invalid value"
+            }
+          ]
+        },
+        "request_id": "4e1c39b7-0d7d-4fed-bf19-57e3b7f4bd35"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "assistant-inspect_metrics-missing-resource",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/messages",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:19 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-store, no-transform",
+        "x-accel-buffering": "no",
+        "x-assistant-operation-id": "995aa647-fa8d-4c2d-83ee-c8bec41b1959",
+        "content-type": "text/event-stream; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "a0e37d7f-a402-4135-99a8-ca4f6c11ecfc",
+        "x-correlation-id": "a0e37d7f-a402-4135-99a8-ca4f6c11ecfc",
+        "transfer-encoding": "chunked"
+      },
+      "body": "id: 995aa647-fa8d-4c2d-83ee-c8bec41b1959:0\nevent: status\ndata: {\"type\":\"status\",\"operation_id\":\"995aa647-fa8d-4c2d-83ee-c8bec41b1959\",\"request_id\":\"a0e37d7f-a402-4135-99a8-ca4f6c11ecfc\",\"data\":{\"status\":\"RUNNING\"}}\n\nid: 995aa647-fa8d-4c2d-83ee-c8bec41b1959:1\nevent: error\ndata: {\"type\":\"error\",\"operation_id\":\"995aa647-fa8d-4c2d-83ee-c8bec41b1959\",\"request_id\":\"a0e37d7f-a402-4135-99a8-ca4f6c11ecfc\",\"data\":{\"error\":{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"Resource not found\",\"details\":[]},\"request_id\":\"a0e37d7f-a402-4135-99a8-ca4f6c11ecfc\"}}\n\nid: 995aa647-fa8d-4c2d-83ee-c8bec41b1959:2\nevent: done\ndata: {\"type\":\"done\",\"operation_id\":\"995aa647-fa8d-4c2d-83ee-c8bec41b1959\",\"request_id\":\"a0e37d7f-a402-4135-99a8-ca4f6c11ecfc\",\"data\":{\"status\":\"FAILED\",\"poll_required\":false}}\n\n",
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "durable-inspect_metrics-denial",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/operations/995aa647-fa8d-4c2d-83ee-c8bec41b1959",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:19 GMT",
+        "server": "uvicorn",
+        "content-length": "229",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "d24c7b8e-e3e5-4482-b4af-a304542d89df",
+        "x-correlation-id": "d24c7b8e-e3e5-4482-b4af-a304542d89df"
+      },
+      "body": {
+        "operation_id": "995aa647-fa8d-4c2d-83ee-c8bec41b1959",
+        "thread_id": "c9c218da-95fd-40f8-a804-8a404b43f7db",
+        "status": "FAILED",
+        "intent": "inspect_metrics",
+        "result": null,
+        "failure_code": "RESOURCE_NOT_FOUND",
+        "cost_allowance_centimes": 0
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "assistant-list_recommendations-missing-resource",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/messages",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:19 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-store, no-transform",
+        "x-accel-buffering": "no",
+        "x-assistant-operation-id": "f8df62cd-1b20-4ce8-becf-2a49f737b335",
+        "content-type": "text/event-stream; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "f0f4a489-fba7-4237-ad36-d1d53c435ff6",
+        "x-correlation-id": "f0f4a489-fba7-4237-ad36-d1d53c435ff6",
+        "transfer-encoding": "chunked"
+      },
+      "body": "id: f8df62cd-1b20-4ce8-becf-2a49f737b335:0\nevent: status\ndata: {\"type\":\"status\",\"operation_id\":\"f8df62cd-1b20-4ce8-becf-2a49f737b335\",\"request_id\":\"f0f4a489-fba7-4237-ad36-d1d53c435ff6\",\"data\":{\"status\":\"RUNNING\"}}\n\nid: f8df62cd-1b20-4ce8-becf-2a49f737b335:1\nevent: error\ndata: {\"type\":\"error\",\"operation_id\":\"f8df62cd-1b20-4ce8-becf-2a49f737b335\",\"request_id\":\"f0f4a489-fba7-4237-ad36-d1d53c435ff6\",\"data\":{\"error\":{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"Resource not found\",\"details\":[]},\"request_id\":\"f0f4a489-fba7-4237-ad36-d1d53c435ff6\"}}\n\nid: f8df62cd-1b20-4ce8-becf-2a49f737b335:2\nevent: done\ndata: {\"type\":\"done\",\"operation_id\":\"f8df62cd-1b20-4ce8-becf-2a49f737b335\",\"request_id\":\"f0f4a489-fba7-4237-ad36-d1d53c435ff6\",\"data\":{\"status\":\"FAILED\",\"poll_required\":false}}\n\n",
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "durable-list_recommendations-denial",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/operations/f8df62cd-1b20-4ce8-becf-2a49f737b335",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:19 GMT",
+        "server": "uvicorn",
+        "content-length": "234",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "a768e143-325c-4dc2-884f-b113f27a14c1",
+        "x-correlation-id": "a768e143-325c-4dc2-884f-b113f27a14c1"
+      },
+      "body": {
+        "operation_id": "f8df62cd-1b20-4ce8-becf-2a49f737b335",
+        "thread_id": "c9c218da-95fd-40f8-a804-8a404b43f7db",
+        "status": "FAILED",
+        "intent": "list_recommendations",
+        "result": null,
+        "failure_code": "RESOURCE_NOT_FOUND",
+        "cost_allowance_centimes": 0
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "assistant-changed-payload-same-key",
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/messages",
+      "http_status": 409,
+      "expected_http_status": 409,
+      "expected_error_code": "STATE_CONFLICT",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:19 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "3e718b5e-4363-4de8-ad04-7893e32f6da3",
+        "x-correlation-id": "3e718b5e-4363-4de8-ad04-7893e32f6da3",
+        "content-length": "155",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "STATE_CONFLICT",
+          "message": "Resource state conflicts with this request",
+          "details": []
+        },
+        "request_id": "3e718b5e-4363-4de8-ad04-7893e32f6da3"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "thread-durable-messages",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:19 GMT",
+        "server": "uvicorn",
+        "content-length": "1564",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "9d3faeb0-92a8-4a5c-869e-359a2a80efea",
+        "x-correlation-id": "9d3faeb0-92a8-4a5c-869e-359a2a80efea"
+      },
+      "body": {
+        "thread": {
+          "thread_id": "c9c218da-95fd-40f8-a804-8a404b43f7db",
+          "created_at": "2026-10-11T21:17:33.813932Z",
+          "expires_at": "2026-10-14T21:17:33.813932Z"
+        },
+        "messages": [
+          {
+            "message_id": "7b464d99-7b43-4707-bc63-5a6b906cc6fa",
+            "role": "user",
+            "text": "Local curl verification of missing campaign handling",
+            "created_at": "2026-10-11T21:17:33.851414Z",
+            "operation_id": "9620da26-7402-4248-93bd-58131e65e3b6"
+          },
+          {
+            "message_id": "307a2d01-bd35-4cef-a445-80f0b00eac5b",
+            "role": "assistant",
+            "text": "The operation could not complete. Check its status before retrying.",
+            "created_at": "2026-10-11T21:17:33.901138Z",
+            "operation_id": "9620da26-7402-4248-93bd-58131e65e3b6"
+          },
+          {
+            "message_id": "d3dd1dcf-4a1f-4be0-8546-3795c1adcff7",
+            "role": "user",
+            "text": "Verify an explicit missing-resource denial",
+            "created_at": "2026-10-11T21:22:20.312324Z",
+            "operation_id": "995aa647-fa8d-4c2d-83ee-c8bec41b1959"
+          },
+          {
+            "message_id": "73fc547f-f4b7-4d4f-aef1-71f35831aad9",
+            "role": "assistant",
+            "text": "The operation could not complete. Check its status before retrying.",
+            "created_at": "2026-10-11T21:22:20.323682Z",
+            "operation_id": "995aa647-fa8d-4c2d-83ee-c8bec41b1959"
+          },
+          {
+            "message_id": "e8370133-b1e0-414a-8f93-d61680b00a37",
+            "role": "user",
+            "text": "Verify an explicit missing-resource denial",
+            "created_at": "2026-10-11T21:22:20.352278Z",
+            "operation_id": "f8df62cd-1b20-4ce8-becf-2a49f737b335"
+          },
+          {
+            "message_id": "402856b9-bd98-412c-97f1-29f49240f1f6",
+            "role": "assistant",
+            "text": "The operation could not complete. Check its status before retrying.",
+            "created_at": "2026-10-11T21:22:20.362828Z",
+            "operation_id": "f8df62cd-1b20-4ce8-becf-2a49f737b335"
+          }
+        ]
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "ready-after-api-restart",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:42 GMT",
+        "server": "uvicorn",
+        "content-length": "43",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "9a010ba7-8e57-4d1b-8931-431726622b6e",
+        "x-correlation-id": "9a010ba7-8e57-4d1b-8931-431726622b6e"
+      },
+      "body": {
+        "status": "ready",
+        "background": "available"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "thread-after-api-restart",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:42 GMT",
+        "server": "uvicorn",
+        "content-length": "1564",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "dd2e3e08-8f7b-40b1-875e-df18679b69a0",
+        "x-correlation-id": "dd2e3e08-8f7b-40b1-875e-df18679b69a0"
+      },
+      "body": {
+        "thread": {
+          "thread_id": "c9c218da-95fd-40f8-a804-8a404b43f7db",
+          "created_at": "2026-10-11T21:17:33.813932Z",
+          "expires_at": "2026-10-14T21:17:33.813932Z"
+        },
+        "messages": [
+          {
+            "message_id": "7b464d99-7b43-4707-bc63-5a6b906cc6fa",
+            "role": "user",
+            "text": "Local curl verification of missing campaign handling",
+            "created_at": "2026-10-11T21:17:33.851414Z",
+            "operation_id": "9620da26-7402-4248-93bd-58131e65e3b6"
+          },
+          {
+            "message_id": "307a2d01-bd35-4cef-a445-80f0b00eac5b",
+            "role": "assistant",
+            "text": "The operation could not complete. Check its status before retrying.",
+            "created_at": "2026-10-11T21:17:33.901138Z",
+            "operation_id": "9620da26-7402-4248-93bd-58131e65e3b6"
+          },
+          {
+            "message_id": "d3dd1dcf-4a1f-4be0-8546-3795c1adcff7",
+            "role": "user",
+            "text": "Verify an explicit missing-resource denial",
+            "created_at": "2026-10-11T21:22:20.312324Z",
+            "operation_id": "995aa647-fa8d-4c2d-83ee-c8bec41b1959"
+          },
+          {
+            "message_id": "73fc547f-f4b7-4d4f-aef1-71f35831aad9",
+            "role": "assistant",
+            "text": "The operation could not complete. Check its status before retrying.",
+            "created_at": "2026-10-11T21:22:20.323682Z",
+            "operation_id": "995aa647-fa8d-4c2d-83ee-c8bec41b1959"
+          },
+          {
+            "message_id": "e8370133-b1e0-414a-8f93-d61680b00a37",
+            "role": "user",
+            "text": "Verify an explicit missing-resource denial",
+            "created_at": "2026-10-11T21:22:20.352278Z",
+            "operation_id": "f8df62cd-1b20-4ce8-becf-2a49f737b335"
+          },
+          {
+            "message_id": "402856b9-bd98-412c-97f1-29f49240f1f6",
+            "role": "assistant",
+            "text": "The operation could not complete. Check its status before retrying.",
+            "created_at": "2026-10-11T21:22:20.362828Z",
+            "operation_id": "f8df62cd-1b20-4ce8-becf-2a49f737b335"
+          }
+        ]
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "operation-after-api-restart",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/c9c218da-95fd-40f8-a804-8a404b43f7db/operations/9620da26-7402-4248-93bd-58131e65e3b6",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:42 GMT",
+        "server": "uvicorn",
+        "content-length": "230",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "c238dec8-a5fd-49cb-b795-6967172a5645",
+        "x-correlation-id": "c238dec8-a5fd-49cb-b795-6967172a5645"
+      },
+      "body": {
+        "operation_id": "9620da26-7402-4248-93bd-58131e65e3b6",
+        "thread_id": "c9c218da-95fd-40f8-a804-8a404b43f7db",
+        "status": "FAILED",
+        "intent": "explain_campaign",
+        "result": null,
+        "failure_code": "RESOURCE_NOT_FOUND",
+        "cost_allowance_centimes": 0
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "control-after-api-restart",
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:42 GMT",
+        "server": "uvicorn",
+        "content-length": "72",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "bf79d5de-ec3c-4404-866b-a079780b3c49",
+        "x-correlation-id": "bf79d5de-ec3c-4404-866b-a079780b3c49"
+      },
+      "body": {
+        "disabled": true,
+        "version": 2,
+        "updated_at": "2026-10-11T20:20:14.244716Z"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "notifications-after-api-restart",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:22:42 GMT",
+        "server": "uvicorn",
+        "content-length": "319",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "574ef344-b164-4972-a550-6da7fa4573d8",
+        "x-correlation-id": "574ef344-b164-4972-a550-6da7fa4573d8"
+      },
+      "body": {
+        "items": [
+          {
+            "notification_id": "083e5ae5-459a-4ba5-a3a2-ac60c317912b",
+            "kind": "ADMIN_DISABLED_WRITES",
+            "object_id": null,
+            "created_at": "2026-10-11T20:20:14.257772Z",
+            "read_at": "2026-10-11T20:20:14.268777Z",
+            "message": "A platform administrator has temporarily disabled Meta writes. Reads remain available."
+          }
+        ],
+        "next_cursor": null
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "live-with-postgres-stopped",
+      "method": "GET",
+      "path": "/health/live",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:23:09 GMT",
+        "server": "uvicorn",
+        "content-length": "18",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "2c98314c-b225-4f7f-912f-f76a8a427c95",
+        "x-correlation-id": "2c98314c-b225-4f7f-912f-f76a8a427c95"
+      },
+      "body": {
+        "status": "alive"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "ready-with-postgres-stopped",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 503,
+      "expected_http_status": 503,
+      "expected_error_code": "DEPENDENCY_UNAVAILABLE",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:23:09 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "77e8fb35-164a-4af4-9cd8-0b73e077eb59",
+        "x-correlation-id": "77e8fb35-164a-4af4-9cd8-0b73e077eb59",
+        "content-length": "155",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependency is unavailable",
+          "details": []
+        },
+        "request_id": "77e8fb35-164a-4af4-9cd8-0b73e077eb59"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "campaign-read-with-postgres-stopped",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 503,
+      "expected_http_status": 503,
+      "expected_error_code": "DEPENDENCY_UNAVAILABLE",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:23:09 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "eef064f2-fb60-48d4-a9d9-d4a0a8f6a28c",
+        "x-correlation-id": "eef064f2-fb60-48d4-a9d9-d4a0a8f6a28c",
+        "content-length": "155",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependency is unavailable",
+          "details": []
+        },
+        "request_id": "eef064f2-fb60-48d4-a9d9-d4a0a8f6a28c"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "live-after-dependencies-restored",
+      "method": "GET",
+      "path": "/health/live",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:23:48 GMT",
+        "server": "uvicorn",
+        "content-length": "18",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "2e3ff9fb-c1fb-442f-ad97-7dde40bb6d36",
+        "x-correlation-id": "2e3ff9fb-c1fb-442f-ad97-7dde40bb6d36"
+      },
+      "body": {
+        "status": "alive"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "ready-after-dependencies-restored",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:23:48 GMT",
+        "server": "uvicorn",
+        "content-length": "43",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "411c62cd-ec00-40ea-89d2-37db33a24d38",
+        "x-correlation-id": "411c62cd-ec00-40ea-89d2-37db33a24d38"
+      },
+      "body": {
+        "status": "ready",
+        "background": "available"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "authenticated-read-after-dependencies-restored",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:23:48 GMT",
+        "server": "uvicorn",
+        "content-length": "31",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "0c759b73-8d85-40ba-8f94-0a3799c88699",
+        "x-correlation-id": "0c759b73-8d85-40ba-8f94-0a3799c88699"
+      },
+      "body": {
+        "items": [],
+        "next_cursor": null
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "live-with-redis-stopped",
+      "method": "GET",
+      "path": "/health/live",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:23:59 GMT",
+        "server": "uvicorn",
+        "content-length": "18",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "ea270d2d-672e-4642-904a-7574d0656fc0",
+        "x-correlation-id": "ea270d2d-672e-4642-904a-7574d0656fc0"
+      },
+      "body": {
+        "status": "alive"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "ready-with-redis-stopped",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:23:59 GMT",
+        "server": "uvicorn",
+        "content-length": "48",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "fbcdbd2c-6f51-4310-a0c7-c757d973e759",
+        "x-correlation-id": "fbcdbd2c-6f51-4310-a0c7-c757d973e759"
+      },
+      "body": {
+        "status": "degraded",
+        "background": "unavailable"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "authenticated-read-with-redis-stopped",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 503,
+      "expected_http_status": 503,
+      "expected_error_code": "DEPENDENCY_UNAVAILABLE",
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:23:59 GMT",
+        "server": "uvicorn",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "0462fd28-c386-49b9-bd68-1788b9df9650",
+        "x-correlation-id": "0462fd28-c386-49b9-bd68-1788b9df9650",
+        "content-length": "155",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependency is unavailable",
+          "details": []
+        },
+        "request_id": "0462fd28-c386-49b9-bd68-1788b9df9650"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "live-after-dependencies-restored",
+      "method": "GET",
+      "path": "/health/live",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:24:24 GMT",
+        "server": "uvicorn",
+        "content-length": "18",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "772a8b9b-696d-49fb-b4d6-6d3c7cac2d33",
+        "x-correlation-id": "772a8b9b-696d-49fb-b4d6-6d3c7cac2d33"
+      },
+      "body": {
+        "status": "alive"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "ready-after-dependencies-restored",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:24:24 GMT",
+        "server": "uvicorn",
+        "content-length": "43",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "a3db9c2e-ccc5-49ed-9268-6c8726c3d0dd",
+        "x-correlation-id": "a3db9c2e-ccc5-49ed-9268-6c8726c3d0dd"
+      },
+      "body": {
+        "status": "ready",
+        "background": "available"
+      },
+      "source": "additional real curl checks"
+    },
+    {
+      "name": "authenticated-read-after-dependencies-restored",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 200,
+      "expected_http_status": 200,
+      "expected_error_code": null,
+      "passed": true,
+      "headers": {
+        "date": "Sun, 11 Oct 2026 21:24:24 GMT",
+        "server": "uvicorn",
+        "content-length": "31",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-request-id": "75c4c89d-b50f-498a-9953-85a8ff08cb6e",
+        "x-correlation-id": "75c4c89d-b50f-498a-9953-85a8ff08cb6e"
+      },
+      "body": {
+        "items": [],
+        "next_cursor": null
+      },
+      "source": "additional real curl checks"
+    }
+  ]
+}

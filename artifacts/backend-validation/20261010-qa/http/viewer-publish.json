@@ -1,0 +1,38 @@
+{
+  "case": "viewer-publish",
+  "phase": "P12",
+  "timestamp": "2026-10-10T00:43:48.909796+00:00",
+  "status": "PASS",
+  "expected_http": [
+    403
+  ],
+  "observed": "HTTP 403",
+  "duration_seconds": 0.003215738999642781,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/83d2a3eb-9bd4-4c5e-b457-2fd76684a2af/publish",
+    "seller_index": 0,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "viewer-denied"
+    }
+  },
+  "http_status": 403,
+  "response": {
+    "error": {
+      "code": "FORBIDDEN",
+      "message": "Action is not permitted",
+      "details": []
+    },
+    "request_id": "2c37f92d-3a3a-491d-899c-7acf00d31554"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "2c37f92d-3a3a-491d-899c-7acf00d31554",
+    "x-correlation-id": "2c37f92d-3a3a-491d-899c-7acf00d31554",
+    "content-type": "application/json"
+  },
+  "evidence": "http/viewer-publish.json"
+}

@@ -1,0 +1,85 @@
+\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\fi
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,left=28mm,right=25mm,top=25mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{graphicx,xcolor}
+\usepackage{enumitem,amsmath,amssymb}
+\usepackage{fancyhdr,titlesec,listings,caption,pdflscape}
+\usepackage{xurl}
+\usepackage{cite,placeins}
+\renewcommand{\bibname}{Bibliography}
+\usepackage{hyperref,cleveref}
+\definecolor{Forest}{HTML}{183E35}
+\definecolor{Saffron}{HTML}{AD762D}
+\definecolor{Ink}{HTML}{172B29}
+\definecolor{Paper}{HTML}{F5F6F3}
+\definecolor{Muted}{HTML}{536763}
+\hypersetup{colorlinks=true,linkcolor=Forest,citecolor=Forest,urlcolor=Forest,
+ pdftitle={Maroc Affiliate AI Marketing Assistant: Engineering Internship Report},
+ pdfsubject={Source-backed engineering report},pdfauthor={Oussama Mahi},
+ bookmarksnumbered=true}
+\urlstyle{tt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.13}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\titleformat{\chapter}[display]{\normalfont\huge\raggedright\bfseries\color{Forest}}
+ {\large\MakeUppercase{\chaptertitlename}\ \thechapter}{8pt}{}
+\titlespacing*{\chapter}{0pt}{-12pt}{20pt}
+\titleformat{\section}{\large\bfseries\color{Forest}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\thesubsection}{0.7em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\sffamily ENSIAS}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\source}[1]{\nolinkurl{#1}}
+\newcommand{\important}[1]{\textbf{\color{Forest}#1}}
+\newcommand{\status}[1]{\textsf{\small #1}}
+\lstdefinestyle{reportcode}{
+ basicstyle=\ttfamily\footnotesize,
+ keywordstyle=\bfseries\color{Forest},commentstyle=\itshape\color{Muted},
+ stringstyle=\color{Saffron},backgroundcolor=\color{Paper},
+ frame=single,rulecolor=\color{Forest!30},framerule=0.3pt,
+ breaklines=true,breakatwhitespace=false,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,tabsize=2,
+ numbers=left,numberstyle=\tiny\color{Muted},numbersep=8pt,
+ xleftmargin=14pt,framexleftmargin=8pt,
+ captionpos=b,aboveskip=10pt,belowskip=10pt
+}
+\lstset{style=reportcode}
+\lstdefinelanguage{TypeScript}{
+ keywords={const,let,if,export,return,function,readonly,interface,type,new,private},
+ sensitive=true,morecomment=[l]{//},morecomment=[s]{/*}{*/},
+ morestring=[b]',morestring=[b]"
+}
+
+
+\newcommand{\front}[1]{\chapter*{#1}\markboth{#1}{#1}\addcontentsline{toc}{chapter}{#1}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.90}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.64}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000

@@ -1,0 +1,8 @@
+NAME                                                IMAGE                                      COMMAND                  SERVICE     CREATED         STATUS                   PORTS
+marketing-backend-qa-20261010t012515z-app-1         marketing-ai-backend-qa:20261010t012515z   "uvicorn composition…"   app         5 minutes ago   Up 4 minutes             127.0.0.1:35457->8000/tcp
+marketing-backend-qa-20261010t012515z-beat-1        marketing-ai-backend-qa:20261010t012515z   "celery -A marketing…"   beat        5 minutes ago   Up 5 minutes             8000/tcp
+marketing-backend-qa-20261010t012515z-postgres-1    postgres:17-bookworm                       "docker-entrypoint.s…"   postgres    5 minutes ago   Up 4 minutes (healthy)   127.0.0.1:48019->5432/tcp
+marketing-backend-qa-20261010t012515z-redis-1       redis:7.4-bookworm                         "docker-entrypoint.s…"   redis       5 minutes ago   Up 4 minutes (healthy)   127.0.0.1:33285->6379/tcp
+marketing-backend-qa-20261010t012515z-simulator-1   marketing-ai-backend-qa:20261010t012515z   "uvicorn simulator:a…"   simulator   5 minutes ago   Up 5 minutes             127.0.0.1:42639->8000/tcp
+marketing-backend-qa-20261010t012515z-worker-1      marketing-ai-backend-qa:20261010t012515z   "celery -A marketing…"   worker      5 minutes ago   Up 4 minutes             8000/tcp
+

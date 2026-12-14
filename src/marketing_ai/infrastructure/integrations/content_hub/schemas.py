@@ -11,10 +11,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Mapping
-from urllib.parse import urlsplit
 from uuid import UUID
 
 from marketing_ai.core.errors import ApplicationError, ErrorCode
+from marketing_ai.security.ssrf import validate_media_url
 
 
 def _invalid() -> ApplicationError:
@@ -52,22 +52,10 @@ class CreativeMetadata:
             or not status.strip()
         ):
             raise _invalid()
-        parsed = urlsplit(media_url)
-        default_https_port = 443
         try:
-            port = parsed.port
+            validate_media_url(media_url, approved_hosts=approved_storage_hosts)
         except ValueError:
             raise _invalid() from None
-        if (
-            parsed.scheme != "https"
-            or not parsed.hostname
-            or parsed.hostname.lower() not in approved_storage_hosts
-            or parsed.username is not None
-            or parsed.password is not None
-            or parsed.fragment
-            or port not in {None, default_https_port}
-        ):
-            raise _invalid()
         try:
             return cls(
                 creative_id=UUID(creative_id),

@@ -1,0 +1,47 @@
+{
+  "status": "FAIL",
+  "expected": "Injected revision fails; its DDL rolls back; unmodified production migrations subsequently upgrade/downgrade/upgrade successfully.",
+  "database": "qa_migration_fault_20261010",
+  "events": [
+    {
+      "case": "create-disposable-db",
+      "exit_code": 0,
+      "output": "CREATE DATABASE\n"
+    },
+    {
+      "case": "fault-injected-upgrade",
+      "exit_code": 255,
+      "output": "FAILED: No 'script_location' key found in configuration.\n\n"
+    },
+    {
+      "case": "transactional-DDL-rollback",
+      "exit_code": 0,
+      "output": "t\n"
+    },
+    {
+      "case": "recover-real-migrations",
+      "exit_code": 255,
+      "output": "FAILED: No 'script_location' key found in configuration.\n\n"
+    },
+    {
+      "case": "recovered-head",
+      "exit_code": 255,
+      "output": "FAILED: No 'script_location' key found in configuration.\n\n"
+    },
+    {
+      "case": "downgrade-last-revision",
+      "exit_code": 255,
+      "output": "FAILED: No 'script_location' key found in configuration.\n\n"
+    },
+    {
+      "case": "upgrade-again",
+      "exit_code": 255,
+      "output": "FAILED: No 'script_location' key found in configuration.\n\n"
+    },
+    {
+      "case": "drop-only-disposable-db",
+      "exit_code": 0,
+      "output": "DROP DATABASE\n"
+    }
+  ]
+}

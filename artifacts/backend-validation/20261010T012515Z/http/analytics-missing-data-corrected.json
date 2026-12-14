@@ -1,0 +1,148 @@
+{
+  "case": "analytics-missing-data-corrected",
+  "phase": "P16",
+  "timestamp": "2026-10-10T01:26:39.258731+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.012045076999129378,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/analytics/campaigns/dcec10bc-b479-4852-8a1a-6cf377c720ac?date_start=2026-10-09&date_end=2026-10-10",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "campaign_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "product_id": "67e5e90d-4c5b-5361-a833-17981520d2d9",
+    "date_start": "2026-10-09",
+    "date_end": "2026-10-10",
+    "currency": "MAD",
+    "reporting_basis": "LATEST_PROVIDER_REPORTING_DAY_OBSERVATION",
+    "cohort_basis": "ORDERS_TRACKED_CAMPAIGN_INTERACTION",
+    "formula_version": "commerce-profitability-v1",
+    "meta_label": "Meta-reported \u2014 informational only.",
+    "spend_centimes": null,
+    "impressions": null,
+    "clicks": null,
+    "meta_purchases": null,
+    "commerce": {
+      "placed": null,
+      "confirmed": null,
+      "shipped": null,
+      "delivered": null,
+      "cancelled": null,
+      "returned": null,
+      "pending": null,
+      "confirmation_eligible": null,
+      "delivery_attempted": null
+    },
+    "metrics": {
+      "meta_roas": {
+        "value": null,
+        "unit": "ratio",
+        "status": "UNAVAILABLE",
+        "reason": "META_VALUE_UNAVAILABLE",
+        "numerator": null,
+        "denominator": null
+      },
+      "delivered_order_roas": {
+        "value": null,
+        "unit": "ratio",
+        "status": "UNAVAILABLE",
+        "reason": "ATTRIBUTION_UNAVAILABLE",
+        "numerator": null,
+        "denominator": null
+      },
+      "cost_per_delivered_order": {
+        "value": null,
+        "unit": "centimes_per_order",
+        "status": "UNAVAILABLE",
+        "reason": "ATTRIBUTION_UNAVAILABLE",
+        "numerator": null,
+        "denominator": null
+      },
+      "cancellation_rate_pct": {
+        "value": null,
+        "unit": "percent",
+        "status": "UNAVAILABLE",
+        "reason": "ATTRIBUTION_UNAVAILABLE",
+        "numerator": null,
+        "denominator": null
+      },
+      "return_rate_pct": {
+        "value": null,
+        "unit": "percent",
+        "status": "UNAVAILABLE",
+        "reason": "ATTRIBUTION_UNAVAILABLE",
+        "numerator": null,
+        "denominator": null
+      },
+      "net_revenue_centimes": {
+        "value": null,
+        "unit": "centimes",
+        "status": "UNAVAILABLE",
+        "reason": "ATTRIBUTION_UNAVAILABLE",
+        "numerator": null,
+        "denominator": null
+      },
+      "delivery_cost_centimes": {
+        "value": null,
+        "unit": "centimes",
+        "status": "UNAVAILABLE",
+        "reason": "ATTRIBUTION_UNAVAILABLE",
+        "numerator": null,
+        "denominator": null
+      },
+      "cogs_centimes": {
+        "value": null,
+        "unit": "centimes",
+        "status": "UNAVAILABLE",
+        "reason": "ATTRIBUTION_UNAVAILABLE",
+        "numerator": null,
+        "denominator": null
+      },
+      "estimated_contribution_centimes": {
+        "value": null,
+        "unit": "centimes",
+        "status": "UNAVAILABLE",
+        "reason": "ATTRIBUTION_UNAVAILABLE",
+        "numerator": null,
+        "denominator": null
+      },
+      "breakeven_delivered_roas": {
+        "value": null,
+        "unit": "ratio",
+        "status": "UNAVAILABLE",
+        "reason": "ATTRIBUTION_UNAVAILABLE",
+        "numerator": null,
+        "denominator": null
+      }
+    },
+    "performance_days": 0,
+    "commerce_days": 0,
+    "performance_complete": false,
+    "commerce_complete": false,
+    "provisional": true,
+    "performance_observed_at": null,
+    "commerce_observed_at": null,
+    "attribution_rule_versions": [],
+    "source_versions": [],
+    "configuration_versions": [],
+    "reporting_timezones": [],
+    "period_alignment_available": false
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "6a35ed74-ee84-4b32-b66d-91563f89ba55",
+    "x-correlation-id": "6a35ed74-ee84-4b32-b66d-91563f89ba55"
+  },
+  "evidence": "http/analytics-missing-data-corrected.json"
+}

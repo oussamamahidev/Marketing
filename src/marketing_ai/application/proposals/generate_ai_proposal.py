@@ -13,6 +13,7 @@ from marketing_ai.ai.graphs.campaign_creation import CampaignCreationGraph
 from marketing_ai.ai.schemas import CampaignProposal
 from marketing_ai.application.proposals.create_draft import DraftReferenceValidator
 from marketing_ai.core.errors import ApplicationError, ErrorCode
+from marketing_ai.core.telemetry import traced
 from marketing_ai.domain.advertising.enums import CampaignObjective
 from marketing_ai.domain.advertising.repositories import (
     CampaignProposalCreation,
@@ -102,6 +103,7 @@ class GenerateAiProposal:
         self._graph = graph
         self._limits = limits
 
+    @traced("application.propose")
     async def execute(
         self, *, seller_id: UUID, command: GenerateAiProposalCommand, now: datetime
     ) -> CampaignProposalCreation:

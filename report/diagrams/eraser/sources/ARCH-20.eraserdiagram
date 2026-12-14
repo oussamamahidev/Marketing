@@ -1,0 +1,26 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Source", color: blue] {
+  N0 [label: "Repository", icon: github]
+}
+G1 [label: "Checks", color: green] {
+  N1 [label: "Python CI"]
+  N2 [label: "Frontend CI"]
+  N3 [label: "Image scan"]
+}
+G2 [label: "Delivery", color: orange] {
+  N4 [label: "Image digest"]
+  N5 [label: "Staging"]
+  N6 [label: "Reviewer"]
+  N7 [label: "Production"]
+}
+N0 > N1: test
+N0 > N2: browser
+N1 > N3: build
+N2 > N3: static image
+N3 > N4: accepted
+N4 > N5: migrate and smoke
+N5 > N6: evidence
+N6 > N7: manual promotion

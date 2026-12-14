@@ -1,0 +1,34 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Host", color: blue] {
+  N0 [label: "Browser", icon: monitor]
+  N1 [label: "Identity"]
+}
+G1 [label: "Marketing API", color: green] {
+  N2 [label: "FastAPI", icon: server]
+  N3 [label: "Use cases"]
+  N4 [label: "LangGraph"]
+  N5 [label: "Adapters"]
+}
+G2 [label: "Data", color: orange] {
+  N6 [label: "PostgreSQL", icon: postgresql]
+  N7 [label: "Redis", icon: redis]
+}
+G3 [label: "External", color: gray] {
+  N8 [label: "Commerce"]
+  N9 [label: "LLM"]
+  N10 [label: "Meta bridge"]
+}
+N1 > N0: session
+N0 > N2: HTTPS
+N2 > N3: command
+N3 > N4: inference
+N4 > N5: provider port
+N3 > N5: integration
+N3 > N6: SQL
+N2 > N7: limits
+N5 > N8: reads
+N5 > N9: JSON
+N5 > N10: tools

@@ -1,0 +1,11 @@
+return {
+    "payload_version": 1,
+    "draft_id": draft.draft_id,
+    "product_id": draft.product_id,
+    "creative_id": draft.creative_id,
+    "ad_account_id": draft.ad_account_id,
+    "objective": draft.goal,
+    "daily_budget_centimes": draft.budget_centimes,
+    "instructions": draft.instructions,
+    "ai_proposal": draft.ai_proposal,
+}

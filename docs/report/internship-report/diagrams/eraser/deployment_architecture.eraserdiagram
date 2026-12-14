@@ -1,0 +1,45 @@
+cloud-architecture-diagram
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+
+Browser [icon: monitor, label: "Seller browser", color: blue]
+Host [label: "Actual platform host required", color: orange]
+
+LocalStack [label: "Actual local Docker Compose topology", color: green] {
+  Frontend [label: "Optional Vite frontend :5173", color: blue]
+  BackendRuntime [label: "Same backend runtime image", color: green] {
+    Api [label: "FastAPI :8000"]
+    Migration [label: "One-shot Alembic migration"]
+    Worker [label: "Celery prefork worker"]
+    Beat [label: "Single Celery Beat"]
+  }
+  DataNetwork [label: "Private data network; no DB/broker host ports", color: blue] {
+    Postgres [label: "PostgreSQL 17", icon: database]
+    Redis [label: "Redis 7.4 ephemeral broker / coordination", icon: database]
+  }
+  PgVolume [label: "Named PostgreSQL data volume"]
+  BeatVolume [label: "Named Beat scheduler state"]
+}
+Providers [label: "Configured outbound commerce / model / Meta contracts", color: orange]
+
+Browser > Frontend: Loopback development HTTP
+Browser > Api: Direct bearer REST / POST SSE
+Browser > Host: Trusted session and selectors
+Migration > Postgres: Upgrade schema
+Migration --> Api: Successful completion gates startup
+Migration --> Worker: Successful completion gates startup
+Migration --> Beat: Successful completion gates startup
+Api > Postgres: SQL
+Api > Redis: Admission
+Worker > Postgres: Durable observations
+Worker > Redis: Consume and coordinate
+Beat --> Redis: Scheduled JSON messages
+Postgres > PgVolume: Persistence
+Beat > BeatVolume: Scheduler state
+Api > Providers: Configured outbound adapters
+Worker > Providers: Performance and commerce reads
+// Production Compose and Nginx hosting are separately prepared targets.
+// No deployed cloud, managed database or accepted production promotion is claimed.
+

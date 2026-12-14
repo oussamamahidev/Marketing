@@ -1,0 +1,770 @@
+[
+  {
+    "case": "ADR-ADR-002-postgresql",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-002-postgresql.md"
+  },
+  {
+    "case": "ADR-ADR-001-modular-monolith",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-001-modular-monolith.md"
+  },
+  {
+    "case": "ADR-ADR-006-human-approval",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-006-human-approval.md"
+  },
+  {
+    "case": "ADR-ADR-004-celery-before-temporal",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-004-celery-before-temporal.md"
+  },
+  {
+    "case": "ADR-ADR-007-no-vector-db-mvp",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-007-no-vector-db-mvp.md"
+  },
+  {
+    "case": "ADR-ADR-005-meta-gateway-abstraction",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-005-meta-gateway-abstraction.md"
+  },
+  {
+    "case": "ADR-ADR-003-langgraph-state-machine",
+    "status": "PASS",
+    "expected": "All five decision headings",
+    "observed": {
+      "missing": []
+    },
+    "evidence": "docs/adr/ADR-003-langgraph-state-machine.md"
+  },
+  {
+    "case": "domain-layer-imports",
+    "status": "PASS",
+    "expected": "Domain independent of frameworks/infrastructure",
+    "observed": [],
+    "evidence": "source-manifest.json"
+  },
+  {
+    "case": "business-placeholders",
+    "status": "PASS",
+    "expected": "No unresolved binding business value placeholders",
+    "observed": [],
+    "evidence": "BUSINESS_CONSTANTS.md"
+  },
+  {
+    "case": "architecture-overview",
+    "status": "PASS",
+    "expected": "Required document exists",
+    "observed": {
+      "bytes": 24105
+    },
+    "evidence": "docs/architecture/overview.md"
+  },
+  {
+    "case": "architecture-domain-glossary",
+    "status": "PASS",
+    "expected": "Required document exists",
+    "observed": {
+      "bytes": 6408
+    },
+    "evidence": "docs/architecture/domain-glossary.md"
+  },
+  {
+    "case": "architecture-non-functional-requirements",
+    "status": "PASS",
+    "expected": "Required document exists",
+    "observed": {
+      "bytes": 16905
+    },
+    "evidence": "docs/architecture/non-functional-requirements.md"
+  },
+  {
+    "case": "architecture-campaign-state-machine",
+    "status": "PASS",
+    "expected": "Required document exists",
+    "observed": {
+      "bytes": 1878
+    },
+    "evidence": "docs/architecture/campaign-state-machine.md"
+  },
+  {
+    "case": "architecture-profitability",
+    "status": "PASS",
+    "expected": "Required document exists",
+    "observed": {
+      "bytes": 10044
+    },
+    "evidence": "docs/architecture/profitability.md"
+  },
+  {
+    "case": "native-graph-persistence",
+    "status": "NOT IMPLEMENTED",
+    "expected": "Native persisted LangGraph interrupt/checkpoint/resume",
+    "observed": "Graph compile has no durable checkpointer/interrupt/resume. SQL exact approval boundary exists and was replayed after restart.",
+    "evidence": "src/marketing_ai/ai/graphs/campaign_creation.py"
+  },
+  {
+    "case": "oauth-callback-link-api",
+    "status": "NOT IMPLEMENTED",
+    "expected": "Complete OAuth callback and account-linking routes",
+    "observed": "Running OpenAPI exposes start/list/delete/read accounts, with no callback or account-linking endpoint.",
+    "evidence": "openapi.json"
+  },
+  {
+    "case": "periodic-reconciliation-task",
+    "status": "NOT IMPLEMENTED",
+    "expected": "Registered periodic stale execution recovery",
+    "observed": "Beat registers only retention/performance tasks; reconciliation helpers require an external caller.",
+    "evidence": "worker-send-tasks.txt"
+  },
+  {
+    "case": "real-model-eval",
+    "status": "BLOCKED",
+    "expected": "98% first-attempt schema-validity on full real-model eval dataset",
+    "observed": "No real model credentials/evaluation execution. Network simulator is not model-quality evidence.",
+    "evidence": "results.json"
+  },
+  {
+    "case": "production-alert-policy",
+    "status": "BLOCKED",
+    "expected": "Owner-selected alert thresholds/windows and delivery destinations",
+    "observed": "Owner reply contains P00\u2013P20 constants only. Synthetic policy used for local rule syntax/evaluation only.",
+    "evidence": "monitoring/synthetic-policy.json"
+  },
+  {
+    "case": "safe-media-fetch",
+    "status": "N/A",
+    "expected": "DNS/redirect checks if media download exists",
+    "observed": "Only metadata read exists. Unsafe media references rejected; downloader and redirect fetching do not exist.",
+    "evidence": "src/marketing_ai/infrastructure/integrations/content_hub/client.py"
+  },
+  {
+    "case": "local-sentry-scrubbing",
+    "status": "PASS",
+    "expected": "Safe errors before local SDK envelope transport",
+    "observed": [
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+            "correlation_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+            "trace_id": "4f1987dd30cb0a7f909ab24329748356",
+            "span_id": "9ed5d785b76b4cc8"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "0292910a67e540549bd68e0004d201ec"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "e699baad-b845-4779-9c43-d4fc379dee21",
+            "correlation_id": "e699baad-b845-4779-9c43-d4fc379dee21",
+            "trace_id": "e6a986737f6b287a54a21ad479ebcd41",
+            "span_id": "a25cc7fd8470b98e"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "8d1e8811b79a466c990287427c8c2bdc"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "d70fb2dd-6fe9-4ed8-9b36-baabf8e0e216",
+            "correlation_id": "d70fb2dd-6fe9-4ed8-9b36-baabf8e0e216",
+            "trace_id": "da078e0ea0a0b552240e4ee3c281ce30",
+            "span_id": "f8b50bae571e2ae5"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "8a01471e30074130855d6c6a39fb973b"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "9c526b92-641c-4913-ba49-2b0ed13729a8",
+            "correlation_id": "9c526b92-641c-4913-ba49-2b0ed13729a8",
+            "trace_id": "d4a324e2428c0899f5ce2243ea2b465e",
+            "span_id": "6364ae6e3ae2267c"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "708c9345a60c4f2f9416542914b000cd"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "cc60814d-a382-4f4a-a5e5-f1642173eb87",
+            "correlation_id": "cc60814d-a382-4f4a-a5e5-f1642173eb87",
+            "trace_id": "20d53bec22f1caadb577c3dc2c5093f8",
+            "span_id": "8541dbd409c712e4"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "c8132bbb2a5f4038a1f7b07a9028526a"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "ecf42d36-4572-4e9a-b298-883c6949b045",
+            "correlation_id": "ecf42d36-4572-4e9a-b298-883c6949b045",
+            "trace_id": "71319b0b8d9b42d4ca1a70a51a13677a",
+            "span_id": "840c43184fe4af72"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "f433529b07104687b04f8658a62ac9d7"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "ede95d4e-5b39-41e8-8e4c-05d6d0828f20",
+            "correlation_id": "ede95d4e-5b39-41e8-8e4c-05d6d0828f20",
+            "trace_id": "131e0c36b8001088b413e59e7905133a",
+            "span_id": "ed6f12e2e9567cfb"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "9b016f9791614e5b84285f51bbc32257"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "649c582c-4583-4272-ad37-44c5afef2bd8",
+            "correlation_id": "649c582c-4583-4272-ad37-44c5afef2bd8",
+            "trace_id": "1ea7da84803454792ea63cf87d19ac34",
+            "span_id": "861175b794141601"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "850fcc30026741beb768e2d08fb8d4e3"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "6b815123-3979-4595-b04b-a20a6eccd5e3",
+            "correlation_id": "6b815123-3979-4595-b04b-a20a6eccd5e3",
+            "trace_id": "2704011888ece4f35f4adac8ab7fe35c",
+            "span_id": "fd7fb81d1d50351f"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "dd0b4b42d4c4423eb0dfa5baef1aa0d3"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "466a92d7-6443-4b59-83ca-6fe87d7c34bb",
+            "correlation_id": "466a92d7-6443-4b59-83ca-6fe87d7c34bb",
+            "trace_id": "ab39aca8537906693c9068417d830961",
+            "span_id": "ade4c6a484acaffd"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "26221adac5e34a5ea04d090352b87c54"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "1cb31cb6-185b-44ef-a41b-c346e50eb4f8",
+            "correlation_id": "1cb31cb6-185b-44ef-a41b-c346e50eb4f8",
+            "trace_id": "c1d1dd40a1a85ceb6770e69804e01de4",
+            "span_id": "809b81489e9c3861"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "e37b25b3ac184cceadca49204acbe1ab"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "87fed896-4215-4303-a4bd-8e2d4b371877",
+            "correlation_id": "87fed896-4215-4303-a4bd-8e2d4b371877",
+            "trace_id": "afb7cfca7e6369738b831214c469ed79",
+            "span_id": "786bd9c326ed3945"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "9005577115fc4f1f8df85a0ee0be6c93"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "684efe5d-39a7-4e77-b75f-6363394c384a",
+            "correlation_id": "684efe5d-39a7-4e77-b75f-6363394c384a",
+            "trace_id": "d273bf612659b0e0519f804e53553d8f",
+            "span_id": "27cfc4bb35dde211"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "2f427da9dc15466ca7d703b5b7ed3eb0"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "4b659f9d-1fe9-400c-bd4a-e7cd30554905",
+            "correlation_id": "4b659f9d-1fe9-400c-bd4a-e7cd30554905",
+            "trace_id": "eefa2e3dcc1c7a1798f2323f2ce5063f",
+            "span_id": "7a6fb8c910f9987a"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "7658ade745fa47c590757dd6de148384"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "b291e03e-5200-4952-b871-8a90247253a0",
+            "correlation_id": "b291e03e-5200-4952-b871-8a90247253a0",
+            "trace_id": "4965df1d9e36fb282f2366e3f7371a51",
+            "span_id": "afc3bcafbed79985"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "d93e73f54d8f46e5bf5813bd994acb2f"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "4128bc6f-a4a2-466d-ab21-95ae5e3e6a9a",
+            "correlation_id": "4128bc6f-a4a2-466d-ab21-95ae5e3e6a9a",
+            "trace_id": "c9f13693db4366d949f84408bceeba2b",
+            "span_id": "260f3b11828dac2e"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "1238686893cf4a779b29baf74e5e810b"
+        },
+        "contains_error_canary": false
+      },
+      {
+        "method": "POST",
+        "path": "/sentry-envelope",
+        "event": {
+          "level": "error",
+          "message": "marketing_ai.operation.failed",
+          "tags": {
+            "error_code": "INTERNAL_ERROR",
+            "operation": "http.request",
+            "request_id": "e7cd9281-f586-4cdc-a33b-9f21dd7a5d83",
+            "correlation_id": "e7cd9281-f586-4cdc-a33b-9f21dd7a5d83",
+            "trace_id": "8dc66d62bb113d5164bb9654d46284fd",
+            "span_id": "43862d1915750017"
+          },
+          "fingerprint": [
+            "marketing_ai",
+            "http.request",
+            "INTERNAL_ERROR"
+          ],
+          "event_id": "d812f49afbbf403097085f97399e2389"
+        },
+        "contains_error_canary": false
+      }
+    ],
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "kill-no-external-write",
+    "status": "PASS",
+    "expected": "No new provider call while SQL kill switch disabled",
+    "observed": {
+      "calls": 0
+    },
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "stock-zero-no-write",
+    "status": "PASS",
+    "expected": "Stock rejection before any provider creation",
+    "observed": {
+      "logical_objects_with_key": 0
+    },
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "commerce-reads-only",
+    "status": "PASS",
+    "expected": "Commerce adapters issue only GET reads",
+    "observed": {
+      "commerce_requests": 318
+    },
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "llm-no-credentials",
+    "status": "PASS",
+    "expected": "Credential material excluded from LLM requests",
+    "observed": {
+      "requests": 33
+    },
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "collected-proposal-trace",
+    "status": "PASS",
+    "expected": "Real HTTP/application/graph/LLM/DB trace",
+    "observed": [
+      {
+        "trace_id": "0787824fc464f71fdd0a3507ff73d716",
+        "operations": [
+          "application.propose",
+          "database.query",
+          "graph.proposal",
+          "http.request",
+          "llm.generate"
+        ]
+      },
+      {
+        "trace_id": "cbcbeb191eb92148149ca95a7c1b3c34",
+        "operations": [
+          "application.propose",
+          "database.query",
+          "graph.proposal",
+          "http.request",
+          "llm.generate"
+        ]
+      },
+      {
+        "trace_id": "6c0b63915aadea252c3336bf7ce48268",
+        "operations": [
+          "application.propose",
+          "database.query",
+          "graph.proposal",
+          "http.request",
+          "llm.generate"
+        ]
+      }
+    ],
+    "evidence": "additional-provider-evidence.json"
+  },
+  {
+    "case": "worker-parent-trace",
+    "status": "PASS",
+    "expected": "Parent trace observed in real broker-consumed task",
+    "observed": "Fixed synthetic parent observed in worker log; no eager task",
+    "evidence": "worker-logs-final.txt"
+  },
+  {
+    "case": "metric-label-keys",
+    "status": "PASS",
+    "expected": "No resource/caller/secret metric labels",
+    "observed": {
+      "labels": [
+        "component",
+        "direction",
+        "generation",
+        "implementation",
+        "kind",
+        "le",
+        "major",
+        "method",
+        "minor",
+        "operation",
+        "outcome",
+        "patchlevel",
+        "queue",
+        "service",
+        "status",
+        "version"
+      ],
+      "forbidden": []
+    },
+    "evidence": "metrics.prom"
+  },
+  {
+    "case": "atomic-ai-cost-cap",
+    "status": "FAIL",
+    "expected": "Persisted cost not above configured cap for concurrent runs",
+    "observed": {
+      "configured_cap_centimes": 1000,
+      "concurrent_cap_respected": false,
+      "rows": [
+        {
+          "seller_id": "0e2f5bfd-4f33-57ad-96db-0683f2a25560",
+          "runs": 2,
+          "recorded_cost": 1400
+        },
+        {
+          "seller_id": "bdd8b2b5-0916-5545-9be2-5a3cf5a019eb",
+          "runs": 1,
+          "recorded_cost": 500
+        }
+      ]
+    },
+    "evidence": "cost-cap-result.json"
+  },
+  {
+    "case": "two-process-recovery",
+    "status": "FAIL",
+    "expected": "One resolved persisted publication after provider fingerprint lookup",
+    "observed": {
+      "status": "FAIL",
+      "exit_codes": [
+        1,
+        1
+      ],
+      "database": [
+        {
+          "execution_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+          "draft_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+          "status": "RECONCILIATION_REQUIRED",
+          "external_campaign_id": null,
+          "failure_code": "UPSTREAM_TIMEOUT"
+        }
+      ],
+      "logical_external_objects": 2,
+      "ambiguity_key_object": {
+        "account_id": "act_qa_13",
+        "campaign_id": "qa_campaign_2",
+        "ad_set_id": "qa_adset_2",
+        "creative_id": "qa_creative_2",
+        "ad_id": "qa_ad_2",
+        "status": "PAUSED"
+      },
+      "limitation": "Two independent real application processes; no registered periodic Celery reconciliation task exists."
+    },
+    "evidence": "recovery-result.json"
+  },
+  {
+    "case": "concurrent-idempotent-create",
+    "status": "PASS",
+    "expected": "One logical draft for five concurrent identical requests",
+    "observed": {
+      "one_logical_draft": true,
+      "draft_ids": [
+        "2387f8f5-0e05-48a5-b824-9cbba1ecc30c"
+      ]
+    },
+    "evidence": "concurrent-creation.json"
+  },
+  {
+    "case": "dependency-audit",
+    "status": "PASS",
+    "expected": "All locked groups audited with no known advisories or skips",
+    "observed": {
+      "audited": 116,
+      "affected": []
+    },
+    "evidence": "dependency-audit.json"
+  },
+  {
+    "case": "ruff",
+    "status": "PASS",
+    "expected": "Existing source/test quality tool succeeds",
+    "observed": "All checks passed!",
+    "evidence": "ruff.txt"
+  },
+  {
+    "case": "format",
+    "status": "PASS",
+    "expected": "Existing source/test quality tool succeeds",
+    "observed": "278 files already formatted",
+    "evidence": "format.txt"
+  },
+  {
+    "case": "mypy",
+    "status": "PASS",
+    "expected": "Existing source/test quality tool succeeds",
+    "observed": "Success: no issues found in 276 source files",
+    "evidence": "mypy.txt"
+  }
+]

@@ -14,6 +14,7 @@ from marketing_ai.ai.nodes.strategy import PROMPT_VERSION, SYSTEM_PROMPT, strate
 from marketing_ai.ai.nodes.validate_proposal import validate_proposal
 from marketing_ai.ai.state import CampaignCreationState
 from marketing_ai.core.errors import ApplicationError, ErrorCode
+from marketing_ai.core.telemetry import traced
 from marketing_ai.domain.advertising.policies import AdvertisingPolicyConfig
 from marketing_ai.infrastructure.llm.provider import (
     READ_ONLY_TOOL_REGISTRY,
@@ -22,6 +23,7 @@ from marketing_ai.infrastructure.llm.provider import (
     LlmRequest,
     StructuredLlmProvider,
 )
+from marketing_ai.observability.metrics import AI_INVALID, safe_record
 
 
 @dataclass(frozen=True)
@@ -74,12 +76,16 @@ class CampaignCreationGraph:
 
         graph.add_node("strategy", run_strategy)
         graph.add_node("approval", lambda state: approval_boundary(cast(dict[str, object], state)))
-        graph.add_node(
-            "validate",
-            lambda state: validate_proposal(
+
+        def run_validation(state: CampaignCreationState) -> dict[str, object]:
+            result = validate_proposal(
                 cast(dict[str, object], state), prompt_version=PROMPT_VERSION
-            ),
-        )
+            )
+            if result.get("error_code") == ErrorCode.INVALID_AI_OUTPUT.value:
+                safe_record(lambda: AI_INVALID.labels("proposal").inc())
+            return result
+
+        graph.add_node("validate", run_validation)
         graph.add_edge(START, "load_context")
 
         def after_load_context(state: CampaignCreationState) -> str:
@@ -106,6 +112,7 @@ class CampaignCreationGraph:
         graph.add_edge("approval", END)
         self._graph = graph.compile()
 
+    @traced("graph.proposal")
     async def run(self, command: object) -> CampaignCreationState:
         try:
             return cast(

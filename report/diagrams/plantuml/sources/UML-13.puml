@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #17334A
+skinparam ArrowColor #11776D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #D9F1EA
+skinparam ParticipantBorderColor #166859
+skinparam LifeLineBorderColor #65938B
+skinparam classBackgroundColor #E7F5F2
+skinparam classBorderColor #15685C
+skinparam activityBackgroundColor #E5F3EF
+skinparam activityBorderColor #22796C
+skinparam stateBackgroundColor #E5F3EF
+skinparam stateBorderColor #22695D
+skinparam usecaseBackgroundColor #EDF5F6
+skinparam usecaseBorderColor #136C63
+skinparam dpi 205
+[*] --> DRAFT
+DRAFT --> PENDING_APPROVAL : request after checks
+PENDING_APPROVAL --> REJECTED : reject
+PENDING_APPROVAL --> APPROVED : grant
+APPROVED --> EXECUTING : prepare
+EXECUTING --> PUBLISHED : confirmed
+EXECUTING --> FAILED : definitive error
+EXECUTING --> RECONCILIATION_REQUIRED : ambiguous
+RECONCILIATION_REQUIRED --> PUBLISHED : observed
+RECONCILIATION_REQUIRED --> FAILED : terminal
+RECONCILIATION_REQUIRED --> EXECUTING : eligible retry
+@enduml

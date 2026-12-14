@@ -13,6 +13,7 @@ import httpx2
 from prometheus_client import Counter, Histogram
 
 from marketing_ai.core.errors import ApplicationError, ErrorCode
+from marketing_ai.core.telemetry import outbound_headers
 
 META_READS = Counter(
     "marketing_ai_meta_reads_total", "Meta read adapter outcomes", ["operation", "outcome"]
@@ -58,6 +59,7 @@ class MetaMcpClient:
 
     _LIST_AD_ACCOUNTS = "meta.ads.accounts.list"
     _CAMPAIGN_INSIGHTS = "meta.ads.campaigns.insights.get"
+    _FIND_PAUSED_CAMPAIGN = "meta.ads.campaigns.find_by_idempotency_key"
 
     def __init__(
         self,
@@ -99,6 +101,20 @@ class MetaMcpClient:
             },
         )
 
+    async def find_paused_campaign(
+        self,
+        *,
+        credential_reference: str,
+        account_id: str,
+        idempotency_key: str,
+    ) -> Mapping[str, object]:
+        return await self._read(
+            operation="find_paused_campaign",
+            tool=self._FIND_PAUSED_CAMPAIGN,
+            credential_reference=credential_reference,
+            arguments={"account_id": account_id, "idempotency_key": idempotency_key},
+        )
+
     async def _read(
         self,
         *,
@@ -123,7 +139,11 @@ class MetaMcpClient:
                 response = await self._http_client.post(
                     self._config.base_url + "/tools/call",
                     json={"tool": tool, "arguments": dict(arguments)},
-                    headers={"Accept": "application/json", "Authorization": f"Bearer {token}"},
+                    headers={
+                        "Accept": "application/json",
+                        "Authorization": f"Bearer {token}",
+                        **outbound_headers(),
+                    },
                     timeout=self._config.timeout_seconds,
                     follow_redirects=False,
                 )

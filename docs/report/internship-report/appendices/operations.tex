@@ -1,0 +1,55 @@
+\chapter{Configuration and Reproduction Notes}
+\label{app:operations}
+\section{Configuration categories}
+No real credential is included. Academic metadata belongs in the report's \source{metadata.tex}; application credentials belong in protected application configuration and must not be copied into the LaTeX source.
+
+\begin{longtable}{P{0.25\linewidth}P{0.64\linewidth}}
+\caption{Configuration responsibilities without secret values}\\
+\toprule\textbf{Category}&\textbf{Names and required ownership}\\\midrule\endhead
+Persistence & DATABASE\_URL and bounded pool/overflow/acquisition/connect/readiness settings; deployment owner selects capacity\\
+Identity & IDENTITY\_JWT\_ISSUER, AUDIENCE and protected HS256 secret; real host supplies consistent authority\\
+Commerce & Catalog/Inventory/Orders/Content Hub origins, internal service identity, timeouts/retries and approved media hosts\\
+Meta & Compatible MCP bridge origin, credential-resolver/vault factories, OAuth state settings and explicit write gate\\
+AI & OPENAI\_ENABLED, private key, approved model, MAD input/output tariffs and tariff version\\
+Background & Protected Redis URL/socket settings, worker deadlines/concurrency/lease, batch size and explicit provider quota\\
+HTTP & Exact CORS origins, body-size bound and named admission limits\\
+Telemetry / release / recovery & Explicit endpoints, thresholds, protected runtime files, verified artifacts and owned backup/key procedures\\
+\bottomrule
+\end{longtable}
+
+Setting names alone do not implement a factory or make a provider reachable. The local bootstrap creates derived protected files and preserves existing nonempty values. The documented Content Hub host-list decoding limitation must be considered when that integration is enabled. No password reset or volume deletion is a legitimate workaround for an unexplained startup problem.
+
+\section{Backend and optional frontend}
+Run from the actual repository root. These commands are source-verified entrypoints, not a claim that a complete live integration will succeed without its prerequisites.
+\begin{lstlisting}[language=bash,caption={Local startup and read-only operational checks}]
+./scripts/dev-up.sh
+./scripts/dev-compose.sh ps --all
+./scripts/dev-compose.sh exec -T app alembic current
+curl -i http://127.0.0.1:8000/health/live
+curl -i http://127.0.0.1:8000/health/ready
+./scripts/dev-compose.sh --profile frontend \
+  up -d --build --wait frontend
+\end{lstlisting}
+
+The default local topology exposes the API on loopback and retains private database/Redis networking. The optional frontend uses the documented development origin. Exact CORS configuration and genuine host identity are still necessary. An empty authorized list is different from a populated provider journey.
+
+\section{Verification selections}
+The default pytest selection excludes markers requiring real database/container infrastructure. Explicit selections should use disposable resources and the locked toolchain.
+\begin{lstlisting}[language=bash,caption={Existing backend quality and verification commands}]
+uv sync --locked
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked mypy src tests
+uv run --locked pytest -q
+uv run --locked pytest -q -m database tests/integration tests/dr
+uv run --locked pytest -q -m container \
+  tests/integration tests/security tests/resilience
+\end{lstlisting}
+
+These are reproduction commands, not newly claimed execution results. Real provider calls, global write-control changes and production promotion require separate operational authorization. Never use a normal seller database as a disposable test target.
+
+\section{Restoration and delivery boundaries}
+Backups require protected keys and independent restore verification. Restoring SQL cannot reconstruct remote facts that were never retained locally. Keep financial writes fenced while reconciling effects after the recovered point. A restored approval is not new permission to replay an advertisement.
+
+Production delivery requires accepted security evidence, trusted provenance verification, a staging-tested frontend/backend pair, compatible schema and a human-protected promotion. Current absent tools remain blockers. This appendix deliberately includes no destructive reset, blind financial retry or automatic production deployment command.
+

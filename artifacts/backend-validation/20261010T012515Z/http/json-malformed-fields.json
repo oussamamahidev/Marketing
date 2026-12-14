@@ -1,0 +1,59 @@
+{
+  "case": "json-malformed-fields",
+  "phase": "P02",
+  "timestamp": "2026-10-10T01:25:30.822540+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.03723590099980356,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 0,
+    "body": {
+      "product_id": "INVALID"
+    },
+    "headers": {}
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "VALIDATION_FAILED",
+      "message": "Request validation failed",
+      "details": [
+        {
+          "location": "body",
+          "reason": "Invalid value"
+        },
+        {
+          "location": "body",
+          "reason": "Required value is missing"
+        },
+        {
+          "location": "body",
+          "reason": "Required value is missing"
+        },
+        {
+          "location": "body",
+          "reason": "Required value is missing"
+        },
+        {
+          "location": "body",
+          "reason": "Required value is missing"
+        }
+      ]
+    },
+    "request_id": "bdbf0944-6970-49a1-ab3f-24939ea55869"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "bdbf0944-6970-49a1-ab3f-24939ea55869",
+    "x-correlation-id": "bdbf0944-6970-49a1-ab3f-24939ea55869",
+    "content-type": "application/json"
+  },
+  "evidence": "http/json-malformed-fields.json"
+}

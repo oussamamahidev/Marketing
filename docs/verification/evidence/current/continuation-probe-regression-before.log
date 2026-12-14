@@ -1,0 +1,25 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_local_probe_registers_on_existing_worker _________________
+
+worker_settings = Settings(ENVIRONMENT='test', LOG_LEVEL='INFO', OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=None, OTEL_TRACES_SAMPLE_RATE=None, ..._STREAM_DURATION_SECONDS=300, RTO_MINUTES=60, RPO_MINUTES=15, BACKUP_RETENTION_DAYS=30, RESTORE_TEST_FREQUENCY_DAYS=90)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x792fc8327490>
+
+    def test_local_probe_registers_on_existing_worker(
+        worker_settings: Settings, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(celery_app, "load_settings", lambda: worker_settings)
+        worker = celery_app.create_celery_app(worker_settings)
+        worker.finalize()
+        name = "marketing_ai.local_worker_probe"
+        worker.tasks.pop(name, None)
+        path = Path(__file__).resolve().parents[3] / "scripts/docker/worker_probe.py"
+        runpy.run_path(str(path))
+>       assert name in worker.tasks
+E       AssertionError: assert 'marketing_ai.local_worker_probe' in {'marketing_ai.start_performance_sync': <@task: marketing_ai.start_performance_sync of marketing_ai at 0x792fc834da90>...marketing_ai.purge_assistant_history': <@task: marketing_ai.purge_assistant_history of marketing_ai at 0x792fc834da90>}
+E        +  where {'marketing_ai.start_performance_sync': <@task: marketing_ai.start_performance_sync of marketing_ai at 0x792fc834da90>...marketing_ai.purge_assistant_history': <@task: marketing_ai.purge_assistant_history of marketing_ai at 0x792fc834da90>} = <Celery marketing_ai at 0x792fc834da90>.tasks
+
+tests/integration/workers/test_local_probe_registration.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/workers/test_local_probe_registration.py::test_local_probe_registers_on_existing_worker
+1 failed in 0.17s

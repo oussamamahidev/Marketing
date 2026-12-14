@@ -1,0 +1,101 @@
+
+> maroc-affiliate-frontend@0.1.0 contracts:check
+> node scripts/contracts.mjs check && openapi-typescript docs/openapi.snapshot.json -o src/shared/api/generated.ts --check
+
+PASS backend-contract.snapshot.json
+PASS openapi.snapshot.json
+✨ openapi-typescript 7.13.0
+
+> maroc-affiliate-frontend@0.1.0 lint
+> eslint .
+
+
+> maroc-affiliate-frontend@0.1.0 typecheck
+> tsc --noEmit
+
+
+> maroc-affiliate-frontend@0.1.0 test:run
+> vitest run
+
+
+ RUN  v5.0.3 /home/oussama/Documents/marketing_ai/frontend
+
+
+ Test Files  15 passed (15)
+      Tests  189 passed (189)
+   Start at  12:48:18
+   Duration  6.83s (tests 48%, environment 24%, import 12%, setup 10%, transform 5%)
+
+    Isolate  15 workers spawned · ~556ms startup each (spawn + environment, per file)
+             at least ~1.53s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> maroc-affiliate-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 2172 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                            0.75 kB │ gzip:  0.42 kB
+dist/assets/index-BoC9APod.css            43.90 kB │ gzip:  9.95 kB
+dist/assets/plus-BPq2Cobt.js               0.18 kB │ gzip:  0.17 kB
+dist/assets/shield-alert-wAEi6jrK.js       0.38 kB │ gzip:  0.28 kB
+dist/assets/package-yUvBGrCY.js            0.40 kB │ gzip:  0.27 kB
+dist/assets/contracts-DdfMeM1c.js          0.49 kB │ gzip:  0.32 kB
+dist/assets/hooks-eywBN9SE.js              0.59 kB │ gzip:  0.37 kB
+dist/assets/CursorControls-s0n__l4J.js     1.11 kB │ gzip:  0.59 kB
+dist/assets/ReportingPeriod-C4ZyWKnA.js    1.23 kB │ gzip:  0.63 kB
+dist/assets/useMutation-Du5UqeUS.js        2.34 kB │ gzip:  0.97 kB
+dist/assets/Proposals-CBVtc9vR.js          2.55 kB │ gzip:  1.04 kB
+dist/assets/Selectors-DTnu3FFz.js          4.03 kB │ gzip:  1.58 kB
+dist/assets/Notifications-CcuuIMEt.js      4.31 kB │ gzip:  2.00 kB
+dist/assets/Controls-FpD6r_37.js           4.98 kB │ gzip:  1.97 kB
+dist/assets/Summary-EDEc52bd.js            5.99 kB │ gzip:  1.79 kB
+dist/assets/Connections-DUxYQkn7.js        7.41 kB │ gzip:  2.70 kB
+dist/assets/Wizard-DS38d7aZ.js             9.09 kB │ gzip:  3.33 kB
+dist/assets/Analytics-RYYAs9br.js         11.26 kB │ gzip:  3.83 kB
+dist/assets/Review-DD5NJ71N.js            14.59 kB │ gzip:  4.17 kB
+dist/assets/Campaigns-BxP89Cgi.js         18.30 kB │ gzip:  5.54 kB
+dist/assets/Assistant-BtPZc0l4.js         20.69 kB │ gzip:  6.49 kB
+dist/assets/Settings-Dxqqvnwk.js          35.08 kB │ gzip: 12.83 kB
+dist/assets/components-D78XpGzp.js       255.72 kB │ gzip: 79.65 kB
+dist/assets/index-pfISC-B9.js            313.76 kB │ gzip: 95.97 kB
+
+✓ built in 353ms
+
+> maroc-affiliate-frontend@0.1.0 build:harness
+> vite build --config vite.harness.config.ts
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 2172 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-harness/index.html                            0.51 kB │ gzip:  0.32 kB
+dist-harness/assets/index-BByCeY-F.css            41.78 kB │ gzip:  9.45 kB
+dist-harness/assets/plus-BPq2Cobt.js               0.18 kB │ gzip:  0.17 kB
+dist-harness/assets/shield-alert-wAEi6jrK.js       0.38 kB │ gzip:  0.28 kB
+dist-harness/assets/package-yUvBGrCY.js            0.40 kB │ gzip:  0.27 kB
+dist-harness/assets/contracts-DdfMeM1c.js          0.49 kB │ gzip:  0.32 kB
+dist-harness/assets/hooks-gPi3qKFY.js              0.59 kB │ gzip:  0.37 kB
+dist-harness/assets/CursorControls-s0n__l4J.js     1.11 kB │ gzip:  0.59 kB
+dist-harness/assets/ReportingPeriod-BE1s9zIP.js    1.23 kB │ gzip:  0.63 kB
+dist-harness/assets/useMutation-Dc_XWaI_.js        2.34 kB │ gzip:  0.97 kB
+dist-harness/assets/Proposals-DsrtgS6L.js          2.55 kB │ gzip:  1.04 kB
+dist-harness/assets/Selectors-DddVuRTH.js          4.03 kB │ gzip:  1.58 kB
+dist-harness/assets/Notifications-BGchm0zX.js      4.31 kB │ gzip:  1.99 kB
+dist-harness/assets/Controls-B2NP9VDe.js           4.98 kB │ gzip:  1.97 kB
+dist-harness/assets/Summary-EDEc52bd.js            5.99 kB │ gzip:  1.79 kB
+dist-harness/assets/Connections-bvJWThVK.js        7.41 kB │ gzip:  2.70 kB
+dist-harness/assets/Wizard-BurMTagQ.js             9.09 kB │ gzip:  3.33 kB
+dist-harness/assets/Analytics-CpKcEIGl.js         11.26 kB │ gzip:  3.83 kB
+dist-harness/assets/Review-B_xHNMai.js            14.59 kB │ gzip:  4.17 kB
+dist-harness/assets/Campaigns-Bk6NulJq.js         18.30 kB │ gzip:  5.54 kB
+dist-harness/assets/Assistant-DXkAJln_.js         20.69 kB │ gzip:  6.49 kB
+dist-harness/assets/Settings-Dxqqvnwk.js          35.08 kB │ gzip: 12.83 kB
+dist-harness/assets/components-D78XpGzp.js       255.72 kB │ gzip: 79.65 kB
+dist-harness/assets/index-u1sEdiLB.js            312.81 kB │ gzip: 95.60 kB
+
+✓ built in 294ms

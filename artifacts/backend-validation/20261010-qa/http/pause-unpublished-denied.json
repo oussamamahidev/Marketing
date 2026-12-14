@@ -1,0 +1,38 @@
+{
+  "case": "pause-unpublished-denied",
+  "phase": "P14",
+  "timestamp": "2026-10-10T00:45:43.906302+00:00",
+  "status": "PASS",
+  "expected_http": [
+    409
+  ],
+  "observed": "HTTP 409",
+  "duration_seconds": 0.011697243000526214,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaigns/83d2a3eb-9bd4-4c5e-b457-2fd76684a2af/pause",
+    "seller_index": 0,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "stuck-pause"
+    }
+  },
+  "http_status": 409,
+  "response": {
+    "error": {
+      "code": "STATE_CONFLICT",
+      "message": "Resource state conflicts with this request",
+      "details": []
+    },
+    "request_id": "7dfc796e-f8e2-4f73-8456-d8b2e3bbc645"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "7dfc796e-f8e2-4f73-8456-d8b2e3bbc645",
+    "x-correlation-id": "7dfc796e-f8e2-4f73-8456-d8b2e3bbc645",
+    "content-type": "application/json"
+  },
+  "evidence": "http/pause-unpublished-denied.json"
+}

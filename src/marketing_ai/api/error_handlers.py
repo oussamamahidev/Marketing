@@ -4,6 +4,8 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
 
@@ -26,6 +28,10 @@ ERRORS: dict[ErrorCode, tuple[int, str]] = {
     ErrorCode.RATE_LIMITED: (429, "Request limit reached"),
     ErrorCode.UPSTREAM_INVALID_RESPONSE: (502, "Invalid upstream response"),
     ErrorCode.DEPENDENCY_UNAVAILABLE: (503, "Required dependency is unavailable"),
+    ErrorCode.META_WRITES_DISABLED: (
+        503,
+        "Meta writes are temporarily disabled by an administrator",
+    ),
     ErrorCode.UPSTREAM_TIMEOUT: (504, "Upstream request timed out"),
     ErrorCode.INVALID_AI_OUTPUT: (422, "AI output could not be validated"),
     ErrorCode.AI_BUDGET_EXCEEDED: (429, "AI generation budget reached"),
@@ -38,6 +44,23 @@ def error_response(request: Request, error: ApplicationError) -> JSONResponse:
     status, message = ERRORS[error.code]
     request_id = getattr(request.state, "request_id", None) or str(uuid4())
     correlation_id = getattr(request.state, "correlation_id", None) or request_id
+    # The outer ServerErrorMiddleware response cannot travel through user
+    # middleware after an unexpected exception; protect it here as well.
+    from marketing_ai.security.headers import API_HEADERS, CORS_EXPOSE_HEADERS
+
+    headers = dict(API_HEADERS) | {"X-Request-ID": request_id, "X-Correlation-ID": correlation_id}
+    settings = getattr(request.app.state, "settings", None)
+    origins = request.headers.getlist("origin")
+    origin = origins[0] if len(origins) == 1 else None
+    if settings is not None and origin in settings.CORS_ALLOW_ORIGINS:
+        assert origin is not None
+        headers.update(
+            {
+                "Access-Control-Allow-Origin": origin,
+                "Vary": "Origin",
+                "Access-Control-Expose-Headers": ", ".join(CORS_EXPOSE_HEADERS),
+            }
+        )
     return JSONResponse(
         status_code=status,
         content={
@@ -51,7 +74,7 @@ def error_response(request: Request, error: ApplicationError) -> JSONResponse:
             },
             "request_id": request_id,
         },
-        headers={"X-Request-ID": request_id, "X-Correlation-ID": correlation_id},
+        headers=headers,
     )
 
 
@@ -90,6 +113,10 @@ async def handle_validation_error(request: Request, exc: Exception) -> JSONRespo
     return error_response(request, ApplicationError(ErrorCode.VALIDATION_FAILED, details=details))
 
 
+async def handle_database_unavailable(request: Request, exc: Exception) -> JSONResponse:
+    return error_response(request, ApplicationError(ErrorCode.DEPENDENCY_UNAVAILABLE))
+
+
 async def handle_unexpected_error(request: Request, exc: Exception) -> JSONResponse:
     return error_response(request, ApplicationError(ErrorCode.INTERNAL_ERROR))
 
@@ -98,4 +125,6 @@ def register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(ApplicationError, handle_application_error)
     app.add_exception_handler(HTTPException, handle_http_error)
     app.add_exception_handler(RequestValidationError, handle_validation_error)
+    app.add_exception_handler(OperationalError, handle_database_unavailable)
+    app.add_exception_handler(PoolTimeoutError, handle_database_unavailable)
     app.add_exception_handler(Exception, handle_unexpected_error)

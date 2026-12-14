@@ -1,0 +1,1 @@
+Inspected 234 artifacts; 35 explicit checks.

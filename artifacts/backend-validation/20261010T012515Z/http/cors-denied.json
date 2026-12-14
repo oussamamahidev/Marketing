@@ -1,0 +1,38 @@
+{
+  "case": "cors-denied",
+  "phase": "P20",
+  "timestamp": "2026-10-10T01:25:30.825023+00:00",
+  "status": "PASS",
+  "expected_http": [
+    403
+  ],
+  "observed": "HTTP 403",
+  "duration_seconds": 0.0016462570001749555,
+  "request": {
+    "method": "GET",
+    "path": "/health/live",
+    "seller_index": null,
+    "body": null,
+    "headers": {
+      "Origin": "https://evil.example"
+    }
+  },
+  "http_status": 403,
+  "response": {
+    "error": {
+      "code": "FORBIDDEN",
+      "message": "Action is not permitted",
+      "details": []
+    },
+    "request_id": "9e47d3c9-54a6-4e41-a10d-ccb68231009a"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "9e47d3c9-54a6-4e41-a10d-ccb68231009a",
+    "x-correlation-id": "9e47d3c9-54a6-4e41-a10d-ccb68231009a",
+    "content-type": "application/json"
+  },
+  "evidence": "http/cors-denied.json"
+}

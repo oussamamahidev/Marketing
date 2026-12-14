@@ -1,0 +1,38 @@
+{
+  "case": "foreign-approval",
+  "phase": "P11",
+  "timestamp": "2026-10-10T01:25:30.994263+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.00517882600070152,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/dcec10bc-b479-4852-8a1a-6cf377c720ac/approvals/60069acd-da10-4f60-a5ef-138e025c915a/decision",
+    "seller_index": 1,
+    "body": {
+      "decision": "APPROVE"
+    },
+    "headers": {}
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "0aa449e0-ae23-4907-ab78-da12d0f22125"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "0aa449e0-ae23-4907-ab78-da12d0f22125",
+    "x-correlation-id": "0aa449e0-ae23-4907-ab78-da12d0f22125",
+    "content-type": "application/json"
+  },
+  "evidence": "http/foreign-approval.json"
+}

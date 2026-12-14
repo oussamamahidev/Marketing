@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #17334A
+skinparam ArrowColor #11776D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #D9F1EA
+skinparam ParticipantBorderColor #166859
+skinparam LifeLineBorderColor #65938B
+skinparam classBackgroundColor #E7F5F2
+skinparam classBorderColor #15685C
+skinparam activityBackgroundColor #E5F3EF
+skinparam activityBorderColor #22796C
+skinparam stateBackgroundColor #E5F3EF
+skinparam stateBorderColor #22695D
+skinparam usecaseBackgroundColor #EDF5F6
+skinparam usecaseBorderColor #136C63
+skinparam dpi 205
+participant "Seller" as P0
+participant "Wizard" as P1
+participant "Host catalog" as P2
+participant "API" as P3
+participant "Commerce" as P4
+autonumber
+P0 -> P1 : select account
+P1 -> P2 : listProducts
+P2 --> P1 : product summaries
+P0 -> P1 : select product
+P1 -> P2 : listCreatives for product
+P2 --> P1 : approved candidates
+P1 -> P3 : submit selected IDs
+P3 -> P4 : read seller facts again
+P4 --> P3 : authorized facts or failure
+@enduml

@@ -1,0 +1,174 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  1.288MB
+Step 1/22 : FROM ghcr.io/astral-sh/uv:0.11.26@sha256:3d868e555f8f1dbc324afa005066cd11e1053fc4743b9808ca8025283e65efa5 AS uv
+ ---> 3d868e555f8f
+Step 2/22 : FROM python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 AS builder
+ ---> a2b82f3c4855
+Step 3/22 : COPY --from=uv /uv /usr/local/bin/uv
+ ---> Using cache
+ ---> 2c4f60453b81
+Step 4/22 : WORKDIR /app
+ ---> Using cache
+ ---> aab5b8b7f9bf
+Step 5/22 : ENV UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy
+ ---> Using cache
+ ---> 355ff350fac6
+Step 6/22 : COPY pyproject.toml uv.lock README.md ./
+ ---> Using cache
+ ---> bcb2106b9466
+Step 7/22 : COPY src/ ./src/
+ ---> db85edb99620
+Step 8/22 : RUN uv sync --locked --no-dev --no-editable --no-cache
+ ---> Running in 4b1f1bac4a59
+[91mUsing CPython 3.14.8 interpreter at: /usr/local/bin/python3
+Creating virtual environment at: .venv
+[0m[91mResolved 119 packages in 0.77ms
+[0m[91m   Building marketing-ai @ file:///app
+[0m[91m      Built marketing-ai @ file:///app
+[0m[91mDownloading pydantic-core (2.0MiB)
+[0m[91mDownloading uvloop (4.1MiB)
+[0m[91mDownloading psycopg-binary (5.0MiB)
+[0m[91mDownloading zstandard (5.3MiB)
+[0m[91mDownloading sqlalchemy (3.2MiB)
+[0m[91m Downloaded pydantic-core
+[0m[91m Downloaded sqlalchemy
+[0m[91m Downloaded uvloop
+[0m[91m Downloaded psycopg-binary
+[0m[91m Downloaded zstandard
+[0m[91mPrepared 83 packages in 13.21s
+[0m[91mInstalled 83 packages in 261ms
+ + alembic==1.20.0
+ + amqp==5.4.0[0m[91m
+ + annotated-doc==0.0.5
+ + annotated-types==0.8.0
+ + anyio==4.[0m[91m15.1
+[0m[91m + billiard==4.3.0
+ +[0m[91m celery==5[0m[91m.6.3
+[0m[91m + certifi[0m[91m==2026.7.[0m[91m22
+[0m[91m + charset-normalizer[0m[91m==3.5.1
+ + [0m[91mclick==8.5.0
+ + click-didyoumean==0.3.1
+ [0m[91m+ click-plugins==[0m[91m1.[0m[91m1.1[0m[91m.2
+ +[0m[91m click-repl==0.4[0m[91m.0[0m[91m
+ +[0m[91m distro[0m[91m==1.9.[0m[91m0
+ + fastapi==0.141.1[0m[91m
+ + googleapis-common-protos==1.75.5[0m[91m
+ + greenlet==3[0m[91m.5.[0m[91m6
+ + [0m[91mh11==0.[0m[91m16.0[0m[91m
+ + httpcore[0m[91m==1[0m[91m.0.[0m[91m9
+ + [0m[91mhttpcore2==[0m[91m2.13.0
+[0m[91m +[0m[91m httptools[0m[91m==0.8.0
+ + httpx==0.[0m[91m28.1
+ + httpx2==2.13.[0m[91m0
+ [0m[91m+ [0m[91midna==3.20[0m[91m
+ [0m[91m+ [0m[91mjsonpatch==[0m[91m1.33[0m[91m
+ + jsonpointer[0m[91m==3[0m[91m.1.1
+ + [0m[91mkombu==5.6.2[0m[91m
+ + langchain-core==1[0m[91m.6.6
+ [0m[91m+ langchain-protocol[0m[91m==0[0m[91m.0.19[0m[91m
+ [0m[91m+[0m[91m langgraph==[0m[91m1.2.12
+ + langgraph-checkpoint[0m[91m==4.2.0
+[0m[91m + [0m[91mlanggraph-prebuilt==[0m[91m1.1.[0m[91m0
+ + langgraph-sdk==0.4.5
+[0m[91m + langsmith[0m[91m==0.14.1[0m[91m
+ + mako[0m[91m==1.4.3
+ [0m[91m+ marketing-ai==0.1.0 (from file:///app)[0m[91m
+ + markupsafe==3.0.[0m[91m3
+ +[0m[91m opentelemetry-api[0m[91m==1.45.[0m[91m1
+ +[0m[91m opentelemetry-exporter-http-transport==0[0m[91m.66b1[0m[91m
+ + opentelemetry-exporter-otlp-common[0m[91m==0.66b[0m[91m1
+ +[0m[91m opentelemetry-exporter-otlp-proto-common[0m[91m==1.45.1
+[0m[91m + opentelemetry-exporter-otlp-proto-http[0m[91m==1.45.[0m[91m1
+ +[0m[91m opentelemetry-proto[0m[91m==1.45.1[0m[91m
+ + [0m[91mopentelemetry-sdk==1.[0m[91m45.1
+ +[0m[91m opentelemetry-semantic-conventions[0m[91m==0.66b1[0m[91m
+ + orjson[0m[91m==3.12.[0m[91m0
+ [0m[91m+ ormsgpack==1.[0m[91m12.2
+ [0m[91m+ [0m[91mpackaging==26.3[0m[91m
+ + [0m[91mprometheus-client==0.26[0m[91m.0
+ [0m[91m+ prompt-toolkit==3[0m[91m.0[0m[91m.53
+ [0m[91m+ [0m[91mprotobuf==7.[0m[91m36.2
+[0m[91m + [0m[91mpsycopg==3[0m[91m.3.6[0m[91m
+ + [0m[91mpsycopg-binary==[0m[91m3.3.[0m[91m6
+ +[0m[91m pydantic[0m[91m==2.13.[0m[91m5
+ [0m[91m+ pydantic-core[0m[91m==2.46.5[0m[91m
+ + pydantic-settings==2.[0m[91m15.0
+ +[0m[91m python-dateutil==2.9.[0m[91m0.post0
+ + python-dotenv==[0m[91m1.2.[0m[91m3
+ +[0m[91m pyyaml==[0m[91m6.0[0m[91m.3
+[0m[91m + redis[0m[91m==6.[0m[91m4.0
+[0m[91m +[0m[91m requests[0m[91m==2.[0m[91m34.2[0m[91m
+ [0m[91m+ [0m[91mrequests-toolbelt==[0m[91m1.0[0m[91m.0
+[0m[91m +[0m[91m sentry-sdk[0m[91m==2[0m[91m.71.0[0m[91m
+ [0m[91m+ [0m[91msix==[0m[91m1.17[0m[91m.0[0m[91m
+ [0m[91m+ [0m[91msniffio==[0m[91m1.3.[0m[91m1
+[0m[91m +[0m[91m sqlalchemy[0m[91m==2[0m[91m.0.[0m[91m54
+[0m[91m + [0m[91mstarlette==1[0m[91m.6.0
+ +[0m[91m tenacity[0m[91m==9.1.[0m[91m4
+[0m[91m + [0m[91mtruststore==[0m[91m0.10[0m[91m.4
+[0m[91m +[0m[91m typing-extensions[0m[91m==4.[0m[91m16.0[0m[91m
+ [0m[91m+ typing-inspection[0m[91m==0[0m[91m.4.[0m[91m4
+ [0m[91m+ [0m[91mtzdata==[0m[91m2026.4[0m[91m
+ [0m[91m+ tzlocal[0m[91m==5.4.[0m[91m4
+ [0m[91m+ [0m[91murllib3==2.[0m[91m8.0
+[0m[91m + [0m[91muuid-utils==0[0m[91m.17.1[0m[91m
+ + uvicorn==0.53.0
+[0m[91m +[0m[91m uvloop==[0m[91m0.22.[0m[91m1
+ [0m[91m+ [0m[91mvine==5[0m[91m.1.[0m[91m0
+ [0m[91m+ watchfiles==[0m[91m1.[0m[91m3[0m[91m.0
+[0m[91m +[0m[91m wcwidth[0m[91m==0.9.1[0m[91m
+ + [0m[91mwebsockets==16.1[0m[91m.1
+[0m[91m + xxhash[0m[91m==4.0[0m[91m.1
+ [0m[91m+ zstandard==0.25.[0m[91m0
+[0m ---> Removed intermediate container 4b1f1bac4a59
+ ---> da8b2bf25391
+Step 9/22 : FROM python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 AS runtime
+ ---> a2b82f3c4855
+Step 10/22 : ENV PATH="/app/.venv/bin:$PATH"     PYTHONUNBUFFERED=1     PYTHONDONTWRITEBYTECODE=1
+ ---> Using cache
+ ---> 24f25f0d138f
+Step 11/22 : RUN groupadd --system app && useradd --system --gid app --no-create-home app
+ ---> Using cache
+ ---> a0089eacd8f8
+Step 12/22 : WORKDIR /app
+ ---> Using cache
+ ---> 87a000dfc739
+Step 13/22 : COPY --from=builder /app/.venv /app/.venv
+ ---> 84b96e3f597d
+Step 14/22 : COPY alembic.ini ./
+ ---> 9d39fa5b9abb
+Step 15/22 : COPY migrations/ ./migrations/
+ ---> 7d065dc5d94e
+Step 16/22 : ARG VCS_REF=unknown
+ ---> Running in 9c8ec273bae3
+ ---> Removed intermediate container 9c8ec273bae3
+ ---> 3535b784ab67
+Step 17/22 : ARG BUILD_DATE=unknown
+ ---> Running in 26b4975c9067
+ ---> Removed intermediate container 26b4975c9067
+ ---> b5046823fcff
+Step 18/22 : LABEL org.opencontainers.image.title="Maroc Affiliate Marketing AI"       org.opencontainers.image.revision="$VCS_REF"       org.opencontainers.image.created="$BUILD_DATE"
+ ---> Running in 457c5990e8f6
+ ---> Removed intermediate container 457c5990e8f6
+ ---> 2d08f1b9ee63
+Step 19/22 : USER app:app
+ ---> Running in db8e2a572776
+ ---> Removed intermediate container db8e2a572776
+ ---> fad317a683ec
+Step 20/22 : HEALTHCHECK CMD ["python", "-m", "marketing_ai.operations.healthcheck", "api"]
+ ---> Running in 0786248a707c
+ ---> Removed intermediate container 0786248a707c
+ ---> 9de366a2a92c
+Step 21/22 : EXPOSE 8000
+ ---> Running in 19536d153e9a
+ ---> Removed intermediate container 19536d153e9a
+ ---> 949372861b18
+Step 22/22 : CMD ["uvicorn", "marketing_ai.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+ ---> Running in 6e67934e959d
+ ---> Removed intermediate container 6e67934e959d
+ ---> 5fc1ef36e05e
+Successfully built 5fc1ef36e05e
+Successfully tagged marketing-ai-p22:validated

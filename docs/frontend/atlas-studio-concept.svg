@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title description">
+  <title id="title">Atlas Studio — creative concept for Maroc Affiliate</title>
+  <desc id="description">A static visual design board showing a forest-green navigation rail, warm ivory dashboard, editorial typography, saffron campaign action and honest empty analytics states, with a compact mobile version. This is a design concept, not a running application or live data.</desc>
+  <defs>
+    <filter id="shadow" x="-15%" y="-15%" width="140%" height="145%"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#192E29" flood-opacity="0.09"/></filter>
+    <clipPath id="desktop"><rect x="48" y="170" width="1176" height="780" rx="22"/></clipPath>
+    <clipPath id="phone"><rect x="1282" y="244" width="262" height="586" rx="30"/></clipPath>
+    <clipPath id="hero"><rect x="312" y="326" width="864" height="205" rx="18"/></clipPath>
+    <g id="mark" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M0-15 6-6 15 0 6 6 0 15-6 6-15 0-6-6Z"/><path d="M-10-10H10V10H-10Z"/><circle r="3"/></g>
+    <g id="grid" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="-7" y="-7" width="5" height="5" rx="1"/><rect x="2" y="-7" width="5" height="5" rx="1"/><rect x="-7" y="2" width="5" height="5" rx="1"/><rect x="2" y="2" width="5" height="5" rx="1"/></g>
+    <g id="campaign" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m-7-3 12-4v14l-12-4Z"/><path d="m-4 4 2 5h3l-1-6"/><path d="M8-3h3M8 3h3"/></g>
+    <g id="chart" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M-8-8V8H9M-4 4V0M1 4v-9M6 4v-5"/></g>
+    <g id="chat" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M-5-7H5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H-2l-5 4V4a3 3 0 0 1-1-2v-6a3 3 0 0 1 3-3Z"/><path d="M-4-1H4"/></g>
+    <g id="link" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m-2-2 3-3a4 4 0 0 1 6 6L4 4M2 2l-3 3a4 4 0 0 1-6-6l3-3M-3 3l6-6"/></g>
+    <g id="arrow" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M-6 0H7M2-5l5 5-5 5"/></g>
+    <g id="bell" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M-7 5h14L5 2v-6a5 5 0 0 0-10 0v6ZM-2 8h4"/></g>
+  </defs>
+  <rect width="1600" height="1100" fill="#EEEADD"/>
+  <text x="48" y="73" font-family="DejaVu Serif,serif" font-size="54" fill="#192E29" letter-spacing="-1.5">Atlas Studio.</text>
+  <text x="49" y="113" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#56675B">A creative workspace for ideas, evidence and clear decisions.</text>
+  <rect x="1229" y="51" width="323" height="34" rx="17" fill="#E1E6DC"/>
+  <text x="1390" y="73" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="11" font-weight="700" fill="#163F35" letter-spacing="1">MAROC AFFILIATE · DESIGN CONCEPT</text>
+  <text x="1549" y="114" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#56675B">Original art direction · no live data</text>
+
+  <rect x="48" y="170" width="1176" height="780" rx="22" fill="#F7F4EB" filter="url(#shadow)"/>
+  <g clip-path="url(#desktop)">
+    <rect x="48" y="170" width="224" height="780" fill="#163F35"/>
+    <use href="#mark" x="82" y="218" color="#F0B544"/>
+    <text x="111" y="212" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFEFA">Maroc</text>
+    <text x="111" y="233" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFEFA">Affiliate</text>
+    <text x="73" y="280" font-family="DejaVu Sans,sans-serif" font-size="10" letter-spacing="2" fill="#C6D8CA">SELLER WORKSPACE</text>
+    <rect x="63" y="299" width="192" height="46" rx="10" fill="#F0B544"/>
+    <use href="#grid" x="86" y="322" color="#192E29"/>
+    <text x="111" y="327" font-family="DejaVu Sans,sans-serif" font-size="14" font-weight="700" fill="#192E29">Overview</text>
+    <use href="#campaign" x="86" y="375" color="#E5EDDF"/>
+    <text x="111" y="380" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#E5EDDF">Campaigns</text>
+    <use href="#chart" x="86" y="426" color="#E5EDDF"/>
+    <text x="111" y="431" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#E5EDDF">Analytics</text>
+    <use href="#chat" x="86" y="477" color="#E5EDDF"/>
+    <text x="111" y="482" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#E5EDDF">Assistant</text>
+    <use href="#link" x="86" y="528" color="#E5EDDF"/>
+    <text x="111" y="533" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#E5EDDF">Connections</text>
+    <path d="M72 568H247" stroke="#496B5C"/>
+    <text x="76" y="601" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#C6D8CA">Help &amp; account settings</text>
+    <g fill="none" stroke="#496B5C" stroke-width="1.2" opacity="0.55"><path d="M66 770 151 685 236 770 151 855Z"/><path d="M92 770 151 711 210 770 151 829Z"/><path d="M119 770 151 738 183 770 151 802Z"/><path d="M66 855 151 770 236 855"/></g>
+    <text x="77" y="881" font-family="DejaVu Serif,serif" font-size="18" fill="#FFFEFA">Your next move.</text>
+    <text x="77" y="902" font-family="DejaVu Serif,serif" font-size="16" fill="#FFFEFA">Made with intention.</text>
+    <text x="77" y="919" font-family="DejaVu Sans,sans-serif" font-size="10" fill="#C6D8CA">IDEAS → EVIDENCE → DECISIONS</text>
+
+    <text x="312" y="208" font-family="DejaVu Sans,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#56675B">WORKSPACE / OVERVIEW</text>
+    <circle cx="1090" cy="204" r="17" fill="#FFFEFA" stroke="#DEDCCE"/>
+    <use href="#bell" x="1090" y="204" color="#192E29"/>
+    <rect x="1121" y="188" width="55" height="33" rx="16" fill="#E8EDE3"/>
+    <text x="1148" y="209" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="11" font-weight="700" fill="#163F35">MA</text>
+    <text x="310" y="275" font-family="DejaVu Serif,serif" font-size="43" fill="#192E29" letter-spacing="-1.6">Your next move.</text>
+    <text x="312" y="302" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#56675B">A place to shape campaigns and see what the evidence says.</text>
+
+    <g clip-path="url(#hero)">
+      <rect x="312" y="326" width="864" height="205" rx="18" fill="#163F35"/>
+      <text x="340" y="360" font-family="DejaVu Sans,sans-serif" font-size="10" fill="#D8E6D9" letter-spacing="2">THE CAMPAIGN STUDIO</text>
+      <text x="339" y="403" font-family="DejaVu Serif,serif" font-size="34" fill="#FFFEFA" letter-spacing="-0.5">Good ideas. Clear decisions.</text>
+      <text x="341" y="432" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#D8E6D9">Build a proposal with context. Review before you act.</text>
+      <rect x="340" y="461" width="181" height="43" rx="9" fill="#F0B544"/>
+      <text x="356" y="488" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="700" fill="#192E29">Create a proposal</text>
+      <use href="#arrow" x="502" y="483" color="#192E29"/>
+      <text x="538" y="488" font-family="DejaVu Sans,sans-serif" font-size="11" fill="#D8E6D9">When your account is ready</text>
+      <g fill="none" stroke="#6F9375" stroke-width="1.4"><path d="M946 553V441a92 92 0 0 1 184 0v112"/><path d="M928 553V441a110 110 0 0 1 220 0v112"/><path d="M910 553V441a128 128 0 0 1 256 0v112"/><path d="M892 553V441a146 146 0 0 1 292 0v112"/></g>
+      <path d="M998 378 1042 334 1086 378 1042 422Z" fill="none" stroke="#F0B544" stroke-width="1.3"/>
+      <circle cx="1042" cy="378" r="16" fill="#F0B544"/>
+      <path d="M982 496H1102" stroke="#6F9375" stroke-width="1.4"/>
+    </g>
+
+    <text x="312" y="565" font-family="DejaVu Sans,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#56675B">CAMPAIGN REPORTING</text>
+    <text x="1176" y="565" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="11" fill="#56675B">Choose a campaign to view its metrics</text>
+    <rect x="312" y="581" width="278" height="126" rx="14" fill="#FFFEFA" stroke="#DEDCCE"/>
+    <rect x="605" y="581" width="278" height="126" rx="14" fill="#FFFEFA" stroke="#DEDCCE"/>
+    <rect x="898" y="581" width="278" height="126" rx="14" fill="#FFFEFA" stroke="#DEDCCE"/>
+    <text x="332" y="609" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#192E29">Delivered-order ROAS</text>
+    <text x="625" y="609" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#192E29">Estimated contribution</text>
+    <text x="918" y="609" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#192E29">Meta-reported ROAS</text>
+    <text x="331" y="650" font-family="DejaVu Sans,sans-serif" font-size="30" fill="#192E29">—</text>
+    <text x="624" y="650" font-family="DejaVu Sans,sans-serif" font-size="30" fill="#192E29">—</text>
+    <text x="917" y="650" font-family="DejaVu Sans,sans-serif" font-size="30" fill="#192E29">—</text>
+    <text x="332" y="682" font-family="DejaVu Sans,sans-serif" font-size="11" fill="#56675B">Awaiting synced campaign data</text>
+    <text x="625" y="682" font-family="DejaVu Sans,sans-serif" font-size="11" fill="#56675B">No campaign selected</text>
+    <text x="918" y="682" font-family="DejaVu Sans,sans-serif" font-size="11" fill="#56675B">Informational · no data loaded</text>
+
+    <rect x="312" y="728" width="557" height="182" rx="14" fill="#FFFEFA" stroke="#DEDCCE"/>
+    <text x="334" y="760" font-family="DejaVu Serif,serif" font-size="21" fill="#192E29">Your campaigns</text>
+    <text x="847" y="758" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="11" fill="#163F35">View campaigns →</text>
+    <path d="M333 778H848" stroke="#DEDCCE"/>
+    <circle cx="363" cy="831" r="22" fill="#EEF1E7"/>
+    <use href="#campaign" x="363" y="831" color="#295C49"/>
+    <text x="401" y="826" font-family="DejaVu Sans,sans-serif" font-size="14" font-weight="700" fill="#192E29">No campaigns loaded</text>
+    <text x="401" y="851" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#56675B">Your authorized campaigns will appear here.</text>
+    <rect x="890" y="728" width="286" height="182" rx="14" fill="#E9EEDD"/>
+    <use href="#mark" x="919" y="757" color="#295C49"/>
+    <text x="910" y="793" font-family="DejaVu Serif,serif" font-size="21" fill="#192E29">A useful next step.</text>
+    <text x="910" y="821" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#56675B">Check account readiness before</text>
+    <text x="910" y="842" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#56675B">starting your next proposal.</text>
+    <text x="910" y="881" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="700" fill="#163F35">Open connections →</text>
+  </g>
+
+  <text x="1285" y="206" font-family="DejaVu Sans,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#56675B">MOBILE, WITH THE SAME IDENTITY</text>
+  <rect x="1272" y="234" width="282" height="606" rx="38" fill="#192E29" filter="url(#shadow)"/>
+  <g clip-path="url(#phone)">
+    <rect x="1282" y="244" width="262" height="586" fill="#F7F4EB"/>
+    <rect x="1282" y="244" width="262" height="51" fill="#163F35"/>
+    <use href="#mark" transform="translate(1305 270) scale(0.7)" color="#F0B544"/>
+    <text x="1326" y="275" font-family="DejaVu Sans,sans-serif" font-size="11" font-weight="700" fill="#FFFEFA">Maroc Affiliate</text>
+    <path d="M1515 265h13m-13 6h13m-13 6h13" stroke="#FFFEFA" stroke-width="1.5"/>
+    <text x="1300" y="323" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2" fill="#56675B">YOUR WORKSPACE</text>
+    <text x="1299" y="358" font-family="DejaVu Serif,serif" font-size="27" fill="#192E29" letter-spacing="-0.8">Your next move.</text>
+    <rect x="1300" y="379" width="226" height="190" rx="14" fill="#163F35"/>
+    <text x="1315" y="405" font-family="DejaVu Sans,sans-serif" font-size="8" letter-spacing="1.2" fill="#D8E6D9">CAMPAIGN STUDIO</text>
+    <text x="1315" y="439" font-family="DejaVu Serif,serif" font-size="23" fill="#FFFEFA">Good ideas.</text>
+    <text x="1315" y="466" font-family="DejaVu Serif,serif" font-size="23" fill="#FFFEFA">Clear decisions.</text>
+    <text x="1315" y="492" font-family="DejaVu Sans,sans-serif" font-size="10" fill="#D8E6D9">Review before you act.</text>
+    <rect x="1315" y="514" width="174" height="37" rx="8" fill="#F0B544"/>
+    <text x="1328" y="537" font-family="DejaVu Sans,sans-serif" font-size="10" font-weight="700" fill="#192E29">Create a proposal</text>
+    <use href="#arrow" transform="translate(1474 533) scale(0.7)" color="#192E29"/>
+    <text x="1300" y="596" font-family="DejaVu Sans,sans-serif" font-size="9" font-weight="700" letter-spacing="1" fill="#56675B">CAMPAIGN REPORTING</text>
+    <rect x="1300" y="608" width="226" height="88" rx="12" fill="#FFFEFA" stroke="#DEDCCE"/>
+    <text x="1315" y="632" font-family="DejaVu Sans,sans-serif" font-size="11" fill="#192E29">Delivered-order ROAS</text>
+    <text x="1315" y="661" font-family="DejaVu Sans,sans-serif" font-size="24" fill="#192E29">—</text>
+    <text x="1348" y="661" font-family="DejaVu Sans,sans-serif" font-size="9" fill="#56675B">Choose a campaign</text>
+    <rect x="1300" y="708" width="226" height="65" rx="12" fill="#E9EEDD"/>
+    <text x="1315" y="734" font-family="DejaVu Serif,serif" font-size="17" fill="#192E29">A useful next step.</text>
+    <text x="1315" y="756" font-family="DejaVu Sans,sans-serif" font-size="10" fill="#163F35">Open connections →</text>
+    <rect x="1282" y="789" width="262" height="41" fill="#FFFEFA"/>
+    <path d="M1282 789h262" stroke="#DEDCCE"/>
+    <use href="#grid" x="1312" y="808" color="#163F35"/>
+    <use href="#campaign" x="1377" y="808" color="#56675B"/>
+    <use href="#chart" x="1442" y="808" color="#56675B"/>
+    <use href="#chat" x="1507" y="808" color="#56675B"/>
+  </g>
+  <text x="1284" y="880" font-family="DejaVu Serif,serif" font-size="21" fill="#192E29">Warm. Precise. Distinctive.</text>
+  <text x="1284" y="906" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#56675B">Moroccan-inspired original geometry.</text>
+  <text x="1284" y="926" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#56675B">Editorial type. Honest operational states.</text>
+
+  <circle cx="61" cy="1014" r="13" fill="#F7F4EB" stroke="#D5D1C1"/>
+  <text x="84" y="1019" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#192E29">Warm ivory</text>
+  <circle cx="249" cy="1014" r="13" fill="#163F35"/>
+  <text x="272" y="1019" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#192E29">Forest</text>
+  <circle cx="402" cy="1014" r="13" fill="#F0B544"/>
+  <text x="425" y="1019" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#192E29">Saffron</text>
+  <circle cx="565" cy="1014" r="13" fill="#A63736"/>
+  <text x="588" y="1019" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#192E29">Semantic red</text>
+  <text x="1550" y="1019" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#56675B">DESIGN REFERENCE · NOT AN IMPLEMENTED APP</text>
+  <path d="M48 1050H1552" stroke="#D5D1C1"/>
+  <text x="49" y="1077" font-family="DejaVu Sans,sans-serif" font-size="11" fill="#56675B">Creative direction for the five frontend implementation prompts · 11 October 2026</text>
+</svg>

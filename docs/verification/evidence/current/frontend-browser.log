@@ -1,0 +1,125 @@
+
+> maroc-affiliate-frontend@0.1.0 test:e2e
+> npm run build:harness && playwright test
+
+
+> maroc-affiliate-frontend@0.1.0 build:harness
+> vite build --config vite.harness.config.ts
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 2172 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-harness/index.html                            0.51 kB │ gzip:  0.32 kB
+dist-harness/assets/index-BByCeY-F.css            41.78 kB │ gzip:  9.45 kB
+dist-harness/assets/plus-BPq2Cobt.js               0.18 kB │ gzip:  0.17 kB
+dist-harness/assets/shield-alert-wAEi6jrK.js       0.38 kB │ gzip:  0.28 kB
+dist-harness/assets/package-yUvBGrCY.js            0.40 kB │ gzip:  0.27 kB
+dist-harness/assets/contracts-DdfMeM1c.js          0.49 kB │ gzip:  0.32 kB
+dist-harness/assets/hooks-gPi3qKFY.js              0.59 kB │ gzip:  0.37 kB
+dist-harness/assets/CursorControls-s0n__l4J.js     1.11 kB │ gzip:  0.59 kB
+dist-harness/assets/ReportingPeriod-BE1s9zIP.js    1.23 kB │ gzip:  0.63 kB
+dist-harness/assets/useMutation-Dc_XWaI_.js        2.34 kB │ gzip:  0.97 kB
+dist-harness/assets/Proposals-DsrtgS6L.js          2.55 kB │ gzip:  1.04 kB
+dist-harness/assets/Selectors-DddVuRTH.js          4.03 kB │ gzip:  1.58 kB
+dist-harness/assets/Notifications-BGchm0zX.js      4.31 kB │ gzip:  1.99 kB
+dist-harness/assets/Controls-B2NP9VDe.js           4.98 kB │ gzip:  1.97 kB
+dist-harness/assets/Summary-EDEc52bd.js            5.99 kB │ gzip:  1.79 kB
+dist-harness/assets/Connections-bvJWThVK.js        7.41 kB │ gzip:  2.70 kB
+dist-harness/assets/Wizard-BurMTagQ.js             9.09 kB │ gzip:  3.33 kB
+dist-harness/assets/Analytics-CpKcEIGl.js         11.26 kB │ gzip:  3.83 kB
+dist-harness/assets/Review-B_xHNMai.js            14.59 kB │ gzip:  4.17 kB
+dist-harness/assets/Campaigns-Bk6NulJq.js         18.30 kB │ gzip:  5.54 kB
+dist-harness/assets/Assistant-DXkAJln_.js         20.69 kB │ gzip:  6.49 kB
+dist-harness/assets/Settings-Dxqqvnwk.js          35.08 kB │ gzip: 12.83 kB
+dist-harness/assets/components-D78XpGzp.js       255.72 kB │ gzip: 79.65 kB
+dist-harness/assets/index-u1sEdiLB.js            312.81 kB │ gzip: 95.60 kB
+
+✓ built in 281ms
+[WebServer] (node:30651) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30663) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30718) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 43 tests using 4 workers
+
+(node:30779) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30782) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30781) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 401 is redacted without mutation/retry or invented identity failure (904ms)
+  ✓   3 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 403 is redacted without mutation/retry or invented identity failure (918ms)
+  ✓   5 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 404 is redacted without mutation/retry or invented identity failure (596ms)
+  ✓   6 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 409 is redacted without mutation/retry or invented identity failure (593ms)
+  ✓   7 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 422 is redacted without mutation/retry or invented identity failure (589ms)
+  ✓   8 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 429 is redacted without mutation/retry or invented identity failure (595ms)
+  ✓   9 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 502 is redacted without mutation/retry or invented identity failure (635ms)
+  ✓   4 [chromium] › tests/acceptance.spec.ts:220:1 › mobile long-label reports, warnings, focus and touch controls remain usable (3.1s)
+  ✓  11 [chromium] › tests/acceptance.spec.ts:317:1 › seller switch suppresses late in-flight assistant output and clears tab recents (638ms)
+  ✓  12 [chromium] › tests/acceptance.spec.ts:351:1 › cold help navigation waits for the lazy target and moves keyboard focus (438ms)
+  ✓  10 [chromium] › tests/acceptance.spec.ts:301:1 › offline preserves identity and adds no offline financial replay (2.0s)
+  ✓  13 [chromium] › tests/acceptance.spec.ts:367:1 › route regression: missing host preserves distinct access context without data requests (1.2s)
+  ✓  15 [chromium] › tests/foundation.spec.ts:118:1 › boots without identity and preserves honest setup states (1.0s)
+  ✓  16 [chromium] › tests/foundation.spec.ts:129:1 › renders currency blockers and restores focus after a keyboard dialog (1.3s)
+  ✓  17 [chromium] › tests/foundation.spec.ts:147:1 › sends one confirmed DELETE, handles 204 and observes the revoked read (806ms)
+  ✓  19 [chromium] › tests/foundation.spec.ts:174:1 › viewer cannot prepare a campaign (295ms)
+  ✓  18 [chromium] › tests/foundation.spec.ts:160:1 › refetches after a failed disconnect without retrying or claiming rollback (771ms)
+  ✓  20 [chromium] › tests/foundation.spec.ts:181:1 › a 401 removes seller content and returns to the existing identity boundary (571ms)
+  ✓  21 [chromium] › tests/foundation.spec.ts:192:1 › a late seller-A read cannot replace seller-B account data (556ms)
+  ✓  22 [chromium] › tests/foundation.spec.ts:224:1 › mobile navigation has keyboard access, no page overflow and reduced motion (1.1s)
+  ✓  24 [chromium] › tests/foundation.spec.ts:263:1 › seller advertising administrator remains outside platform controls (282ms)
+  ✓  23 [chromium] › tests/foundation.spec.ts:248:1 › authenticated overview remains evidence-free when no campaign is selected (1.0s)
+(node:32730) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [chromium] › tests/foundation.spec.ts:271:1 › browser network failure keeps identity and displays safe access guidance (1.6s)
+(node:32971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  26 [f02-isolated] › tests/proposals.spec.ts:217:1 › isolated full review follows returned values and survives route navigation only (2.3s)
+  ✓  14 [chromium] › tests/acceptance.spec.ts:405:1 › route regression: distinct authenticated workflows and their precise API calls survive hard reload (9.1s)
+  ✓  27 [f02-isolated] › tests/proposals.spec.ts:235:1 › isolated approval offsets and paused publication are explicit with no activation (1.8s)
+(node:33264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  28 [f02-isolated] › tests/proposals.spec.ts:253:1 › unknown response observes available state and reload never creates another write (2.2s)
+(node:33557) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  29 [f02-isolated] › tests/proposals.spec.ts:278:1 › mobile chapters, context disclosure and exact review have no overflow (2.6s)
+  ✓   1 [chromium] › tests/acceptance.spec.ts:164:1 › audit every registered route, safe gates and actual desktop render with long labels (15.5s)
+  ✓  30 [f02-isolated] › tests/proposals.spec.ts:269:1 › pending execution is not reported as confirmed publication (1.8s)
+(node:33780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33789) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33790) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  31 [f04-isolated] › tests/assistant.spec.ts:119:1 › four-intent workbench uses one keyed POST, safe nested results and no financial chat actions (1.7s)
+  ✓  35 [f04-isolated] › tests/assistant.spec.ts:237:1 › platform admin and permission are both required; seller admin makes no control request (395ms)
+  ✓  34 [f04-isolated] › tests/assistant.spec.ts:196:1 › header-only EOF recovers by durable GET and does not resend (902ms)
+  ✓  32 [f04-isolated] › tests/assistant.spec.ts:162:1 › metrics and advice intents preserve their exact contexts and safe destinations (1.1s)
+  ✓  33 [f04-isolated] › tests/assistant.spec.ts:207:1 › notification cursor/unread filtering and deliberate no-body mark-read are truthful (1.0s)
+  ✓  36 [f04-isolated] › tests/assistant.spec.ts:246:1 › global control confirmation is sober and stale conflicts need a fresh explicit action (988ms)
+(node:34534) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34535) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  37 [f04-isolated] › tests/assistant.spec.ts:267:1 › mobile workbench remains keyboard usable without overflow or fictional token animation (1.5s)
+  ✓  39 [f03-isolated] › tests/monitoring.spec.ts:147:1 › campaign filters use actual contracts and reset the UUID cursor (892ms)
+(node:34962) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  40 [f03-isolated] › tests/monitoring.spec.ts:201:1 › daily paging uses a date cursor independent of collection UUID cursors (847ms)
+  ✓  41 [f03-isolated] › tests/monitoring.spec.ts:242:1 › analysis is explicit, metered and advisory with no invented status or apply action (855ms)
+  ✓  38 [f03-isolated] › tests/monitoring.spec.ts:178:1 › editorial report preserves percent units, null gaps and snapshot provenance (2.4s)
+  ✓  42 [f03-isolated] › tests/monitoring.spec.ts:227:1 › ambiguous pause keeps local reconciliation and blocks resume despite external PAUSED (942ms)
+  ✓  43 [f03-isolated] › tests/monitoring.spec.ts:263:1 › mobile report has keyboard interpretation, reduced motion and no page overflow (1.7s)
+
+  43 passed (25.0s)

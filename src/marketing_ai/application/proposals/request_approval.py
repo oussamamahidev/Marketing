@@ -141,7 +141,7 @@ class ProposalApprovalPolicy:
         if not isinstance(creative_status, str) or creative_status not in {"ACTIVE", "APPROVED"}:
             raise ApplicationError(ErrorCode.VALIDATION_FAILED)
         try:
-            stock_decision = validate_stock_before_publish(stock)
+            stock_decision = validate_stock_before_publish(stock, self._config)
             reserved = await self._proposals.reserved_budget_centimes(
                 seller_id=seller_id, excluding_draft_id=draft.draft_id
             )

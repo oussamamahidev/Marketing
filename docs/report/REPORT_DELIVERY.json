@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-24",
+  "pdf": {
+    "file": "Maroc_Affiliate_Internship_Report.pdf",
+    "pages": 60,
+    "sha256": "16e05fd61eed8f6cd44d2c6f8abd49ffb80b8048306e85a956697c652aa7659b"
+  },
+  "source_archive": {
+    "file": "Maroc_Affiliate_Internship_Report_LaTeX.zip",
+    "sha256": "8471ae30912646da2abde46d05ca8b8477d56825601c6f71487f29b03a68234d",
+    "files": 42
+  },
+  "compiler": "Tectonic 0.17.0",
+  "main_chapters": 4,
+  "diagram_sources": 8,
+  "diagram_exports": 0,
+  "pending": [
+    "Personal metadata and acknowledgments",
+    "Approved company profile / personal contribution",
+    "Manual Eraser render/export"
+  ]
+}

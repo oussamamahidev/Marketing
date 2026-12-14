@@ -1,0 +1,13 @@
+claim = await service.claim(
+    seller_id=context.seller_id, execution_id=preparation.execution.execution_id, now=now
+)
+await session.commit()
+if not claim.claimed:
+    response.status_code = status.HTTP_202_ACCEPTED
+    output = execution_output(claim.execution)
+    outcome = "already_claimed"
+    return output
+result = await service.dispatch(
+    seller_id=context.seller_id, execution_id=claim.execution.execution_id, now=now
+)
+await session.commit()

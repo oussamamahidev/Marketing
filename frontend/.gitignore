@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+coverage/
+test-results/
+playwright-report/
+.sites-runtime/
+dist-harness/
+
+# CI output; only sanitized summaries belong in docs/verification.
+npm-audit.json
+frontend-image-scan.json
+candidate-image.tar
+candidate-image.tar.sha256
+candidate-image.id

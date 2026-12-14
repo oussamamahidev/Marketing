@@ -1,212 +1,257 @@
 # Maroc Affiliate AI Marketing Assistant
 
-P01 establishes packaging and tooling; P02 adds configuration, safe logging, request IDs, errors and health endpoints. P03 adds async PostgreSQL sessions, explicit transactions and Alembic. There are no business tables, Meta adapters or AI workflows. Import makes no connections; lifespan creates a lazy database engine, and readiness now checks PostgreSQL. Redis is not yet contacted.
+A FastAPI modular monolith for seller-owned Meta advertising, exact human approval,
+commerce-based profitability and bounded AI suggestions. PostgreSQL owns durable
+state; Redis supports Celery and ephemeral admission/coordination. Atlas Studio is
+the separate frontend in [frontend/README.md](frontend/README.md).
 
-This README owns developer setup and verification commands. Architecture and business policy remain in [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), [BUSINESS_CONSTANTS.md](BUSINESS_CONSTANTS.md), the [architecture overview](docs/architecture/overview.md), [domain glossary](docs/architecture/domain-glossary.md), [non-functional requirements](docs/architecture/non-functional-requirements.md), and [profitability model](docs/architecture/profitability.md). The [P00 validation report](docs/architecture/p00-validation.md) records the prerequisite approval.
+**Current gate: BLOCKED for production.** Local API/database/Redis and independent
+features can run, but real commerce/Meta/AI require owner-supplied integrations and
+financial acceptance. See the [readiness ledger](docs/architecture/production-readiness.md)
+for the outstanding release gates.
 
-## Local setup
+## Try the isolated demo
 
-Install Python 3.14 and uv in the version range required by `pyproject.toml`. Run from this directory:
+Run `./scripts/demo.sh` and open [the simulated seller workspace](http://127.0.0.1:5174/connections).
+It starts with a demo seller, products and sample campaign history. No manual keys are
+required. The banner identifies the simulated Meta, commerce and AI providers.
+Use `./scripts/demo.sh stop` to stop this stack without losing the demo data.
+
+See [demo walkthrough and real Meta reads](docs/DEMO_AND_META_READS.md) for the separate
+`./scripts/meta-read.sh` command and the optional authenticated Graph read adapter.
+
+## Start the whole application locally
+
+From the folder containing this README, with Docker running and Compose 2.30+
+installed, run the following command. No host Python, Node, PostgreSQL, Redis,
+manual passwords or paid provider keys are needed for local startup.
 
 ```bash
+./scripts/dev-up.sh --frontend
+```
+
+Open [Atlas Studio](http://127.0.0.1:5173/dashboard) and [Swagger](http://127.0.0.1:8000/docs).
+The launcher creates or completes the private root `.env`, generates local service
+credentials if absent, applies migrations, and starts PostgreSQL, Redis, FastAPI,
+Celery worker, Beat and Vite. Omit `--frontend` for backend services only.
+The first build requires network access. The launcher lives in this checkout.
+Make sure any copy of the project includes the scripts, local Compose files and frontend.
+
+**“Bring your platform session with you.”** means the browser needs the trusted
+[platform bridge](frontend/docs/host-integration.md). The local server cannot
+create a platform session. See the [manual setup checklist](docs/MANUAL_SETUP_CHECKLIST.md)
+for identity, product data, Meta and OpenAI. Leave paid operations disabled.
+
+## Read the project
+
+Read [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) and
+[BUSINESS_CONSTANTS.md](BUSINESS_CONSTANTS.md) first: they own architecture/safety
+and numeric policy. MVP values are initial assumptions, including delivery cost;
+revisit them using operational data before launch. Required deployment settings
+have no invented defaults. Changes go through typed [Settings](src/marketing_ai/core/config.py).
+
+| Learn / do | Guide |
+|---|---|
+| Context, containers, source boundaries, MVP/V1/V2 | [Architecture overview](docs/architecture/overview.md) |
+| Exact publication commits, state, analytics and SSE | [Request lifecycles](docs/architecture/request-lifecycles.md) |
+| All current routes, errors, dates, replay and streaming | [API conventions](docs/api/conventions.md) |
+| Tables, tenant keys, indexes, audit and migrations | [Database schema](docs/database/schema.md) |
+| Prompt/schema/version review | [Prompt management](docs/ai/prompt-management.md) |
+| Deterministic tests versus hosted model evaluation | [AI evaluation](docs/ai/evaluation.md) |
+| Model/assistant authority and mutation gaps | [Tool permissions](docs/ai/tool-permissions.md) |
+| DB/Redis/Meta/AI/deployment/revocation/reconciliation incidents | [Incident index](docs/runbooks/incident-index.md) |
+| Evidence, blockers and intern/mentor sign-off | [Production readiness](docs/architecture/production-readiness.md) |
+| Detailed P00–P23/F01–F05 explanations | [Learning index](docs/learning/README.md) and [project guide](docs/learning/PROJECT_GUIDE.md) |
+
+Older guides include historical commands. Use the launcher above for the local
+stack. The following host installation and separate Compose overlay are optional.
+
+## Clone, dependencies and configuration
+
+For host Python development only, use the actual Git repository. Skip this
+section when using the Docker launcher. A manually copied template defaults
+to `CORS_ALLOW_ORIGINS=[]`, which blocks browser access until you set the
+two exact local origins in the checklist. The launcher preserves a supplied list.
+
+```bash
+git clone https://github.com/oussamamahidev/Marketing.git marketing_ai
+cd marketing_ai
 uv sync --locked
 uv run --locked python -c 'import marketing_ai'
 test -e .env || cp .env.example .env
+chmod 600 .env
 ```
 
-`uv.lock` pins runtime and development dependency resolution. Keep it committed with `pyproject.toml`. `uv sync --locked` fails if metadata and lock disagree; dependency changes require an intentional `uv lock` followed by all quality checks. Python uses the `src/marketing_ai` layout and an installed package; tests do not inject `src` into PYTHONPATH.
+Python is `>=3.14,<3.15`; uv is `>=0.11.26,<0.12` as configured in
+[pyproject.toml](pyproject.toml). The lock includes runtime/dev dependencies;
+`uv run --locked` uses the project environment and avoids system pytest/mypy missing
+FastAPI/Pydantic. Imports alone do not load settings or contact dependencies.
+A plain copied template is intentionally incomplete for runtime: fill required
+local operational inputs before startup. Preserve any existing `.env` and volumes.
+Never print private env files, bake secrets into images, or send keys in chat.
 
-App construction now requires `ENVIRONMENT` and every configurable business value in `.env.example`. The template contains the owner-approved MVP defaults from BUSINESS_CONSTANTS. Existing P01 installations must add the new entries to their existing `.env`, preserving their password. Values must be revisited using real operating data before production launch. Environment variables override `.env`; missing or invalid required values stop startup with a non-secret configuration error. Package import alone still needs no settings or services.
+Choose one Compose stack. The protected `.docker-local` stack uses generated private
+files from the launcher. The separate development overlay uses passwordless
+PostgreSQL and synthetic local identity; it is only for isolated loopback development.
+They use different volumes/configuration. Do not switch files/projects casually or
+use `down -v` against an existing database to fix startup.
 
-`core/config.py` owns typed validation. Settings are immutable; money converts exactly to integer centimes. `DATABASE_URL` is now required and must use `postgresql+psycopg://` with a host, database and credentials. It remains excluded from repr/serialization. `REDIS_URL` and `POSTGRES_PASSWORD` remain optional secret fields in the app. `ENVIRONMENT` supports `local`, `test`, `staging` and `production`; staging/production reject DEBUG logging.
+## Check and manage the local Docker stack
 
-**P03 configuration decision pending:** the five database pool/timeout settings in [BUSINESS_CONSTANTS section 11](BUSINESS_CONSTANTS.md#11-database-operational-configuration-p03) have no approved deployment values yet. They are intentionally blank in `.env.example` and required at startup. Add approved values to your existing `.env` before running the app or Compose; do not copy test harness values as deployment policy. Existing local credentials and the PostgreSQL volume have not been changed.
+Run these commands from the repository root after startup. If you edited the root
+`.env`, run `./scripts/dev-up.sh --frontend` again to regenerate private files and
+apply changes. Keep `.docker-local/` private and leave its derived files alone.
+The frontend container receives only the public API origin via `VITE_API_BASE_URL`.
+Use the configured port if you changed `DOCKER_LOCAL_API_PORT`.
 
-Set `DATABASE_URL` for tools running on the host (normally loopback) and `COMPOSE_DATABASE_URL` for the app container (normally hostname `postgres`). URL-encode special characters in credentials. Compose injects the latter as the app's `DATABASE_URL`. Keep both in the ignored `.env` or a deployment secret store, never build arguments or committed files. This phase does not run migrations automatically against your existing database.
+```bash
+./scripts/dev-compose.sh --profile frontend ps --all
+./scripts/dev-compose.sh exec -T app alembic current
+./scripts/dev-compose.sh exec -T app python -m marketing_ai.operations.integration_status
+curl -fsS http://127.0.0.1:8000/health/live
+curl -fsS http://127.0.0.1:8000/health/ready
+curl -fsS http://127.0.0.1:8000/openapi.json | python3 -m json.tool
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/api/v1/campaigns
+```
 
-## Quality checks
+Expect six healthy services, `migrate` exited with code 0, Alembic at head,
+`alive`, `ready` with background available, an OpenAPI document, and 401 on
+the last request because it has no bearer. Integration status reports configuration
+only. The Beat check detects a running process. The worker check also probes Redis.
+Neither proves a successful sync with an external account.
+
+Use these commands individually as needed. Stop keeps containers and volumes.
+Down removes containers and the project network while preserving named volumes.
+Leave out `-v` to keep your database. Review logs privately before sharing them.
+
+```bash
+# Recent output
+./scripts/dev-compose.sh --profile frontend logs --tail=60 app worker beat frontend
+# Stop all local services
+./scripts/dev-compose.sh --profile frontend stop
+# Start again, including migrations and configuration checks
+./scripts/dev-up.sh --frontend
+# Optional teardown after use
+./scripts/dev-compose.sh --profile frontend down
+```
+
+## Manual isolated local services, migration, API and worker
+
+The actual files are [docker-compose.yml](docker-compose.yml) and
+[docker-compose.dev.yml](docker-compose.dev.yml); there is no `compose.yaml`.
+The overlay explicitly supplies local DB/identity/worker demonstration settings,
+but `MAX_REQUEST_BODY_BYTES` must be supplied in your private `.env` or exported
+local environment. Choose that required local transport ceiling explicitly; its
+production value is still an owner decision. Set browser origins only when needed
+through `CORS_ALLOW_ORIGINS` as an exact-origin JSON array. Real keys/URLs remain
+absent until supplied by their owners. No numeric production policy is selected here.
+
+```bash
+dev_compose() {
+  env -u COMPOSE_FILE -u COMPOSE_PROJECT_NAME docker compose -f docker-compose.yml -f docker-compose.dev.yml "$@"
+}
+dev_compose up -d --wait postgres redis
+dev_compose --profile app run --build --rm app alembic upgrade head
+dev_compose --profile app up -d --build --wait app
+dev_compose exec -T app alembic current
+```
+
+Only run this against the intended local overlay/project. In a separate terminal,
+run the worker with an explicit pidfile used by its existing health probe; another
+terminal runs Beat. These are foreground commands so process failures stay visible:
+
+```bash
+dev_compose --profile background run --build --rm worker celery -A marketing_ai.workers.celery_app:app worker --loglevel=INFO --without-gossip --without-mingle --without-heartbeat --pidfile=/tmp/celeryworker.pid
+dev_compose --profile background run --build --rm beat celery -A marketing_ai.workers.celery_app:app beat --loglevel=INFO --schedule=/tmp/celerybeat-schedule --pidfile=/tmp/celerybeat.pid
+```
+
+Run only one Beat for a schedule. Current registered periodic work is performance
+sync and assistant retention; reconciliation is a helper without registered schedule.
+Workers being alive does not prove populated sync or publication. Read the
+[P15 worker chapter](docs/learning/P15-background-performance-sync.md) and current
+[lifecycle limitations](docs/architecture/request-lifecycles.md).
+
+For host-only Python serving, configure the host-reachable database/Redis URLs,
+identity and every required typed setting in the private `.env` first:
+
+```bash
+uv run --locked alembic upgrade head
+uv run --locked uvicorn marketing_ai.main:create_app --factory --host 127.0.0.1 --port 8000 --reload
+```
+
+Do not run a second API on the Docker-bound port. Inside Compose the database host
+is `postgres`; host tools need the appropriate published loopback address. Required
+missing/empty/invalid configuration fails before serving and uses safe setting names.
+Do not remove configuration checks or copy synthetic test policy as production capacity.
+
+## Fixtures and actual read verification
+
+There is no supported checked-in seed CLI. A new seller's lists are empty until
+normal authorized workflows create records. Existing
+[PostgreSQL fixtures](tests/support/postgres.py) create disposable test-owned databases,
+not business data in your persistent local volume. Real product/creative/account IDs
+must come from the platform/Meta; a random UUID or assistant thread ID is not a campaign.
+
+For the already configured protected local stack, capture a demonstration bearer
+privately and pass it to curl through stdin. This uses the real local CLI module,
+not the missing dev-token shell wrapper. The lifetime below is only a requested
+short-lived local token, not a business limit or production identity contract.
+
+```bash
+TOKEN="$(./scripts/dev-compose.sh exec -T app python -m marketing_ai.operations.local_identity --seller-id 22222222-2222-4222-8222-222222222222 --user-id 11111111-1111-4111-8111-111111111111 --role ads_viewer --expires-in 600)"
+api() {
+  printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" | curl --silent --show-error --config - "$@"
+}
+api -i http://127.0.0.1:8000/api/v1/campaigns
+api -i http://127.0.0.1:8000/meta/connections
+unset TOKEN
+```
+
+The CLI only permits the isolated Docker issuer/audience and ENVIRONMENT local.
+Production consumes platform-issued identity. Never echo TOKEN, use shell tracing,
+or paste the bearer into a shared curl transcript. 401 without a token, scoped 404,
+503 with absent adapters and empty 200 arrays have distinct meanings in
+[API conventions](docs/api/conventions.md). The historical
+[curl guide](docs/manual-backend-curl.md) explains full business sequences, but its
+missing script dependencies and external inputs remain blockers.
+
+## Quality and phase gates
 
 ```bash
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked mypy src tests
 uv run --locked pytest -q
+uv run --locked pytest -q tests/test_p24_documentation.py
+uv run --locked pytest -q tests/api tests/contract tests/ai_evals tests/unit/ai tests/security/ai
+uv run --locked pytest -q -m database tests/integration tests/dr
 uv run --locked pytest -q -m container
-uv run --locked pytest -q -m database
 ```
 
-To apply formatting, run `uv run --locked ruff format .`. The default suite covers P00 documents, package imports, minimal HTTP behavior and configuration. It requires Git, uv and the Docker Compose CLI for isolated configuration parsing, but no Docker daemon, live database, Redis, account credentials or LLM access. The separate `-m container` suite builds real images and requires Docker daemon access and either cached dependencies/base images or registry access. Run all three selections for the phase gate; container tests are explicitly deselected from the fast default suite, never silently skipped. Temporary test containers/images are cleaned up, and your running Compose services are not touched. The environment must first be synchronized from the lockfile. Async tests use the supported `httpx2` ASGI transport described in [Starlette's testing guidance](https://starlette.dev/testclient/), with explicit application lifespan and the asyncio backend. Warnings remain errors.
-
-## Run the app
-
-```bash
-uv run --locked uvicorn marketing_ai.main:create_app --factory --host 127.0.0.1 --port 8000 --reload
-```
-
-Open `http://127.0.0.1:8000/docs` or `/openapi.json`. The schema exposes only two operational endpoints:
-
-| Request | Behavior |
-|---|---|
-| `GET /health/live` | 200 with `{"status":"alive"}`; never checks dependencies |
-| `GET /health/ready` | 200 with `{"status":"ready"}` when every registered probe succeeds; canonical 503 otherwise |
-
-P03 always registers a PostgreSQL check during lifespan. Readiness runs `SELECT 1` within its configured short deadline and returns canonical 503 for unavailability, rejected credentials or exhausted connections. It also fails closed if lifespan has not run. Liveness remains independent and healthy during a database outage. Other registered probes run concurrently; Redis has no check until its integration phase.
-
-Every HTTP response carries `X-Request-ID` and `X-Correlation-ID`. Incoming IDs must be single canonical UUID values; invalid or duplicated values are replaced. These IDs are for tracing, never identity or authorization. `/` and `/health` return canonical 404 responses:
-
-```json
-{"error":{"code":"RESOURCE_NOT_FOUND","message":"Resource not found","details":[]},"request_id":"<UUID matching X-Request-ID>"}
-```
-
-The same envelope handles validation, application, HTTP and unexpected errors, without raw inputs or exception messages. Local logs use readable key/value fields; other environments use JSON. Logs include safe event names, request context, status and elapsed time. Arbitrary messages, headers, payloads and tracebacks are omitted; unknown library messages become `external_log`. Raw Uvicorn access logs are disabled because they can include sensitive query strings.
-
-## Local infrastructure and container
-
-Docker supports two local workflows. The password-configured base setup uses your ignored `.env` and can start only dependencies with:
-
-```bash
-docker compose up -d --wait postgres redis
-```
-
-For a fully Docker-managed development stack with no local PostgreSQL password or app settings, use the local-only overlay:
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.dev.yml --profile app up -d --build --wait
-docker compose -f docker-compose.yml -f docker-compose.dev.yml --profile app logs app
-```
-
-The overlay uses PostgreSQL `trust` authentication, a fresh `postgres_dev_data` volume, approved MVP development configuration, and a deliberately non-secret identity key. It is only for one local developer machine; never use it for shared, staging, or production environments. Services still bind to loopback.
-
-
-Build and check the app image independently of `.env` or the database:
-
-```bash
-docker build -t marketing-ai:p03 .
-docker run --rm --entrypoint id marketing-ai:p03
-docker run --rm --entrypoint python marketing-ai:p03 -c 'import marketing_ai'
-```
-
-The runtime user is non-root, application files are root-owned, and only the installed runtime environment is copied into the final stage. `.dockerignore` allowlists package/build inputs; the Dockerfile never copies `.env`, tests, credentials or the entire working directory. Locked installation uses uv's [documented Docker workflow](https://docs.astral.sh/uv/guides/integration/docker/) and a custom Python image as described by [FastAPI](https://fastapi.tiangolo.com/deployment/docker/). Python and uv build images are pinned by digest; update their digests deliberately when applying base-image fixes. Local PostgreSQL/Redis tags stay on their selected major/minor versions and may receive upstream patch rebuilds.
-
-To run the optional application service with Compose:
-
-For the password-configured app profile, fill the required database and identity settings in `.env`, then run:
-
-```bash
-docker compose --profile app up -d --build --wait
-docker compose --profile app logs app
-```
-
-Both Compose modes use a read-only app filesystem, temporary `/tmp`, dropped capabilities, and no privilege escalation. The app never receives `POSTGRES_PASSWORD` or `REDIS_URL`.
-
-`down` preserves PostgreSQL's volume. Compose explicitly passes the app's environment, logging level, business/database settings and database connection URL; the separate `POSTGRES_PASSWORD` and Redis URL are not forwarded. The application profile uses a read-only filesystem, temporary `/tmp`, dropped capabilities and no privilege escalation. Do not treat the local Redis/network configuration as a production deployment contract; P22 owns that contract.
-
-## PostgreSQL sessions and migrations
-
-The engine pool is bounded by configured pool size plus overflow **per process**. A request gets a fresh `AsyncSession` through `get_session`; a worker creates its own `Database` per process/event loop and uses `database.session()` per task. Never share a session between concurrent tasks. Session exit closes it and rolls back uncommitted work; it never commits implicitly.
-
-Application use cases explicitly own `async with transaction(session)` before their first query. Success commits, exceptions/cancellation roll back; repositories execute/flush but must not commit. The helper rejects an already active transaction. A connection failure during commit can leave an uncertain outcome: no automatic retry is implemented, and future mutating use cases must reconcile it.
-
-After filling the required settings, use a migration-role database URL supplied through your secret environment:
-
-```bash
-uv run --locked alembic heads
-uv run --locked alembic upgrade head
-uv run --locked alembic current
-uv run --locked alembic check
-```
-
-The initial revision has no business DDL; Alembic creates only `alembic_version`. Metadata is `Base.metadata`; future model registrations and schema changes need explicit revisions. The image includes `alembic.ini` and `migrations`, but app startup does not execute migrations. New revisions are authored in the checkout, not a read-only runtime container.
-
-For a **fresh disposable database**, the smoke command rejects multiple/no heads and existing tables/views, upgrades to head and verifies the recorded revision:
-
-```bash
-uv run --locked python -m marketing_ai.infrastructure.database.migrations
-```
-
-The `-m database` suite provisions its own disposable PostgreSQL container, generated credentials, a non-superuser test role and a separate database per test; it never uses your real `.env` or Compose volume. It verifies migrations, metadata agreement, commit/rollback, cancellation, concurrent sessions, pool exhaustion, readiness failures and metrics. Docker access is required; failures are not silently skipped.
-
-Production must separate the migration owner (schema/DDL authority) from the runtime role (CONNECT, schema USAGE, and only required table/sequence permissions). The runtime role must be NOSUPERUSER, NOCREATEDB and NOCREATEROLE; it must not own the database/schema or receive blanket DDL grants. Grant table privileges/default privileges from the migration owner when tables are introduced. The P01 local bootstrap role and disposable test owner are development conveniences, not the production privilege model. Use verified TLS for remote PostgreSQL and secret injection for both roles.
-
-Database check and transaction counters/histograms record fixed outcome labels, success/failure and latency in the Prometheus registry. No URL, SQL, seller ID or request ID is a metric label; no public metrics endpoint is introduced here.
-
-## Phase boundary
-
-No seller/resource lookup, Meta/LLM call or financial mutation exists yet. Authentication, tenant isolation, mutation policy, retries and provider reconciliation remain later-phase requirements. Database availability and transaction primitives do not implement those business controls.
-
-## P01 implementation verification
-
-Historical P01 checkpoint, verified on 2026-09-20 before the P02 API/configuration changes:
-
-| Check | Result |
-|---|---|
-| Locked install and `import marketing_ai` | PASS; package also imports outside the repository without PYTHONPATH injection |
-| Ruff lint and formatting | PASS |
-| Strict mypy over source and tests | PASS |
-| Entire pytest suite | PASS: 69 default tests plus 3 real container tests; both selections run, no skipped tests |
-| Docker build | PASS with the locked runtime dependencies and pinned base-image digests |
-| Container runtime | PASS: non-root UID, read-only filesystem, dropped capabilities, no external networking, and successful default Uvicorn startup |
-| Container HTTP smoke check | PASS: documentation responds and OpenAPI has no business paths |
-| Runtime image contents | PASS: package imports; no `.env`, pytest, Ruff or mypy installed in the app environment |
-| Compose configuration | PASS with a placeholder password; missing password is rejected. local PostgreSQL/Redis were subsequently started for setup; tests preserve those services |
-| Secret handling | Ignore rules verified in a disposable Git repository; distributable inputs reviewed for credential patterns. This workspace has no initialized Git index, so no tracked-file audit is claimed |
-
-The existing P00 test module received only the formatting required by Ruff; its AST was verified unchanged. No architecture/business constants, domain features, Meta integration, AI workflows or database business models were changed. Temporary smoke-test containers were stopped and removed.
-
-The local Docker installation used its legacy builder successfully and emitted a buildx deprecation notice; this was an environment notice, not a failed image build. Install the Docker Buildx plugin for the modern build path.
-
-The supplied P01 testing and validation prompts now pass. See the [P01 validation report](docs/architecture/p01-validation.md) for evidence and applicability, and the [P01 learning document](docs/learning/P01-project-foundation.md) for the implementation explanation. P02 may proceed.
-
-## P02 implementation verification
-
-Historical checkpoint before P03's intentional database configuration/readiness changes:
-
-Verified on 2026-09-20: 234 default tests and all 3 real container tests pass. Strict mypy passes for 22 source/test files; Ruff lint and formatting pass. The formal P02 review added 61 adversarial cases and fixed centime conversion to remain exact under a caller's Decimal precision. Configuration tests cover every required setting, real startup failures, relationships, precision, immutability and secret exclusion. API tests cover health, dependency failures/timeouts/recovery/cancellation, canonical errors, unsafe headers and concurrent request context. Container checks exercise the default Uvicorn command with the required non-secret settings.
-
-The supplied TESTING P02 and VALIDATION P02 prompts pass. See the [P02 validation report](docs/architecture/p02-validation.md) for evidence and applicability, and the [P02 learning document](docs/learning/P02-configuration-logging-errors.md) for the implementation and testing explanation. P03 may proceed.
-
-## P03 implementation verification
-
-The supplied TESTING P03 and VALIDATION P03 prompts pass: 254 default tests, 17 real PostgreSQL tests and 3 container tests; Ruff and strict mypy pass. Testing fixed safe Alembic failure presentation and fail-closed session acquisition outside lifespan. See the [P03 validation report](docs/architecture/p03-validation.md) and [P03 learning document](docs/learning/P03-postgresql-persistence.md). Configure the five database limit/timeout values through protected environment configuration before a real app startup. P04 may proceed.
-
-## P04 implementation verification
-
-P04 adds validation of the existing platform’s signed identity at the service boundary, a framework-independent `Principal`, explicit advertising permission mapping, FastAPI authorization/seller-context dependencies, and a tenant-scoped repository lookup convention. The initial adapter accepts only configured HS256 identities and checks signature, issuer, audience, expiry, UUID claims, roles, and permissions. A platform-admin flag does not bypass permissions or tenant scope.
-
-Before serving a protected route, configure `IDENTITY_JWT_ISSUER`, `IDENTITY_JWT_AUDIENCE`, and `IDENTITY_JWT_HS256_SECRET` through protected environment configuration. The template intentionally leaves all three blank; no platform identity value was invented or written to the local `.env`. The optional Compose app profile passes them explicitly, while isolated test and container fixtures use synthetic values only.
-
-The supplied TESTING P04 and VALIDATION P04 prompts pass: 44 focused identity/permission/tenant tests, 302 default tests, 17 disposable PostgreSQL tests, 3 isolated container tests, Ruff, formatting, and strict mypy. Adversarial testing fixed malformed verifier output and invalid direct seller-context construction. See the [P04 validation report](docs/architecture/p04-validation.md) and [P04 learning document](docs/learning/P04-identity-tenant-authorization.md).
-
-Compose evaluates variable interpolation for every service before applying profiles. Therefore `docker compose up -d --wait postgres redis` needs only `POSTGRES_PASSWORD`; missing app settings no longer block local dependency startup. The optional `app` profile receives blank missing values and the typed application configuration rejects them at startup, so configure all database, business, and identity fields before running `docker compose --profile app up`.
-
-## P05 implementation verification
-
-P05 adds the framework-independent advertising domain: immutable money, budget, and payload values; seller-scoped advertising entities and repository protocols; deterministic eligibility, budget, ownership, CTA, stock, and exact-approval policies; and an explicit campaign lifecycle with reconciliation for ambiguous outcomes. The supplied P05 testing and validation prompts pass: 13 focused domain tests, 315 default tests, 81 security/API tests, 17 disposable PostgreSQL tests, isolated Docker regression tests, Ruff, formatting, and strict mypy. Adversarial testing fixed rejection of negative seller-active budget totals and typed validation for malformed snapshot order counts. See the [P05 learning document](docs/learning/P05-advertising-domain.md) and [campaign state-machine contract](docs/architecture/campaign-state-machine.md).
-
-## P06 implementation verification
-
-P06 adds read-only, seller-scoped adapters for Catalog, Inventory, Orders, and Content Hub plus concurrent product-context aggregation. Responses are mapped to typed schemas; unsafe Content Hub URLs and foreign seller data are rejected. The supplied P06 testing and validation prompts pass: 18 focused contract tests, 333 default tests, 81 security/API tests, 17 disposable PostgreSQL tests, isolated Docker regression, Ruff, formatting, and strict mypy. Adversarial testing fixed invalid service origins, service-identity representation exposure, missing margin input, and foreign facts from replacement readers. See the [P06 learning document](docs/learning/P06-read-only-core-adapters.md).
-
-## P07 implementation verification
-
-P07 adds a seller-scoped Meta connection lifecycle with signed replay-resistant OAuth state, encrypted-vault references instead of credential plaintext, tenant-scoped listing, and immediate durable local revocation. The runtime requires protected OAuth state configuration and a deployment-composed credential vault; it never supplies a test vault in production. See the [P07 learning document](docs/learning/P07-meta-connection-lifecycle.md).
-
-## P08 implementation verification
-
-P08 adds read-only Meta account discovery and campaign insight retrieval through a typed gateway, an allowlisted MCP transport, validated provider payloads, bounded safe-read retries, and tenant-scoped API routes. It does not add campaign writes. See the [P08 learning document](docs/learning/P08-meta-read-gateway.md).
-
-## P09 implementation verification
-
-P09 adds seller-scoped persistence and authenticated POST/GET/LIST campaign-proposal routes without AI generation, approval, or Meta campaign writes. Creation validates the selected product, creative, and active MAD Meta ad-account link through the existing read boundaries before PostgreSQL persistence. Its budget, instruction, and pagination limits are composed from centralized settings. The idempotency key is unique per seller; matching repeats return the same draft and conflicting repeats return 409. See the [P09 learning document](docs/learning/P09-campaign-proposals.md) for the request flow, security boundary, manual commands, and test evidence.
-
-## P10 implementation verification
-
-P10 adds a bounded LangGraph workflow for structured, seller-authorized AI campaign proposals. It persists only validated unpublished drafts and safe audit metadata. The provider and context loader are deployment-injected; missing composition fails closed. See the [P10 learning document](docs/learning/P10-ai-campaign-proposals.md).
-
-## P11 implementation verification
-
-P11 adds seller-scoped, exact-payload human approvals for AI campaign proposals. It persists an actor-attributed SHA-256 approval snapshot, rechecks deterministic facts when a decision is made, and has no Meta write path. See the [P11 learning document](docs/learning/P11-exact-payload-approvals.md).
-
-## P12 implementation verification
-
-P12 adds idempotent campaign publication through one allowlisted Meta MCP composite operation. An authorized seller must submit an `Idempotency-Key` to `POST /api/v1/campaign-proposals/{draft_id}/publish`. Before the Meta write, the service persists the execution and idempotency record, rechecks the exact approval, stock, policy, creative, account, and connection, then creates the campaign paused. Timeouts, unavailable dependencies, malformed provider responses, and partial external IDs enter `RECONCILIATION_REQUIRED`; P12 never retries an attempted write automatically or reports a transport-level success as a published campaign. See the [P12 learning document](docs/learning/P12-idempotent-campaign-publication.md).
+Default pytest explicitly deselects `database` and `container`. Real PostgreSQL/Redis/
+image tests require Docker and allocate only disposable test resources. Security/AI
+have directory selections, not separate registered markers. Previous runs recorded delivery-script and documentation failures.
+Recheck them against your checkout and do not delete or ignore assertions to certify a phase. See
+[executed evidence and applicability](docs/architecture/production-readiness.md).
+Apply Python formatting only deliberately with `uv run --locked ruff format .`.
+Dependency changes require intentional lock regeneration and complete relevant checks.
+
+## Integration, deployment, recovery and handoff
+
+Use [manual integration setup](docs/manual-integrations.md) for private inputs;
+configuration does not create the missing vault/OAuth/commerce service contracts.
+OpenAI requires an approved model/key/MAD tariff and corrected daily-cost acceptance.
+Meta live writes remain disabled until financial/reconciliation acceptance passes.
+The current UI/health/readiness cannot certify those capabilities.
+
+Approved target: Docker host with GitHub protected environments, reviewer approval,
+manual promotion of the exact staging-tested image digest. The
+[deployment](docs/deployment/deployment.md), [migration](docs/deployment/migrations.md)
+and [rollback](docs/deployment/rollback.md) design remains; backend workflow entrypoints
+are currently absent and protected acceptance is unproven. No deployment is performed
+by these instructions. Frontend release pairing also needs accepted backend evidence.
+
+For incidents start with the [incident index](docs/runbooks/incident-index.md).
+For backups/restore preserve encrypted key custody, SQL authority and mutation fencing;
+missing root CLIs and managed PITR/full-service recovery block current acceptance.
+Finish with the [intern and mentor checklist](docs/architecture/production-readiness.md).

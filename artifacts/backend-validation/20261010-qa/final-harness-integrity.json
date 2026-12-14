@@ -1,0 +1,7 @@
+{
+  "unique_isolated_setup": "PASS",
+  "private_configuration_permissions": "0o600",
+  "production_source_manifest_changed": [],
+  "shareable_known_canary_or_jwt_findings": [],
+  "limitations": "Literal scan checks only the configured known credential canaries/JWT shape; synthetic harness source is separate."
+}

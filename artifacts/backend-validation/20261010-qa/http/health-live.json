@@ -1,0 +1,31 @@
+{
+  "case": "health-live",
+  "phase": "P02",
+  "timestamp": "2026-10-10T00:43:33.131376+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.003875033000440453,
+  "request": {
+    "method": "GET",
+    "path": "/health/live",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "status": "alive"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "1ebaf685-d67c-4ed7-93fb-2590a094df2d",
+    "x-correlation-id": "1ebaf685-d67c-4ed7-93fb-2590a094df2d"
+  },
+  "evidence": "http/health-live.json"
+}

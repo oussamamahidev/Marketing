@@ -163,7 +163,7 @@ class References:
 
 
 class ContextLoader:
-    def __init__(self, *, stock: int = 1, creative_status: str = "APPROVED") -> None:
+    def __init__(self, *, stock: int, creative_status: str = "APPROVED") -> None:
         self.stock = stock
         self.creative_status = creative_status
 
@@ -186,7 +186,12 @@ def approval_policy(
     return ProposalApprovalPolicy(
         proposals=cast(Any, proposals),
         references=References(),
-        context_loader=cast(Any, ContextLoader() if context_loader is None else context_loader),
+        context_loader=cast(
+            Any,
+            ContextLoader(stock=settings.MIN_STOCK_UNITS_TO_ADVERTISE)
+            if context_loader is None
+            else context_loader,
+        ),
         config=policy_config(settings),
     )
 

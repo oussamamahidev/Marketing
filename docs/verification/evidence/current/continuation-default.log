@@ -1,0 +1,47 @@
+........................................................................ [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 20%]
+........................................................................ [ 27%]
+........................................................................ [ 34%]
+........................................................................ [ 41%]
+........................................................................ [ 48%]
+........................................................................ [ 55%]
+...................................................F.................... [ 62%]
+........................................................................ [ 68%]
+........................................................................ [ 75%]
+........................................................................ [ 82%]
+........................................................................ [ 89%]
+........................................................................ [ 96%]
+....................................                                     [100%]
+=================================== FAILURES ===================================
+_______________________ test_all_document_links_resolve ________________________
+
+    def test_all_document_links_resolve() -> None:
+        paths = list((ROOT / "docs").rglob("*.md"))
+        paths += [ROOT / "PROJECT_CONTEXT.md", ROOT / "BUSINESS_CONSTANTS.md"]
+        if (ROOT / "README.md").exists():
+            paths.append(ROOT / "README.md")
+        for path in paths:
+>           check_links(path)
+
+tests/test_p00_documentation.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/oussama/Documents/marketing_ai/docs/qa/P00_P21_BACKEND_MANUAL_CHECKLIST.md')
+
+    def check_links(path: Path) -> None:
+        # Current documentation uses inline links; code blocks are not link markup.
+        document = re.sub(r"^```.*?^```[^\n]*", "", path.read_text(), flags=re.M | re.S)
+        for destination in re.findall(r"\[[^\]]+\]\(([^)]+)\)", document):
+            parsed = urlsplit(destination)
+            if parsed.scheme or parsed.netloc:
+                continue
+            target = path.parent / unquote(parsed.path) if parsed.path else path
+            if not target.is_file():
+>               raise ValueError(f"broken link in {path.name}: {destination}")
+E               ValueError: broken link in P00_P21_BACKEND_MANUAL_CHECKLIST.md: ../verification/PRODUCTION_READINESS_REPORT.md
+
+tests/test_p00_documentation.py:190: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_p00_documentation.py::test_all_document_links_resolve - Val...
+1 failed, 1043 passed, 134 deselected in 28.86s

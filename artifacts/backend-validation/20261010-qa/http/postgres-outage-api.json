@@ -1,0 +1,36 @@
+{
+  "case": "postgres-outage-api",
+  "phase": "P03",
+  "timestamp": "2026-10-10T00:48:09.193352+00:00",
+  "status": "FAIL",
+  "expected_http": [
+    503
+  ],
+  "observed": "HTTP 500",
+  "duration_seconds": 0.2997288779988594,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 500,
+  "response": {
+    "error": {
+      "code": "INTERNAL_ERROR",
+      "message": "Internal server error",
+      "details": []
+    },
+    "request_id": "3188b622-3167-4670-9c85-96f32165d411"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "3188b622-3167-4670-9c85-96f32165d411",
+    "x-correlation-id": "3188b622-3167-4670-9c85-96f32165d411",
+    "content-type": "application/json"
+  },
+  "evidence": "http/postgres-outage-api.json"
+}

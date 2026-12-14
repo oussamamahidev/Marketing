@@ -1,0 +1,27 @@
+flow-chart
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+
+Viewer [label: "Seller viewer", shape: oval, color: blue]
+Manager [label: "Seller manager", shape: oval, color: blue]
+Approver [label: "Authorized approver", shape: oval, color: blue]
+PlatformAdmin [label: "Platform admin AND ads.admin", shape: oval, color: orange]
+Read [label: "Campaigns analytics advice and notifications", color: green]
+Prepare [label: "Select authorized references and prepare draft", color: green]
+Generate [label: "Bounded generation; production gate closed", color: orange]
+Decision [label: "Version/hash/expiry-bound decision; full review contract missing", color: orange]
+Publish [label: "Paused publication and recovery; live acceptance blocked", color: orange]
+Control [label: "Versioned global Meta write barrier", color: green]
+Assistant [label: "Four typed assistant intents", color: green]
+
+Viewer > Read: ads.read and seller scope
+Viewer > Assistant: ads.read; proposal intent also manage
+Manager > Prepare: ads.manage and ownership
+Manager > Generate: Required composition and cost acceptance
+Manager > Publish: Explicit approval and execution safeguards
+Approver > Decision: ads.approve and ownership
+PlatformAdmin > Control: Both authorities required
+// Capability view, not a claim of complete UML use-case notation or live readiness.
+

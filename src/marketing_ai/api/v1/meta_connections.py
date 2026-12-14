@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from marketing_ai.api.dependencies import (
+    get_authenticated_principal,
     get_seller_context,
     get_session,
     get_settings,
@@ -19,6 +20,11 @@ from marketing_ai.api.dependencies import (
 from marketing_ai.application.meta.connect import ConnectMeta
 from marketing_ai.application.meta.disconnect import DisconnectMeta
 from marketing_ai.application.meta.get_campaign_insights import GetCampaignInsights
+from marketing_ai.application.meta.linked_graph_reads import (
+    DirectReads,
+    GraphAccounts,
+    GraphInsights,
+)
 from marketing_ai.application.meta.list_ad_accounts import ListAdAccounts
 from marketing_ai.application.meta.list_connections import (
     ListMetaConnections,
@@ -32,7 +38,7 @@ from marketing_ai.domain.advertising.meta_gateway import (
     MetaCampaignInsights,
 )
 from marketing_ai.domain.identity.permissions import Permission
-from marketing_ai.domain.identity.principal import SellerContext
+from marketing_ai.domain.identity.principal import Principal, SellerContext
 from marketing_ai.infrastructure.crypto.token_vault import OAuthStateSigner, TokenVault
 from marketing_ai.infrastructure.database.repositories.meta_connections import (
     MetaConnectionRepository,
@@ -108,16 +114,26 @@ async def get_meta_gateway(request: Request) -> MetaAdsGateway:
 
 async def get_ad_accounts_service(
     session: Annotated[AsyncSession, Depends(get_session)],
-    gateway: Annotated[MetaAdsGateway, Depends(get_meta_gateway)],
-) -> ListAdAccounts:
-    return ListAdAccounts(connections=MetaConnectionRepository(session), gateway=gateway)
+    request: Request,
+    principal: Annotated[Principal, Depends(get_authenticated_principal)],
+) -> ListAdAccounts | GraphAccounts:
+    connections = MetaConnectionRepository(session)
+    direct: DirectReads | None = getattr(request.app.state, "meta_graph_reads", None)
+    if direct is not None:
+        return GraphAccounts(await direct.authorize(principal, connections))
+    return ListAdAccounts(connections=connections, gateway=await get_meta_gateway(request))
 
 
 async def get_campaign_insights_service(
     session: Annotated[AsyncSession, Depends(get_session)],
-    gateway: Annotated[MetaAdsGateway, Depends(get_meta_gateway)],
-) -> GetCampaignInsights:
-    return GetCampaignInsights(connections=MetaConnectionRepository(session), gateway=gateway)
+    request: Request,
+    principal: Annotated[Principal, Depends(get_authenticated_principal)],
+) -> GetCampaignInsights | GraphInsights:
+    connections = MetaConnectionRepository(session)
+    direct: DirectReads | None = getattr(request.app.state, "meta_graph_reads", None)
+    if direct is not None:
+        return GraphInsights(await direct.authorize(principal, connections))
+    return GetCampaignInsights(connections=connections, gateway=await get_meta_gateway(request))
 
 
 @router.post("/start", status_code=status.HTTP_201_CREATED)
@@ -166,7 +182,7 @@ async def disconnect(
 async def list_ad_accounts(
     _: Annotated[object, Depends(require_permission(Permission.ADS_READ))],
     context: Annotated[SellerContext, Depends(get_seller_context)],
-    service: Annotated[ListAdAccounts, Depends(get_ad_accounts_service)],
+    service: Annotated[ListAdAccounts | GraphAccounts, Depends(get_ad_accounts_service)],
 ) -> tuple[MetaAdAccount, ...]:
     return await service.execute(seller_id=context.seller_id)
 
@@ -179,7 +195,7 @@ async def get_campaign_insights(
     date_end: date,
     _: Annotated[object, Depends(require_permission(Permission.ADS_READ))],
     context: Annotated[SellerContext, Depends(get_seller_context)],
-    service: Annotated[GetCampaignInsights, Depends(get_campaign_insights_service)],
+    service: Annotated[GetCampaignInsights | GraphInsights, Depends(get_campaign_insights_service)],
 ) -> MetaCampaignInsights:
     return await service.execute(
         seller_id=context.seller_id,

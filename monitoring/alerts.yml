@@ -1,0 +1,95 @@
+# Policy template: render through observability.alerts; never load unresolved placeholders.
+# Thresholds/windows come only from BUSINESS_CONSTANTS and validated Settings.
+groups:
+  - name: marketing-ai
+    rules:
+      - alert: PublishFailures
+        expr: >-
+          sum(increase(marketing_ai_campaign_publications_total{outcome=~"failure|failed|reconciliation_required"}[${ALERT_WINDOW_SECONDS}s])) / sum(increase(marketing_ai_campaign_publications_total{outcome=~"failure|failed|reconciliation_required|published"}[${ALERT_WINDOW_SECONDS}s])) > ${ALERT_PUBLISH_FAILURE_RATIO} and sum(increase(marketing_ai_campaign_publications_total{outcome=~"failure|failed|reconciliation_required|published"}[${ALERT_WINDOW_SECONDS}s])) >= ${ALERT_MIN_EVENTS}
+        for: "${ALERT_FOR_SECONDS}s"
+        labels:
+          severity: warning
+          owner: engineering-oncall
+        annotations:
+          summary: "Publication attempts failing or needing reconciliation"
+          runbook_url: "${MONITORING_RUNBOOK_BASE_URL}#publish-failures"
+      - alert: ReconciliationBacklog
+        expr: >-
+          max(marketing_ai_reconciliation_backlog) > ${ALERT_RECONCILIATION_BACKLOG} and max(marketing_ai_operational_snapshot_available) == 1
+        for: "${ALERT_FOR_SECONDS}s"
+        labels:
+          severity: warning
+          owner: engineering-oncall
+        annotations:
+          summary: "Authoritative SQL recovery backlog exceeds policy"
+          runbook_url: "${MONITORING_RUNBOOK_BASE_URL}#reconciliation-backlog"
+      - alert: MetaRateLimits
+        expr: >-
+          sum(increase(marketing_ai_meta_requests_total{outcome="rate_limited"}[${ALERT_WINDOW_SECONDS}s])) > ${ALERT_META_RATE_LIMIT_EVENTS}
+        for: "${ALERT_FOR_SECONDS}s"
+        labels:
+          severity: warning
+          owner: integrations-oncall
+        annotations:
+          summary: "Meta gateway throttling exceeds policy"
+          runbook_url: "${MONITORING_RUNBOOK_BASE_URL}#meta-rate-limits"
+      - alert: DatabaseSaturation
+        expr: >-
+          sum(marketing_ai_db_pool_checked_out) / sum(marketing_ai_db_pool_capacity) > ${ALERT_DB_SATURATION_RATIO}
+        for: "${ALERT_FOR_SECONDS}s"
+        labels:
+          severity: warning
+          owner: platform-oncall
+        annotations:
+          summary: "Connection pool utilization exceeds policy"
+          runbook_url: "${MONITORING_RUNBOOK_BASE_URL}#database-saturation"
+      - alert: WorkerBacklog
+        expr: >-
+          max(marketing_ai_celery_queue_ready{queue="performance"}) > ${ALERT_WORKER_BACKLOG} and max(marketing_ai_operational_snapshot_available) == 1
+        for: "${ALERT_FOR_SECONDS}s"
+        labels:
+          severity: warning
+          owner: platform-oncall
+        annotations:
+          summary: "Ready Celery broker messages exceed policy"
+          runbook_url: "${MONITORING_RUNBOOK_BASE_URL}#worker-backlog"
+      - alert: AiProviderFailures
+        expr: >-
+          sum(increase(marketing_ai_provider_requests_total{outcome=~"failure|timeout|rate_limited|invalid_response"}[${ALERT_WINDOW_SECONDS}s])) / sum(increase(marketing_ai_provider_requests_total{outcome!="cancelled"}[${ALERT_WINDOW_SECONDS}s])) > ${ALERT_AI_FAILURE_RATIO} and sum(increase(marketing_ai_provider_requests_total{outcome!="cancelled"}[${ALERT_WINDOW_SECONDS}s])) >= ${ALERT_MIN_EVENTS}
+        for: "${ALERT_FOR_SECONDS}s"
+        labels:
+          severity: warning
+          owner: ai-oncall
+        annotations:
+          summary: "LLM transport error ratio exceeds policy"
+          runbook_url: "${MONITORING_RUNBOOK_BASE_URL}#ai-provider-failures"
+      - alert: LlmCostSpike
+        expr: >-
+          sum(increase(marketing_ai_llm_cost_centimes_total[${ALERT_WINDOW_SECONDS}s])) > ${ALERT_LLM_COST_SPIKE_CENTIMES}
+        for: "${ALERT_FOR_SECONDS}s"
+        labels:
+          severity: warning
+          owner: ai-oncall
+        annotations:
+          summary: "Aggregate reported estimated MAD LLM cost exceeds window policy"
+          runbook_url: "${MONITORING_RUNBOOK_BASE_URL}#llm-cost-spike"
+      - alert: OperationalObservationUnavailable
+        expr: >-
+          max(marketing_ai_operational_snapshot_available) == 0
+        for: "${ALERT_FOR_SECONDS}s"
+        labels:
+          severity: warning
+          owner: platform-oncall
+        annotations:
+          summary: "Cannot observe authoritative recovery or ready queue"
+          runbook_url: "${MONITORING_RUNBOOK_BASE_URL}#observation-unavailable"
+      - alert: ObservabilityTargetDown
+        expr: >-
+          up{job="marketing-ai"} == 0
+        for: "${ALERT_FOR_SECONDS}s"
+        labels:
+          severity: warning
+          owner: platform-oncall
+        annotations:
+          summary: "Authenticated metrics scrape unavailable"
+          runbook_url: "${MONITORING_RUNBOOK_BASE_URL}#target-down"

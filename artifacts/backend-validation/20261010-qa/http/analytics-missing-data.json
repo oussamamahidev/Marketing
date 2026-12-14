@@ -1,0 +1,36 @@
+{
+  "case": "analytics-missing-data",
+  "phase": "P16",
+  "timestamp": "2026-10-10T00:45:44.172346+00:00",
+  "status": "FAIL",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.0036292969998612534,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaigns/83d2a3eb-9bd4-4c5e-b457-2fd76684a2af/analytics?date_start=2026-10-09&date_end=2026-10-10",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "3c930421-d141-4e56-bea0-e71415c3f50e"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "3c930421-d141-4e56-bea0-e71415c3f50e",
+    "x-correlation-id": "3c930421-d141-4e56-bea0-e71415c3f50e",
+    "content-type": "application/json"
+  },
+  "evidence": "http/analytics-missing-data.json"
+}

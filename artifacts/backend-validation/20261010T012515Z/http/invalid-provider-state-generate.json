@@ -1,0 +1,78 @@
+{
+  "case": "invalid-provider-state-generate",
+  "phase": "P10",
+  "timestamp": "2026-10-10T01:30:00.923419+00:00",
+  "status": "PASS",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 201",
+  "duration_seconds": 0.04450992500096618,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 9,
+    "body": {
+      "product_id": "da1df0b2-ef8f-50f0-8e11-f1af74da7ce8",
+      "creative_id": "3c728a22-e754-52c5-8c70-031d638f71d1",
+      "ad_account_id": "act_qa_9",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "invalid-provider-state"
+    }
+  },
+  "http_status": 201,
+  "response": {
+    "draft_id": "2a8b444e-d7f3-4cad-b4eb-c15527422ecc",
+    "product_id": "da1df0b2-ef8f-50f0-8e11-f1af74da7ce8",
+    "creative_id": "3c728a22-e754-52c5-8c70-031d638f71d1",
+    "ad_account_id": "act_qa_9",
+    "goal": "SALES",
+    "budget_centimes": 5000,
+    "instructions": "Synthetic fixture",
+    "status": "DRAFT",
+    "version": 1,
+    "created_at": "2026-10-10T01:30:00.888966Z",
+    "updated_at": "2026-10-10T01:30:00.888966Z",
+    "ai_proposal": {
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "currency": "MAD",
+      "targeting": {
+        "locations": [
+          "MA"
+        ]
+      },
+      "creative_id": "3c728a22-e754-52c5-8c70-031d638f71d1",
+      "headline": "Synthetic lamp",
+      "primary_text": "Discover this lamp",
+      "call_to_action": "SHOP_NOW",
+      "explanation": "Fixture product context",
+      "evidence": [
+        "product-title"
+      ],
+      "prompt_version": "p10-campaign-strategy-v1",
+      "model_version": "controlled-network-simulator-v1"
+    },
+    "ai_prompt_version": "p10-campaign-strategy-v1",
+    "ai_model_version": "controlled-network-simulator-v1",
+    "ai_input_tokens": 100,
+    "ai_output_tokens": 100,
+    "ai_estimated_cost_centimes": 1
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "4cf73d52-7b7e-482a-bafa-41cb9a4e2a1c",
+    "x-correlation-id": "4cf73d52-7b7e-482a-bafa-41cb9a4e2a1c"
+  },
+  "evidence": "http/invalid-provider-state-generate.json"
+}

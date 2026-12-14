@@ -1,0 +1,32 @@
+{
+  "case": "notifications",
+  "phase": "P19",
+  "timestamp": "2026-10-10T00:43:49.005257+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.010903358999712509,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/notifications",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "items": [],
+    "next_cursor": null
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "81af2a5f-b037-4a20-bf76-58d694627e7e",
+    "x-correlation-id": "81af2a5f-b037-4a20-bf76-58d694627e7e"
+  },
+  "evidence": "http/notifications.json"
+}

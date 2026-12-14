@@ -1,0 +1,198 @@
+[
+  {
+    "check": "fresh-start",
+    "seconds": 18.74,
+    "result": "PASS"
+  },
+  {
+    "check": "repeat-start-preserves-config",
+    "result": "PASS"
+  },
+  {
+    "check": "integration-inventory",
+    "inventory": {
+      "environment": "local",
+      "note": "Configuration inventory only. Successful live requests require reachable providers, authorized resources and operational acceptance.",
+      "browser_origins": [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+      ],
+      "openai_enabled": false,
+      "llm_cost_tariff_version": null,
+      "meta_live_writes_enabled": false,
+      "meta_oauth_callback": "Not implemented; external trusted code-exchange/account-linking handoff required",
+      "commerce_context": {
+        "missing_settings": [
+          "CATALOG_SERVICE_BASE_URL",
+          "INVENTORY_SERVICE_BASE_URL",
+          "ORDERS_SERVICE_BASE_URL",
+          "CONTENT_HUB_SERVICE_BASE_URL",
+          "INTERNAL_SERVICE_IDENTITY",
+          "INTERNAL_READ_TIMEOUT_SECONDS",
+          "INTERNAL_READ_MAX_RETRIES",
+          "CONTENT_HUB_APPROVED_STORAGE_HOSTS"
+        ]
+      },
+      "openai": {
+        "missing_settings": [
+          "OPENAI_API_KEY",
+          "OPENAI_MODEL",
+          "LLM_INPUT_COST_CENTIMES_PER_MILLION_TOKENS",
+          "LLM_OUTPUT_COST_CENTIMES_PER_MILLION_TOKENS",
+          "LLM_COST_TARIFF_VERSION"
+        ]
+      },
+      "meta_reads": {
+        "missing_settings": [
+          "META_MCP_BASE_URL",
+          "META_CREDENTIAL_RESOLVER_FACTORY"
+        ]
+      },
+      "meta_vault": {
+        "missing_settings": [
+          "META_TOKEN_VAULT_FACTORY"
+        ]
+      }
+    }
+  },
+  {
+    "check": "GET /health/live",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "04ff27a5-a5d0-42c2-b497-9693c4d48f77"
+  },
+  {
+    "check": "GET /health/ready",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "1d67bf3b-4aea-44e1-a754-a95809d27baa"
+  },
+  {
+    "check": "GET /api/v1/campaigns",
+    "expected": 401,
+    "actual": 401,
+    "request_id": "5686066a-512e-4826-8349-c065d32677bb"
+  },
+  {
+    "check": "GET /meta/connections",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "33de0469-5ad6-4682-b973-7be177d4cd73"
+  },
+  {
+    "check": "GET /api/v1/campaign-proposals",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "41f81f60-209d-4021-82fe-5c67801612e5"
+  },
+  {
+    "check": "GET /api/v1/campaigns",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "e8a6ef3a-86c0-421d-9cbb-b5a6b9de4263"
+  },
+  {
+    "check": "GET /api/v1/notifications",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "103b03b8-84d9-4daa-ab2b-24b1fa12415b"
+  },
+  {
+    "check": "GET /meta/connections/ad-accounts",
+    "expected": 503,
+    "actual": 503,
+    "request_id": "0704eafa-edfc-48a0-893d-e195b0e98369"
+  },
+  {
+    "check": "GET /api/v1/admin/meta-write-control",
+    "expected": 403,
+    "actual": 403,
+    "request_id": "c61f2f21-28b9-4a8a-b89f-54163160a686"
+  },
+  {
+    "check": "POST /api/v1/assistant/threads",
+    "expected": 201,
+    "actual": 201,
+    "request_id": "b05c2266-b69e-4ba0-94cf-0e9bdcf31f0f"
+  },
+  {
+    "check": "GET /api/v1/assistant/threads/0eb537f0-b8e2-4396-8ded-b56808c7493a",
+    "expected": 404,
+    "actual": 404,
+    "request_id": "62513c70-2301-4162-9fae-f0cf97185c16"
+  },
+  {
+    "check": "POST /api/v1/assistant/threads/0eb537f0-b8e2-4396-8ded-b56808c7493a/messages",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "e4172591-eeb8-4e32-918b-1d9ddbbf4d14"
+  },
+  {
+    "check": "POST /api/v1/assistant/threads/0eb537f0-b8e2-4396-8ded-b56808c7493a/messages",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "b0169a3e-8497-4d22-b730-a00b21fb22e0"
+  },
+  {
+    "check": "GET /api/v1/assistant/threads/0eb537f0-b8e2-4396-8ded-b56808c7493a/operations/355d987e-9c23-4730-b4ee-46dd3de8296e",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "c05c5383-7e81-422e-9541-6174777dd735"
+  },
+  {
+    "check": "durable-SSE-missing-resource-and-replay",
+    "result": "PASS",
+    "business_result": "FAILED as expected; no campaign exists"
+  },
+  {
+    "check": "real-worker-consumed-Redis-task",
+    "result": "PASS"
+  },
+  {
+    "check": "GET /health/live",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "63aa5802-39ea-4d67-9c72-bdb050aa3b95"
+  },
+  {
+    "check": "GET /health/ready",
+    "expected": 503,
+    "actual": 503,
+    "request_id": "7c24bb38-cc3e-40a9-af3d-75aa3d5b3523"
+  },
+  {
+    "check": "GET /api/v1/campaigns",
+    "expected": 503,
+    "actual": 503,
+    "request_id": "ae7c3bd9-2c1e-46f8-a620-808cae47c1ca"
+  },
+  {
+    "check": "GET /api/v1/assistant/threads/0eb537f0-b8e2-4396-8ded-b56808c7493a",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "aa23fb32-3552-4283-b11b-eb94205785e7"
+  },
+  {
+    "check": "GET /health/live",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "257f3787-a6fa-4c2f-8603-ba800c2ea621"
+  },
+  {
+    "check": "GET /api/v1/campaigns",
+    "expected": 503,
+    "actual": 503,
+    "request_id": "198fa180-2438-48f3-b3d6-6ba24fc8fa90"
+  },
+  {
+    "check": "GET /api/v1/assistant/threads/0eb537f0-b8e2-4396-8ded-b56808c7493a",
+    "expected": 200,
+    "actual": 200,
+    "request_id": "86d5b058-0450-43ce-83d7-2750dfc7bd87"
+  },
+  {
+    "check": "restart-durability-worker-recovery",
+    "result": "PASS",
+    "image_id": "sha256:f4c8312f98fb3320cf59d5f81551d1bbec5cfc03f9851cf598b025aca60b77af"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "case": "assistant-sse-replay",
+  "phase": "P18",
+  "timestamp": "2026-10-10T01:25:31.459867+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.006912937000379316,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/assistant/threads/e4918760-e890-4bf1-bac8-d5052d4e3492/messages",
+    "seller_index": 0,
+    "body": {
+      "intent": "explain_campaign",
+      "text": "Explain this synthetic campaign",
+      "campaign_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac"
+    },
+    "headers": {
+      "Idempotency-Key": "assistant-explain"
+    }
+  },
+  "http_status": 200,
+  "response": "id: 84408d02-e807-496f-94f4-fc617fa453c9:0\nevent: status\ndata: {\"type\":\"status\",\"operation_id\":\"84408d02-e807-496f-94f4-fc617fa453c9\",\"request_id\":\"60529279-48dd-4aef-8626-8a8e4edadbc4\",\"data\":{\"status\":\"COMPLETED\"}}\n\nid: 84408d02-e807-496f-94f4-fc617fa453c9:1\nevent: text\ndata: {\"type\":\"text\",\"operation_id\":\"84408d02-e807-496f-94f4-fc617fa453c9\",\"request_id\":\"60529279-48dd-4aef-8626-8a8e4edadbc4\",\"data\":{\"data\":{\"status\":\"PUBLISHING\",\"created_at\":\"2026-10-10T01:25:30.881921+00:00\",\"product_id\":\"67e5e90d-4c5b-5361-a833-17981520d2d9\",\"updated_at\":\"2026-10-10T01:25:31.001678+00:00\",\"campaign_id\":\"dcec10bc-b479-4852-8a1a-6cf377c720ac\",\"failure_code\":null,\"ad_account_id\":\"act_qa_0\",\"external_status\":null,\"external_campaign_id\":null,\"upstream_state_warning\":null},\"event\":\"text\",\"display\":\"Campaign status: PUBLISHING. Status changes and publication require their explicit authorized workflows.\",\"executable\":false,\"approval_required\":false}}\n\nid: 84408d02-e807-496f-94f4-fc617fa453c9:2\nevent: done\ndata: {\"type\":\"done\",\"operation_id\":\"84408d02-e807-496f-94f4-fc617fa453c9\",\"request_id\":\"60529279-48dd-4aef-8626-8a8e4edadbc4\",\"data\":{\"status\":\"COMPLETED\",\"poll_required\":false}}\n\n",
+  "response_headers": {
+    "cache-control": "no-store, no-transform",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "60529279-48dd-4aef-8626-8a8e4edadbc4",
+    "x-correlation-id": "60529279-48dd-4aef-8626-8a8e4edadbc4"
+  },
+  "evidence": "http/assistant-sse-replay.json"
+}

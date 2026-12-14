@@ -1,0 +1,305 @@
+{
+  "samples": [
+    {
+      "name": "read-proposals",
+      "seller": 0,
+      "http_status": 200,
+      "seconds": 0.008935185000154888
+    },
+    {
+      "name": "read-proposals",
+      "seller": 1,
+      "http_status": 200,
+      "seconds": 0.010431292001157999
+    },
+    {
+      "name": "read-proposals",
+      "seller": 2,
+      "http_status": 200,
+      "seconds": 0.018701781998970546
+    },
+    {
+      "name": "read-proposals",
+      "seller": 3,
+      "http_status": 200,
+      "seconds": 0.015747037999972235
+    },
+    {
+      "name": "read-proposals",
+      "seller": 4,
+      "http_status": 200,
+      "seconds": 0.015641392001271015
+    },
+    {
+      "name": "read-proposals",
+      "seller": 5,
+      "http_status": 200,
+      "seconds": 0.02253396500054805
+    },
+    {
+      "name": "read-proposals",
+      "seller": 6,
+      "http_status": 200,
+      "seconds": 0.022051460000511725
+    },
+    {
+      "name": "read-proposals",
+      "seller": 7,
+      "http_status": 200,
+      "seconds": 0.022496726000099443
+    },
+    {
+      "name": "read-proposals",
+      "seller": 8,
+      "http_status": 200,
+      "seconds": 0.027241824000157067
+    },
+    {
+      "name": "read-proposals",
+      "seller": 9,
+      "http_status": 200,
+      "seconds": 0.02803200000016659
+    },
+    {
+      "name": "read-proposals",
+      "seller": 0,
+      "http_status": 200,
+      "seconds": 0.0259163830014586
+    },
+    {
+      "name": "read-proposals",
+      "seller": 1,
+      "http_status": 200,
+      "seconds": 0.030365561999133206
+    },
+    {
+      "name": "read-proposals",
+      "seller": 2,
+      "http_status": 200,
+      "seconds": 0.024193395000111195
+    },
+    {
+      "name": "read-proposals",
+      "seller": 3,
+      "http_status": 200,
+      "seconds": 0.021886824999455712
+    },
+    {
+      "name": "read-proposals",
+      "seller": 4,
+      "http_status": 200,
+      "seconds": 0.02786117300092883
+    },
+    {
+      "name": "read-proposals",
+      "seller": 5,
+      "http_status": 200,
+      "seconds": 0.023129320999942138
+    },
+    {
+      "name": "read-proposals",
+      "seller": 6,
+      "http_status": 200,
+      "seconds": 0.023376770001050318
+    },
+    {
+      "name": "read-proposals",
+      "seller": 7,
+      "http_status": 200,
+      "seconds": 0.025757198000064818
+    },
+    {
+      "name": "read-proposals",
+      "seller": 8,
+      "http_status": 200,
+      "seconds": 0.020392209999045008
+    },
+    {
+      "name": "read-proposals",
+      "seller": 9,
+      "http_status": 200,
+      "seconds": 0.020671888998549548
+    },
+    {
+      "name": "read-proposals",
+      "seller": 0,
+      "http_status": 200,
+      "seconds": 0.0279344789996685
+    },
+    {
+      "name": "read-proposals",
+      "seller": 1,
+      "http_status": 200,
+      "seconds": 0.02067068800170091
+    },
+    {
+      "name": "read-proposals",
+      "seller": 2,
+      "http_status": 200,
+      "seconds": 0.021977441998387803
+    },
+    {
+      "name": "read-proposals",
+      "seller": 3,
+      "http_status": 200,
+      "seconds": 0.02287898599934124
+    },
+    {
+      "name": "read-proposals",
+      "seller": 4,
+      "http_status": 200,
+      "seconds": 0.01787846400111448
+    },
+    {
+      "name": "read-proposals",
+      "seller": 5,
+      "http_status": 200,
+      "seconds": 0.01645585400001437
+    },
+    {
+      "name": "read-proposals",
+      "seller": 6,
+      "http_status": 200,
+      "seconds": 0.024059536001004744
+    },
+    {
+      "name": "read-proposals",
+      "seller": 7,
+      "http_status": 200,
+      "seconds": 0.02130788999966171
+    },
+    {
+      "name": "read-proposals",
+      "seller": 8,
+      "http_status": 200,
+      "seconds": 0.02218797400018957
+    },
+    {
+      "name": "read-proposals",
+      "seller": 9,
+      "http_status": 200,
+      "seconds": 0.02522225500069908
+    },
+    {
+      "name": "read-proposals",
+      "seller": 0,
+      "http_status": 200,
+      "seconds": 0.019313258000693168
+    },
+    {
+      "name": "read-proposals",
+      "seller": 1,
+      "http_status": 200,
+      "seconds": 0.020063209998625098
+    },
+    {
+      "name": "read-proposals",
+      "seller": 2,
+      "http_status": 200,
+      "seconds": 0.024768913999650977
+    },
+    {
+      "name": "read-proposals",
+      "seller": 3,
+      "http_status": 200,
+      "seconds": 0.023227372999826912
+    },
+    {
+      "name": "read-proposals",
+      "seller": 4,
+      "http_status": 200,
+      "seconds": 0.023278026999832946
+    },
+    {
+      "name": "read-proposals",
+      "seller": 5,
+      "http_status": 200,
+      "seconds": 0.029555568000432686
+    },
+    {
+      "name": "read-proposals",
+      "seller": 6,
+      "http_status": 200,
+      "seconds": 0.021096537999255816
+    },
+    {
+      "name": "read-proposals",
+      "seller": 7,
+      "http_status": 200,
+      "seconds": 0.021319471999959205
+    },
+    {
+      "name": "read-proposals",
+      "seller": 8,
+      "http_status": 200,
+      "seconds": 0.02494852699965122
+    },
+    {
+      "name": "read-proposals",
+      "seller": 9,
+      "http_status": 200,
+      "seconds": 0.022130065999590443
+    },
+    {
+      "name": "read-proposals",
+      "seller": 0,
+      "http_status": 200,
+      "seconds": 0.028989868998905877
+    },
+    {
+      "name": "read-proposals",
+      "seller": 1,
+      "http_status": 200,
+      "seconds": 0.019926024999222136
+    },
+    {
+      "name": "read-proposals",
+      "seller": 2,
+      "http_status": 200,
+      "seconds": 0.02117333000023791
+    },
+    {
+      "name": "read-proposals",
+      "seller": 3,
+      "http_status": 200,
+      "seconds": 0.021497531999557395
+    },
+    {
+      "name": "read-proposals",
+      "seller": 4,
+      "http_status": 200,
+      "seconds": 0.023727720999886515
+    },
+    {
+      "name": "read-proposals",
+      "seller": 5,
+      "http_status": 200,
+      "seconds": 0.01671365200127184
+    },
+    {
+      "name": "read-proposals",
+      "seller": 6,
+      "http_status": 200,
+      "seconds": 0.01720709899927897
+    },
+    {
+      "name": "read-proposals",
+      "seller": 7,
+      "http_status": 200,
+      "seconds": 0.019874659999914
+    },
+    {
+      "name": "read-proposals",
+      "seller": 8,
+      "http_status": 200,
+      "seconds": 0.015764099998705206
+    },
+    {
+      "name": "read-proposals",
+      "seller": 9,
+      "http_status": 200,
+      "seconds": 0.015185466001639725
+    }
+  ],
+  "wall_seconds": 0.11950853999951505
+}

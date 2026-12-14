@@ -117,6 +117,8 @@ class OAuthStateSigner:
             expected = hmac.digest(self._secret, encoded.encode(), hashlib.sha256)
             padding = "=" * (-len(signature) % 4)
             supplied = base64.urlsafe_b64decode(signature + padding)
+            if base64.urlsafe_b64encode(supplied).rstrip(b"=").decode() != signature:
+                raise ValueError("Invalid OAuth state")
             padding = "=" * (-len(encoded) % 4)
             payload = json.loads(base64.urlsafe_b64decode(encoded + padding))
             parsed = OAuthState(

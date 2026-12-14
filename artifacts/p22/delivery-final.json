@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "image": "marketing-ai-p22:validated",
+  "events": [
+    {
+      "stage": "isolated-config",
+      "exit_code": 0
+    },
+    {
+      "stage": "dependencies-ready",
+      "exit_code": 0
+    },
+    {
+      "stage": "fresh-migrations",
+      "exit_code": 0
+    },
+    {
+      "stage": "controlled-telemetry-service",
+      "exit_code": 0
+    },
+    {
+      "stage": "api-workers-beat-health",
+      "exit_code": 0
+    },
+    {
+      "stage": "synthetic-identity",
+      "exit_code": 0
+    },
+    {
+      "stage": "real-authenticated-readonly-smoke",
+      "checks": [
+        {
+          "path": "/health/live",
+          "status": 200,
+          "request_id": "6395fd66-fd27-46d4-8526-895a11d4d782"
+        },
+        {
+          "path": "/health/ready",
+          "status": 200,
+          "request_id": "2b78a57c-6d04-4ff9-9727-357cac626f57"
+        },
+        {
+          "path": "/api/v1/campaign-proposals",
+          "status": 200,
+          "request_id": "7247ba5e-e222-475e-8bfb-ab3a9442c3c9"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "stage": "invalid-identity-smoke-rejected",
+      "status": "PASS"
+    },
+    {
+      "stage": "app-probe",
+      "exit_code": 0
+    },
+    {
+      "stage": "worker-probe",
+      "exit_code": 0
+    },
+    {
+      "stage": "beat-probe",
+      "exit_code": 0
+    },
+    {
+      "stage": "image-metadata",
+      "exit_code": 0
+    },
+    {
+      "stage": "image-nonroot-health-metadata",
+      "status": "PASS",
+      "user": "app:app",
+      "labels": {
+        "org.opencontainers.image.created": "2026-10-10T02:40:00Z",
+        "org.opencontainers.image.revision": "uncommitted-p22-validation",
+        "org.opencontainers.image.title": "Maroc Affiliate Marketing AI"
+      }
+    },
+    {
+      "stage": "cleanup-own-stack",
+      "exit_code": 0
+    }
+  ],
+  "limitations": "Local delivery probes only; no hosted environment approval/provenance or critical advertising sandbox acceptance claimed."
+}

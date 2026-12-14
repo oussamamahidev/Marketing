@@ -1,0 +1,44 @@
+{
+  "case": "manual-foreign-product",
+  "phase": "P09",
+  "timestamp": "2026-10-10T01:25:36.343556+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.019717303999641445,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 11,
+    "body": {
+      "product_id": "2546269a-2f95-50c2-9943-756ac99b6ad6",
+      "creative_id": "106c7eca-a9f6-5146-b988-308edeed9976",
+      "ad_account_id": "act_qa_11",
+      "goal": "SALES",
+      "budget_centimes": 5000
+    },
+    "headers": {
+      "Idempotency-Key": "foreign-product"
+    }
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "c1935a69-7f71-48ec-bd54-528038093a69"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "c1935a69-7f71-48ec-bd54-528038093a69",
+    "x-correlation-id": "c1935a69-7f71-48ec-bd54-528038093a69",
+    "content-type": "application/json"
+  },
+  "evidence": "http/manual-foreign-product.json"
+}

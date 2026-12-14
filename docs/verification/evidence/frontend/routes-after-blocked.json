@@ -1,0 +1,50 @@
+[
+  {
+    "path": "/connections",
+    "title": "Connections",
+    "requirement": "Before connecting an advertising account",
+    "mode": "BLOCKED: missing trusted host"
+  },
+  {
+    "path": "/campaigns",
+    "title": "Campaigns",
+    "requirement": "Your campaign workspace",
+    "mode": "BLOCKED: missing trusted host"
+  },
+  {
+    "path": "/campaigns/new",
+    "title": "Campaign studio",
+    "requirement": "What you need to prepare a proposal",
+    "mode": "BLOCKED: missing trusted host"
+  },
+  {
+    "path": "/campaigns/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "title": "Campaign detail",
+    "requirement": "Before opening this campaign",
+    "mode": "BLOCKED: missing trusted host"
+  },
+  {
+    "path": "/proposals/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "title": "Proposal review",
+    "requirement": "Evidence required for review",
+    "mode": "BLOCKED: missing trusted host"
+  },
+  {
+    "path": "/analytics",
+    "title": "Analytics",
+    "requirement": "How reporting becomes available",
+    "mode": "BLOCKED: missing trusted host"
+  },
+  {
+    "path": "/assistant",
+    "title": "Assistant",
+    "requirement": "A focused assistant with your campaign context",
+    "mode": "BLOCKED: missing trusted host"
+  },
+  {
+    "path": "/notifications",
+    "title": "Notifications",
+    "requirement": "Your notification feed",
+    "mode": "BLOCKED: missing trusted host"
+  }
+]

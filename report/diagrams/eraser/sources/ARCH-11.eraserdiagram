@@ -1,0 +1,25 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Decision", color: blue] {
+  N0 [label: "Proposal"]
+  N1 [label: "SHA256"]
+  N2 [label: "Human reviewer"]
+}
+G1 [label: "Authority", color: green] {
+  N3 [label: "Approval row"]
+  N4 [label: "Policy checks"]
+  N5 [label: "Write control"]
+}
+G2 [label: "Effect", color: orange] {
+  N6 [label: "Execution"]
+  N7 [label: "Paused request"]
+}
+N0 > N1: canonical fields
+N1 > N3: digest
+N2 > N3: explicit decision
+N3 > N4: version and expiry
+N4 > N6: eligible
+N5 > N7: permit
+N6 > N7: claim

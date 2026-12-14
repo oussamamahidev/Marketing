@@ -5,6 +5,7 @@ database require Docker and fail explicitly when it is unavailable.
 """
 
 import json
+import os
 import secrets
 import subprocess
 import time
@@ -14,7 +15,7 @@ from uuid import uuid4
 import psycopg
 import pytest
 from psycopg import sql
-from sqlalchemy.engine import URL
+from sqlalchemy.engine import URL, make_url
 
 
 def docker(*arguments: str) -> str:
@@ -25,6 +26,40 @@ def docker(*arguments: str) -> str:
 
 @pytest.fixture(scope="session")
 def postgres_admin_url(tmp_path_factory: pytest.TempPathFactory) -> Iterator[URL]:
+    # Explicit, isolated test service for the Docker tools image; never the app database.
+    provided = os.environ.get("P03_TEST_POSTGRES_ADMIN_URL")
+    if provided:
+        try:
+            url = make_url(provided)
+            valid = (
+                url.drivername == "postgresql"
+                and url.host == "test-postgres"
+                and url.username == "p03_admin"
+                and url.database == "postgres"
+                and bool(url.password)
+            )
+        except Exception:
+            pytest.fail("Invalid isolated PostgreSQL test URL", pytrace=False)
+        if not valid:
+            pytest.fail(
+                "PostgreSQL test URL must target the isolated test-postgres service", pytrace=False
+            )
+        password = url.password
+        assert password is not None
+        with psycopg.connect(
+            url.render_as_string(hide_password=False), autocommit=True
+        ) as connection:
+            exists = connection.execute(
+                "SELECT 1 FROM pg_roles WHERE rolname='p03_test'"
+            ).fetchone()
+            if exists is None:
+                connection.execute(
+                    sql.SQL(
+                        "CREATE ROLE p03_test LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD {}"
+                    ).format(sql.Literal(password))
+                )
+        yield url
+        return
     password = secrets.token_urlsafe(24) + "%special"
     environment = tmp_path_factory.mktemp("p03-postgres") / "postgres.env"
     environment.write_text(

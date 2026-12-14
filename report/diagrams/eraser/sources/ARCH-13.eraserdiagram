@@ -1,0 +1,23 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Connections", color: blue] {
+  N0 [label: "Meta connection"]
+  N1 [label: "Account link"]
+}
+G1 [label: "PostgreSQL", color: green] {
+  N2 [label: "Draft"]
+  N3 [label: "Approval"]
+  N4 [label: "Execution"]
+  N5 [label: "Receipt"]
+  N6 [label: "Snapshots"]
+  N7 [label: "Recommendation"]
+}
+N0 > N1: account
+N1 > N2: scoped reference
+N2 > N3: revision
+N3 > N4: grant
+N4 > N5: key
+N2 > N6: observation
+N6 > N7: evidence

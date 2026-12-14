@@ -1,0 +1,38 @@
+{
+  "case": "stock-below-publication",
+  "phase": "P12",
+  "timestamp": "2026-10-10T01:30:01.861491+00:00",
+  "status": "FAIL",
+  "expected_http": [
+    422
+  ],
+  "observed": "HTTP 500",
+  "duration_seconds": 0.11072168799910287,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/ac7d26a5-eec1-4dbc-9076-cf77ab0248e9/publish",
+    "seller_index": 12,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "stock-below-publication"
+    }
+  },
+  "http_status": 500,
+  "response": {
+    "error": {
+      "code": "INTERNAL_ERROR",
+      "message": "Internal server error",
+      "details": []
+    },
+    "request_id": "f22ab3ae-5663-4f21-a629-46a50d5e31e5"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "f22ab3ae-5663-4f21-a629-46a50d5e31e5",
+    "x-correlation-id": "f22ab3ae-5663-4f21-a629-46a50d5e31e5",
+    "content-type": "application/json"
+  },
+  "evidence": "http/stock-below-publication.json"
+}

@@ -143,7 +143,8 @@ def test_compose_is_local_and_app_does_not_receive_database_credentials(
     assert services["app"]["read_only"] is True
     assert services["app"]["cap_drop"] == ["ALL"]
     assert "no-new-privileges:true" in services["app"]["security_opt"]
-    assert not {"POSTGRES_PASSWORD", "REDIS_URL"} & services["app"]["environment"].keys()
+    assert "POSTGRES_PASSWORD" not in services["app"]["environment"]
+    assert services["app"]["environment"]["REDIS_URL"] == ""
     assert services["app"]["environment"]["DATABASE_URL"].startswith("postgresql+psycopg://")
     for service in services.values():
         assert all(port["host_ip"] == "127.0.0.1" for port in service["ports"])

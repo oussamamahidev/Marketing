@@ -1,0 +1,162 @@
+\chapter{Host Company and General Project Context}
+
+\section{Introduction}
+
+The reasoning behind the project begins with an order. Following a product from its wholesale price through customer acquisition, delivery and settlement reveals which decisions belong to the seller and which facts a marketing service must obtain from other systems. This chapter uses that distinction to derive the problem, compare approaches and define acceptance conditions.
+
+\section{Presentation of Maroc Affiliate}
+
+Maroc Affiliate is an e-commerce, affiliation and fulfilment platform based in Fès, Morocco. The host description provided for this report identifies sellers as the principal users. The platform combines stock information, order handling, communication, logistics and financial transactions in a common digital workspace \cite{host}. The internship brief also identifies a Content Hub from which sellers should select campaign creatives \cite{brief}.
+
+A seller chooses what to promote and determines a retail price. The platform handles operational work that a seller would otherwise have to arrange across warehouses, carriers and customer communication channels. In that division of responsibilities, the availability of a specific size or colour matters more to a campaign than a catalogue entry showing that the product exists.
+
+\section{Company mission and objectives}
+
+The company's stated objective is to let sellers concentrate on sales and business growth while the platform coordinates the order lifecycle. This requires a reliable handoff between the commercial promise made to the customer and the resources available to fulfil it. Reservation protects the stock associated with an order. Routing associates the order with a delivery service and a price. Confirmation and follow-up help determine whether an order proceeds.
+
+The marketing project extends this logic towards acquisition. A seller about to buy advertising has an interest in current availability, the expected value of a delivered order and the quality of previous outcomes. Making these facts available before a campaign decision can reduce the amount of information that a seller must assemble manually. Quantifying that reduction would require an observed baseline.
+
+\section{Business model}
+
+The host describes a commission-based arrangement without subscription or platform fees. Sellers set their own prices and earn a spread over the wholesale price. Delivery is charged separately to the customer \cite{host}. Table~\ref{tab:spread} reproduces the supplied illustration. The figures are hypothetical and disclose neither company turnover nor a contractual commission rate.
+
+\begin{table}[htbp]\centering
+\caption{Illustrative economics of one sale, excluding customer delivery charges}\label{tab:spread}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Item&Amount (MAD)&Share of selling price\\\midrule
+Customer selling price&199&100.0\%\\
+Wholesale price&120&60.3\%\\
+\textbf{Seller's gross spread}&\textbf{79}&\textbf{39.7\%}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The denominator matters. Dividing 79 by 199 yields a gross margin of about 39.7\%. Dividing the same amount by 120 yields a markup of about 65.8\%. Substituting markup for margin in an eligibility test would systematically overstate the share of sales revenue available to absorb costs.
+
+Even with full delivery and no returns, spending the entire 79 MAD to acquire a customer would exhaust this spread. The prototype separately models an estimated delivery expense of 35 MAD per delivery \cite{limits}. Whether the seller bears that cost after customer charges depends on settlement rules. Subtracting it without verifying who retains the fee could understate seller contribution. The distinction is revisited in Chapter 3.
+
+\section{Operational workflow}
+
+Figure~\ref{fig:A01} places advertising alongside the existing order lifecycle. The platform connects stock to orders and orders to fulfilment. The proposed assistant consumes selected evidence from that lifecycle. The drawing is a conceptual account of business responsibilities based on the supplied company description.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-01-local.pdf}
+\caption{The host's commerce ecosystem and the proposed acquisition function}\label{fig:A01}
+\end{figure}
+
+A typical order starts with a selected offer. The platform checks availability, reserves stock and selects a delivery option. The company description names Ozone, G-LOG and internal transport services. WhatsApp messages can support confirmation, reminders and delivery notifications. A delivery, cancellation or return then contributes to customer history and settlement. The exact timing of reservation and confirmation can vary. These steps describe dependencies and do not establish the company's internal scheduling algorithm.
+
+The same order can be valuable at different times for different purposes. A confirmed order may guide a warehouse pick. A completed delivery can support revenue recognition. A subsequent return may reverse revenue while leaving the delivery cost intact. The project therefore retains several outcome counts and dates.
+
+\section{Existing digital ecosystem}
+
+\begin{table}[!htbp]\centering\small\caption{Responsibilities at the boundary of the internship}
+\begin{tabularx}{\linewidth}{@{}P{.21\linewidth}YY@{}}\toprule
+\textbf{Capability} & \textbf{Existing platform responsibility} & \textbf{Marketing use or boundary}\\\midrule
+Inventory & Variant and warehouse stock & Read available units before issuing a proposal.\\
+Routing & Carrier selection, reservation and delivery pricing & Leave logistics execution with the host.\\
+Logistics & Dispatch and delivery outcomes & Consume aggregates through Orders.\\
+WhatsApp & Confirmations and reminders & Keep customer messaging outside the model.\\
+CRM & History, segmentation and retention & Avoid exporting customer histories into prompts.\\
+Finance & Wallets, commissions, withdrawals and returns & Interpret aggregate costs without posting wallet entries.\\
+Access & Accounts, permissions and activity audit & Verify identity and enforce seller ownership.\\
+Content Hub & Creative selection and approval metadata & Bind an eligible asset to the chosen product.\\
+\bottomrule\end{tabularx}\end{table}
+
+The distinction between the host platform and the internship contribution also determines data minimisation. A campaign evaluation requires counts of cancellations, deliveries and returns. Those counts can be supplied without transferring buyer names, addresses or conversation transcripts. This choice reduces exposure and limits what an explanation can legitimately infer about individual customers.
+
+\section{Analysis of the existing system}
+
+Figure~\ref{fig:A02} reconstructs a reference workflow from the internship objective of reducing reliance on Ads Manager \cite{brief}. The traditional path requires the seller to transfer decisions between interfaces. The proposed path retrieves scoped evidence and returns a reviewable draft. The two paths identify work that could be reduced. No time-and-motion study of sellers was supplied.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/eraser/exports/ARCH-02-local.pdf}
+\caption{Manual comparison and the proposed in-platform decision process}\label{fig:A02}
+\end{figure}
+
+Consider a hypothetical seller who copied a product's stock count in the morning and opened Ads Manager in the afternoon. Other orders may have consumed the stock. If the seller compares only the cost per attributed purchase, a high refusal rate may also remain invisible. These are inferred failure scenarios. The observed evidence consists of the host capabilities, the internship objectives and the constraints encoded in the project.
+
+Fragmentation also affects responsibility after a failure. A user who loses the confirmation page cannot infer whether a remote campaign exists. Repeating the entire creation process could duplicate a campaign. Combining the interfaces is useful only if the application also preserves enough state to explain what happened.
+
+\subsection{Related work and choice of automation}
+
+Rule-based marketing automation works well when the decision is expressible as a predicate. A budget ceiling is a good example. Writing relevant ad copy across a changing catalogue calls for a richer representation of language. Transformer attention supplies a basis for contextual sequence modelling \cite{attention}. A model can use product descriptions to vary phrasing, yet a persuasive phrase offers no evidence that stock is available.
+
+ReAct explores the interleaving of reasoning and actions, while Toolformer studies how a model can learn when and how to use tools \cite{react,tool}. Both motivate the question of who selects the next action. In a spending workflow, giving a model discretion over an external write would make authority depend on its interpretation of untrusted content. The project assigns transitions to code and limits model discretion to candidate material and bounded interpretations.
+
+\begin{table}[!htbp]\centering\small\caption{Alternative approaches to campaign assistance}
+\begin{tabularx}{\linewidth}{@{}P{.24\linewidth}YY@{}}\toprule
+\textbf{Approach} & \textbf{Useful capability} & \textbf{Consequence for this project}\\\midrule
+Rules and templates & Predictable limits and low execution cost & Copy variation needs manual maintenance.\\
+Direct model call & Rapid contextual drafting & An independent validator and durable decision are still required.\\
+Autonomous tool selection & Flexible exploration of an unfamiliar task & An open action space complicates consent and retry analysis.\\
+Controlled graph & Explicit branches, bounded attempts and testable exits & Each new intent requires a reviewed contract and failure path.\\
+\bottomrule\end{tabularx}\end{table}
+
+Structured output constrains representation. A schema can require an integer budget and a valid objective, while a second check must establish whether that integer equals the user's selection \cite{structured}. Human-in-the-loop research examines several roles for people in machine learning systems \cite{human}. In this project the reviewer exercises authority over a specific proposed action. The review generates an operational decision rather than a model training label.
+
+The Meta Marketing API exposes campaign insights, giving a provider-specific view of performance \cite{meta}. MCP defines a protocol for communication with tools, including transport and message conventions \cite{mcp}. The repository uses a specific bridge contract. A shared tool name alone establishes little about protocol interoperability. Finally, even a correct join between orders and advertising cannot establish the incremental sales caused by a campaign. Lewis and Rao show why measuring advertising returns is statistically difficult even with field experiments \cite{lift}.
+
+\section{Problem statement}
+
+\begin{quote}\itshape
+How can an affiliate commerce platform assist sellers in preparing, publishing and improving Meta campaigns while preserving human control over expenditure and explaining outcomes in terms of delivered business value?
+\end{quote}
+
+The question has three practical tests. Can the seller determine which material received consent? Can a second request safely recover the outcome of an earlier attempt? Can the system explain why an advertising conversion and a delivered order may have different values? Each test needs information beyond the latest screen state.
+
+\section{Proposed AI Marketing Assistant}
+
+Figure~\ref{fig:U01} identifies the seller, the reviewer and the platform administrator by responsibility. A single person can hold more than one role. The host identity service supplies claims, internal services supply commercial facts, the language provider supplies candidate content and the advertising adapter mediates remote effects.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-01.pdf}
+\caption{Actors and principal decisions in the marketing subsystem}\label{fig:U01}
+\end{figure}
+
+Figure~\ref{fig:U05} follows the proposed decision from selection to a paused result. A rejected campaign must stop before the external request. A confirmed publication still leaves the question of activation to a separate decision. The business benefit sought is an inspectable sequence of actions that a seller can understand and recover.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-05.pdf}
+\caption{Decision points in the assisted campaign workflow}\label{fig:U05}
+\end{figure}
+
+\section{Project objectives and expected contributions}
+
+The objectives are to reduce duplicate entry, constrain generated material to authorized selections, preserve the meaning of consent and relate spending to fulfilment. The following identifiers are used again in the evaluation. Each row describes an acceptance question, including those that require external validation.
+
+\begin{table}[!htbp]\centering\small\caption{Functional acceptance questions}
+\begin{tabularx}{\linewidth}{@{}P{.11\linewidth}P{.25\linewidth}Y@{}}\toprule
+\textbf{ID} & \textbf{Capability} & \textbf{Observable condition}\\\midrule
+FR-01 & Identity & Can a user access only authorized seller resources?\\
+FR-02 & Connections & Can a seller authorize, read and revoke an account?\\
+FR-03 & Selection & Can a seller pair a product with its approved creative?\\
+FR-04 & Drafting & Can generation return and retain constrained material?\\
+FR-05 & Policy & Do unsafe stock or budget inputs block the action?\\
+FR-06 & Review & Can an approver verify the complete bound revision independently?\\
+FR-07 & Publication & Can a paused request be recovered after an ambiguous response?\\
+FR-08 & Operations & Can a seller inspect and safely change campaign state?\\
+FR-09 & Reporting & Can compatible outcomes explain contribution?\\
+FR-10 & Diagnosis & Does advice preserve evidence and uncertainty?\\
+FR-11 & Assistant & Can a seller follow and recover a typed request?\\
+FR-12 & Administration & Can a privileged operator control and audit writes?\\
+\bottomrule\end{tabularx}\end{table}
+
+\subsection{Non-functional requirements}
+
+Security requires resource-level authorization. Financial integrity requires a repeatable payload representation and a durable decision. Reliability requires a record of unresolved effects. Availability is capability-specific. A model outage can allow historical reads to continue, whereas missing authority must prevent publication. A database outage must prevent the creation of new financial intent.
+
+The configuration sets an API admission ceiling of 120 authenticated requests per minute and a tighter ceiling of five for designated AI routes. The recovery objectives are 60 minutes to restore service and 15 minutes of tolerable data loss \cite{limits}. These are targets. The report treats measured response times as observations because the source materials provide no approved end-user latency threshold.
+
+Maintainability depends on keeping provider contracts narrow enough to test independently. Extensibility requires stable representations of money, ownership and outcomes. Scaling requires explicit capacity limits for workers and database pools. Auditability requires correlation across request and execution records while privacy requires excluding reusable credentials from those same records.
+
+\section{Project management methodology}
+
+Figure~\ref{fig:U04} groups the P00--P24 roadmap into seven dependent increments \cite{context}. The horizontal units are illustrative planning slots. Git records identify milestones such as P07 and P12 in September 2026, but the inspected working tree extends beyond the latest commit. The chart cannot establish an internship calendar, sprint durations or individual authorship.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{diagrams/plantuml/exports/UML-04.pdf}
+\caption{Reconstructed dependency plan in illustrative units, without historical dates}\label{fig:U04}
+\end{figure}
+
+The proposed sequence makes the high-risk dependencies explicit. Identity precedes seller-owned reads. Draft persistence precedes a decision that must survive request completion. Publication precedes testing of lost acknowledgements. Monitoring and restore exercises depend on the existence of meaningful state. Review of the seven architecture decisions and their replacement conditions provides a way to challenge a choice when evidence changes \cite{adr}.
+
+The principal planning risk is external lead time. Provider permission, account linking, tariffs and trusted platform access depend on parties outside the repository. Local fixtures allowed the team to examine the software contracts while keeping those acceptance conditions visible. The distinction is important when assessing delivery against the original success criteria.
+
+\section{Conclusion}
+
+The project extends a fulfilment platform into the earlier decision to acquire a customer. Its value depends on which facts are available at the time of consent and which outcomes can later be attributed to the expenditure. Chapter 2 turns those requirements into system boundaries, data relationships and recovery paths.

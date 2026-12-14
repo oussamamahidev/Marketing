@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #17334A
+skinparam ArrowColor #11776D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #D9F1EA
+skinparam ParticipantBorderColor #166859
+skinparam LifeLineBorderColor #65938B
+skinparam classBackgroundColor #E7F5F2
+skinparam classBorderColor #15685C
+skinparam activityBackgroundColor #E5F3EF
+skinparam activityBorderColor #22796C
+skinparam stateBackgroundColor #E5F3EF
+skinparam stateBorderColor #22695D
+skinparam usecaseBackgroundColor #EDF5F6
+skinparam usecaseBorderColor #136C63
+skinparam dpi 205
+left to right direction
+actor Viewer
+actor Manager
+actor Approver
+Viewer --> (Read campaigns and metrics)
+Viewer --> (Inspect saved advice)
+Manager --> (Select product and creative)
+Manager --> (Generate a proposal)
+Manager --> (Request review)
+Approver --> (Approve or reject)
+Manager --> (Publish paused)
+Manager --> (Pause or resume)
+Viewer <|-- Manager
+Viewer <|-- Approver
+@enduml

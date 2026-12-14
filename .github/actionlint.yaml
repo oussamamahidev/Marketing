@@ -1,0 +1,3 @@
+# These labels are restricted deployment runner pools, not arbitrary PR runners.
+self-hosted-runner:
+  labels: [marketing-ai-staging, marketing-ai-production]

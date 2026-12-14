@@ -1,0 +1,36 @@
+{
+  "case": "notification-foreign-reference",
+  "phase": "P19",
+  "timestamp": "2026-10-10T01:26:40.017568+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.007960582999658072,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/notifications/b31c53dc-5748-5ce4-bab1-430fa31855c1/read",
+    "seller_index": 1,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "08d083c7-5c28-4a08-9334-6ba9c797932a"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "08d083c7-5c28-4a08-9334-6ba9c797932a",
+    "x-correlation-id": "08d083c7-5c28-4a08-9334-6ba9c797932a",
+    "content-type": "application/json"
+  },
+  "evidence": "http/notification-foreign-reference.json"
+}

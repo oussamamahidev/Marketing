@@ -1,0 +1,397 @@
+[
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/setup.py",
+      "/home/oussama/Documents/marketing_ai",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z"
+    ],
+    "exit_code": 0,
+    "evidence": "setup.txt"
+  },
+  {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "/tmp/marketing-backend-qa-20261010t012515z-_j16qbzl/compose.yaml",
+      "up",
+      "-d",
+      "--build",
+      "postgres",
+      "redis",
+      "simulator",
+      "app",
+      "worker",
+      "beat"
+    ],
+    "exit_code": 0,
+    "evidence": "build-start.txt"
+  },
+  {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "/tmp/marketing-backend-qa-20261010t012515z-_j16qbzl/compose.yaml",
+      "exec",
+      "-T",
+      "app",
+      "alembic",
+      "upgrade",
+      "head"
+    ],
+    "exit_code": 0,
+    "evidence": "migration-upgrade.txt"
+  },
+  {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "/tmp/marketing-backend-qa-20261010t012515z-_j16qbzl/compose.yaml",
+      "exec",
+      "-T",
+      "app",
+      "alembic",
+      "heads"
+    ],
+    "exit_code": 0,
+    "evidence": "migration-heads.txt"
+  },
+  {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "/tmp/marketing-backend-qa-20261010t012515z-_j16qbzl/compose.yaml",
+      "exec",
+      "-T",
+      "app",
+      "python",
+      "/qa/seed.py"
+    ],
+    "exit_code": 0,
+    "evidence": "seed-reference-fixtures.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/run.py",
+      "--evidence",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z",
+      "--phase",
+      "baseline"
+    ],
+    "exit_code": 0,
+    "evidence": "baseline.txt"
+  },
+  {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "/tmp/marketing-backend-qa-20261010t012515z-_j16qbzl/compose.yaml",
+      "up",
+      "-d",
+      "--force-recreate",
+      "app"
+    ],
+    "exit_code": 0,
+    "evidence": "compose-existing-ports.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/run.py",
+      "--evidence",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z",
+      "--phase",
+      "workflow"
+    ],
+    "exit_code": 0,
+    "evidence": "workflow.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/run.py",
+      "--evidence",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z",
+      "--phase",
+      "extended"
+    ],
+    "exit_code": 0,
+    "evidence": "extended.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/run.py",
+      "--evidence",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z",
+      "--phase",
+      "recovery"
+    ],
+    "exit_code": 0,
+    "evidence": "recovery.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/run.py",
+      "--evidence",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z",
+      "--phase",
+      "outages"
+    ],
+    "exit_code": 0,
+    "evidence": "outages.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/run.py",
+      "--evidence",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z",
+      "--phase",
+      "performance"
+    ],
+    "exit_code": 0,
+    "evidence": "performance.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/run.py",
+      "--evidence",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z",
+      "--phase",
+      "additional"
+    ],
+    "exit_code": 0,
+    "evidence": "additional.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/run.py",
+      "--evidence",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z",
+      "--phase",
+      "quota"
+    ],
+    "exit_code": 0,
+    "evidence": "quota.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/run.py",
+      "--evidence",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z",
+      "--phase",
+      "final-checks"
+    ],
+    "exit_code": 0,
+    "evidence": "final-checks.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/run.py",
+      "--evidence",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z",
+      "--phase",
+      "capture"
+    ],
+    "exit_code": 0,
+    "evidence": "capture.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/migrations_check.py",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z"
+    ],
+    "exit_code": 0,
+    "evidence": "migration-fault.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/alert_check.py",
+      "/home/oussama/Documents/marketing_ai",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z"
+    ],
+    "exit_code": 0,
+    "evidence": "alert-render.txt"
+  },
+  {
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--entrypoint",
+      "promtool",
+      "-v",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z/monitoring:/qa:ro",
+      "prom/prometheus:v3.15.0",
+      "check",
+      "rules",
+      "/qa/alerts.yml"
+    ],
+    "exit_code": 0,
+    "evidence": "promtool-check.txt"
+  },
+  {
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--entrypoint",
+      "promtool",
+      "-v",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z/monitoring:/qa:ro",
+      "prom/prometheus:v3.15.0",
+      "test",
+      "rules",
+      "/qa/evaluation.yml"
+    ],
+    "exit_code": 0,
+    "evidence": "promtool-evaluation.txt"
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests"
+    ],
+    "exit_code": 0,
+    "evidence": "ruff.txt"
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests"
+    ],
+    "exit_code": 0,
+    "evidence": "format.txt"
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "--locked",
+      "mypy",
+      "src",
+      "tests"
+    ],
+    "exit_code": 0,
+    "evidence": "mypy.txt"
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "--locked",
+      "--group",
+      "security",
+      "python",
+      "scripts/security_check.py"
+    ],
+    "exit_code": 1,
+    "evidence": "security-scan.txt"
+  },
+  {
+    "command": [
+      "uv",
+      "export",
+      "--locked",
+      "--all-groups",
+      "--no-emit-project",
+      "--output-file",
+      "/tmp/marketing-backend-qa-20261010t012515z-_j16qbzl/requirements.txt"
+    ],
+    "exit_code": 0,
+    "evidence": "dependency-export.txt"
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "--locked",
+      "--group",
+      "security",
+      "pip-audit",
+      "--disable-pip",
+      "--no-deps",
+      "--require-hashes",
+      "-r",
+      "/tmp/marketing-backend-qa-20261010t012515z-_j16qbzl/requirements.txt",
+      "--format",
+      "json",
+      "--output",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z/dependency-audit.json"
+    ],
+    "exit_code": 0,
+    "evidence": "dependency-audit.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/inspect_artifacts.py",
+      "/home/oussama/Documents/marketing_ai",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z"
+    ],
+    "exit_code": 0,
+    "evidence": "inspect-artifacts.txt"
+  },
+  {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "/tmp/marketing-backend-qa-20261010t012515z-_j16qbzl/compose.yaml",
+      "logs",
+      "--no-color",
+      "app",
+      "worker",
+      "beat"
+    ],
+    "exit_code": 0,
+    "evidence": "final-logs.txt"
+  },
+  {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "/tmp/marketing-backend-qa-20261010t012515z-_j16qbzl/compose.yaml",
+      "down",
+      "-v",
+      "--remove-orphans"
+    ],
+    "exit_code": 0,
+    "evidence": "cleanup.txt"
+  },
+  {
+    "command": [
+      "/home/oussama/Documents/marketing_ai/.venv/bin/python3",
+      "/home/oussama/Documents/marketing_ai/scripts/backend_validation/report.py",
+      "/home/oussama/Documents/marketing_ai/artifacts/backend-validation/20261010T012515Z"
+    ],
+    "exit_code": 0,
+    "evidence": "report-generation.txt"
+  }
+]

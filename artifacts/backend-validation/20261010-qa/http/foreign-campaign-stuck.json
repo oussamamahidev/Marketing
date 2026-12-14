@@ -1,0 +1,36 @@
+{
+  "case": "foreign-campaign-stuck",
+  "phase": "P14",
+  "timestamp": "2026-10-10T00:45:43.879006+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.008527109001079225,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaigns/83d2a3eb-9bd4-4c5e-b457-2fd76684a2af",
+    "seller_index": 1,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "5ecdbf41-3042-40d0-8fd5-95fac3ee2864"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "5ecdbf41-3042-40d0-8fd5-95fac3ee2864",
+    "x-correlation-id": "5ecdbf41-3042-40d0-8fd5-95fac3ee2864",
+    "content-type": "application/json"
+  },
+  "evidence": "http/foreign-campaign-stuck.json"
+}

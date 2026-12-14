@@ -34,6 +34,7 @@ from marketing_ai.domain.advertising.meta_gateway import (
 )
 from marketing_ai.domain.advertising.policies import AdvertisingPolicyConfig, execution_payload_hash
 from marketing_ai.domain.advertising.value_objects import Money
+from tests.support.controls import AllowedWrites
 
 
 def config(settings: Settings) -> AdvertisingPolicyConfig:
@@ -303,6 +304,7 @@ def service(
             policy=policy,
             gateway=cast(Any, current_gateway),
             idempotency_ttl_hours=settings.IDEMPOTENCY_KEY_TTL_HOURS,
+            writes=AllowedWrites(),
         ),
         executions,
         current_gateway,
@@ -551,3 +553,37 @@ async def test_prepare_rejects_invalid_idempotency_key_boundaries(
 
     assert raised.value.code is ErrorCode.VALIDATION_FAILED
     assert not executions.items and not gateway.calls and item.status == "APPROVED"
+
+
+class TimeoutGateway(Gateway):
+    async def create_paused_campaign(
+        self, *, request: MetaPausedCampaignRequest, **kwargs: object
+    ) -> MetaPausedCampaign:
+        del request, kwargs
+        raise ApplicationError(ErrorCode.UPSTREAM_TIMEOUT)
+
+
+@pytest.mark.anyio
+async def test_ambiguous_timeout_keeps_approval_for_reconciliation(settings: Settings) -> None:
+    item, approval = approved_fixture(settings)
+    publisher, _, gateway, approvals = service(settings, item, approval, gateway=TimeoutGateway())
+    now = datetime.now(UTC)
+    prepared = await publisher.prepare(
+        seller_id=item.seller_id,
+        actor_id=uuid4(),
+        draft_id=item.draft_id,
+        idempotency_key="publish-key",
+        now=now,
+    )
+    await publisher.claim(
+        seller_id=item.seller_id, execution_id=prepared.execution.execution_id, now=now
+    )
+    result = await publisher.dispatch(
+        seller_id=item.seller_id, execution_id=prepared.execution.execution_id, now=now
+    )
+
+    assert result.status is ExecutionStatus.RECONCILIATION_REQUIRED
+    assert result.failure_code == ErrorCode.UPSTREAM_TIMEOUT.value
+    assert item.status == "RECONCILIATION_REQUIRED"
+    assert approvals.item.status is ApprovalStatus.APPROVED
+    assert not gateway.calls

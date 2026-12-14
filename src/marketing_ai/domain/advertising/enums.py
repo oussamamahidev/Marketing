@@ -50,6 +50,17 @@ class ExecutionStatus(StrEnum):
     RECONCILIATION_REQUIRED = "RECONCILIATION_REQUIRED"
 
 
+class ExternalFailureCategory(StrEnum):
+    """Classify external failures without treating an uncertain write as safe."""
+
+    SAFE_TO_RETRY_READ = "SAFE_TO_RETRY_READ"
+    SAFE_TO_RETRY_PRE_WRITE = "SAFE_TO_RETRY_PRE_WRITE"
+    AMBIGUOUS_WRITE = "AMBIGUOUS_WRITE"
+    PERMANENT_AUTHORIZATION = "PERMANENT_AUTHORIZATION"
+    PERMANENT_VALIDATION = "PERMANENT_VALIDATION"
+    RATE_LIMITED = "RATE_LIMITED"
+
+
 class CampaignObjective(StrEnum):
     SALES = "SALES"
     TRAFFIC = "TRAFFIC"

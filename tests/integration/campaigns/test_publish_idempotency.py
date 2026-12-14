@@ -234,3 +234,103 @@ async def test_concurrent_idempotency_record_creation_returns_one_execution(
     async with database.session() as session:
         stored = await IdempotencyRepository(session).get(seller_id=seller_id, key="concurrent-key")
     assert stored is not None and stored.execution_id == execution.execution_id
+
+
+async def test_actual_publication_commits_consumed_decision_and_replays_after_session_restart(
+    database: Database,
+    database_settings: Settings,
+) -> None:
+    """Real SQL phases; only authorized commerce/Meta responses are test doubles."""
+    from typing import cast
+
+    from sqlalchemy.ext.asyncio import AsyncSession
+
+    from marketing_ai.application.campaigns.publish import PublishCampaign
+    from marketing_ai.application.proposals.request_approval import ProposalApprovalPolicy
+    from tests.support.controls import AllowedWrites
+    from tests.unit.campaigns.test_publish_preconditions import (
+        Connections,
+        Context,
+        Gateway,
+        References,
+        approved_fixture,
+        config,
+    )
+
+    item, approved = approved_fixture(database_settings)
+    now = datetime.now(UTC)
+    gateway = Gateway()
+    context = Context(stock=database_settings.MIN_STOCK_UNITS_TO_ADVERTISE)
+    async with database.session() as session:
+        await CampaignDraftRepository(session).create(
+            NewCampaignProposal(
+                **vars(item),
+                payload_digest="e" * 64,
+                idempotency_key=None,
+                created_at=now,
+                updated_at=now,
+            )
+        )
+        await ApprovalRepository(session).create(approved)
+        await session.commit()
+
+    def publisher(session: AsyncSession) -> PublishCampaign:
+        drafts = CampaignDraftRepository(session)
+        return PublishCampaign(
+            drafts=drafts,
+            approvals=ApprovalRepository(session),
+            executions=ExecutionRepository(session),
+            idempotency=IdempotencyRepository(session),
+            connections=cast(Any, Connections()),
+            policy=ProposalApprovalPolicy(
+                proposals=drafts,
+                references=References(),
+                context_loader=context,
+                config=config(database_settings),
+            ),
+            gateway=cast(Any, gateway),
+            idempotency_ttl_hours=database_settings.IDEMPOTENCY_KEY_TTL_HOURS,
+            writes=AllowedWrites(),
+        )
+
+    async with database.session() as session:
+        prepared = await publisher(session).prepare(
+            seller_id=item.seller_id,
+            actor_id=uuid4(),
+            draft_id=item.draft_id,
+            idempotency_key="sql-publish-audit",
+            now=now,
+        )
+        await session.commit()
+    execution_id = prepared.execution.execution_id
+    async with database.session() as session:
+        claim = await publisher(session).claim(
+            seller_id=item.seller_id, execution_id=execution_id, now=now
+        )
+        assert claim.claimed
+        await session.commit()
+    async with database.session() as session:
+        result = await publisher(session).dispatch(
+            seller_id=item.seller_id, execution_id=execution_id, now=now
+        )
+        assert result.status is ExecutionStatus.PUBLISHED and result.external_status == "PAUSED"
+        await session.commit()
+    async with database.session() as session:
+        consumed = await ApprovalRepository(session).get(
+            seller_id=item.seller_id, approval_id=approved.approval_id
+        )
+        assert consumed is not None and consumed.status is ApprovalStatus.CONSUMED
+        assert (
+            consumed.decided_by == approved.decided_by
+            and consumed.decided_at == approved.decided_at
+        )
+        replay = await publisher(session).prepare(
+            seller_id=item.seller_id,
+            actor_id=uuid4(),
+            draft_id=item.draft_id,
+            idempotency_key="sql-publish-audit",
+            now=now,
+        )
+        assert not replay.created and replay.execution.execution_id == execution_id
+        assert replay.execution.status is ExecutionStatus.PUBLISHED
+    assert len(gateway.calls) == 1

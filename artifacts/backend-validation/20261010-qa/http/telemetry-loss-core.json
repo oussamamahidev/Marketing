@@ -1,0 +1,43 @@
+{
+  "case": "telemetry-loss-core",
+  "phase": "P21",
+  "timestamp": "2026-10-10T00:48:20.548363+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.009791984999537817,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": [
+    {
+      "draft_id": "83d2a3eb-9bd4-4c5e-b457-2fd76684a2af",
+      "product_id": "67e5e90d-4c5b-5361-a833-17981520d2d9",
+      "creative_id": "2dccd59a-c8ea-5aa7-835e-39ef43458c16",
+      "ad_account_id": "act_qa_0",
+      "goal": "SALES",
+      "budget_centimes": 5000,
+      "instructions": "Synthetic fixture",
+      "status": "EXECUTING",
+      "version": 4,
+      "created_at": "2026-10-10T00:43:48.791078Z",
+      "updated_at": "2026-10-10T00:43:48.914679Z"
+    }
+  ],
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "c445dd77-c14c-4076-9d5c-c4b22294afb1",
+    "x-correlation-id": "c445dd77-c14c-4076-9d5c-c4b22294afb1"
+  },
+  "evidence": "http/telemetry-loss-core.json"
+}

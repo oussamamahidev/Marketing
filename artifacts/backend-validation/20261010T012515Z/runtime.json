@@ -1,0 +1,12 @@
+{
+  "ports": {
+    "app": 35457,
+    "postgres": 48019,
+    "redis": 33285,
+    "simulator": 42639
+  },
+  "project": "marketing-backend-qa-20261010t012515z",
+  "private_compose": "/tmp/marketing-backend-qa-20261010t012515z-_j16qbzl/compose.yaml",
+  "image": "marketing-ai-backend-qa:20261010t012515z",
+  "synthetic_operational_configuration": true
+}

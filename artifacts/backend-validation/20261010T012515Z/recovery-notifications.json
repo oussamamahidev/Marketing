@@ -1,0 +1,20 @@
+[
+  {
+    "notification_id": "2513571d-b1a9-4b5f-8144-b4019de69d8d",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "dedupe_key": "recommendation:297741bd-1a37-4053-adcb-1cf1051c184c",
+    "kind": "RECOMMENDATION_AVAILABLE",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "created_at": "2026-10-10 01:25:31.488993+00:00",
+    "read_at": null
+  },
+  {
+    "notification_id": "d0d64d4d-1dc1-4684-bd88-9ddb23609144",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "dedupe_key": "publication:dadf97d4-9f41-446b-a6ca-39e0a854dd4d:PUBLICATION_FAILED",
+    "kind": "PUBLICATION_FAILED",
+    "object_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+    "created_at": "2026-10-10 01:26:06.791267+00:00",
+    "read_at": null
+  }
+]

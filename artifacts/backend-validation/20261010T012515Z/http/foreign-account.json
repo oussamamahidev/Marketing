@@ -1,0 +1,36 @@
+{
+  "case": "foreign-account",
+  "phase": "P08",
+  "timestamp": "2026-10-10T01:25:30.864188+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.0065512239998497535,
+  "request": {
+    "method": "GET",
+    "path": "/meta/connections/ad-accounts/act_qa_1/campaigns/qa_campaign_1/insights?date_start=2026-10-09&date_end=2026-10-09",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "bc608748-40cc-441f-bac9-01afb7fdfa9a"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "bc608748-40cc-441f-bac9-01afb7fdfa9a",
+    "x-correlation-id": "bc608748-40cc-441f-bac9-01afb7fdfa9a",
+    "content-type": "application/json"
+  },
+  "evidence": "http/foreign-account.json"
+}

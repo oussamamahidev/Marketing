@@ -1,0 +1,29 @@
+{
+  "case": "disconnect-own",
+  "phase": "P07",
+  "timestamp": "2026-10-10T01:26:16.111301+00:00",
+  "status": "PASS",
+  "expected_http": [
+    204
+  ],
+  "observed": "HTTP 204",
+  "duration_seconds": 0.0076288860000204295,
+  "request": {
+    "method": "DELETE",
+    "path": "/meta/connections/45f14c28-abf4-5a35-9ff6-b470b106e1df",
+    "seller_index": 18,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 204,
+  "response": "",
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "119d285d-e134-4d19-9fb8-3148ebb0e2bf",
+    "x-correlation-id": "119d285d-e134-4d19-9fb8-3148ebb0e2bf"
+  },
+  "evidence": "http/disconnect-own.json"
+}

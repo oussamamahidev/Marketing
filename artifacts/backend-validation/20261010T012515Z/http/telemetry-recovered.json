@@ -1,0 +1,31 @@
+{
+  "case": "telemetry-recovered",
+  "phase": "P21",
+  "timestamp": "2026-10-10T01:26:29.352159+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.0033332289985992247,
+  "request": {
+    "method": "GET",
+    "path": "/health/live",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "status": "alive"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "3bede697-fa3e-48a9-bdde-bb811dd820fa",
+    "x-correlation-id": "3bede697-fa3e-48a9-bdde-bb811dd820fa"
+  },
+  "evidence": "http/telemetry-recovered.json"
+}

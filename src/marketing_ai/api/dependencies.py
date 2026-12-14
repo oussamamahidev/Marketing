@@ -8,7 +8,7 @@ principal or canonical application errors, never raw bearer tokens.
 import math
 from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import dataclass
-from typing import Annotated
+from typing import Annotated, cast
 
 from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -25,6 +25,7 @@ from marketing_ai.core.security import (
 from marketing_ai.domain.identity.permissions import Permission
 from marketing_ai.domain.identity.principal import Principal, SellerContext
 from marketing_ai.infrastructure.database.session import Database
+from marketing_ai.security.rate_limit import RateLimiter, UnavailableRateLimiter, is_ai_request
 
 bearer_identity = HTTPBearer(auto_error=False)
 
@@ -60,12 +61,23 @@ async def get_identity_verifier(
     )
 
 
+async def get_rate_limiter(request: Request) -> RateLimiter:
+    limiter = getattr(request.app.state, "rate_limiter", None)
+    return cast(RateLimiter, limiter) if limiter is not None else UnavailableRateLimiter()
+
+
 async def get_authenticated_principal(
+    request: Request,
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_identity)],
     verifier: Annotated[IdentityVerifier, Depends(get_identity_verifier)],
+    limiter: Annotated[RateLimiter, Depends(get_rate_limiter)],
 ) -> Principal:
     """Translate all bearer-token failures to the canonical unauthenticated error."""
-    if credentials is None or credentials.scheme.lower() != "bearer":
+    if (
+        credentials is None
+        or credentials.scheme.lower() != "bearer"
+        or len(request.headers.getlist("authorization")) != 1
+    ):
         raise ApplicationError(ErrorCode.UNAUTHENTICATED)
     try:
         principal = verifier.verify(credentials.credentials)
@@ -73,6 +85,14 @@ async def get_authenticated_principal(
         raise ApplicationError(ErrorCode.UNAUTHENTICATED) from None
     if not isinstance(principal, Principal):
         raise ApplicationError(ErrorCode.UNAUTHENTICATED)
+    request.state.principal = principal
+    route = request.scope.get("route")
+    await limiter.check(
+        seller_id=principal.seller_id,
+        principal_id=principal.user_id,
+        ai=is_ai_request(method=request.method, route_path=getattr(route, "path", "")),
+    )
+    request.state.rate_limit_checked = principal.seller_id
     return principal
 
 
@@ -111,4 +131,10 @@ async def get_session(request: Request) -> AsyncIterator[AsyncSession]:
         raise ApplicationError(ErrorCode.DEPENDENCY_UNAVAILABLE)
     database: Database = request.app.state.database
     async with database.session() as session:
+        principal = getattr(request.state, "principal", None)
+        if isinstance(principal, Principal):
+            session.info["audit_actor"] = str(principal.user_id)
+            session.info["audit_seller"] = str(principal.seller_id)
+            session.info["audit_source"] = "HUMAN"
+        session.info["audit_request"] = getattr(request.state, "request_id", "")
         yield session

@@ -1,0 +1,38 @@
+{
+  "case": "kill-switch-publish",
+  "phase": "P19",
+  "timestamp": "2026-10-10T00:47:52.211732+00:00",
+  "status": "FAIL",
+  "expected_http": [
+    202
+  ],
+  "observed": "HTTP 500",
+  "duration_seconds": 0.0538814800002001,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/546d9026-9c50-4962-9e50-32f4c796abad/publish",
+    "seller_index": 14,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "kill-blocked"
+    }
+  },
+  "http_status": 500,
+  "response": {
+    "error": {
+      "code": "INTERNAL_ERROR",
+      "message": "Internal server error",
+      "details": []
+    },
+    "request_id": "334ff423-504f-40e0-8f52-7325ca7110dd"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "334ff423-504f-40e0-8f52-7325ca7110dd",
+    "x-correlation-id": "334ff423-504f-40e0-8f52-7325ca7110dd",
+    "content-type": "application/json"
+  },
+  "evidence": "http/kill-switch-publish.json"
+}

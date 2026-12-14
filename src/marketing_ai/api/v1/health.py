@@ -16,10 +16,11 @@ logger = logging.getLogger(__name__)
 
 
 class HealthResponse(BaseModel):
-    status: Literal["alive", "ready"]
+    status: Literal["alive", "ready", "degraded"]
+    background: Literal["available", "unavailable"] | None = None
 
 
-@router.get("/live", response_model=HealthResponse)
+@router.get("/live", response_model=HealthResponse, response_model_exclude_none=True)
 async def live() -> HealthResponse:
     return HealthResponse(status="alive")
 
@@ -42,10 +43,19 @@ async def run_probe(probe: ReadinessProbe) -> bool:
     return True
 
 
-@router.get("/ready", response_model=HealthResponse)
+@router.get("/ready", response_model=HealthResponse, response_model_exclude_none=True)
 async def ready(
     probes: Annotated[tuple[ReadinessProbe, ...], Depends(get_readiness_probes)],
 ) -> HealthResponse:
-    if not all(await asyncio.gather(*(run_probe(probe) for probe in probes))):
+    results = await asyncio.gather(*(run_probe(probe) for probe in probes))
+    if any(
+        not result for probe, result in zip(probes, results, strict=True) if probe.name != "redis"
+    ):
         raise ApplicationError(ErrorCode.DEPENDENCY_UNAVAILABLE)
-    return HealthResponse(status="ready")
+    background = next(
+        (result for probe, result in zip(probes, results, strict=True) if probe.name == "redis"),
+        None,
+    )
+    if background is False:
+        return HealthResponse(status="degraded", background="unavailable")
+    return HealthResponse(status="ready", background="available" if background else None)

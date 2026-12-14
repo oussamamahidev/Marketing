@@ -1,0 +1,4017 @@
+[
+  {
+    "event_id": "8bc3af88-9178-4850-a4b3-898e9254012c",
+    "actor_id": null,
+    "seller_id": null,
+    "action": "META_WRITES_INITIALIZED",
+    "object_type": "write_controls",
+    "object_id": null,
+    "before": {},
+    "after": {
+      "version": 1,
+      "disabled": false
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:22.549521+00:00"
+  },
+  {
+    "event_id": "d1841089-98e8-475b-a680-cf8a942398cb",
+    "actor_id": null,
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "dd75734e-ee8c-59aa-a276-cdb0c5d87423",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "ce9e0c295f1a54ad4cea967cdd6745dd1aa681c5013d4157c1d0a127293d5f56"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.619742+00:00"
+  },
+  {
+    "event_id": "3324864c-c785-4c9c-ae43-627273218b44",
+    "actor_id": null,
+    "seller_id": "69425739-43ca-5d96-835f-3bea0ba7f3fd",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "4d579911-9f86-5eb6-94ec-cbc8ad85cb2b",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "8b7639caa9ec1e0a4ded54003582fa9a236d264672f6900ed0981039c0f3cad6"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.622678+00:00"
+  },
+  {
+    "event_id": "62ea9481-1698-456d-94e6-c9fcc62c7a83",
+    "actor_id": null,
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "939e0bbf-3d6a-568e-beff-d7ca3badbaf0",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "92bf7632ff19a0bbc0353115346630aa4fb42e7ff8bee23995ec02a679ebb1b0"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.625019+00:00"
+  },
+  {
+    "event_id": "93cb46bd-0e0e-4723-86cc-a43424e1af0a",
+    "actor_id": null,
+    "seller_id": "0e5a0302-58f7-5749-8acf-33c81b8bbd06",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "e82e91c4-7483-5f00-905c-633ec5477d38",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "4dd32f5fd675e4f3b95bd926fad83ef4d78d38b702662ab85ea5634fced8b8ae"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.626737+00:00"
+  },
+  {
+    "event_id": "5da1b482-31d4-4849-a048-580bef65eac7",
+    "actor_id": null,
+    "seller_id": "69425739-43ca-5d96-835f-3bea0ba7f3fd",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "fdc486e2-8794-5288-8eca-13f44fda4360",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "39381ab240d53fa47dab44a31bb9db3300525277acd739b3e3e5bc609252dd9b"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.627401+00:00"
+  },
+  {
+    "event_id": "74a8353a-faeb-4c15-92f2-d8ecbaa35c6c",
+    "actor_id": null,
+    "seller_id": "6d1a3ef5-30e8-5150-9fa4-aa8ac32763ff",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "37f59bfb-d8a3-5899-aae7-eb4601028960",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "7a7e1ad1ce7cb27fad752b2fcae9acb888d6b0be21fa811276f49ac42b8fd05f"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.628871+00:00"
+  },
+  {
+    "event_id": "73521c5b-75f4-4c6e-8b9d-e15591debfb5",
+    "actor_id": null,
+    "seller_id": "0e5a0302-58f7-5749-8acf-33c81b8bbd06",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "6e7fe777-f615-52c2-b82d-3b937433e2ad",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "5bb43e34a721c2ebacf6d1d5c7d9868738fa8b3a13fd72b447f58011e5be7d3f"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.629302+00:00"
+  },
+  {
+    "event_id": "3afb4ad2-e539-45b4-aee2-7fad60d8ed00",
+    "actor_id": null,
+    "seller_id": "32498029-f132-536d-ae4e-0898ce5270e3",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "102edb95-8e04-56e4-b9ec-1fc12ae0d671",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "937ef41fdd8573f642220b8fa9ffa23ac01d3128bebb93a6db057cda54f7a11f"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.630555+00:00"
+  },
+  {
+    "event_id": "93065bfd-e945-4494-9e3b-7bab7ad283c9",
+    "actor_id": null,
+    "seller_id": "6d1a3ef5-30e8-5150-9fa4-aa8ac32763ff",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "416bb815-b9e6-5b4e-8f07-fa97c0cfcca2",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "1734ac140c717c5fd5635f4578db9451deda010f10963e9702addb80080d6f9b"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.630987+00:00"
+  },
+  {
+    "event_id": "4f4ff89f-f2bd-4e96-9c9d-61178bd4a2db",
+    "actor_id": null,
+    "seller_id": "32fc2eac-bde2-55f3-9659-7c2afffb9d72",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "71b24339-6491-582e-adcb-7da872fbf076",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "06add2104b18e05760c73c467825b4029aea3faea4f972a83fbf69fac0dee4aa"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.632455+00:00"
+  },
+  {
+    "event_id": "158ddb4a-aca3-4086-a40b-91860456a1fb",
+    "actor_id": null,
+    "seller_id": "32498029-f132-536d-ae4e-0898ce5270e3",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "74f4ab23-8f60-5140-8956-fbb3150d2d0d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "97b20e725fc9b86fd0a85070a1842a715dd8dc44e6f39b60bc169b423112ec90"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.632896+00:00"
+  },
+  {
+    "event_id": "147eba94-d3ec-4952-ac40-425f6c5f0c5b",
+    "actor_id": null,
+    "seller_id": "9ccd785c-aea9-508c-bc88-64fd4d1c76a2",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "0687beae-7e52-5551-ba63-15a59b05f859",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "53976c18d0e407ccc70c0500cbc418d9e0046b722a05cdf57d19bfe6eab2c4a4"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.634026+00:00"
+  },
+  {
+    "event_id": "e42cdde2-64a2-4939-9a77-18b38a3a7a4e",
+    "actor_id": null,
+    "seller_id": "32fc2eac-bde2-55f3-9659-7c2afffb9d72",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "1b594619-058b-55d2-b64c-5c62fbd7743c",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "e12e3aa098ec2aadef7b7961a45af9259e97cbc7b8ab8da16aa9b8c087b8b6e8"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.634573+00:00"
+  },
+  {
+    "event_id": "d2874906-3441-4fa1-a3e5-a439cb46649d",
+    "actor_id": null,
+    "seller_id": "2a7aca61-913f-5daf-87a7-44ee5c41f199",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "0dbe6cb6-66e1-581a-9066-6e40656580aa",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "8cfc20c80b8bd283063d5a925be1741bb50f7820a13771fbae716e7fd4d5b831"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.635737+00:00"
+  },
+  {
+    "event_id": "aad8505c-0891-4720-8667-4c1088fd1e18",
+    "actor_id": null,
+    "seller_id": "9ccd785c-aea9-508c-bc88-64fd4d1c76a2",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "02bb1d94-fe4a-57be-9e9c-b00a9042b29d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "b568726988c0420e7f83fe775f985ad2adabd72db27db5b181aa8b2a5ed1d53e"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.636101+00:00"
+  },
+  {
+    "event_id": "dbf6d7c1-787a-44a5-a9b5-8a02614fe268",
+    "actor_id": null,
+    "seller_id": "dbfb9d11-3056-5246-bb8e-45eaeb50f766",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "5efe7e2e-7d6d-5dd0-af39-0f5a7bc08a06",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "abd13b77092ba05596f5d18d32a28b34949feb81fdd8035decc804625256069b"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.637213+00:00"
+  },
+  {
+    "event_id": "bc5c3d91-bf89-46a1-94eb-5182c4318041",
+    "actor_id": null,
+    "seller_id": "2a7aca61-913f-5daf-87a7-44ee5c41f199",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "a78a39b1-50a1-51db-88d1-6af5a0a28cf8",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "44b0e192e8cd122fa9c0a80f261750b44eb68b215b628b2300bd8b14ca6bcd13"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.637590+00:00"
+  },
+  {
+    "event_id": "a1e1ab85-b7d4-4628-af5b-c32db3afd001",
+    "actor_id": null,
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "09c916f3-a915-524a-8d26-8b29a936c715",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "f9b8c1dfb651d58f8fd3a6daf99dbc2004dd29c147b722e96135f9069b53b011"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.638686+00:00"
+  },
+  {
+    "event_id": "73faf051-6f0f-4cf6-934b-0da749aa3bdf",
+    "actor_id": null,
+    "seller_id": "dbfb9d11-3056-5246-bb8e-45eaeb50f766",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "fe910c92-b8af-5ffe-9c2f-d833ed73cd9c",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "1d814c256de169f2fd6edc28107356b8edc1498e8a73df089060a2a39361aea3"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.639041+00:00"
+  },
+  {
+    "event_id": "08b88f95-7f7d-418b-9f67-3cc4a4dc82ac",
+    "actor_id": null,
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "4380b66b-eb58-5f23-9d5d-ff04a48b0478",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "530a03645365c2a78f8cd1a353608f7a8621a3c99d68787043e5ab7090e02afe"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.640194+00:00"
+  },
+  {
+    "event_id": "2cd89fe9-2b84-454e-9970-aa8dfdeeab7f",
+    "actor_id": null,
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "ccb624e8-809b-5f48-b724-952e88e03420",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "107237f6c1557b5a950ad7988b03714b4b2e451911aabd7eb8dec0d3653fdc34"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.640570+00:00"
+  },
+  {
+    "event_id": "de098a45-7317-4c63-9f6f-91a3518d81d7",
+    "actor_id": null,
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "b5963060-d48e-5fdd-9836-476af172d4cb",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "fe28e2a0e71de87c8e16a6d00e535bad63f1039a5356723c0ac8286688c70a62"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.641654+00:00"
+  },
+  {
+    "event_id": "6d2f2f30-56b8-4dec-a9b8-a0e266f599b5",
+    "actor_id": null,
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "9937b24e-7d0f-5bab-82a3-9cd2018aa1f3",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "80d8aef774c905b874b5fb2953f8019dbf1063f3e2855b65fcb199d4dd4e8112"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.642182+00:00"
+  },
+  {
+    "event_id": "d9b17088-b081-4400-a65a-d53c9f451594",
+    "actor_id": null,
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "e0d2eaa7-caa1-53e2-8cfc-7c9b4bc3fa86",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "7ec8b7a2153dc4847f3b1c289205ba790124e97f64da64a9e033749ddb8b634f"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.643428+00:00"
+  },
+  {
+    "event_id": "e1848ca8-396f-40ce-b2ff-91816d13d59d",
+    "actor_id": null,
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "574a6c71-4375-5b66-8a86-9dfbf0f64761",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "37e175a4a08a864e69a7b171bd0784e56813638b0b6c3455d059ea52973b8baa"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.643988+00:00"
+  },
+  {
+    "event_id": "431a45b4-adba-45f1-88a0-84679d412a34",
+    "actor_id": null,
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "84cfe199-920e-5129-bde6-2f0059b273b9",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "5f25c675f0a17b7848a47599fa872d78515176a07f9fb7a263ae1a121b81ac18"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.645225+00:00"
+  },
+  {
+    "event_id": "06fda406-4c35-469e-92bc-1662881e9e9b",
+    "actor_id": null,
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "bf1f960c-97d0-517b-95f2-6f31a827487f",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "3be92797f31180417bcd1bc0f03abff81fa5a2e92971fba4208c641eb5c888a8"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.645725+00:00"
+  },
+  {
+    "event_id": "48c6daa9-05ce-4d3d-b60a-1706083793e0",
+    "actor_id": null,
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "5bede74f-1465-5796-b4be-cfe830d89ea2",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "54eac4c088ed9d0e411d445681cf4cac496c77a2fa59860f02023d932428cd72"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.647068+00:00"
+  },
+  {
+    "event_id": "1d2f668b-37cc-42fb-a673-7a62b159f516",
+    "actor_id": null,
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "6e63b629-9a5d-53c1-a260-53292fa8f2b0",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "93ec070a335dc4bd9d455f70d5853f67cb6527178cd7d6b2a6834f597fc99974"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.647392+00:00"
+  },
+  {
+    "event_id": "90ab90f2-66be-416a-96ce-facce102ee35",
+    "actor_id": null,
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "f90c2f91-35f4-5ea5-9baa-82e9e4adb4ea",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "f87ed6a3141f9d09cf8e1fb1410d5fdc373a842040b9d9764057a66c5e9e2ec4"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.648415+00:00"
+  },
+  {
+    "event_id": "ebc1fb0a-d967-4eb4-975f-af6abb2455e1",
+    "actor_id": null,
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "74218952-36d5-5697-985d-0579d645aeac",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "580ec5f19932cfd2a3420033203ad5ad0f93795b3b512bdec511311372ef83e8"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.648740+00:00"
+  },
+  {
+    "event_id": "37a6b561-4fff-493a-a1ee-81a37fac43ff",
+    "actor_id": null,
+    "seller_id": "bdd8b2b5-0916-5545-9be2-5a3cf5a019eb",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "72cfc272-843a-5a2c-8be6-4897680b4941",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "0f11d26bd1cafabc92ea22c09222f88874fbc4ed736cfb9282c09563b4aed29a"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.649818+00:00"
+  },
+  {
+    "event_id": "7bcd6134-5e75-4754-8666-f496bbe080a7",
+    "actor_id": null,
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "c4cdd360-18d7-5713-9fc8-ed602fda689d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "cb1402aa7470c82f6e2ce14d87aa14e58615e0fcd3eaacc662161916213290c3"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.650173+00:00"
+  },
+  {
+    "event_id": "40e49340-fc3c-4bd4-83bc-8155e8cb1203",
+    "actor_id": null,
+    "seller_id": "0e2f5bfd-4f33-57ad-96db-0683f2a25560",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "7e43e4b8-6dab-55a8-b005-fcc240a9cbef",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "7d692fba89ea5b7e7eb6cc0102548f405ccd021f93752c9d16a594434cc743d6"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.651400+00:00"
+  },
+  {
+    "event_id": "e585dbcf-2034-4fe7-86b5-3efbd8ecee89",
+    "actor_id": null,
+    "seller_id": "bdd8b2b5-0916-5545-9be2-5a3cf5a019eb",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "8fcd1251-1d08-5da5-b4a4-24afb7b0a870",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "5176603b43dcc2a43feb5f42702f46a76659e59d20b75d21f0e630592610de79"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.651758+00:00"
+  },
+  {
+    "event_id": "b344a99a-83fc-434f-8052-dbe8ea412777",
+    "actor_id": null,
+    "seller_id": "af34d528-eaf0-5cc1-bed0-68f591bfe8b0",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "45f14c28-abf4-5a35-9ff6-b470b106e1df",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "dacfe2f960aa4c6663ccb1e5ec3298a1a379885feceb22567d810061311f9a5b"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.652949+00:00"
+  },
+  {
+    "event_id": "89e0f876-c13a-480b-9c02-9800e7b38962",
+    "actor_id": null,
+    "seller_id": "0e2f5bfd-4f33-57ad-96db-0683f2a25560",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "32ac1eba-8962-51f7-b164-8df79a94db46",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "92d8a4c0af700bce3560be253fe1cf487a5fb36b55ae2425d451f59726d48ed3"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.653279+00:00"
+  },
+  {
+    "event_id": "764f3948-9d0d-45e2-88db-f13516e7250b",
+    "actor_id": null,
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "f36eaff1-b243-5e76-84c1-ace929fa55d2",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "e9ffa9e7d2ac5a7faa784cd836dd654f12a533a7831cff67cddf3d44d467f83a"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.654455+00:00"
+  },
+  {
+    "event_id": "cc3929c0-142b-4c02-98a6-a681d91a0be8",
+    "actor_id": null,
+    "seller_id": "af34d528-eaf0-5cc1-bed0-68f591bfe8b0",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "b82de234-434e-56e3-997c-03dcf25b26cc",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "0823c810f75cf37524332462909c43674c5abc49c82c9656709fefcb5b42a48f"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.654818+00:00"
+  },
+  {
+    "event_id": "b395e359-0dbf-48b4-b689-28dc4675bbf3",
+    "actor_id": null,
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "meta_ad_account_links.INSERT",
+    "object_type": "meta_ad_account_links",
+    "object_id": "86d9ecc9-62a4-5b50-be92-8b2237c209af",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "is_active": true,
+      "state_hash": "ac4ffed892b924444c2eaaa1a250c2e88cac80a121b77ca70f9cbf5acaae17c9"
+    },
+    "request_id": null,
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:25.655457+00:00"
+  },
+  {
+    "event_id": "4ae6c166-0b5f-4453-a795-99c936d0a691",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "meta_connections.INSERT",
+    "object_type": "meta_connections",
+    "object_id": "b27d9df9-01c2-423e-a395-e533831a3a0d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": null,
+      "revoked_at": null,
+      "state_hash": "00481155429e96c91a723caf4a0f9247bc49b61348e6d9fd5ee3ed0d0562c978"
+    },
+    "request_id": "6af779af-24cb-4724-9783-051f1b3de6b3",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.871728+00:00"
+  },
+  {
+    "event_id": "7368c669-a110-4663-98b3-4561764fe9bb",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "788f11324d6bb7d92692ea9ae990c95f2232c1f4892517199be5623c5a99611b",
+      "budget_centimes": 5000
+    },
+    "request_id": "9490ed96-4d7e-4006-b56d-0e1c0e2d4a4d",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:30.909149+00:00"
+  },
+  {
+    "event_id": "1baf4fdb-a66b-489f-800c-fb6a58b09054",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "approvals.INSERT",
+    "object_type": "approvals",
+    "object_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T01:55:30.922216+00:00",
+      "state_hash": "9e95b7e768657e944300efc539a8d24f6f3de312f14e2724229e2ddb1f396a2e",
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "proposal_version": 1
+    },
+    "request_id": "e86641ca-645d-46b1-864b-8ba0668143d7",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.935322+00:00"
+  },
+  {
+    "event_id": "47bb6fdd-81d2-4aee-b31a-99acc257810e",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "before": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "788f11324d6bb7d92692ea9ae990c95f2232c1f4892517199be5623c5a99611b",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "a1761f65397f89a40a9ec6dd35dc81a4c0aeaba8965b2e41274082ec5d07847c",
+      "budget_centimes": 5000
+    },
+    "request_id": "e86641ca-645d-46b1-864b-8ba0668143d7",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.938672+00:00"
+  },
+  {
+    "event_id": "e67fe91e-a40f-4dc3-95be-60135635d818",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "approvals.UPDATE",
+    "object_type": "approvals",
+    "object_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "before": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T01:55:30.922216+00:00",
+      "state_hash": "9e95b7e768657e944300efc539a8d24f6f3de312f14e2724229e2ddb1f396a2e",
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "proposal_version": 1
+    },
+    "after": {
+      "status": "APPROVED",
+      "expires_at": "2026-10-10T01:55:30.922216+00:00",
+      "state_hash": "3cce886661d9169e063110e6770aebb0af3a044b57df9b3ffc86d532c10f514d",
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "proposal_version": 1
+    },
+    "request_id": "8baea1a7-a2fb-4b1d-afb7-a7d2c440f438",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.957464+00:00"
+  },
+  {
+    "event_id": "7eb2eaca-2707-4805-aa0d-36050c55028e",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "before": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "a1761f65397f89a40a9ec6dd35dc81a4c0aeaba8965b2e41274082ec5d07847c",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "48018ffe6950413ed9a44bbdc7510706f2de49e3644d2fe723c4f7d40920e7e6",
+      "budget_centimes": 5000
+    },
+    "request_id": "8baea1a7-a2fb-4b1d-afb7-a7d2c440f438",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.958602+00:00"
+  },
+  {
+    "event_id": "27b0701b-2c50-457a-86b4-4647f499fe4c",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "APPROVAL_APPROVED",
+    "object_type": "approvals",
+    "object_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "before": {
+      "status": "PENDING"
+    },
+    "after": {
+      "status": "APPROVED",
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc"
+    },
+    "request_id": "8baea1a7-a2fb-4b1d-afb7-a7d2c440f438",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:30.945462+00:00"
+  },
+  {
+    "event_id": "c57dab03-5429-43d0-87f2-3d317a1f0a87",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_executions.INSERT",
+    "object_type": "campaign_executions",
+    "object_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "state_hash": "9f2350de7dc0c2a35a3bcf56b668a6db81ed3186476bebf3be2cad6edd8e6082",
+      "failure_code": null,
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "external_status": null
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:31.017810+00:00"
+  },
+  {
+    "event_id": "6eabfdaf-0bd2-4d4a-b726-06962a5226af",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "before": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "48018ffe6950413ed9a44bbdc7510706f2de49e3644d2fe723c4f7d40920e7e6",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "EXECUTING",
+      "version": 4,
+      "state_hash": "b920c0859f8ad212e16babc088e562b2198cb141dd61c8456de333b704b26f40",
+      "budget_centimes": 5000
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:31.022277+00:00"
+  },
+  {
+    "event_id": "c64ec397-dcee-4e18-8d0b-01f58259048e",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_executions.UPDATE",
+    "object_type": "campaign_executions",
+    "object_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "before": {
+      "status": "PENDING",
+      "state_hash": "9f2350de7dc0c2a35a3bcf56b668a6db81ed3186476bebf3be2cad6edd8e6082",
+      "failure_code": null,
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "external_status": null
+    },
+    "after": {
+      "status": "EXECUTING",
+      "state_hash": "e896c43d368d87ebed181eb3cbf2656ab9c0381be9c0dceb26e4c247c36ed683",
+      "failure_code": null,
+      "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+      "external_status": null
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:31.027008+00:00"
+  },
+  {
+    "event_id": "91951422-a812-49d2-8a3c-6644979ac393",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "PUBLISH_ADMITTED",
+    "object_type": "campaign_drafts",
+    "object_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "execution_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:31.040683+00:00"
+  },
+  {
+    "event_id": "7fcc05da-e292-4383-b30b-15ff57e89aea",
+    "actor_id": null,
+    "seller_id": null,
+    "action": "META_WRITE_ADMITTED",
+    "object_type": "write_controls",
+    "object_id": null,
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "92f24a3b-9a66-46ca-8164-a327182a691d",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:31.048839+00:00"
+  },
+  {
+    "event_id": "e45e8ab0-ecb2-4f43-8f87-647e9423ac4f",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_recommendations.INSERT",
+    "object_type": "campaign_recommendations",
+    "object_id": "297741bd-1a37-4053-adcb-1cf1051c184c",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "RUNNING",
+      "expires_at": "2026-10-13T01:25:31.464551+00:00",
+      "state_hash": "877115c38b6c87cc380ee7a6569c319858c927e4c9a8d1fa4786e8c1da8e7a73",
+      "failure_code": null,
+      "input_tokens": 0,
+      "cost_centimes": 0,
+      "output_tokens": 0,
+      "reserved_cost_centimes": 999
+    },
+    "request_id": "822b20b8-0cee-4de1-b9ff-0d7b568abb73",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:31.480068+00:00"
+  },
+  {
+    "event_id": "a8d71b5f-cb1c-47ee-a2b7-05c38d7aff9d",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "action": "campaign_recommendations.UPDATE",
+    "object_type": "campaign_recommendations",
+    "object_id": "297741bd-1a37-4053-adcb-1cf1051c184c",
+    "before": {
+      "status": "RUNNING",
+      "expires_at": "2026-10-13T01:25:31.464551+00:00",
+      "state_hash": "877115c38b6c87cc380ee7a6569c319858c927e4c9a8d1fa4786e8c1da8e7a73",
+      "failure_code": null,
+      "input_tokens": 0,
+      "cost_centimes": 0,
+      "output_tokens": 0,
+      "reserved_cost_centimes": 999
+    },
+    "after": {
+      "status": "INSUFFICIENT_DATA",
+      "expires_at": "2026-10-13T01:25:31.464551+00:00",
+      "state_hash": "da6fe60f8fe0b1672e4b56ae5dad9a9bbe443f0823bc6c325481900ecf75a9ff",
+      "failure_code": null,
+      "input_tokens": 0,
+      "cost_centimes": 0,
+      "output_tokens": 0,
+      "reserved_cost_centimes": 999
+    },
+    "request_id": "822b20b8-0cee-4de1-b9ff-0d7b568abb73",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:31.489980+00:00"
+  },
+  {
+    "event_id": "b1220553-40bc-4658-aa1f-739fa5d375dd",
+    "actor_id": "408cfc91-7b8c-5931-a68d-8d7854cf9440",
+    "seller_id": "0e5a0302-58f7-5749-8acf-33c81b8bbd06",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "bc8791e4-5de0-4541-b988-794afd275d3c",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "a3d8642d5907f8fad9cb9fecbd189139d63b0bede6e7c98fc69e6e1d759b5d6a",
+      "budget_centimes": 5000
+    },
+    "request_id": "98d94861-2c72-4e0e-83e7-832070a4119f",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:31.558407+00:00"
+  },
+  {
+    "event_id": "ce85e0d6-aad6-4978-91ac-f2f0daeea4be",
+    "actor_id": "559ecad3-c7fa-5463-ac34-8c48838f90dc",
+    "seller_id": "6d1a3ef5-30e8-5150-9fa4-aa8ac32763ff",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "ca0b60b2-616c-41c5-bbd5-474d46eb1329",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "c9cbcf870004e5d0d1f866e8a2d529fff2b1a40da8d2ac110a6c1ff72d73a9da",
+      "budget_centimes": 5000
+    },
+    "request_id": "6260a670-f39b-44e5-b9de-b713f5543093",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:31.642392+00:00"
+  },
+  {
+    "event_id": "f9560a44-1b7e-4b6a-b29c-ba31780b0fce",
+    "actor_id": "ee7f74f8-e358-5c17-a236-f47fb6e36ed4",
+    "seller_id": "32498029-f132-536d-ae4e-0898ce5270e3",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "7a2622de-ce9f-426d-a1c0-8f4bb4d3838d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "673326ea6125ec8b2834e18fb1bdd4b52860ae4762acc65a239172d4522abc38",
+      "budget_centimes": 5000
+    },
+    "request_id": "2e280643-80e0-4edc-8a6b-b54489cee608",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:31.739439+00:00"
+  },
+  {
+    "event_id": "e628471b-0e55-45dd-93fb-51c9ba038af1",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "3156ab6c-0f78-41cf-9206-b72d7888ef95",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "9f07ce2676ec21dc560add5e13a7731d38574665abf96692e5fa01e5513c0128",
+      "budget_centimes": 5000
+    },
+    "request_id": "6f6561fd-dc84-4fbb-8880-23bf33345cd2",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:36.412440+00:00"
+  },
+  {
+    "event_id": "0e1cd783-232a-445f-a155-f4a67932cab4",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "approvals.INSERT",
+    "object_type": "approvals",
+    "object_id": "3d7eaccd-7738-4e78-a3a6-a38b9f904184",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T01:55:36.439508+00:00",
+      "state_hash": "edbff2e7a4e6198d0dfa2b08f0080d4cf7af54e0c873038b331596f846ea4ee1",
+      "payload_hash": "0d1d3d7a4d8c33893d839a23362104910e39c0f5c289686f7bdf10742d996a5a",
+      "proposal_version": 1
+    },
+    "request_id": "2ed05bc4-ca22-4684-b005-2e712ce94a95",
+    "approval_id": "3d7eaccd-7738-4e78-a3a6-a38b9f904184",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.462351+00:00"
+  },
+  {
+    "event_id": "082790de-8396-4264-9205-9ff677f3dbbe",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "3156ab6c-0f78-41cf-9206-b72d7888ef95",
+    "before": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "9f07ce2676ec21dc560add5e13a7731d38574665abf96692e5fa01e5513c0128",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "1aa40013f11149d09eddc3490bef700d8b435ba5ab27c4422740fe4f039546a6",
+      "budget_centimes": 5000
+    },
+    "request_id": "2ed05bc4-ca22-4684-b005-2e712ce94a95",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.466903+00:00"
+  },
+  {
+    "event_id": "2f5ebb75-7734-4c80-95d1-b71340f89356",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "approvals.UPDATE",
+    "object_type": "approvals",
+    "object_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "before": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T01:55:36.613243+00:00",
+      "state_hash": "b312b35b025e7c75a42d05140298202397a45cdf39ea982ea9eeab268ef5f26c",
+      "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e",
+      "proposal_version": 1
+    },
+    "after": {
+      "status": "APPROVED",
+      "expires_at": "2026-10-10T01:55:36.613243+00:00",
+      "state_hash": "e5ad1930532ec3ddf62d526eb8015218f2e81e6b5cad5fa0868512088d737927",
+      "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e",
+      "proposal_version": 1
+    },
+    "request_id": "a0ef9745-f49e-496d-934e-587d0c291e4e",
+    "approval_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.673685+00:00"
+  },
+  {
+    "event_id": "22d51aef-8ab9-40d1-a45e-c62ba27a3192",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+    "before": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "9ffba22f8dd84b8aa792d01c468eead5391321dfa6d31b76e05d8ba9eaea5fe3",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "124afa4235aba20cd8777b44491ed757f74ba28c697f424431df0293f3a3ebf2",
+      "budget_centimes": 5000
+    },
+    "request_id": "a0ef9745-f49e-496d-934e-587d0c291e4e",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.677490+00:00"
+  },
+  {
+    "event_id": "f6021590-57da-4989-8894-948954d7ef3c",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "APPROVAL_APPROVED",
+    "object_type": "approvals",
+    "object_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "before": {
+      "status": "PENDING"
+    },
+    "after": {
+      "status": "APPROVED",
+      "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e"
+    },
+    "request_id": "a0ef9745-f49e-496d-934e-587d0c291e4e",
+    "approval_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.652067+00:00"
+  },
+  {
+    "event_id": "8cdde507-6e0a-4db1-918d-42d8e16f31b7",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "campaign_executions.UPDATE",
+    "object_type": "campaign_executions",
+    "object_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+    "before": {
+      "status": "PENDING",
+      "state_hash": "1ba40afbd9b7050db4af9ce7b8f2cc2855bf23a3afb99b022a3b87ee6bcac3c7",
+      "failure_code": null,
+      "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e",
+      "external_status": null
+    },
+    "after": {
+      "status": "EXECUTING",
+      "state_hash": "f636906ce69d2cea545265056f311e8d94282d999554566bdfed1ac0702bbb9c",
+      "failure_code": null,
+      "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e",
+      "external_status": null
+    },
+    "request_id": "b690e331-5a94-4756-a4cc-ed7c993c2e3e",
+    "approval_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "execution_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.734906+00:00"
+  },
+  {
+    "event_id": "1d2c6d3e-7b71-4f4f-9fad-d480c46810fb",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "PUBLISH_ADMITTED",
+    "object_type": "campaign_drafts",
+    "object_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "b690e331-5a94-4756-a4cc-ed7c993c2e3e",
+    "approval_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "execution_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.759158+00:00"
+  },
+  {
+    "event_id": "70bda900-76b4-4b0b-8c57-302d28a8ac20",
+    "actor_id": "408cfc91-7b8c-5931-a68d-8d7854cf9440",
+    "seller_id": "0e5a0302-58f7-5749-8acf-33c81b8bbd06",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "cfcab3dc-fc81-424e-9a22-be1946bb5643",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "0fcf7959829e639c6942018937a771967c4dcf6a68c9cd1c16e959bb786aa022",
+      "budget_centimes": 5000
+    },
+    "request_id": "0c30bcae-d93b-416e-93ee-9dfb9f2f984f",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:31.582323+00:00"
+  },
+  {
+    "event_id": "d7b52f6d-a338-4bf3-a121-55fa18a27e42",
+    "actor_id": "559ecad3-c7fa-5463-ac34-8c48838f90dc",
+    "seller_id": "6d1a3ef5-30e8-5150-9fa4-aa8ac32763ff",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "0f79575d-129f-47ef-a027-0d6e732b5570",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "ab15758c19b9b91cc5ab2286f3fa336cac17dce3737ff85d1b10e25fcd3c60f5",
+      "budget_centimes": 5000
+    },
+    "request_id": "ab591b4a-9428-41d9-a7e5-924adbe8ae67",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:31.669161+00:00"
+  },
+  {
+    "event_id": "9c2eb003-e703-4c23-82c2-a68c1fa93197",
+    "actor_id": "ee7f74f8-e358-5c17-a236-f47fb6e36ed4",
+    "seller_id": "32498029-f132-536d-ae4e-0898ce5270e3",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "d1526950-787f-49ba-8076-e1c3c0f5f140",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "cf0f377567ea89f5a7c505a1b29231ab444bd0f063c0de429ba7a70873c367ee",
+      "budget_centimes": 5000
+    },
+    "request_id": "68044c76-c880-498e-acf7-45ac8ab6fb7e",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:31.714098+00:00"
+  },
+  {
+    "event_id": "d509b969-2b8a-4032-8e00-c8617c1d8fa9",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "f3bdcbbc-6890-4d5c-b424-8cf72d22911d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "de95c0b16a8c67bea8aaf02f6ec074c5e34d94128a91813d19580b6e32702f32",
+      "budget_centimes": 5000
+    },
+    "request_id": "a6afa730-b44f-4898-9930-fd893b78bd84",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.281935+00:00"
+  },
+  {
+    "event_id": "834ad913-2691-461e-856e-752a0b0ae654",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "approvals.UPDATE",
+    "object_type": "approvals",
+    "object_id": "3d7eaccd-7738-4e78-a3a6-a38b9f904184",
+    "before": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T01:55:36.439508+00:00",
+      "state_hash": "edbff2e7a4e6198d0dfa2b08f0080d4cf7af54e0c873038b331596f846ea4ee1",
+      "payload_hash": "0d1d3d7a4d8c33893d839a23362104910e39c0f5c289686f7bdf10742d996a5a",
+      "proposal_version": 1
+    },
+    "after": {
+      "status": "APPROVED",
+      "expires_at": "2026-10-10T01:55:36.439508+00:00",
+      "state_hash": "40a5117e499d794333b37c31b7a50568640a786766e776348eb40e8afc6922e2",
+      "payload_hash": "0d1d3d7a4d8c33893d839a23362104910e39c0f5c289686f7bdf10742d996a5a",
+      "proposal_version": 1
+    },
+    "request_id": "6ba32b82-3a46-4bc6-80f3-3a6e005a74ea",
+    "approval_id": "3d7eaccd-7738-4e78-a3a6-a38b9f904184",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.505095+00:00"
+  },
+  {
+    "event_id": "4af1fa49-228b-4108-b84f-e96e4286a602",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "3156ab6c-0f78-41cf-9206-b72d7888ef95",
+    "before": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "1aa40013f11149d09eddc3490bef700d8b435ba5ab27c4422740fe4f039546a6",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "c30958d77811cc0a0de19916412d4c657f5257362457931dd81d18a96d036469",
+      "budget_centimes": 5000
+    },
+    "request_id": "6ba32b82-3a46-4bc6-80f3-3a6e005a74ea",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.510034+00:00"
+  },
+  {
+    "event_id": "9922673e-8cf0-45d3-bfe0-9b861bd12219",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "APPROVAL_APPROVED",
+    "object_type": "approvals",
+    "object_id": "3d7eaccd-7738-4e78-a3a6-a38b9f904184",
+    "before": {
+      "status": "PENDING"
+    },
+    "after": {
+      "status": "APPROVED",
+      "payload_hash": "0d1d3d7a4d8c33893d839a23362104910e39c0f5c289686f7bdf10742d996a5a"
+    },
+    "request_id": "6ba32b82-3a46-4bc6-80f3-3a6e005a74ea",
+    "approval_id": "3d7eaccd-7738-4e78-a3a6-a38b9f904184",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.481361+00:00"
+  },
+  {
+    "event_id": "6f9719ba-74ad-4e62-9a99-19695ab2c1c6",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "582c47fe14aec774358fd3556ec661f1d042c93cad4ac094c2a7c6a9deea98e4",
+      "budget_centimes": 5000
+    },
+    "request_id": "13ae2b75-3a58-4d20-b4c5-171ce362b011",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:25:36.590245+00:00"
+  },
+  {
+    "event_id": "75db8c8c-1a31-4635-b223-5d4247975e48",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "approvals.INSERT",
+    "object_type": "approvals",
+    "object_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T01:55:36.613243+00:00",
+      "state_hash": "b312b35b025e7c75a42d05140298202397a45cdf39ea982ea9eeab268ef5f26c",
+      "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e",
+      "proposal_version": 1
+    },
+    "request_id": "41101ace-c02b-464c-876d-525b18008d12",
+    "approval_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.636096+00:00"
+  },
+  {
+    "event_id": "f31d1425-7fb3-49e7-8609-fb6173af734d",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+    "before": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "582c47fe14aec774358fd3556ec661f1d042c93cad4ac094c2a7c6a9deea98e4",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "9ffba22f8dd84b8aa792d01c468eead5391321dfa6d31b76e05d8ba9eaea5fe3",
+      "budget_centimes": 5000
+    },
+    "request_id": "41101ace-c02b-464c-876d-525b18008d12",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.639385+00:00"
+  },
+  {
+    "event_id": "128cccfa-b755-425c-aca6-21702c3cd668",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "campaign_executions.INSERT",
+    "object_type": "campaign_executions",
+    "object_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "state_hash": "1ba40afbd9b7050db4af9ce7b8f2cc2855bf23a3afb99b022a3b87ee6bcac3c7",
+      "failure_code": null,
+      "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e",
+      "external_status": null
+    },
+    "request_id": "b690e331-5a94-4756-a4cc-ed7c993c2e3e",
+    "approval_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "execution_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.717669+00:00"
+  },
+  {
+    "event_id": "dcad282f-45ef-4f14-9f92-14f058f2e408",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+    "before": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "124afa4235aba20cd8777b44491ed757f74ba28c697f424431df0293f3a3ebf2",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "EXECUTING",
+      "version": 4,
+      "state_hash": "c6dca4ffc26f8a6bbf0e401d8db9ea3c4d6c8fc275312cd4e81e141f4cb3e96b",
+      "budget_centimes": 5000
+    },
+    "request_id": "b690e331-5a94-4756-a4cc-ed7c993c2e3e",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:25:36.724125+00:00"
+  },
+  {
+    "event_id": "f6d59a6a-b743-4fb6-99ad-c3f7d4d9ea37",
+    "actor_id": null,
+    "seller_id": null,
+    "action": "META_WRITE_ADMITTED",
+    "object_type": "write_controls",
+    "object_id": null,
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "b690e331-5a94-4756-a4cc-ed7c993c2e3e",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:25:36.770433+00:00"
+  },
+  {
+    "event_id": "46f7c1f8-affb-4824-bdf0-f06b9b485a6f",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "campaign_executions.UPDATE",
+    "object_type": "campaign_executions",
+    "object_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+    "before": {
+      "status": "EXECUTING",
+      "state_hash": "f636906ce69d2cea545265056f311e8d94282d999554566bdfed1ac0702bbb9c",
+      "failure_code": null,
+      "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e",
+      "external_status": null
+    },
+    "after": {
+      "status": "RECONCILIATION_REQUIRED",
+      "state_hash": "5e7be2e455e4c657e6551fc6f14004ae9953a82dc590d7b7fb3cb302ccbe7d3f",
+      "failure_code": "UPSTREAM_TIMEOUT",
+      "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e",
+      "external_status": null
+    },
+    "request_id": "b690e331-5a94-4756-a4cc-ed7c993c2e3e",
+    "approval_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "execution_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:06.792038+00:00"
+  },
+  {
+    "event_id": "dea3472a-d858-4f69-9ffd-aabe58905622",
+    "actor_id": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+    "before": {
+      "status": "EXECUTING",
+      "version": 4,
+      "state_hash": "c6dca4ffc26f8a6bbf0e401d8db9ea3c4d6c8fc275312cd4e81e141f4cb3e96b",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "RECONCILIATION_REQUIRED",
+      "version": 5,
+      "state_hash": "c27c2f1651a42dcade8bb955119bff66a08b584e971cf994bca51f6aa0692d50",
+      "budget_centimes": 5000
+    },
+    "request_id": "b690e331-5a94-4756-a4cc-ed7c993c2e3e",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:06.794824+00:00"
+  },
+  {
+    "event_id": "b583390a-c4df-478a-9357-df7a5ba8af46",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": null,
+    "action": "META_WRITES_DISABLED",
+    "object_type": "write_controls",
+    "object_id": "00000000-0000-0000-0000-000000000000",
+    "before": {
+      "version": 1,
+      "disabled": false
+    },
+    "after": {
+      "version": 2,
+      "disabled": true
+    },
+    "request_id": "2de52cb0-9082-45f9-9d08-5e440b79a798",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:15.932839+00:00"
+  },
+  {
+    "event_id": "8d1f1269-7b23-48a5-a9d0-409aa6d81df1",
+    "actor_id": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "ff6e77da-2f46-46a9-b898-d1064a188f93",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "170ad6693e810c27f384b8e7889a28a911113c773b2cbe587723127b7ce360cc",
+      "budget_centimes": 5000
+    },
+    "request_id": "2112b814-fb4c-4b9e-a42d-ea9543b7207a",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:15.966637+00:00"
+  },
+  {
+    "event_id": "95824d03-ff4d-41ab-abc5-3472f0f8e015",
+    "actor_id": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "approvals.INSERT",
+    "object_type": "approvals",
+    "object_id": "7bd073fa-6179-41d6-862a-b1c6e60ba5b5",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T01:56:15.980376+00:00",
+      "state_hash": "d9683b7be152dc503ada5a25fd830739273aea02fb0a03a754934245a6e1fd5d",
+      "payload_hash": "484eeb26803c78894d398096061f4f6eefba16147f1c736ece1bd46fb1347ea6",
+      "proposal_version": 1
+    },
+    "request_id": "bc9d37a5-b83e-4bd7-ac09-84bbae6b28f4",
+    "approval_id": "7bd073fa-6179-41d6-862a-b1c6e60ba5b5",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:15.991615+00:00"
+  },
+  {
+    "event_id": "72391858-ab55-4303-9538-66af42da6b3d",
+    "actor_id": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "ff6e77da-2f46-46a9-b898-d1064a188f93",
+    "before": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "170ad6693e810c27f384b8e7889a28a911113c773b2cbe587723127b7ce360cc",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "013265e60bdf6c6dc274f853606db51bb8a85a607584e65e3581d914e2f79fc5",
+      "budget_centimes": 5000
+    },
+    "request_id": "bc9d37a5-b83e-4bd7-ac09-84bbae6b28f4",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:15.995524+00:00"
+  },
+  {
+    "event_id": "82e3a081-0c53-4029-b913-c35c460a9b70",
+    "actor_id": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "approvals.UPDATE",
+    "object_type": "approvals",
+    "object_id": "7bd073fa-6179-41d6-862a-b1c6e60ba5b5",
+    "before": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T01:56:15.980376+00:00",
+      "state_hash": "d9683b7be152dc503ada5a25fd830739273aea02fb0a03a754934245a6e1fd5d",
+      "payload_hash": "484eeb26803c78894d398096061f4f6eefba16147f1c736ece1bd46fb1347ea6",
+      "proposal_version": 1
+    },
+    "after": {
+      "status": "APPROVED",
+      "expires_at": "2026-10-10T01:56:15.980376+00:00",
+      "state_hash": "ec8dd087e7d327ee4e9b975793fdfa16e5d8822c4329119b0ba5fc26b3f50b5b",
+      "payload_hash": "484eeb26803c78894d398096061f4f6eefba16147f1c736ece1bd46fb1347ea6",
+      "proposal_version": 1
+    },
+    "request_id": "353db02d-06f2-491b-a36e-5cadca9c9df2",
+    "approval_id": "7bd073fa-6179-41d6-862a-b1c6e60ba5b5",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:16.013054+00:00"
+  },
+  {
+    "event_id": "85a3e911-85b9-4c71-b79d-8c0d66f5567c",
+    "actor_id": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "ff6e77da-2f46-46a9-b898-d1064a188f93",
+    "before": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "013265e60bdf6c6dc274f853606db51bb8a85a607584e65e3581d914e2f79fc5",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "5c856a12df1fa9f9ef22a3ab26f8458a9a8ad9a9665c9c2bccba414dea902bfd",
+      "budget_centimes": 5000
+    },
+    "request_id": "353db02d-06f2-491b-a36e-5cadca9c9df2",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:16.014127+00:00"
+  },
+  {
+    "event_id": "269d26ca-6409-428f-836f-836a10a4b7b5",
+    "actor_id": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "APPROVAL_APPROVED",
+    "object_type": "approvals",
+    "object_id": "7bd073fa-6179-41d6-862a-b1c6e60ba5b5",
+    "before": {
+      "status": "PENDING"
+    },
+    "after": {
+      "status": "APPROVED",
+      "payload_hash": "484eeb26803c78894d398096061f4f6eefba16147f1c736ece1bd46fb1347ea6"
+    },
+    "request_id": "353db02d-06f2-491b-a36e-5cadca9c9df2",
+    "approval_id": "7bd073fa-6179-41d6-862a-b1c6e60ba5b5",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:16.003393+00:00"
+  },
+  {
+    "event_id": "340e5bf0-4887-4092-9f71-b301d9d7dc67",
+    "actor_id": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "campaign_executions.INSERT",
+    "object_type": "campaign_executions",
+    "object_id": "7996c6fb-685e-4316-b89c-389779594d06",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "state_hash": "8826eb238235ea673b407c78e3921f003f6e9ef167af632c0d7edc808bd10fcc",
+      "failure_code": null,
+      "payload_hash": "484eeb26803c78894d398096061f4f6eefba16147f1c736ece1bd46fb1347ea6",
+      "external_status": null
+    },
+    "request_id": "87fed896-4215-4303-a4bd-8e2d4b371877",
+    "approval_id": "7bd073fa-6179-41d6-862a-b1c6e60ba5b5",
+    "execution_id": "7996c6fb-685e-4316-b89c-389779594d06",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:16.037199+00:00"
+  },
+  {
+    "event_id": "bec7de2d-0ad3-4aee-9fea-fe73c0983f31",
+    "actor_id": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "ff6e77da-2f46-46a9-b898-d1064a188f93",
+    "before": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "5c856a12df1fa9f9ef22a3ab26f8458a9a8ad9a9665c9c2bccba414dea902bfd",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "EXECUTING",
+      "version": 4,
+      "state_hash": "602c2ae6bb342ae1f28ef3be72d68846f8bfd78fb60dd4a6b9f617c4539d79a0",
+      "budget_centimes": 5000
+    },
+    "request_id": "87fed896-4215-4303-a4bd-8e2d4b371877",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:16.040399+00:00"
+  },
+  {
+    "event_id": "e0d19112-f8cc-4425-a9c7-b8bdfe12dae5",
+    "actor_id": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "campaign_executions.UPDATE",
+    "object_type": "campaign_executions",
+    "object_id": "7996c6fb-685e-4316-b89c-389779594d06",
+    "before": {
+      "status": "PENDING",
+      "state_hash": "8826eb238235ea673b407c78e3921f003f6e9ef167af632c0d7edc808bd10fcc",
+      "failure_code": null,
+      "payload_hash": "484eeb26803c78894d398096061f4f6eefba16147f1c736ece1bd46fb1347ea6",
+      "external_status": null
+    },
+    "after": {
+      "status": "EXECUTING",
+      "state_hash": "b1d81393010e4bfe0ae821d0ae0ebb6560bf2bfbbbbd8b374feac6f56775926c",
+      "failure_code": null,
+      "payload_hash": "484eeb26803c78894d398096061f4f6eefba16147f1c736ece1bd46fb1347ea6",
+      "external_status": null
+    },
+    "request_id": "87fed896-4215-4303-a4bd-8e2d4b371877",
+    "approval_id": "7bd073fa-6179-41d6-862a-b1c6e60ba5b5",
+    "execution_id": "7996c6fb-685e-4316-b89c-389779594d06",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:16.044611+00:00"
+  },
+  {
+    "event_id": "9779aef2-1c9a-4d8d-809a-de606e2ea790",
+    "actor_id": "5d513699-dbaa-5d02-a3d7-edecbfb738cb",
+    "seller_id": "44424086-c224-5859-853b-36059de55447",
+    "action": "PUBLISH_BLOCKED",
+    "object_type": "campaign_drafts",
+    "object_id": "ff6e77da-2f46-46a9-b898-d1064a188f93",
+    "before": {},
+    "after": {
+      "disabled": true
+    },
+    "request_id": "87fed896-4215-4303-a4bd-8e2d4b371877",
+    "approval_id": "7bd073fa-6179-41d6-862a-b1c6e60ba5b5",
+    "execution_id": "7996c6fb-685e-4316-b89c-389779594d06",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:16.060914+00:00"
+  },
+  {
+    "event_id": "20ba5a91-34cc-4e81-b11a-cd4c51a184eb",
+    "actor_id": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "seller_id": null,
+    "action": "META_WRITES_ENABLED",
+    "object_type": "write_controls",
+    "object_id": "00000000-0000-0000-0000-000000000000",
+    "before": {
+      "version": 2,
+      "disabled": true
+    },
+    "after": {
+      "version": 3,
+      "disabled": false
+    },
+    "request_id": "5c98f40b-dc10-461d-ae8c-6ed23571363c",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:16.090471+00:00"
+  },
+  {
+    "event_id": "19c24978-be65-4ddf-8547-37420179c683",
+    "actor_id": "5d64258f-6845-5bb5-a60b-01b5a42d647a",
+    "seller_id": "af34d528-eaf0-5cc1-bed0-68f591bfe8b0",
+    "action": "meta_ad_account_links.UPDATE",
+    "object_type": "meta_ad_account_links",
+    "object_id": "b82de234-434e-56e3-997c-03dcf25b26cc",
+    "before": {
+      "is_active": true,
+      "state_hash": "0823c810f75cf37524332462909c43674c5abc49c82c9656709fefcb5b42a48f"
+    },
+    "after": {
+      "is_active": false,
+      "state_hash": "41c687e75871b11183c5cd2061edde4acdc4d33f46b5ae4e7fa50036cd812b3f"
+    },
+    "request_id": "119d285d-e134-4d19-9fb8-3148ebb0e2bf",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:16.107820+00:00"
+  },
+  {
+    "event_id": "2552ebe4-698f-43dd-9335-66c297bd27e2",
+    "actor_id": "5d64258f-6845-5bb5-a60b-01b5a42d647a",
+    "seller_id": "af34d528-eaf0-5cc1-bed0-68f591bfe8b0",
+    "action": "meta_connections.UPDATE",
+    "object_type": "meta_connections",
+    "object_id": "45f14c28-abf4-5a35-9ff6-b470b106e1df",
+    "before": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "dacfe2f960aa4c6663ccb1e5ec3298a1a379885feceb22567d810061311f9a5b"
+    },
+    "after": {
+      "status": "REVOKED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": "2026-10-10T01:26:16.105461+00:00",
+      "state_hash": "e89ea7ac19da3ae10ab54d9d98b34d79f19307fd4d62476927dad721a617aa36"
+    },
+    "request_id": "119d285d-e134-4d19-9fb8-3148ebb0e2bf",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:16.109103+00:00"
+  },
+  {
+    "event_id": "6770a0e9-ff41-43cd-99db-4a6036f3ddc9",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "91ceb206-5161-4fc5-b301-6a73e65c2bfe",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "3b461f59e64f3db965b2feb71d6959994606586a41e391af16efd3db6085e734",
+      "budget_centimes": 5000
+    },
+    "request_id": "24221653-cb3b-4921-bd07-88784c9d6862",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:39.400439+00:00"
+  },
+  {
+    "event_id": "a4a8cb44-4a3e-4578-b84f-70e39d1d76e7",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "b1dfd2d4-e745-41d2-8aba-87ff0521e69b",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "458553573117d626b183f7660621bf81d3dc4b5092a9c8303d8205308db54c98",
+      "budget_centimes": 5001
+    },
+    "request_id": "8af9185a-c733-4553-9dcf-3562144d29c9",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:39.431331+00:00"
+  },
+  {
+    "event_id": "aa23f587-f262-4a79-b5cc-5eced47729ea",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "123a914c-8380-4f3f-a15a-cbec1b21949f",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "39cfdfc476ff6b3871801fd627e8774ffcbf92b447563b5d0551ee30d6df9aa2",
+      "budget_centimes": 49999
+    },
+    "request_id": "fc1e7290-20da-49cc-aedb-463426c8c16a",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:39.455951+00:00"
+  },
+  {
+    "event_id": "ccc105ce-49ae-4727-987d-597c4836e386",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "844e1aca-90f2-4e56-a213-9653940bc4d3",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "637078acf7eee25e615dc1a668852f08036ff1ad8a70b13e34033c366f61caa3",
+      "budget_centimes": 50000
+    },
+    "request_id": "90b6b221-9fed-47c9-9558-3a087e4c8694",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:39.485608+00:00"
+  },
+  {
+    "event_id": "b76fd807-75b4-45a8-8c82-e64d0e7bea06",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "2387f8f5-0e05-48a5-b824-9cbba1ecc30c",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "0129c765064ab46a6d62235675622b3f4247ce28a3f068fda8d8efc3ed74bf54",
+      "budget_centimes": 5000
+    },
+    "request_id": "dc59d15b-62b0-4cfe-afe8-056a85352c9c",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:26:39.552143+00:00"
+  },
+  {
+    "event_id": "963f280c-9277-40de-89f9-ac2e443ab10f",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "b7fd87c7-56ca-4e91-baf6-35404a4eea60",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "713513315f1dc0d9ff2cc824388fceaa14105d8d707346f3e73e7cb5abd4739f",
+      "budget_centimes": 5000
+    },
+    "request_id": "1501b102-9a21-4361-b566-d1b129beab7d",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:39.662404+00:00"
+  },
+  {
+    "event_id": "530e558c-9800-490d-830d-013eae157bcb",
+    "actor_id": "cc9a546b-02c5-5fba-843f-848f80404c62",
+    "seller_id": "bdd8b2b5-0916-5545-9be2-5a3cf5a019eb",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "cb21bf35-b7f3-4377-b538-645864fcab2d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "702fd79349c5996a069ae5d0f888d3a64d60862624840d74f4e08ac92fe183bc",
+      "budget_centimes": 5000
+    },
+    "request_id": "c8321df3-fc30-4861-b665-5834a4efdcd1",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:39.768268+00:00"
+  },
+  {
+    "event_id": "b245c2d9-8466-4c61-b80a-a21106187eb8",
+    "actor_id": "3c9bf56f-394a-5108-a904-fcf652aa200b",
+    "seller_id": "0e2f5bfd-4f33-57ad-96db-0683f2a25560",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "5f4bbe8a-0d9b-4715-8a57-564c76928747",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "410ea16ff10f07816e43e0b243079360d7e3b1862973f01c1e8c0d200b5eaf8f",
+      "budget_centimes": 5000
+    },
+    "request_id": "10a061fe-5385-482b-bbb8-e65aa2c2b850",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:39.845821+00:00"
+  },
+  {
+    "event_id": "6b4b8d68-af75-4d1e-a38f-3c1513111c29",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "649dc678-8ca7-413a-8595-d7791966fa2f",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "9f2e8baa6beb2f8bdc178315cf45b310a3762ce2f75e3373365db27d7b0dee66",
+      "budget_centimes": 5000
+    },
+    "request_id": "65c17d72-13cd-47e8-9fbf-d282b9678d59",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:42.477016+00:00"
+  },
+  {
+    "event_id": "76fd14a2-b7da-4267-894c-e6e9cbd1ca25",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "73d1b398-0a3d-420d-b0fb-222c26ee731b",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "100dc09ec3e7de50b2c467e9882b428865762bcbba061b662156b8ea7701f752",
+      "budget_centimes": 5000
+    },
+    "request_id": "4b4cac1a-58ec-493e-9f0e-70d4a524ec8f",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:42.536408+00:00"
+  },
+  {
+    "event_id": "52353932-7e29-4707-9f03-76c0505a02a5",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "6da62ded-b6f3-48b3-a81b-39ac798a2095",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "e0af7e9a9942361d7d6328976e0acee31ef9654f5621d0b2fe810fb124bbb865",
+      "budget_centimes": 5000
+    },
+    "request_id": "853c3c23-1f51-42d8-9689-1f715647c404",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:42.581909+00:00"
+  },
+  {
+    "event_id": "5aa4e6c5-10e9-4741-a1aa-5b214b828d2a",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "c67b3b61-c833-4bde-9107-24fbd7d8adf5",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "663c6a1093c4c177ea648feca9e58172949178c592a53d1b0664d1cc80a2ca4f",
+      "budget_centimes": 5000
+    },
+    "request_id": "6e792c57-80bb-4d8a-b9c5-ef533622b14b",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:27:00.048540+00:00"
+  },
+  {
+    "event_id": "17bb1f8c-46db-454e-919f-53ea0cc3de54",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "b493ca1a-f42b-4f14-b2d0-f251e119f240",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "80140e65942c1c412084f92d56636d0ead58397ac5af03599a254819eee92992",
+      "budget_centimes": 5000
+    },
+    "request_id": "c7ea6be6-c3ab-4dd2-84f5-f1b92b5fa865",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:27:00.151959+00:00"
+  },
+  {
+    "event_id": "6baeccf4-4a6d-43cc-98c2-13725f58502e",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "0892b5da-6004-4f66-a158-b7760a734589",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "9d031b46f11f2a83283cb61787134e14574bc578b82d87d7a8d295dc02cc6559",
+      "budget_centimes": 5000
+    },
+    "request_id": "049bc03c-08c0-4229-98ab-61fdfa8f39c2",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:28:00.256040+00:00"
+  },
+  {
+    "event_id": "45713f8c-f3d8-4bf4-9c5a-0469cb71ab58",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "9a280a24-ead7-483f-82bd-a8a05ee4a268",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "712a0f4ff8ce2c86ddeea8067b8bf7b2bb708b15eef86b4a9bf68520ba6871b4",
+      "budget_centimes": 5000
+    },
+    "request_id": "fff09875-f59e-4078-8083-97895cecbc1c",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:28:00.349976+00:00"
+  },
+  {
+    "event_id": "03a4c157-7524-4a04-a54d-5200a94eb068",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "654a35c8-50b2-471e-87b2-a7a2fe4f36bf",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "30711cda82d5a8fc164c183455a940ab76c1547a7c9a43939c9f344871ab6620",
+      "budget_centimes": 5000
+    },
+    "request_id": "8618d371-e2ee-4e84-8f58-51a8a0e64528",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:29:00.122376+00:00"
+  },
+  {
+    "event_id": "739d9ca2-09f0-428f-8f9c-2db27c404728",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "0542bf49-ca13-45ca-8cf6-913db5c193ae",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "1e95d75494f6e89ad72b069ea446041acc53fac5cf0076b54f89032d81e52ea0",
+      "budget_centimes": 5000
+    },
+    "request_id": "974d8831-5c96-4761-9830-5a9e017f794d",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:29:00.217498+00:00"
+  },
+  {
+    "event_id": "3c0fac57-0dcc-4195-9d49-96e9ca085291",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "e56c3443-2bd2-4717-89b3-2fa22c32057b",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "bd27a1a154641af6997ea3de9291a40e7867caad4474e673fb35e3469ce40a9f",
+      "budget_centimes": 5000
+    },
+    "request_id": "267e2aba-0ef7-42d7-8059-7b70d7cf3c6a",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:29:00.317895+00:00"
+  },
+  {
+    "event_id": "b76b47d7-8a88-4abc-bedb-6d0c402a0e0e",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "f7a18304-1c6a-4549-b008-7c68a0cdfaab",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "94fec0e68a5850e8d06af0929dee54eee8dabc2e9956e7afd17eb41e1670a4bd",
+      "budget_centimes": 5000
+    },
+    "request_id": "af14dfff-e4cf-4691-9de8-ab3b9cbe5fdf",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:30:00.541190+00:00"
+  },
+  {
+    "event_id": "c9dbdc80-0551-4be0-8062-5af6f19116ea",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "approvals.INSERT",
+    "object_type": "approvals",
+    "object_id": "5875a9e4-cc0e-4b3c-b47b-5f5be3b48659",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T02:00:00.580834+00:00",
+      "state_hash": "53ecbdb37c3e231e6ee4283e41d0fec3291eada0da83532e2861aa470589f9c0",
+      "payload_hash": "dc0a908a0861f5db081cef31e0d4b32e892330a78a12a6796405ad7e7ea52700",
+      "proposal_version": 1
+    },
+    "request_id": "5f3cdcf1-7832-4606-942a-0520f180f911",
+    "approval_id": "5875a9e4-cc0e-4b3c-b47b-5f5be3b48659",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.602731+00:00"
+  },
+  {
+    "event_id": "adec103f-c5cb-4d77-8749-ba1abae8c041",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "f7a18304-1c6a-4549-b008-7c68a0cdfaab",
+    "before": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "94fec0e68a5850e8d06af0929dee54eee8dabc2e9956e7afd17eb41e1670a4bd",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "74e25079cbcc2922dc7e295910500e8bcd595a9b753f9fc3959bfd87a651dfa1",
+      "budget_centimes": 5000
+    },
+    "request_id": "5f3cdcf1-7832-4606-942a-0520f180f911",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.606986+00:00"
+  },
+  {
+    "event_id": "9040e0d2-4dde-4ab2-a388-6471524dc070",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "PUBLISH_ADMITTED",
+    "object_type": "campaign_drafts",
+    "object_id": "f7a18304-1c6a-4549-b008-7c68a0cdfaab",
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "691177b6-ffec-4a41-aee3-5fd3ffab3e11",
+    "approval_id": "5875a9e4-cc0e-4b3c-b47b-5f5be3b48659",
+    "execution_id": "fd01ccba-aed4-4dd8-b041-22cf7a764e03",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.770123+00:00"
+  },
+  {
+    "event_id": "7041be86-d26e-44d9-a4d9-981bfd4e003d",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "approvals.UPDATE",
+    "object_type": "approvals",
+    "object_id": "9c8e9427-de32-46a5-b7a7-5dfc5944b089",
+    "before": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T02:00:00.946595+00:00",
+      "state_hash": "57157c6ad23e9f95f122c69780568dc30d536484bd085325bde010e794ea0e29",
+      "payload_hash": "7939a4ccbb8b9cd957bb0cb6f9d4af271ae60ab7d91cd7c2de31058db1db24ad",
+      "proposal_version": 1
+    },
+    "after": {
+      "status": "APPROVED",
+      "expires_at": "2026-10-10T02:00:00.946595+00:00",
+      "state_hash": "0afd4c7478361999065c20e515afaacd6efc5112bfc13d8fb8e72e03b9c72136",
+      "payload_hash": "7939a4ccbb8b9cd957bb0cb6f9d4af271ae60ab7d91cd7c2de31058db1db24ad",
+      "proposal_version": 1
+    },
+    "request_id": "8b64ece7-bcd2-47e1-aefc-3add09fa3091",
+    "approval_id": "9c8e9427-de32-46a5-b7a7-5dfc5944b089",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.009631+00:00"
+  },
+  {
+    "event_id": "66cb6e05-b855-4d40-807c-9e1b467bec01",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "2a8b444e-d7f3-4cad-b4eb-c15527422ecc",
+    "before": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "4c0c284209df5b6e6657f24b93e609bff8c8af3d631587820c9a0a160a3c4425",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "0f4a7e8391e5ae33ddeacbe41773c9480f42eb9adc650456a939753f0e8cac3d",
+      "budget_centimes": 5000
+    },
+    "request_id": "8b64ece7-bcd2-47e1-aefc-3add09fa3091",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.012159+00:00"
+  },
+  {
+    "event_id": "665e393c-2dce-4515-b74d-2d4d1bdbf8f0",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "APPROVAL_APPROVED",
+    "object_type": "approvals",
+    "object_id": "9c8e9427-de32-46a5-b7a7-5dfc5944b089",
+    "before": {
+      "status": "PENDING"
+    },
+    "after": {
+      "status": "APPROVED",
+      "payload_hash": "7939a4ccbb8b9cd957bb0cb6f9d4af271ae60ab7d91cd7c2de31058db1db24ad"
+    },
+    "request_id": "8b64ece7-bcd2-47e1-aefc-3add09fa3091",
+    "approval_id": "9c8e9427-de32-46a5-b7a7-5dfc5944b089",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.989162+00:00"
+  },
+  {
+    "event_id": "d2ef2b48-3f66-4daf-bcc3-3e8a302ea21f",
+    "actor_id": "3c9bf56f-394a-5108-a904-fcf652aa200b",
+    "seller_id": "0e2f5bfd-4f33-57ad-96db-0683f2a25560",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "1faf9987-fb9b-4592-b467-b7781bbfc904",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "2247d8e75f714a3e439a7e513a94ec9bf97e3ba9a8d319889c46d220e2025b00",
+      "budget_centimes": 5000
+    },
+    "request_id": "d5b2f4e7-b6fb-4bad-bfd1-c93ecc9b462f",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:39.846303+00:00"
+  },
+  {
+    "event_id": "ace2614b-c79e-42ea-89b7-a87a9521405e",
+    "actor_id": "b5c765b7-1fff-5b23-80d7-985307aa4dd1",
+    "seller_id": "dbfb9d11-3056-5246-bb8e-45eaeb50f766",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "f0d0190e-2b24-49cf-b2fa-67ad86bdc9db",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "dba3d390125bc96805d8a2ec35792957da723345c352cf524515c2fb0ef87cb6",
+      "budget_centimes": 5000
+    },
+    "request_id": "77d52dc3-dff6-4214-b115-d4eeaea79e9c",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:39.922313+00:00"
+  },
+  {
+    "event_id": "ef538c30-83c4-42ae-8a5f-cf65fc7bc535",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "03c0085f-f3d6-4ba0-8fe0-1d4614618b82",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "1377d367bd344c759ad70a410af1f6f2d181796a5974bf3b4fe35c56fb9bc489",
+      "budget_centimes": 5000
+    },
+    "request_id": "7611559e-4791-4986-8d09-9186c6cb424b",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:42.512218+00:00"
+  },
+  {
+    "event_id": "a5c0de9d-9402-40eb-96fb-77885fbd6e32",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "45b6c3dc-5a25-4aa0-ad20-b661fca7f942",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "fab59582d8f8aed48fb27caf7e71de523ef3fb81c262b59311191b8a1a265e42",
+      "budget_centimes": 5000
+    },
+    "request_id": "b0b26cff-7add-4731-bf63-9685e267279a",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:26:42.558919+00:00"
+  },
+  {
+    "event_id": "59e87e00-b0ca-4d23-b0fc-0b0879f7e849",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "d20d7dc3-691f-4567-a57c-8c6ff018e36b",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "65c915abd33e2b5d947fba4b4fe36895241e90f6ef65414d49b18a9637e2928f",
+      "budget_centimes": 5000
+    },
+    "request_id": "f39b3798-f6b2-4655-bb80-d17eda7c9df4",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:27:00.107345+00:00"
+  },
+  {
+    "event_id": "796bb729-8b8e-44aa-a72b-4830c3caa16f",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "d7002113-f4c5-4e1a-ad5e-b7a993376ec4",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "4acf2d30274dbfc8ecb07aed47985c4bc63f2a38bed838f8d77550c485d9ca77",
+      "budget_centimes": 5000
+    },
+    "request_id": "4f2cfaed-263c-4e8e-a4a6-30ced6d128c3",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:27:00.199522+00:00"
+  },
+  {
+    "event_id": "5c154634-1aaf-4044-96e7-a0339314c70b",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "1310c54d-4f1c-481b-b1cf-0d785ee71170",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "857dd9ae8c87003f53c1adbbd8c90af3b6fce68e27fe9c57e5645cdc77a60461",
+      "budget_centimes": 5000
+    },
+    "request_id": "ce3b16fd-644c-4676-8b64-d3e1683192dd",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:27:00.247007+00:00"
+  },
+  {
+    "event_id": "a60862f8-0eff-4bd2-8377-f1f4c13d836d",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "3d297268-67cd-4bae-b616-18220f3c507d",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "3fd99b6ac376bb3175d09996adf4753336a20f21bd828217599b40660fb6a746",
+      "budget_centimes": 5000
+    },
+    "request_id": "4978cf87-26bf-468e-afef-71b98b0ae882",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:28:00.195459+00:00"
+  },
+  {
+    "event_id": "7e74aacb-b635-4f3d-9a79-c503721425d4",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "0ad95d03-7303-474c-a264-61abd5a80342",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "4dc7eb3d30298e1961ca277283c0590b30c2c76bdc617abe39a77a62d51dd829",
+      "budget_centimes": 5000
+    },
+    "request_id": "6630c690-8242-452b-9047-0634648eea4a",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:28:00.301639+00:00"
+  },
+  {
+    "event_id": "b29805e2-8a75-47d0-87a6-f5c16feb7873",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "d60a2138-c240-4b67-b57c-9c300a6ed386",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "f8a3209e94ed547462264bd1fda37aaef0642a8c8881e7c964c79640820ebf9b",
+      "budget_centimes": 5000
+    },
+    "request_id": "b8cd9dab-f039-44d4-a849-7bd2e03e030e",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:28:00.394559+00:00"
+  },
+  {
+    "event_id": "d1ccdc89-d739-480a-acc9-a51802e046b8",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "047074b8-61e3-445f-b749-6d7994b731cd",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "402dd4df0007579c23db365cd16748de9c4b173cc73311585cca69054680511b",
+      "budget_centimes": 5000
+    },
+    "request_id": "2332583a-e5e0-4b2d-ae88-dd32af52594b",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:29:00.170846+00:00"
+  },
+  {
+    "event_id": "ac181fb6-ce2e-433b-97a8-551ba4aca330",
+    "actor_id": "fefeb526-ea2f-5134-87ee-afe2d21b8f49",
+    "seller_id": "1883e734-c4e2-5ed8-add4-69578d63ae9d",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "9f237936-ee67-4a2a-9f2a-73de68be7672",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "1ba62c5b43b443fcde533b68adb61630aef17e7b64ff9e12663ed1071eb1ebf7",
+      "budget_centimes": 5000
+    },
+    "request_id": "b25222e0-27bb-4553-8852-a952aed2e631",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:29:00.272862+00:00"
+  },
+  {
+    "event_id": "8e9de437-e7ea-4c96-95d7-2e318de31000",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "approvals.UPDATE",
+    "object_type": "approvals",
+    "object_id": "5875a9e4-cc0e-4b3c-b47b-5f5be3b48659",
+    "before": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T02:00:00.580834+00:00",
+      "state_hash": "53ecbdb37c3e231e6ee4283e41d0fec3291eada0da83532e2861aa470589f9c0",
+      "payload_hash": "dc0a908a0861f5db081cef31e0d4b32e892330a78a12a6796405ad7e7ea52700",
+      "proposal_version": 1
+    },
+    "after": {
+      "status": "APPROVED",
+      "expires_at": "2026-10-10T02:00:00.580834+00:00",
+      "state_hash": "bbee24d7e3deea74b09b3ed1dc33509a49408f8c72ab4b44f65733500cbbbf62",
+      "payload_hash": "dc0a908a0861f5db081cef31e0d4b32e892330a78a12a6796405ad7e7ea52700",
+      "proposal_version": 1
+    },
+    "request_id": "f80a1e5b-69ff-4dde-81e5-e81fb9eee953",
+    "approval_id": "5875a9e4-cc0e-4b3c-b47b-5f5be3b48659",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.644158+00:00"
+  },
+  {
+    "event_id": "2d31da40-f151-4d2b-90db-44001a610a4a",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "f7a18304-1c6a-4549-b008-7c68a0cdfaab",
+    "before": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "74e25079cbcc2922dc7e295910500e8bcd595a9b753f9fc3959bfd87a651dfa1",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "d3868cdf813ac3423226669312873baf4012df66434b08b4bc5074fcda0da0c6",
+      "budget_centimes": 5000
+    },
+    "request_id": "f80a1e5b-69ff-4dde-81e5-e81fb9eee953",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.646678+00:00"
+  },
+  {
+    "event_id": "53ad8e42-6501-46ab-b7b9-8893a20a58c2",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "APPROVAL_APPROVED",
+    "object_type": "approvals",
+    "object_id": "5875a9e4-cc0e-4b3c-b47b-5f5be3b48659",
+    "before": {
+      "status": "PENDING"
+    },
+    "after": {
+      "status": "APPROVED",
+      "payload_hash": "dc0a908a0861f5db081cef31e0d4b32e892330a78a12a6796405ad7e7ea52700"
+    },
+    "request_id": "f80a1e5b-69ff-4dde-81e5-e81fb9eee953",
+    "approval_id": "5875a9e4-cc0e-4b3c-b47b-5f5be3b48659",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.620610+00:00"
+  },
+  {
+    "event_id": "35dc07f3-4be7-48e7-944a-65c373296752",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "campaign_executions.INSERT",
+    "object_type": "campaign_executions",
+    "object_id": "fd01ccba-aed4-4dd8-b041-22cf7a764e03",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "state_hash": "89540e4b5e5008da2796100e51d0851efe586033d36211af7a7787d4c35ce2ac",
+      "failure_code": null,
+      "payload_hash": "dc0a908a0861f5db081cef31e0d4b32e892330a78a12a6796405ad7e7ea52700",
+      "external_status": null
+    },
+    "request_id": "691177b6-ffec-4a41-aee3-5fd3ffab3e11",
+    "approval_id": "5875a9e4-cc0e-4b3c-b47b-5f5be3b48659",
+    "execution_id": "fd01ccba-aed4-4dd8-b041-22cf7a764e03",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.704056+00:00"
+  },
+  {
+    "event_id": "ba159e94-df38-468c-b887-dc3dc74e8260",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "f7a18304-1c6a-4549-b008-7c68a0cdfaab",
+    "before": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "d3868cdf813ac3423226669312873baf4012df66434b08b4bc5074fcda0da0c6",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "EXECUTING",
+      "version": 4,
+      "state_hash": "5327d60eb1fee547ae1ef1399aa316f59ee419f1f0a585159920b2e866345e49",
+      "budget_centimes": 5000
+    },
+    "request_id": "691177b6-ffec-4a41-aee3-5fd3ffab3e11",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.712991+00:00"
+  },
+  {
+    "event_id": "a232079d-407b-41c7-bef7-d1d8541050c0",
+    "actor_id": "56cfdb1e-78a9-5bd5-8263-708a288f83b4",
+    "seller_id": "64123f6a-f3da-5eca-a859-43e7c2205212",
+    "action": "campaign_executions.UPDATE",
+    "object_type": "campaign_executions",
+    "object_id": "fd01ccba-aed4-4dd8-b041-22cf7a764e03",
+    "before": {
+      "status": "PENDING",
+      "state_hash": "89540e4b5e5008da2796100e51d0851efe586033d36211af7a7787d4c35ce2ac",
+      "failure_code": null,
+      "payload_hash": "dc0a908a0861f5db081cef31e0d4b32e892330a78a12a6796405ad7e7ea52700",
+      "external_status": null
+    },
+    "after": {
+      "status": "EXECUTING",
+      "state_hash": "b24c1d04657edf3e550b2383cfb89cc51619023aca281b04f337e7aa38da4e61",
+      "failure_code": null,
+      "payload_hash": "dc0a908a0861f5db081cef31e0d4b32e892330a78a12a6796405ad7e7ea52700",
+      "external_status": null
+    },
+    "request_id": "691177b6-ffec-4a41-aee3-5fd3ffab3e11",
+    "approval_id": "5875a9e4-cc0e-4b3c-b47b-5f5be3b48659",
+    "execution_id": "fd01ccba-aed4-4dd8-b041-22cf7a764e03",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.726480+00:00"
+  },
+  {
+    "event_id": "63254477-733c-4ce7-a836-d051c4b71ab3",
+    "actor_id": null,
+    "seller_id": null,
+    "action": "META_WRITE_ADMITTED",
+    "object_type": "write_controls",
+    "object_id": null,
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "691177b6-ffec-4a41-aee3-5fd3ffab3e11",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:30:00.817653+00:00"
+  },
+  {
+    "event_id": "7bc2087a-a163-42bc-9a75-745aebecb4f4",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "2a8b444e-d7f3-4cad-b4eb-c15527422ecc",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "d4214e5af24809619655165ab4b84aaea29f4c4fb4b97c89eb9aa1175b090a48",
+      "budget_centimes": 5000
+    },
+    "request_id": "4cf73d52-7b7e-482a-bafa-41cb9a4e2a1c",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:30:00.919334+00:00"
+  },
+  {
+    "event_id": "6afaaa29-b6ee-4864-9f18-ae4eccef7c09",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "approvals.INSERT",
+    "object_type": "approvals",
+    "object_id": "9c8e9427-de32-46a5-b7a7-5dfc5944b089",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T02:00:00.946595+00:00",
+      "state_hash": "57157c6ad23e9f95f122c69780568dc30d536484bd085325bde010e794ea0e29",
+      "payload_hash": "7939a4ccbb8b9cd957bb0cb6f9d4af271ae60ab7d91cd7c2de31058db1db24ad",
+      "proposal_version": 1
+    },
+    "request_id": "7d26bf9a-0418-44e9-861f-965fb033497a",
+    "approval_id": "9c8e9427-de32-46a5-b7a7-5dfc5944b089",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.969882+00:00"
+  },
+  {
+    "event_id": "d5cd90da-c0ae-451c-bed5-dcb0b9740d8a",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "2a8b444e-d7f3-4cad-b4eb-c15527422ecc",
+    "before": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "d4214e5af24809619655165ab4b84aaea29f4c4fb4b97c89eb9aa1175b090a48",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "4c0c284209df5b6e6657f24b93e609bff8c8af3d631587820c9a0a160a3c4425",
+      "budget_centimes": 5000
+    },
+    "request_id": "7d26bf9a-0418-44e9-861f-965fb033497a",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:00.974216+00:00"
+  },
+  {
+    "event_id": "a09c5a6c-6197-4da4-9ee0-9e0c1f749790",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "campaign_executions.INSERT",
+    "object_type": "campaign_executions",
+    "object_id": "188aad11-42f8-4d32-b9c7-bcf31672491f",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "state_hash": "26a8e484c9b8b0a6c6d6ffab094c8ddee2fbf09f0a5adc8933c60c570df953e1",
+      "failure_code": null,
+      "payload_hash": "7939a4ccbb8b9cd957bb0cb6f9d4af271ae60ab7d91cd7c2de31058db1db24ad",
+      "external_status": null
+    },
+    "request_id": "1bad1cd8-eb5d-4fd3-b54a-8cc0fba20afd",
+    "approval_id": "9c8e9427-de32-46a5-b7a7-5dfc5944b089",
+    "execution_id": "188aad11-42f8-4d32-b9c7-bcf31672491f",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.057753+00:00"
+  },
+  {
+    "event_id": "6df75aea-98fa-4bef-8bec-9ca8de1b976f",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "2a8b444e-d7f3-4cad-b4eb-c15527422ecc",
+    "before": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "0f4a7e8391e5ae33ddeacbe41773c9480f42eb9adc650456a939753f0e8cac3d",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "EXECUTING",
+      "version": 4,
+      "state_hash": "13403ba357f7e2fb3cb7c1f42cd4872b77a403778904aa7aa81a7e4490eee193",
+      "budget_centimes": 5000
+    },
+    "request_id": "1bad1cd8-eb5d-4fd3-b54a-8cc0fba20afd",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.064581+00:00"
+  },
+  {
+    "event_id": "3723174a-8e81-4731-a532-e0f893d439c7",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "campaign_executions.UPDATE",
+    "object_type": "campaign_executions",
+    "object_id": "188aad11-42f8-4d32-b9c7-bcf31672491f",
+    "before": {
+      "status": "EXECUTING",
+      "state_hash": "e073d796852cee74fbd17d49489e61b1706f8d544013a9f7e19ea03b8c7b81ab",
+      "failure_code": null,
+      "payload_hash": "7939a4ccbb8b9cd957bb0cb6f9d4af271ae60ab7d91cd7c2de31058db1db24ad",
+      "external_status": null
+    },
+    "after": {
+      "status": "RECONCILIATION_REQUIRED",
+      "state_hash": "d1403b5104052305bd8913f54c02ceff9b6da4cf7a3c28c931972c9b19d37f7e",
+      "failure_code": "UPSTREAM_INVALID_RESPONSE",
+      "payload_hash": "7939a4ccbb8b9cd957bb0cb6f9d4af271ae60ab7d91cd7c2de31058db1db24ad",
+      "external_status": null
+    },
+    "request_id": "1bad1cd8-eb5d-4fd3-b54a-8cc0fba20afd",
+    "approval_id": "9c8e9427-de32-46a5-b7a7-5dfc5944b089",
+    "execution_id": "188aad11-42f8-4d32-b9c7-bcf31672491f",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.131287+00:00"
+  },
+  {
+    "event_id": "326fe53f-a541-41c2-9d64-e9f79130f225",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "2a8b444e-d7f3-4cad-b4eb-c15527422ecc",
+    "before": {
+      "status": "EXECUTING",
+      "version": 4,
+      "state_hash": "13403ba357f7e2fb3cb7c1f42cd4872b77a403778904aa7aa81a7e4490eee193",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "RECONCILIATION_REQUIRED",
+      "version": 5,
+      "state_hash": "0182a92d872fe2ff1a88f04d55346734b66224c9fa8487608731e2ff294a6276",
+      "budget_centimes": 5000
+    },
+    "request_id": "1bad1cd8-eb5d-4fd3-b54a-8cc0fba20afd",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.134588+00:00"
+  },
+  {
+    "event_id": "951d33f9-17e8-49fa-9971-982793935714",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "campaign_executions.UPDATE",
+    "object_type": "campaign_executions",
+    "object_id": "188aad11-42f8-4d32-b9c7-bcf31672491f",
+    "before": {
+      "status": "PENDING",
+      "state_hash": "26a8e484c9b8b0a6c6d6ffab094c8ddee2fbf09f0a5adc8933c60c570df953e1",
+      "failure_code": null,
+      "payload_hash": "7939a4ccbb8b9cd957bb0cb6f9d4af271ae60ab7d91cd7c2de31058db1db24ad",
+      "external_status": null
+    },
+    "after": {
+      "status": "EXECUTING",
+      "state_hash": "e073d796852cee74fbd17d49489e61b1706f8d544013a9f7e19ea03b8c7b81ab",
+      "failure_code": null,
+      "payload_hash": "7939a4ccbb8b9cd957bb0cb6f9d4af271ae60ab7d91cd7c2de31058db1db24ad",
+      "external_status": null
+    },
+    "request_id": "1bad1cd8-eb5d-4fd3-b54a-8cc0fba20afd",
+    "approval_id": "9c8e9427-de32-46a5-b7a7-5dfc5944b089",
+    "execution_id": "188aad11-42f8-4d32-b9c7-bcf31672491f",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.074687+00:00"
+  },
+  {
+    "event_id": "26e2d508-e19a-4f7e-aacf-1a0b4b9f5c85",
+    "actor_id": "741d30ab-ad61-59df-bbab-567cdfd822d0",
+    "seller_id": "b2e8ed09-398d-5eba-bcaf-8a899ded3719",
+    "action": "PUBLISH_ADMITTED",
+    "object_type": "campaign_drafts",
+    "object_id": "2a8b444e-d7f3-4cad-b4eb-c15527422ecc",
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "1bad1cd8-eb5d-4fd3-b54a-8cc0fba20afd",
+    "approval_id": "9c8e9427-de32-46a5-b7a7-5dfc5944b089",
+    "execution_id": "188aad11-42f8-4d32-b9c7-bcf31672491f",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.101117+00:00"
+  },
+  {
+    "event_id": "f40fb218-99f0-4f83-b27b-937bb9eb138e",
+    "actor_id": null,
+    "seller_id": null,
+    "action": "META_WRITE_ADMITTED",
+    "object_type": "write_controls",
+    "object_id": null,
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "1bad1cd8-eb5d-4fd3-b54a-8cc0fba20afd",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:30:01.110320+00:00"
+  },
+  {
+    "event_id": "b689aae8-06f5-4117-b359-979680a4748a",
+    "actor_id": "3e3127dd-6de8-5a4c-9954-f9b2c82f6734",
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "da426994-96a9-4116-8e4c-3af87a29842c",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "39327a84ef53b0a04e57a70ed1c7422348f899e4b427431da2d5358d276ae7bf",
+      "budget_centimes": 5000
+    },
+    "request_id": "d9c37de5-f333-4038-be5a-9bc371d85a0f",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:30:01.193587+00:00"
+  },
+  {
+    "event_id": "fc999281-b335-4dab-9498-6b9888cc4c06",
+    "actor_id": "3e3127dd-6de8-5a4c-9954-f9b2c82f6734",
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "approvals.INSERT",
+    "object_type": "approvals",
+    "object_id": "6de684e2-dc45-4a50-9c65-017745e72c10",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T02:00:01.22158+00:00",
+      "state_hash": "a9fdf69b716561f39f686d6543211b9e65492e5ffe7ab77d7db2e43cc3185d50",
+      "payload_hash": "1f3a1d4c3890490b5b98cf670abb1873321a19410362aea56d466f6ce1773bf5",
+      "proposal_version": 1
+    },
+    "request_id": "a7b4df9f-8897-4e23-9d12-3bf8e585c9c7",
+    "approval_id": "6de684e2-dc45-4a50-9c65-017745e72c10",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.244420+00:00"
+  },
+  {
+    "event_id": "29ca2b7a-a167-4566-98ec-86320c7e255f",
+    "actor_id": "3e3127dd-6de8-5a4c-9954-f9b2c82f6734",
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "da426994-96a9-4116-8e4c-3af87a29842c",
+    "before": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "39327a84ef53b0a04e57a70ed1c7422348f899e4b427431da2d5358d276ae7bf",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "72746c58b848b904a317e84e76903a555163ccb1ff86daac5142c30a2af50037",
+      "budget_centimes": 5000
+    },
+    "request_id": "a7b4df9f-8897-4e23-9d12-3bf8e585c9c7",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.249613+00:00"
+  },
+  {
+    "event_id": "34a8ab67-90f1-4c38-b8f7-a737320d8d65",
+    "actor_id": "3e3127dd-6de8-5a4c-9954-f9b2c82f6734",
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "approvals.UPDATE",
+    "object_type": "approvals",
+    "object_id": "6de684e2-dc45-4a50-9c65-017745e72c10",
+    "before": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T02:00:01.22158+00:00",
+      "state_hash": "a9fdf69b716561f39f686d6543211b9e65492e5ffe7ab77d7db2e43cc3185d50",
+      "payload_hash": "1f3a1d4c3890490b5b98cf670abb1873321a19410362aea56d466f6ce1773bf5",
+      "proposal_version": 1
+    },
+    "after": {
+      "status": "APPROVED",
+      "expires_at": "2026-10-10T02:00:01.22158+00:00",
+      "state_hash": "d71135fe1d1040dda83753c22ca297e5e11b3fd1620971505e2d24f43c130f79",
+      "payload_hash": "1f3a1d4c3890490b5b98cf670abb1873321a19410362aea56d466f6ce1773bf5",
+      "proposal_version": 1
+    },
+    "request_id": "1e378c66-5ae0-4c67-af6c-c3ff4bdf9455",
+    "approval_id": "6de684e2-dc45-4a50-9c65-017745e72c10",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.285375+00:00"
+  },
+  {
+    "event_id": "290fb97c-2d3c-449f-96df-a55185e0250f",
+    "actor_id": "3e3127dd-6de8-5a4c-9954-f9b2c82f6734",
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "da426994-96a9-4116-8e4c-3af87a29842c",
+    "before": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "72746c58b848b904a317e84e76903a555163ccb1ff86daac5142c30a2af50037",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "c658debdee0f8fb7468db558a566a6efdd54e6cbc3b965bbfb0b20588b330583",
+      "budget_centimes": 5000
+    },
+    "request_id": "1e378c66-5ae0-4c67-af6c-c3ff4bdf9455",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.288199+00:00"
+  },
+  {
+    "event_id": "51d06a50-4619-48e1-a193-e8b822cdfb2c",
+    "actor_id": "3e3127dd-6de8-5a4c-9954-f9b2c82f6734",
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "APPROVAL_APPROVED",
+    "object_type": "approvals",
+    "object_id": "6de684e2-dc45-4a50-9c65-017745e72c10",
+    "before": {
+      "status": "PENDING"
+    },
+    "after": {
+      "status": "APPROVED",
+      "payload_hash": "1f3a1d4c3890490b5b98cf670abb1873321a19410362aea56d466f6ce1773bf5"
+    },
+    "request_id": "1e378c66-5ae0-4c67-af6c-c3ff4bdf9455",
+    "approval_id": "6de684e2-dc45-4a50-9c65-017745e72c10",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.263028+00:00"
+  },
+  {
+    "event_id": "707fb1d8-8bfd-46b7-b7a5-d62b92dcfeb5",
+    "actor_id": "3e3127dd-6de8-5a4c-9954-f9b2c82f6734",
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "campaign_executions.INSERT",
+    "object_type": "campaign_executions",
+    "object_id": "df80aef4-312f-464e-9687-2c18d3a7c2d1",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "state_hash": "70650ba7da6b0e054bf5e5a2615e1767ed9cad4760a2f737148120d17023aba3",
+      "failure_code": null,
+      "payload_hash": "1f3a1d4c3890490b5b98cf670abb1873321a19410362aea56d466f6ce1773bf5",
+      "external_status": null
+    },
+    "request_id": "6c9a73a4-56cd-4f27-a838-1c4e6f8bbd61",
+    "approval_id": "6de684e2-dc45-4a50-9c65-017745e72c10",
+    "execution_id": "df80aef4-312f-464e-9687-2c18d3a7c2d1",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.333065+00:00"
+  },
+  {
+    "event_id": "7b583eb5-b201-4e50-9738-54e25a807ab9",
+    "actor_id": "3e3127dd-6de8-5a4c-9954-f9b2c82f6734",
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "da426994-96a9-4116-8e4c-3af87a29842c",
+    "before": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "c658debdee0f8fb7468db558a566a6efdd54e6cbc3b965bbfb0b20588b330583",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "EXECUTING",
+      "version": 4,
+      "state_hash": "0a47330ccbb566d744331400363950805d7492e1ad7c77c69a763dd0e3513b87",
+      "budget_centimes": 5000
+    },
+    "request_id": "6c9a73a4-56cd-4f27-a838-1c4e6f8bbd61",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.339342+00:00"
+  },
+  {
+    "event_id": "4bd0b397-a455-4b58-915b-95a003a22742",
+    "actor_id": "3e3127dd-6de8-5a4c-9954-f9b2c82f6734",
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "campaign_executions.UPDATE",
+    "object_type": "campaign_executions",
+    "object_id": "df80aef4-312f-464e-9687-2c18d3a7c2d1",
+    "before": {
+      "status": "PENDING",
+      "state_hash": "70650ba7da6b0e054bf5e5a2615e1767ed9cad4760a2f737148120d17023aba3",
+      "failure_code": null,
+      "payload_hash": "1f3a1d4c3890490b5b98cf670abb1873321a19410362aea56d466f6ce1773bf5",
+      "external_status": null
+    },
+    "after": {
+      "status": "EXECUTING",
+      "state_hash": "9bd138bad9858a376e3f1cae95d728bb9daac336f2a273b0aae53d97c2c1c3b4",
+      "failure_code": null,
+      "payload_hash": "1f3a1d4c3890490b5b98cf670abb1873321a19410362aea56d466f6ce1773bf5",
+      "external_status": null
+    },
+    "request_id": "6c9a73a4-56cd-4f27-a838-1c4e6f8bbd61",
+    "approval_id": "6de684e2-dc45-4a50-9c65-017745e72c10",
+    "execution_id": "df80aef4-312f-464e-9687-2c18d3a7c2d1",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.347353+00:00"
+  },
+  {
+    "event_id": "77e67ff0-2f05-4487-8ac1-7288645039fe",
+    "actor_id": "3e3127dd-6de8-5a4c-9954-f9b2c82f6734",
+    "seller_id": "b19a09f6-8fcd-584d-8f4e-54358753f256",
+    "action": "PUBLISH_ADMITTED",
+    "object_type": "campaign_drafts",
+    "object_id": "da426994-96a9-4116-8e4c-3af87a29842c",
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "6c9a73a4-56cd-4f27-a838-1c4e6f8bbd61",
+    "approval_id": "6de684e2-dc45-4a50-9c65-017745e72c10",
+    "execution_id": "df80aef4-312f-464e-9687-2c18d3a7c2d1",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.372864+00:00"
+  },
+  {
+    "event_id": "9d703a53-6523-4888-a133-42055c71de63",
+    "actor_id": null,
+    "seller_id": null,
+    "action": "META_WRITE_ADMITTED",
+    "object_type": "write_controls",
+    "object_id": null,
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "6c9a73a4-56cd-4f27-a838-1c4e6f8bbd61",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:30:01.381229+00:00"
+  },
+  {
+    "event_id": "bfdc4036-47a8-4edc-9f8d-7484cadbfe18",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "9de7b6fd-d60a-45f9-8fed-f1434966f8b7",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "4830f10296aa768796cb850cf534341fccd9ce38ec33f9445437cab73d21d8b6",
+      "budget_centimes": 5000
+    },
+    "request_id": "3f49ed8d-3214-44d4-90cd-f499088747af",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:30:01.469879+00:00"
+  },
+  {
+    "event_id": "7ce01330-3ba4-4a11-a78b-ea37affd9913",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "approvals.INSERT",
+    "object_type": "approvals",
+    "object_id": "141cc039-edc3-4574-9342-762ed6d9eb9b",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T02:00:01.49957+00:00",
+      "state_hash": "47ecb4ba33e5d016120095e1593457e852c9d000921d614bc9c38f1cdd3027fc",
+      "payload_hash": "1287289a84b4e27f8cdc2c5e0610e4cf64d256d6abe015aa97a522afd295c866",
+      "proposal_version": 1
+    },
+    "request_id": "daf19042-f7e0-410c-bb2e-2ec0e663eb41",
+    "approval_id": "141cc039-edc3-4574-9342-762ed6d9eb9b",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.519340+00:00"
+  },
+  {
+    "event_id": "b489037e-aa98-4696-ac74-2dba3405c1ea",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "9de7b6fd-d60a-45f9-8fed-f1434966f8b7",
+    "before": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "4830f10296aa768796cb850cf534341fccd9ce38ec33f9445437cab73d21d8b6",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "282b2dd30c01d47d404cdad876ba791eea2917507c5144e4603deecd99ddfe64",
+      "budget_centimes": 5000
+    },
+    "request_id": "daf19042-f7e0-410c-bb2e-2ec0e663eb41",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.522539+00:00"
+  },
+  {
+    "event_id": "4650f0cc-7314-43b9-9cc8-14e92a9091a6",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "meta_ad_account_links.UPDATE",
+    "object_type": "meta_ad_account_links",
+    "object_id": "574a6c71-4375-5b66-8a86-9dfbf0f64761",
+    "before": {
+      "is_active": true,
+      "state_hash": "37e175a4a08a864e69a7b171bd0784e56813638b0b6c3455d059ea52973b8baa"
+    },
+    "after": {
+      "is_active": false,
+      "state_hash": "05edd3ebc942dba1d92db9514887f2d663251fdfc3b191a3f2d351c34fa8107c"
+    },
+    "request_id": "2f7bda99-5d99-4e54-8136-91cdf8c220eb",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.579593+00:00"
+  },
+  {
+    "event_id": "11152210-33df-4d89-b9b9-deb9cd79db3f",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "meta_connections.UPDATE",
+    "object_type": "meta_connections",
+    "object_id": "b5963060-d48e-5fdd-9836-476af172d4cb",
+    "before": {
+      "status": "CONNECTED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": null,
+      "state_hash": "fe28e2a0e71de87c8e16a6d00e535bad63f1039a5356723c0ac8286688c70a62"
+    },
+    "after": {
+      "status": "REVOKED",
+      "expires_at": "2026-10-11T01:25:25.595378+00:00",
+      "revoked_at": "2026-10-10T01:30:01.573443+00:00",
+      "state_hash": "d73ff12bb11794729f54bab81f12ed6dcabcb0ade6e6f09539e4dcc677d76631"
+    },
+    "request_id": "2f7bda99-5d99-4e54-8136-91cdf8c220eb",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.581907+00:00"
+  },
+  {
+    "event_id": "05240110-3ec4-49d7-992d-2ad63c656637",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "campaign_drafts.INSERT",
+    "object_type": "campaign_drafts",
+    "object_id": "ac7d26a5-eec1-4dbc-9076-cf77ab0248e9",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "212b65a9810d097271c16cf9104cab33643b1fa93149751478e4d4c52695e75e",
+      "budget_centimes": 5000
+    },
+    "request_id": "38df28c3-b4b9-4994-ab94-e82c5ad71679",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "AI",
+    "occurred_at": "2026-10-10 01:30:01.652725+00:00"
+  },
+  {
+    "event_id": "8acd62f5-e2c2-483f-a760-c0aa5533216e",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "approvals.INSERT",
+    "object_type": "approvals",
+    "object_id": "6413feb9-3c6f-40da-a514-8ef5b340778f",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T02:00:01.678911+00:00",
+      "state_hash": "a846b4b6ce141cbe4ac723bfbb67e41b602c105c7fa0e1b28096b07ac9ea6101",
+      "payload_hash": "9d8bc2192fbeedb12a444fa6a005f838f6d5cb79aa262a68ffe5092b557068cb",
+      "proposal_version": 1
+    },
+    "request_id": "82cf3965-5f78-467f-94cb-a0f34470af1c",
+    "approval_id": "6413feb9-3c6f-40da-a514-8ef5b340778f",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.698097+00:00"
+  },
+  {
+    "event_id": "13f74a2a-1986-4ee8-aee4-b8e942250e1c",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "ac7d26a5-eec1-4dbc-9076-cf77ab0248e9",
+    "before": {
+      "status": "DRAFT",
+      "version": 1,
+      "state_hash": "212b65a9810d097271c16cf9104cab33643b1fa93149751478e4d4c52695e75e",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "f754833d4c4c0d24f9699c1e646e45163237b44b50aa35719ce6d361871b2914",
+      "budget_centimes": 5000
+    },
+    "request_id": "82cf3965-5f78-467f-94cb-a0f34470af1c",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.701238+00:00"
+  },
+  {
+    "event_id": "cfdb0da0-1631-4700-8d20-0dd13dd801cd",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "campaign_executions.INSERT",
+    "object_type": "campaign_executions",
+    "object_id": "7b70f94c-ff14-4d89-b4ac-96f9b7307f93",
+    "before": {
+      "state_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "after": {
+      "status": "PENDING",
+      "state_hash": "a50abc1bd2864b91fdaa1d90cfdbc6fadd744a6cd48085c1c98663816bee6142",
+      "failure_code": null,
+      "payload_hash": "9d8bc2192fbeedb12a444fa6a005f838f6d5cb79aa262a68ffe5092b557068cb",
+      "external_status": null
+    },
+    "request_id": "f22ab3ae-5663-4f21-a629-46a50d5e31e5",
+    "approval_id": "6413feb9-3c6f-40da-a514-8ef5b340778f",
+    "execution_id": "7b70f94c-ff14-4d89-b4ac-96f9b7307f93",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.778731+00:00"
+  },
+  {
+    "event_id": "981b6d40-4e39-40d5-b190-fcedbb31133c",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "ac7d26a5-eec1-4dbc-9076-cf77ab0248e9",
+    "before": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "97e203cb59934a39f6d62246cbb10cf1f3b2dfe9f6c28ae5ef18c32d2c84325c",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "EXECUTING",
+      "version": 4,
+      "state_hash": "191c3df406df68918a8e36a8e3c87422579d057b81df077a1c546e9ab7b2c22b",
+      "budget_centimes": 5000
+    },
+    "request_id": "f22ab3ae-5663-4f21-a629-46a50d5e31e5",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.787015+00:00"
+  },
+  {
+    "event_id": "f377bc1b-d7c5-4603-83a1-e8dbcce087ee",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "approvals.UPDATE",
+    "object_type": "approvals",
+    "object_id": "141cc039-edc3-4574-9342-762ed6d9eb9b",
+    "before": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T02:00:01.49957+00:00",
+      "state_hash": "47ecb4ba33e5d016120095e1593457e852c9d000921d614bc9c38f1cdd3027fc",
+      "payload_hash": "1287289a84b4e27f8cdc2c5e0610e4cf64d256d6abe015aa97a522afd295c866",
+      "proposal_version": 1
+    },
+    "after": {
+      "status": "APPROVED",
+      "expires_at": "2026-10-10T02:00:01.49957+00:00",
+      "state_hash": "8b9c4a37da7b29dcaad34316c9ad47fe5115946118288f491a7aa3ae753dad94",
+      "payload_hash": "1287289a84b4e27f8cdc2c5e0610e4cf64d256d6abe015aa97a522afd295c866",
+      "proposal_version": 1
+    },
+    "request_id": "9ea9dc14-01ea-48a0-b54c-6ae58a0059e2",
+    "approval_id": "141cc039-edc3-4574-9342-762ed6d9eb9b",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.556878+00:00"
+  },
+  {
+    "event_id": "4c6d8dcb-e2bd-4f5e-8a52-789ddb2a7ada",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "9de7b6fd-d60a-45f9-8fed-f1434966f8b7",
+    "before": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "282b2dd30c01d47d404cdad876ba791eea2917507c5144e4603deecd99ddfe64",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "6a2873bb4710905d04305ddf8606e6b168d2fcd99979d3033aada751ffcce3a8",
+      "budget_centimes": 5000
+    },
+    "request_id": "9ea9dc14-01ea-48a0-b54c-6ae58a0059e2",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.559367+00:00"
+  },
+  {
+    "event_id": "2c4cf772-cf78-4956-90cd-2d74fcba45a6",
+    "actor_id": "4fd681f1-e4cc-5dd1-91e0-e99f62b7597d",
+    "seller_id": "ac09d3ec-823f-5625-b0cc-4a5713dad69b",
+    "action": "APPROVAL_APPROVED",
+    "object_type": "approvals",
+    "object_id": "141cc039-edc3-4574-9342-762ed6d9eb9b",
+    "before": {
+      "status": "PENDING"
+    },
+    "after": {
+      "status": "APPROVED",
+      "payload_hash": "1287289a84b4e27f8cdc2c5e0610e4cf64d256d6abe015aa97a522afd295c866"
+    },
+    "request_id": "9ea9dc14-01ea-48a0-b54c-6ae58a0059e2",
+    "approval_id": "141cc039-edc3-4574-9342-762ed6d9eb9b",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.535383+00:00"
+  },
+  {
+    "event_id": "bdb3aa84-0b73-490f-aaee-e5ead662beb0",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "approvals.UPDATE",
+    "object_type": "approvals",
+    "object_id": "6413feb9-3c6f-40da-a514-8ef5b340778f",
+    "before": {
+      "status": "PENDING",
+      "expires_at": "2026-10-10T02:00:01.678911+00:00",
+      "state_hash": "a846b4b6ce141cbe4ac723bfbb67e41b602c105c7fa0e1b28096b07ac9ea6101",
+      "payload_hash": "9d8bc2192fbeedb12a444fa6a005f838f6d5cb79aa262a68ffe5092b557068cb",
+      "proposal_version": 1
+    },
+    "after": {
+      "status": "APPROVED",
+      "expires_at": "2026-10-10T02:00:01.678911+00:00",
+      "state_hash": "f7302ffe096b7f6d8f13867f9386bea3d1adaf429d4d10ae0dea6bbddbc14ef4",
+      "payload_hash": "9d8bc2192fbeedb12a444fa6a005f838f6d5cb79aa262a68ffe5092b557068cb",
+      "proposal_version": 1
+    },
+    "request_id": "390da37b-03b3-424c-8c2c-9cfc368e8422",
+    "approval_id": "6413feb9-3c6f-40da-a514-8ef5b340778f",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.735718+00:00"
+  },
+  {
+    "event_id": "592767ec-d8e5-42f1-831d-364fbaf79107",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "campaign_drafts.UPDATE",
+    "object_type": "campaign_drafts",
+    "object_id": "ac7d26a5-eec1-4dbc-9076-cf77ab0248e9",
+    "before": {
+      "status": "PENDING_APPROVAL",
+      "version": 2,
+      "state_hash": "f754833d4c4c0d24f9699c1e646e45163237b44b50aa35719ce6d361871b2914",
+      "budget_centimes": 5000
+    },
+    "after": {
+      "status": "APPROVED",
+      "version": 3,
+      "state_hash": "97e203cb59934a39f6d62246cbb10cf1f3b2dfe9f6c28ae5ef18c32d2c84325c",
+      "budget_centimes": 5000
+    },
+    "request_id": "390da37b-03b3-424c-8c2c-9cfc368e8422",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.738000+00:00"
+  },
+  {
+    "event_id": "44ef96d0-4a7c-4fb9-9851-6eb157659653",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "APPROVAL_APPROVED",
+    "object_type": "approvals",
+    "object_id": "6413feb9-3c6f-40da-a514-8ef5b340778f",
+    "before": {
+      "status": "PENDING"
+    },
+    "after": {
+      "status": "APPROVED",
+      "payload_hash": "9d8bc2192fbeedb12a444fa6a005f838f6d5cb79aa262a68ffe5092b557068cb"
+    },
+    "request_id": "390da37b-03b3-424c-8c2c-9cfc368e8422",
+    "approval_id": "6413feb9-3c6f-40da-a514-8ef5b340778f",
+    "execution_id": null,
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.713755+00:00"
+  },
+  {
+    "event_id": "54f232e5-3d46-4862-8891-ad06305daf35",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "campaign_executions.UPDATE",
+    "object_type": "campaign_executions",
+    "object_id": "7b70f94c-ff14-4d89-b4ac-96f9b7307f93",
+    "before": {
+      "status": "PENDING",
+      "state_hash": "a50abc1bd2864b91fdaa1d90cfdbc6fadd744a6cd48085c1c98663816bee6142",
+      "failure_code": null,
+      "payload_hash": "9d8bc2192fbeedb12a444fa6a005f838f6d5cb79aa262a68ffe5092b557068cb",
+      "external_status": null
+    },
+    "after": {
+      "status": "EXECUTING",
+      "state_hash": "952b9880965448dc72b42c8130d2f8ba8b29bb601ebfeacc5415bc6b485431f2",
+      "failure_code": null,
+      "payload_hash": "9d8bc2192fbeedb12a444fa6a005f838f6d5cb79aa262a68ffe5092b557068cb",
+      "external_status": null
+    },
+    "request_id": "f22ab3ae-5663-4f21-a629-46a50d5e31e5",
+    "approval_id": "6413feb9-3c6f-40da-a514-8ef5b340778f",
+    "execution_id": "7b70f94c-ff14-4d89-b4ac-96f9b7307f93",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.794122+00:00"
+  },
+  {
+    "event_id": "df517e4f-6e05-47c3-8b30-b90f75ef9af7",
+    "actor_id": "51e27035-772f-5af7-a16b-4c14b5f4a3c0",
+    "seller_id": "50916be4-97a8-5c5f-b559-ea7fe178027f",
+    "action": "PUBLISH_ADMITTED",
+    "object_type": "campaign_drafts",
+    "object_id": "ac7d26a5-eec1-4dbc-9076-cf77ab0248e9",
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "f22ab3ae-5663-4f21-a629-46a50d5e31e5",
+    "approval_id": "6413feb9-3c6f-40da-a514-8ef5b340778f",
+    "execution_id": "7b70f94c-ff14-4d89-b4ac-96f9b7307f93",
+    "source": "HUMAN",
+    "occurred_at": "2026-10-10 01:30:01.820292+00:00"
+  },
+  {
+    "event_id": "cf624435-a938-4ed4-b304-10c50d41c365",
+    "actor_id": null,
+    "seller_id": null,
+    "action": "META_WRITE_ADMITTED",
+    "object_type": "write_controls",
+    "object_id": null,
+    "before": {},
+    "after": {
+      "disabled": false
+    },
+    "request_id": "f22ab3ae-5663-4f21-a629-46a50d5e31e5",
+    "approval_id": null,
+    "execution_id": null,
+    "source": "SYSTEM",
+    "occurred_at": "2026-10-10 01:30:01.829022+00:00"
+  }
+]

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID
 
+from marketing_ai.application.audit.service import AuditService, SafeState
 from marketing_ai.application.proposals.request_approval import (
     ApprovalProposalRepository,
     ProposalApprovalPolicy,
@@ -30,10 +31,13 @@ class DecideApproval:
         proposals: ApprovalProposalRepository,
         approvals: ApprovalRequestRepository,
         policy: ProposalApprovalPolicy,
+        audit: AuditService | None = None,
+        request_id: UUID | None = None,
     ) -> None:
         self._proposals = proposals
         self._approvals = approvals
         self._policy = policy
+        self._audit, self._request_id = audit, request_id
 
     async def execute(
         self,
@@ -100,4 +104,17 @@ class DecideApproval:
             raise ApplicationError(ErrorCode.RESOURCE_NOT_FOUND) from None
         except RuntimeError:
             raise ApplicationError(ErrorCode.STATE_CONFLICT) from None
+        if self._audit is not None:
+            await self._audit.record(
+                action="APPROVAL_APPROVED" if approved else "APPROVAL_REJECTED",
+                object_type="approvals",
+                object_id=approval_id,
+                seller_id=seller_id,
+                actor_id=actor_id,
+                before=SafeState(status=ApprovalStatus.PENDING.value),
+                after=SafeState(status=desired.value, payload_hash=request.payload_hash.digest),
+                request_id=self._request_id,
+                now=now,
+                approval_id=approval_id,
+            )
         return ApprovalDecisionResult(saved, changed=True)

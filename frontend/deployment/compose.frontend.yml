@@ -1,0 +1,20 @@
+# Prepared Docker-host supplement; does not replace backend production Compose.
+name: ${FRONTEND_PROJECT:?Set a dedicated frontend deployment project}
+services:
+  frontend:
+    image: ${FRONTEND_IMAGE:?Use the staging-tested frontend registry digest}
+    environment:
+      BACKEND_UPSTREAM: ${BACKEND_UPSTREAM:?Set the paired backend on the trusted network}
+      SSE_MAX_STREAM_DURATION_SECONDS: ${SSE_MAX_STREAM_DURATION_SECONDS:?Supply backend configuration}
+      PROXY_STREAM_TIMEOUT_SECONDS: ${PROXY_STREAM_TIMEOUT_SECONDS:?Supply compatible edge timeout}
+    ports: ['127.0.0.1:${FRONTEND_BIND_PORT:?Set host TLS proxy loopback port}:8080']
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    restart: unless-stopped
+    networks: [backend]
+networks:
+  backend:
+    external: true
+    name: ${BACKEND_NETWORK:?Supply the existing trusted backend Docker network}

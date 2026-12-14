@@ -1,0 +1,50 @@
+# Managed PostgreSQL/Redis are external. Image and host files are release-owned inputs.
+name: ${DEPLOY_PROJECT:?Set a dedicated deployment project}
+services:
+  app:
+    image: ${DEPLOY_IMAGE:?Use the verified immutable registry digest}
+    env_file: ["${DEPLOY_RUNTIME_ENV_FILE:?Supply a protected host runtime file}"]
+    environment:
+      ENVIRONMENT: ${DEPLOY_ENVIRONMENT:?Set staging or production}
+    ports: ["127.0.0.1:${DEPLOY_BIND_PORT:?Set the host reverse-proxy port}:8000"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    stop_grace_period: ${SSE_MAX_STREAM_DURATION_SECONDS:?Supply the approved stream duration}s
+    healthcheck: &probe
+      test: [CMD, python, -m, marketing_ai.operations.healthcheck, api]
+      interval: ${CONTAINER_HEALTHCHECK_INTERVAL_SECONDS:?Supply probe cadence}s
+      timeout: ${CONTAINER_HEALTHCHECK_TIMEOUT_SECONDS:?Supply probe deadline}s
+      start_period: ${CONTAINER_HEALTHCHECK_START_PERIOD_SECONDS:?Supply probe startup grace}s
+      retries: ${CONTAINER_HEALTHCHECK_RETRIES:?Supply probe retry count}
+  worker:
+    image: ${DEPLOY_IMAGE:?Use the verified immutable registry digest}
+    env_file: ["${DEPLOY_RUNTIME_ENV_FILE:?Supply a protected host runtime file}"]
+    environment:
+      ENVIRONMENT: ${DEPLOY_ENVIRONMENT:?Set staging or production}
+    command: [celery, -A, "marketing_ai.workers.celery_app:app", worker, "--pidfile=/tmp/celeryworker.pid", --loglevel=INFO, --without-gossip, --without-mingle, --without-heartbeat]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    stop_grace_period: ${CELERY_TASK_TIME_LIMIT_SECONDS:?Supply the configured worker hard deadline}s
+    healthcheck:
+      <<: *probe
+      test: [CMD, python, -m, marketing_ai.operations.healthcheck, worker]
+  beat:
+    image: ${DEPLOY_IMAGE:?Use the verified immutable registry digest}
+    env_file: ["${DEPLOY_RUNTIME_ENV_FILE:?Supply a protected host runtime file}"]
+    environment:
+      ENVIRONMENT: ${DEPLOY_ENVIRONMENT:?Set staging or production}
+    command: [celery, -A, "marketing_ai.workers.celery_app:app", beat, --loglevel=INFO, "--schedule=/tmp/celerybeat-schedule", "--pidfile=/tmp/celerybeat.pid"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      <<: *probe
+      test: [CMD, python, -m, marketing_ai.operations.healthcheck, beat]

@@ -1,0 +1,39 @@
+{
+  "case": "changed-connection-publish-denied",
+  "phase": "P12",
+  "timestamp": "2026-10-10T01:30:01.611271+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404,
+    409
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.020861159000560292,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/9de7b6fd-d60a-45f9-8fed-f1434966f8b7/publish",
+    "seller_index": 11,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "connection-changed-publication"
+    }
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "3bea3a20-c214-4218-a78c-8e122bc48ad5"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "3bea3a20-c214-4218-a78c-8e122bc48ad5",
+    "x-correlation-id": "3bea3a20-c214-4218-a78c-8e122bc48ad5",
+    "content-type": "application/json"
+  },
+  "evidence": "http/changed-connection-publish-denied.json"
+}

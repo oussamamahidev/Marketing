@@ -1,0 +1,36 @@
+{
+  "case": "analytics-range-corrected",
+  "phase": "P16",
+  "timestamp": "2026-10-10T01:26:39.267246+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.004631179999705637,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/analytics/campaigns/dcec10bc-b479-4852-8a1a-6cf377c720ac?date_start=2025-01-01&date_end=2026-10-10",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "VALIDATION_FAILED",
+      "message": "Request validation failed",
+      "details": []
+    },
+    "request_id": "11ee8651-242b-4e6d-bf57-ca84122ef9fd"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "11ee8651-242b-4e6d-bf57-ca84122ef9fd",
+    "x-correlation-id": "11ee8651-242b-4e6d-bf57-ca84122ef9fd",
+    "content-type": "application/json"
+  },
+  "evidence": "http/analytics-range-corrected.json"
+}

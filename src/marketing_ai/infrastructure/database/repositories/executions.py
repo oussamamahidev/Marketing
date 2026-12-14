@@ -50,6 +50,25 @@ class ExecutionRepository:
         model = await self._session.scalar(statement)
         return None if model is None else _entity(model)
 
+    async def get_latest_for_campaign(
+        self, *, seller_id: UUID, campaign_id: UUID, lock_for_update: bool = False
+    ) -> CampaignExecution | None:
+        statement = (
+            select(CampaignExecutionModel)
+            .where(
+                CampaignExecutionModel.seller_id == seller_id,
+                CampaignExecutionModel.draft_id == campaign_id,
+            )
+            .order_by(
+                CampaignExecutionModel.updated_at.desc(), CampaignExecutionModel.execution_id.desc()
+            )
+            .limit(1)
+        )
+        if lock_for_update:
+            statement = statement.with_for_update()
+        model = await self._session.scalar(statement)
+        return None if model is None else _entity(model)
+
     async def create(self, execution: CampaignExecution) -> CampaignExecution:
         model = CampaignExecutionModel(
             execution_id=execution.execution_id,

@@ -1,0 +1,3 @@
+
+ Container marketing-backend-qa-20261010-redis-1  Starting
+ Container marketing-backend-qa-20261010-redis-1  Started

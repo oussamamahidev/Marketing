@@ -1,0 +1,32 @@
+{
+  "case": "postgres-recovered",
+  "phase": "P03",
+  "timestamp": "2026-10-10T01:26:23.859149+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.0081670360013959,
+  "request": {
+    "method": "GET",
+    "path": "/health/ready",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "status": "ready",
+    "background": "available"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "d08a4027-4409-48f8-80a0-a64deddcdef3",
+    "x-correlation-id": "d08a4027-4409-48f8-80a0-a64deddcdef3"
+  },
+  "evidence": "http/postgres-recovered.json"
+}

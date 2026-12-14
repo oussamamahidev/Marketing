@@ -1,0 +1,29 @@
+{
+  "case": "changed-connection-disconnect",
+  "phase": "P07",
+  "timestamp": "2026-10-10T00:56:24.107413+00:00",
+  "status": "PASS",
+  "expected_http": [
+    204
+  ],
+  "observed": "HTTP 204",
+  "duration_seconds": 0.01342179200037208,
+  "request": {
+    "method": "DELETE",
+    "path": "/meta/connections/b5963060-d48e-5fdd-9836-476af172d4cb",
+    "seller_index": 11,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 204,
+  "response": "",
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "5ef73442-342b-4996-bb12-8ead619b19f7",
+    "x-correlation-id": "5ef73442-342b-4996-bb12-8ead619b19f7"
+  },
+  "evidence": "http/changed-connection-disconnect.json"
+}

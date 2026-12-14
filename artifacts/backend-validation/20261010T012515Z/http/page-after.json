@@ -1,0 +1,43 @@
+{
+  "case": "page-after",
+  "phase": "P09",
+  "timestamp": "2026-10-10T01:26:39.616306+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.013962408000224968,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals?limit=1&after=f3bdcbbc-6890-4d5c-b424-8cf72d22911d",
+    "seller_index": 11,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": [
+    {
+      "draft_id": "91ceb206-5161-4fc5-b301-6a73e65c2bfe",
+      "product_id": "49c6c134-a165-5ecb-bfba-dfbe6fc9452c",
+      "creative_id": "106c7eca-a9f6-5146-b988-308edeed9976",
+      "ad_account_id": "act_qa_11",
+      "goal": "SALES",
+      "budget_centimes": 5000,
+      "instructions": "",
+      "status": "DRAFT",
+      "version": 1,
+      "created_at": "2026-10-10T01:26:39.384833Z",
+      "updated_at": "2026-10-10T01:26:39.384833Z"
+    }
+  ],
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "693676d5-1b8e-4243-99f0-0b0fbaae1297",
+    "x-correlation-id": "693676d5-1b8e-4243-99f0-0b0fbaae1297"
+  },
+  "evidence": "http/page-after.json"
+}

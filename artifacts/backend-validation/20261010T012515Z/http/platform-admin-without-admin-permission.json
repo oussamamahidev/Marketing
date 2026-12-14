@@ -1,0 +1,36 @@
+{
+  "case": "platform-admin-without-admin-permission",
+  "phase": "P19",
+  "timestamp": "2026-10-10T01:31:03.535038+00:00",
+  "status": "PASS",
+  "expected_http": [
+    403
+  ],
+  "observed": "HTTP 403",
+  "duration_seconds": 0.0024080410003080033,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/meta-write-control",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 403,
+  "response": {
+    "error": {
+      "code": "FORBIDDEN",
+      "message": "Action is not permitted",
+      "details": []
+    },
+    "request_id": "3eaad0d6-5635-4486-bef0-5790dbe14232"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "3eaad0d6-5635-4486-bef0-5790dbe14232",
+    "x-correlation-id": "3eaad0d6-5635-4486-bef0-5790dbe14232",
+    "content-type": "application/json"
+  },
+  "evidence": "http/platform-admin-without-admin-permission.json"
+}

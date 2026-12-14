@@ -1,5 +1,7 @@
 # P03 — PostgreSQL Persistence Foundation
 
+> Current checkpoint: the project now contains code through P15. This chapter explains its original phase; use the [project guide](PROJECT_GUIDE.md) for current composition and gaps, the [learning index](README.md) for all chapters, and the [manual walkthrough](MANUAL_WALKTHROUGH.md) for running-stack commands. Historical validation counts below are checkpoint evidence, not a new live integration result.
+
 ## 1. What We Built
 
 P03 adds SQLAlchemy async engines and sessions, application-owned transactions, Alembic migration tooling, a real PostgreSQL readiness check and database operation metrics. It adds no business tables. The only initial persistent schema artifact is Alembic's revision tracking table.

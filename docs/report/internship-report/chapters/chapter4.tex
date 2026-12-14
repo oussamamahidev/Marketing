@@ -1,0 +1,281 @@
+\chapter{Implementation and Technical Realization}
+\label{ch:implementation}
+
+\section{Introduction}
+This chapter follows concrete source paths and exchanged data. It explains what is implemented, where decisions become durable and which dependencies or guarantees remain incomplete. The discussion uses short copied source excerpts, not fabricated execution traces. Verification results retain their original dates and environment classifications.
+
+\section{Development Environment and Technology Stack}
+\subsection{Backend environment}
+The backend package targets Python 3.14 and uses uv for locked installation. FastAPI/Uvicorn own HTTP serving, Pydantic validates contracts and settings, SQLAlchemy/psycopg provide async persistence, and Alembic owns schema evolution. Ruff and strict mypy configuration support code quality; pytest separates default checks from explicit real database/container selections.
+
+A common developer failure was invoking globally installed tools without project dependencies. Commands scoped through the locked environment avoid confusing a missing package with an application defect. The report's own source review did not upgrade application dependencies or edit private environment values.
+
+\subsection{Frontend and operational tooling}
+The frontend declares Node 22 and npm 10.9.4, with React, TypeScript, Vite, Router, TanStack Query and Zod. Form/dialog/style dependencies support the feature UI, while Vitest/MSW and Playwright provide separate fixture and browser layers.
+
+Dockerfiles package a nonroot backend runtime and static frontend hosting. Compose separates local bootstrap, service startup and optional integrations. This division addresses infrastructure reproducibility; it cannot supply actual commerce endpoints, provider credentials or a trusted identity host.
+
+\section{Project Organization and Source Code Structure}
+The important implementation paths are summarized in Table~\ref{tab:source-map}. Appendix~\ref{app:evidence} provides a compact evidence index; the accompanying analysis manifest preserves a broader file-hash inventory.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Source organization used by the traced workflows}
+\label{tab:source-map}
+\begin{tabularx}{\linewidth}{P{0.34\linewidth}Y}
+\toprule\textbf{Path under the repository}&\textbf{Responsibility}\\\midrule
+\source{src/marketing_ai/api/v1/} & Registered routes and HTTP composition\\
+\source{src/marketing_ai/application/} & Use-case orchestration and coordination\\
+\source{src/marketing_ai/domain/} & Values, policies, state and exact calculations\\
+\source{src/marketing_ai/ai/} & Graphs, nodes, prompts and structured schemas\\
+\source{src/marketing_ai/infrastructure/} & SQL, provider, crypto and Redis adapters\\
+\source{src/marketing_ai/workers/} & Celery registration and background processing\\
+\source{src/marketing_ai/runtime/} & Conditional configured integration composition\\
+\source{src/marketing_ai/operations/} & Health, inventory, release and recovery tooling\\
+\source{frontend/src/app/} & Shell, routes, runtime and dependency instances\\
+\source{frontend/src/features/} & Feature contracts, pages and logical workspaces\\
+\source{frontend/src/shared/} & API transport, validation and common UI\\
+\source{migrations/}, \source{tests/}, \source{.github/workflows/} & Schema, verification and declared delivery gates\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These boundaries are useful navigation, but their enforcement is evaluated through actual imports and calls. A module named reconciliation is not automatically a scheduled job, and a release workflow is not proof of a completed deployment.
+
+\section{Backend Implementation}
+\subsection{Startup, settings and errors}
+\source{main.py} constructs the app and installs request context, telemetry, security middleware, CORS and error handlers. Lifespan owns the database, Redis, integration clients and cleanup. \source{runtime/integrations.py} installs only configured capabilities and preserves caller-owned injected ports.
+
+Settings validates types and relationships, including ordered budgets, positive deadlines, finite pool capacity, safe origins and mandatory approval. The central mechanism avoids business literals scattered across modules. Local demonstration settings remain separate from production capacity policy.
+
+Canonical errors expose a stable code, safe message/details and request identifier. Database operational/pool failures map to dependency unavailability. Provider response/timeout categories remain distinct. Raw source payloads and exceptions are not suitable user messages.
+
+\subsection{Identity and distributed admission}
+The verifier constrains HS256 rather than trusting a token-selected algorithm. It checks canonical encoding, signature, issuer, audience, expiry and typed claims, then returns a framework-independent principal. Authorization combines effective capability with resource ownership. The verified seller scope is passed into repositories rather than accepted from arbitrary request-body tenancy.
+
+Redis Lua admission checks seller and principal counters atomically within the UTC minute. AI entrypoints additionally consume their AI buckets. Rejected requests do not consume a different bucket; unavailable Redis fails closed. A fixed minute can permit a boundary burst, and restarting ephemeral counters does not reset durable financial authority.
+
+\subsection{Public API behavior}
+The source exposes 31 public operations grouped into health, Meta, proposals, campaigns, analytics, recommendations, assistant, notifications and admin. Meta connection routes do not use the \code{/api/v1} prefix. Proposal lists are plain arrays while several later list contracts use items/cursor envelopes. Daily analytics uses a date cursor rather than substituting a UUID cursor.
+
+Some mutation contracts intentionally have no JSON body. Publication, pause/resume and notification acknowledgment must not acquire invented fields because a generic UI form expects them. Likewise, no public login, proposal-editing, standalone execution GET or recommendation-application endpoint was found. Appendix~\ref{app:api} lists the actual surface.
+
+\section{Frontend Implementation}
+\subsection{Feature routing and honest states}
+The shell wraps distinct dashboard, connections, campaign preparation/list/detail, proposal review, analytics, assistant, notification, settings and restricted-admin views. Unknown routes produce an actual 404 view. Proposal approval/publication subroutes reuse review material with an explicit screen context rather than represent a new backend approval inbox.
+
+Absent host identity is a legitimate blocked state. A historical defect made this shared state look identical across routes. Route-specific context and browser regression checks addressed the presentation without inventing a login endpoint or creating a fake production token.
+
+\subsection{Runtime state and authority epochs}
+The frontend runtime owns one identity store, API client, QueryClient and logical workspaces. The source excerpt in Listing~\ref{lst:epoch} shows cancellation and clearing when the epoch changes.
+
+\lstinputlisting[language=TypeScript,caption={Copied identity-epoch invalidation excerpt from frontend runtime, lines 47--57},label={lst:epoch}]{tools/excerpts/identity-epoch.txt}
+
+The epoch check also matters after an asynchronous read or stream has already received bytes. Cancellation alone cannot prevent a previous seller's late data from entering the new session. Workspaces and query keys therefore retain scope, while the server remains the actual authorization boundary.
+
+\subsection{Logical operations and gates}
+Generation/publication and monitoring workspaces track sending, confirmed, pending, unknown and failed phases. Rapid clicks share one logical action; mutation retries are disabled by default. Network loss after a financial request can be unknown even when the API client has stopped waiting.
+
+Production readiness objects keep paid generation/publication, pause/resume and diagnosis gated. A host boolean, query parameter or public environment value cannot close missing backend acceptance. These gates are an honest limitation, not a substitute for the required server controls.
+
+\subsection{Rendering and accessibility}
+The UI validates data at transport boundaries and formats centimes and ratios without fabricating totals. Metric states retain unavailable/estimated meaning; errors preserve safe request references. Tables and chart alternatives expose the same source limitations.
+
+The visual direction is Atlas Studio, applied to Maroc Affiliate rather than a renamed product. Warm surfaces, forest/saffron accents and Fraunces/Manrope typography support a consistent shell while feature content remains distinct. Keyboard focus, semantic labels, non-color-only state and reduced motion complement appearance.
+
+\section{Core Feature Implementation}
+\subsection{Manual draft and authoritative references}
+\textbf{Objective:} persist an authorized advertising intention without incurring a model call.
+
+The route parses a base draft and invokes \source{application/proposals/create_draft.py}. The reference validator checks product, creative and account relationships before the repository persists selection, budget, instructions, status/version and digest. A supplied key binds a repeated intention; changed material with an existing key conflicts.
+
+This path differs from AI generation, which creates an enriched new draft. The base GET projection does not reconstruct a complete generated proposal after reload. That distinction explains why frontend same-session material is useful but insufficient for canonical independent approval.
+
+\subsection{Authorized context and eligibility}
+\textbf{Objective:} combine facts without taking ownership from their sources.
+
+\source{application/context/product_context.py} uses concurrent reads for Catalog, Inventory, Orders and Content Hub. After retrieval, it checks that each resource belongs to the verified seller and that product/creative identifiers match. Missing required facts cause failure rather than selective omission of an inconvenient constraint.
+
+The eligibility policy evaluates named stock/margin/budget conditions. Order-risk summaries require suitable confidence before quoting a rate. Context minimization for the model occurs after server authority is established; passing a product title to the model does not grant it permission to select another product.
+
+\subsection{Bounded generation}
+\textbf{Objective:} produce structured campaign material under deterministic constraints.
+
+The command digest covers references, account, objective, budget, locations and instructions. Existing intent lookup precedes generation. The graph loads context, builds a constrained prompt, obtains output and validates expected objective, currency, budget and creative material.
+
+Listing~\ref{lst:graph} shows the copied conditional routing. A validation failure can return to strategy only while configured attempts remain; otherwise the graph terminates. Other bounds still apply, so a retry count is not permission for an unlimited run.
+
+\lstinputlisting[language=Python,caption={Copied structured-output routing from campaign creation, lines 97--104},label={lst:graph}]{tools/excerpts/graph-routing.txt}
+
+A successful result stores AI material and provenance in a new draft. The current graph's approval node marks a requirement and ends. It does not create a durable native human interrupt/checkpoint. SQL approval is a separate application capability.
+
+\subsection{Exact approval and consumption}
+\textbf{Objective:} make the decision about identifiable material rather than mutable intent.
+
+The approval request material includes draft/product/creative/account, objective, daily budget, instructions and AI proposal. The policy validates consistency and current facts and computes a canonical hash. Request state retains proposal version, requester and validity period.
+
+The decision use case locks the seller-scoped approval, checks pending state and version offsets, revalidates the payload and records actor/time. Repeated decisions are accepted only under the defined matching-state conditions. Consumption must preserve decision metadata, which motivated one of the verified repairs.
+
+Public base proposal and approval metadata reads still lack the complete independent canonical review resource. Enabling privileged UI decision merely because a hash is displayed would skip that requirement.
+
+\subsection{Publication commits and reconciliation}
+\textbf{Objective:} preserve intent before an uncertain remote effect and bind the observed result to that intent.
+
+Listing~\ref{lst:publish} is copied from the HTTP orchestration, not an idealized transaction. It shows commits around preparation and claim before dispatch, followed by final persistence.
+
+\lstinputlisting[language=Python,caption={Copied publication-phase orchestration, lines 449--474 of the proposal route},label={lst:publish}]{tools/excerpts/publication-phases.txt}
+
+Preparation establishes durable execution and key/hash binding. Claim prevents selected competing local dispatch. Dispatch revalidates current material/approval/account facts and consults the global write barrier before requesting paused creation.
+
+A complete paused result requires campaign, ad-set, creative and ad identifiers with the expected paused state. Partial or uncertain results preserve known progress and reconciliation-required state. A provider timeout cannot justify a new-key retry. Observation first searches the authorized account using the original operation identity/known identifiers.
+
+This design provides local foundations, not universal exactly-once semantics. A crash after provider success but before final commit can leave remote objects without a complete local result. Scheduled scanner composition and full financial lifecycle acceptance remain incomplete.
+
+\subsection{Observations and exact profitability}
+\textbf{Objective:} interpret compatible facts without silently rewriting or double-counting them.
+
+The sync path uses cadence buckets and unique snapshot identity. Meta daily cumulative readings must be selected appropriately rather than summed across hourly observation buckets. Orders aggregates retain interaction cohort, observation time, attribution/source version and the applicable delivery-cost configuration.
+
+For a compatible scope, let \(R_d\) be recognized delivered revenue, \(R_r\) recognized return reversals, \(A\) advertising spend, \(N_d\) counted deliveries, \(c_d\) configured delivery cost and \(C\) COGS. The implemented accounting definitions are:
+\begin{align}
+R_{\mathrm{net}} &= R_d-R_r,\\
+C_{\mathrm{total}} &= A+N_d c_d+C,\\
+\mathrm{Contribution} &= R_{\mathrm{net}}-C_{\mathrm{total}},\\
+\mathrm{ROAS}_{\mathrm{delivered}} &= \frac{R_{\mathrm{net}}}{A}\quad\text{when }A>0.
+\end{align}
+
+Missing inputs or an invalid denominator produce explicit unavailable metrics. A refusal before delivery can be a risk event without reversing nonexistent revenue; an actual delivery can remain a cost after return. Rate denominators must follow the appropriate eligible cohort.
+
+A pedagogical example with delivered revenue 4,000 MAD, reversals 400, ads 600, 20 deliveries at 35 and COGS 1,600 yields net revenue 3,600, total cost 2,900, contribution 700 and delivered ROAS 6. These numbers illustrate arithmetic and are not measured operational outcomes.
+
+Unknown or non-alignable provider reporting timezone can prevent a valid cross-source ratio. A daily total cannot be exactly split across another day's boundary without sub-day evidence. The UI must preserve this uncertainty instead of filling a chart with invented values.
+
+\subsection{Evidence-based diagnosis}
+\textbf{Objective:} generate bounded advice from retained facts without making it executable.
+
+The analysis use case validates campaign/window, binds input and evidence digests, reserves a run and commits before invoking the model graph. The graph enforces maturity/sample handling and returns structured evidence, likely causes, advice and caveats. The use case rechecks relevant campaign facts and settles known or conservatively uncertain usage.
+
+Evidence reference validation limits some unsupported statements, but a plausible cause remains a hypothesis. Model confidence is not causal proof or authority to raise budget. Recommendations remain advisory, and no apply mutation is implied by the response.
+
+\subsection{Assistant receipts and POST SSE}
+\textbf{Objective:} offer constrained application assistance with recoverable outcome observation.
+
+The allowed intents are explain campaign, inspect metrics, list recommendations and start proposal. The typed router checks capabilities and exact body shape; some read results are deterministic application projections. The sender commits an operation receipt before starting newly admitted asyncio work.
+
+Figure~\ref{fig:assistant} separates transport from durable outcome. HTTP 200 opens a stream; later error/done events may establish failure. The operation ID permits recovery after lost EOF, timeout or navigation. A replayed RUNNING receipt is observed rather than automatically executed again.
+
+\reportfigure{assistant_sequence}{Assistant POST SSE, durable receipt and recovery after disconnection}{fig:assistant}{The sequence follows application asyncio execution and SQL receipts. It does not imply token-by-token model streaming, Celery execution of assistant messages or native LangGraph checkpoint recovery.}
+
+SSE framing follows a UTF-8 event stream with line-based fields and event boundaries.\citep{sse} The browser implementation handles partial characters, LF/CRLF, multiline data and validation of event/operation identity. It uses fetch POST because this contract requires a body and explicit bearer. Automatic EventSource reconnection would not represent that command safely.
+
+\section{AI, LLM, and Agent Integration}
+\subsection{Prompt construction and output validation}
+The proposal prompt separates authoritative objective/budget/currency/location constraints from untrusted context and seller instructions. Only minimized product/creative facts are transmitted. The provider contract returns content, model identity, usage and estimated cost; transport errors are mapped to safe application categories.
+
+The actual payload excerpt in Listing~\ref{lst:payload} demonstrates that JSON-object mode and schema text are used. It must not be described as proof that every output is schema-correct or factual.
+
+\lstinputlisting[language=Python,caption={Copied concrete model-request payload, lines 41--49},label={lst:payload}]{tools/excerpts/llm-payload.txt}
+
+Pydantic and deterministic material/policy checks remain authoritative after the model response. Versioned prompts and model metadata support evaluation, but the repository does not establish real multilingual usefulness or commercial effectiveness. A provider/model change requires reevaluation of output shape, grounding, refusal, latency and cost.
+
+\subsection{Authority and tool use}
+The current transport exposes no executable financial tools. Application nodes retrieve context through authorized ports; a descriptive read registry does not establish an autonomous tool loop. The system is therefore a bounded workflow implementation, not a swarm of agents.
+
+No verified RAG/vector retrieval pipeline exists. Structured commerce context serves the current need. Adding retrieval would require ingestion, freshness, tenant filtering and evaluation rather than simply introducing a vector database.
+
+\subsection{Cost accounting and the unresolved shared ceiling}
+Configured tariffs use integer MAD centimes per million tokens with an effective version. The copied calculation in Listing~\ref{lst:tariff} rounds the combined estimate once to integer centimes.
+
+\lstinputlisting[language=Python,caption={Copied configured tariff calculation, lines 98--104},label={lst:tariff}]{tools/excerpts/tariff-calculation.txt}
+
+This arithmetic does not solve admission concurrency. Proposal generation reads successful daily usage before the call; concurrent runs can both see allowance, and invalid/billed attempts are not all settled in one shared ledger. Diagnosis and assistant implement different reservation mechanisms.
+
+The proposed correction is a common seller/day SQL ledger with atomic pre-call reservation, durable per-attempt usage, idempotent settlement and conservative treatment of uncertain billing. Assistant delegation must avoid double charge. This remains proposed engineering work, not a completed guarantee.
+
+\section{External API Integration}
+\subsection{Commerce read contracts}
+Read adapters accept configured credential-free origins, explicit service identity and bounded deadlines/retries. They validate response shape and resource correspondence. Content Hub validates media metadata against approved hosts. Current code should not be credited with a nonexistent general-purpose media downloader or complete future DNS-rebinding protection.
+
+Campaign-attributed Orders aggregates are distinct from product-risk summaries. Source owners must supply attribution rule/version, eligible denominators and completeness. An adapter contract proves the client's expectation, not actual upstream availability.
+
+\subsection{Meta bridge and credential lifecycle}
+The copied request in Listing~\ref{lst:meta} shows the inspected custom bridge wire format. Tool names are fixed private constants, not browser-selected arbitrary operations.
+
+\lstinputlisting[language=Python,caption={Copied Meta bridge HTTP call, lines 139--149},label={lst:meta}]{tools/excerpts/meta-wire.txt}
+
+A compatible bridge must validate authorization, scopes, account identity and operation semantics, then return the expected typed schema. The gateway validates account/campaign/date correspondence again. Supplying a Graph API or arbitrary MCP URL alone does not implement this contract.
+
+OAuth initiation returns signed state and connection identity for a trusted host handoff. Complete public callback, code exchange and account linking remain absent. The vault interface protects ordinary storage through opaque references, but real KMS/resolver composition and key custody/recovery remain required.
+
+\subsection{Error and retry semantics}
+Safe read failures can be retried within explicit bounds. Unknown writes require reconciliation first. Rate-limit responses, invalid upstream shapes and transport failure retain distinct meaning. A response lost after a financial action is not a reason for an automatic client mutation retry under a new key.
+
+\section{Containerization and Deployment}
+\subsection{Local process composition}
+The backend Dockerfile uses locked installation and a nonroot runtime, while local Compose configures PostgreSQL, Redis, migration, API, worker and Beat roles. The frontend has separate static packaging/proxy configuration. Generated local runtime files are derived from private configuration; they are not credentials to copy into the report.
+
+Read-only filesystems, capability dropping and no-new-privileges reduce runtime capabilities without establishing a complete sandbox. Named volumes provide persistence but cannot replace protected tested backups. Startup validation, network reachability and business acceptance remain separate.
+
+\subsection{CI and immutable delivery}
+The workflows declare formatting, typing, tests, security and image gates, with staging-first/manual protected promotion. The intended procedure promotes the same tested digest rather than rebuilding production. Frontend/backend artifact pairing and schema compatibility are part of that contract.
+
+The current checkout references missing \source{scripts/validate_delivery.py} and \source{scripts/verify_release.py}. The deployment entrypoint deliberately returns a blocked status pending trusted verification. Workflow names and a partially implemented host abstraction therefore cannot be used as proof of deployed staging or production.
+
+\subsection{Recovery scope}
+Encrypted/signed logical backup verification restores into an owned disposable PostgreSQL sandbox and checks schema/data/tenant behavior. This establishes a useful local recovery scope. Managed PITR, production keys, complete service cutover and actual RPO remain unproven.
+
+After restoration, old approvals or controls may precede remote actions already applied. An independent write fence and reconciliation are required before financial processing resumes. Image rollback cannot erase those remote effects or safely downgrade arbitrary data.
+
+\section{Implementation Challenges and Technical Solutions}
+\begin{longtable}{P{0.20\linewidth}P{0.34\linewidth}P{0.35\linewidth}}
+\caption{Verified challenges and source-supported corrections}\label{tab:challenges}\\
+\toprule\textbf{Challenge}&\textbf{Cause}&\textbf{Correction / limit}\\\midrule\endfirsthead
+\toprule\textbf{Challenge}&\textbf{Cause}&\textbf{Correction / limit}\\\midrule\endhead
+Consumed approval metadata & dataclasses.replace lost init=False decision fields & Preserve actor/time with focused and committed-SQL replay evidence\\
+Last-boundary stock & Positive-only check admitted values below named minimum & Enforce named publication minimum; resume acceptance remains separate\\
+Missing failure metric & Exceptions bypassed publication counter & Finally-based single observation per request; telemetry does not recover business state\\
+Worker probe registration & Lazy import created another Celery app after worker finalization & Shared task registration plus before/after regression and actual queue receipt\\
+Identical-looking pages & Shared missing-host state hid distinct children & Route context and meaningful content/network browser tests; genuine host still absent\\
+Configuration-source decoding & Host-list JSON reached a direct settings path in the wrong shape & Identified setup limitation; no blanket claim that all configurations start\\
+\bottomrule
+\end{longtable}
+
+These records are engineering examples supported by source and dated audit material. They do not establish which person implemented every change or when it occurred during the internship. The report therefore avoids invented first-person attribution.
+
+\section{Technical Verification}
+\subsection{Evidence layers}
+Pure policy tests evaluate named boundary behavior. Contract/API tests exercise shape and authority. Real disposable PostgreSQL checks establish selected transaction/constraint semantics; Redis/container tests establish selected coordination and queue behavior. Built-browser fixtures demonstrate UI behavior in their stated environment. Real-provider acceptance remains a separate level.
+
+Mocking a provider can make a deterministic financial regression useful without proving Meta compatibility. Conversely, a real health request can establish local serving behavior without proving a successful paid generation or complete OAuth lifecycle.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Recorded verification and its scope}
+\label{tab:evidence}
+\begin{tabularx}{\linewidth}{P{0.32\linewidth}P{0.19\linewidth}Y}
+\toprule\textbf{Selection}&\textbf{Recorded result}&\textbf{Scope / date}\\\midrule
+Default Python suite & 1,045 passed & Audit continuation, 20 October; not a full rerun for report preparation\\
+PostgreSQL / recovery & 121 passed & Disposable real database/recovery selection, 20 October\\
+Container / Redis & 13 passed & Explicit integration selection, 20 October\\
+Frontend unit / browser & 189 / 43 passed & Recorded 17 October fixture/built-browser run\\
+Phase 1 focused checks & 99 passed & Domain and documentation, 24 October\\
+Phase 1 default-suite attempt & Interrupted & Exit 130 after partial progress; no complete result claimed\\
+Complete live providers & Blocked & Missing integrations and financial acceptance\\
+Production release & No-go & Security, review, recovery and delivery gates unresolved\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The table summarizes existing evidence rather than inventing benchmark measurements. No coverage percentage, commercial uplift or production latency/availability SLO is inferred from test counts.\citep{backend-evidence,frontend-evidence,audit}
+
+\subsection{Operational and security interpretation}
+Recorded disposable Docker checks include migration, local HTTP, thread/failed-SSE receipt replay, worker consumption and outage/restart behavior. Identity was synthetic and no real provider action occurred. A missing-resource assistant result proves persistence of a failure, not a successful campaign explanation.
+
+Security records include unresolved secret review and backend image findings. A scan with 161 matches including 55 High was recorded; those counts are dated findings rather than proof of every exploit or a new scan. Frontend audit results do not cancel backend/security gates.
+
+\subsection{Remaining acceptance work}
+Priority work includes trusted host and provider composition, a complete canonical review read contract, shared atomic AI accounting, action-specific approval/recovery, scheduled publication reconciliation, accepted security evidence and immutable staging/rollback tooling. These are release prerequisites rather than cosmetic refinements.
+
+\section{Conclusion}
+The implementation demonstrates substantial local engineering: typed boundaries, constrained generation, explicit decisions, staged publication, exact observation semantics and recoverable assistant receipts. Its limitations are equally concrete. The source and evidence support a technically meaningful subsystem, while complete live acceptance and production release remain blocked by identifiable contracts, guarantees and operational responsibilities.
+

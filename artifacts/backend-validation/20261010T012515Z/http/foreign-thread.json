@@ -1,0 +1,36 @@
+{
+  "case": "foreign-thread",
+  "phase": "P18",
+  "timestamp": "2026-10-10T01:25:31.397082+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.0048039600005722605,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/assistant/threads/95c78ac4-db76-4f33-8e61-58d0029c742d",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "3e545011-be95-4544-a40a-874b43eadaf0"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "3e545011-be95-4544-a40a-874b43eadaf0",
+    "x-correlation-id": "3e545011-be95-4544-a40a-874b43eadaf0",
+    "content-type": "application/json"
+  },
+  "evidence": "http/foreign-thread.json"
+}

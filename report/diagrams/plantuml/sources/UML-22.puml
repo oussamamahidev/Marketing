@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #17334A
+skinparam ArrowColor #11776D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #D9F1EA
+skinparam ParticipantBorderColor #166859
+skinparam LifeLineBorderColor #65938B
+skinparam classBackgroundColor #E7F5F2
+skinparam classBorderColor #15685C
+skinparam activityBackgroundColor #E5F3EF
+skinparam activityBorderColor #22796C
+skinparam stateBackgroundColor #E5F3EF
+skinparam stateBorderColor #22695D
+skinparam usecaseBackgroundColor #EDF5F6
+skinparam usecaseBorderColor #136C63
+skinparam dpi 205
+participant "Seller" as P0
+participant "Analysis" as P1
+participant "Graph" as P2
+participant "Model" as P3
+participant "SQL" as P4
+autonumber
+P0 -> P1 : analyze with key
+P1 -> P4 : reserve run
+P1 -> P2 : load evidence
+alt deterministic refusal
+P2 --> P1 : insufficient evidence
+else eligible
+P2 -> P3 : constrained interpretation
+P3 --> P2 : structured advice
+P2 -> P2 : validate evidence and allowed changes
+P2 --> P1 : grounded diagnosis or error
+end
+P1 -> P4 : record outcome and cost
+P1 --> P0 : advisory result
+@enduml

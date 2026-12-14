@@ -1,0 +1,31 @@
+{
+  "case": "forged-seller-header",
+  "phase": "P04",
+  "timestamp": "2026-10-10T01:25:36.368283+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.010383221000665799,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 12,
+    "body": null,
+    "headers": {
+      "X-Seller-ID": "ac09d3ec-823f-5625-b0cc-4a5713dad69b"
+    }
+  },
+  "http_status": 200,
+  "response": [],
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "7a0ec6e4-5f15-473a-b759-c3050c7d3054",
+    "x-correlation-id": "7a0ec6e4-5f15-473a-b759-c3050c7d3054"
+  },
+  "evidence": "http/forged-seller-header.json"
+}

@@ -1,10 +1,17 @@
 # Architecture and requirements
 
-Status: P00 architecture baseline accepted after testing and validation; evidence and scope limits are recorded in [P00 validation](p00-validation.md).
+Status: the P00 architecture baseline was accepted for its original specification scope
+([P00 validation](p00-validation.md)). P00–P23 code and P24 documentation now exist,
+but current production acceptance is BLOCKED. Read the dated
+[production readiness ledger](production-readiness.md) and the actual
+[request lifecycles](request-lifecycles.md) before interpreting design contracts as implemented guarantees.
 
 ## Document responsibility
 
-This document owns scope, actors, bounded-context boundaries, dependency rules, use cases, and lifecycle contracts. It does not implement application behavior or set numeric policy. It depends on [PROJECT_CONTEXT.md](../../PROJECT_CONTEXT.md), [BUSINESS_CONSTANTS.md](../../BUSINESS_CONSTANTS.md), the [glossary](domain-glossary.md), and the ADRs linked below. P01–P24 implement this baseline. P00 documentation tests and the supplied P00 testing/validation prompts assess it; later phase tests verify runtime behavior.
+This document owns scope, actors, bounded-context boundaries, dependency rules, use cases, and lifecycle contracts. It does not implement application behavior or set numeric policy. It depends on [PROJECT_CONTEXT.md](../../PROJECT_CONTEXT.md), [BUSINESS_CONSTANTS.md](../../BUSINESS_CONSTANTS.md), the [glossary](domain-glossary.md), and the ADRs linked below. P01–P24 implement this baseline with gaps recorded below and in the readiness ledger.
+P00 documentation tests assess the design contract; [P24 documentation tests](../../tests/test_p24_documentation.py)
+compare current route/state/schema facts. Later phase tests verify runtime behavior;
+historical specification acceptance is not production release approval.
 
 ## Product scope and priorities
 
@@ -92,7 +99,13 @@ One modular monolith supplies HTTP and worker processes from the same release. P
 
 ## Narrow interface contracts
 
-These are design contracts for subsequent phases, not executable signatures or finalized provider endpoints. Requests and responses use versioned typed schemas with explicit missing/unknown outcomes.
+These remain P00 design contracts, not literal current executable signatures or
+proof every boundary is implemented. Current identity verification is fixed HS256
+in shared security/dependencies; SQL adapters and some composition live in route
+dependencies. Publication consumes a stored approval after provider result rather
+than implementing the entire planned outbox/reservation protocol. See the
+[lifecycles](request-lifecycles.md), [schema](../database/schema.md) and
+[tool capability gaps](../ai/tool-permissions.md). Requests and responses use versioned typed schemas with explicit missing/unknown outcomes.
 
 | Port | Input/output contract | Owner and implementation |
 |---|---|---|
@@ -109,6 +122,13 @@ These are design contracts for subsequent phases, not executable signatures or f
 External resource identifiers alone confer no access. Every repository and reader query requires trusted seller context. Every approval/execution lookup includes seller ID. Background jobs derive their seller scope from durable records and verify consistency with task input. Meta credentials are resolved internally; they never cross an application response or LLM tool boundary.
 
 ## Campaign proposal, approval, and execution lifecycle
+
+**The tables in this section are the historical P00 required design state machine,
+not runtime enum names.** Current values include VALIDATED, PENDING_APPROVAL,
+EXECUTING, PUBLISHED and RECONCILIATION_REQUIRED; approval expiry is a timestamp
+check. The [implemented state tables](request-lifecycles.md) are the current API/code
+reference. Keep this baseline for safety review; it does not establish that a
+planned cancel/reopen/automatic retry or edit endpoint exists.
 
 Proposal state, approval status, execution status, and observed remote campaign status are separate concepts. A local request to publish is not proof of an active campaign.
 
@@ -140,6 +160,14 @@ Transient errors known to precede provider acceptance may return `EXECUTING` to 
 Campaign projections separately expose desired state, observed Meta state mapped to `PENDING`, `ACTIVE`, `PAUSED`, `ARCHIVED`, `REJECTED`, or `UNKNOWN`, source observation time, and synchronization health. Unknown provider states stay `UNKNOWN`; they must not be interpreted as success, inactivity, or free budget capacity.
 
 ## Approval and mutation protocol
+
+The following is the binding required protocol. It is not a claim that every step
+is already implemented: D01–D06, action-specific pause/resume approval/revalidation,
+and reconciliation scheduling remain in [readiness](production-readiness.md).
+Current publication creates PAUSED remote objects, not automatically activated ads.
+The proposal graph marks approval_required and terminates; it has no persisted human
+approval interrupt/resume. Do not mistake the design outbox/reservation statements
+below for tables or registered jobs absent from the current schema/Celery app.
 
 1. Verify identity, seller scope, action permissions, and account/creative/product ownership. Build an authorized, minimized source context with provenance.
 2. For AI work, execute `Authorized Context -> LangGraph -> LLM Structured Output -> Deterministic Validation -> Human Approval -> Application Mutation`. The graph may interrupt/resume around approval, but a graph checkpoint is not an approval record.
@@ -183,8 +211,86 @@ An admin kill switch blocks subsequent dispatch and records the intervention; it
 
 The launch lead times above are supplied planning assumptions, not independently verified current Meta guarantees. Nothing in P00 sends a review application or contacts an external party.
 
-## P01 handoff
+## Historical P01 handoff
 
 Use the roadmap's `src/marketing_ai/`, `tests/`, `docs/`, migrations, workers, and Infrastructure layout. P01 creates the Python packaging and quality toolchain; P02 adds runtime configuration and health behavior; later phases introduce their own dependencies. Do not install all future integrations in the foundation phase. Exact compatible package versions and development commands are selected and locked by P01 against supported releases.
 
 The initially inspected workspace contained no README, pyproject, application, migrations, tests, or existing project conventions. P00 implementation created documentation and root context files; its testing step adds document-contract tests without application code or a P01 toolchain. It does not create a README solely to add links. The [P00 gates](p00-validation.md) now pass for this documentation scope, permitting P01 to begin. Boundary checks, fixtures, API contracts, and operational scenarios for later phases are specified in [non-functional requirements](non-functional-requirements.md); profitability semantics live in [profitability](profitability.md).
+
+
+## Current P24 module map and diagrams
+
+The layering rules above remain the target. Actual composition is shared by
+`main.py`, `runtime/integrations.py` and API dependency factories. Existing API
+modules import concrete SQL/graph adapters, application publication imports proposal
+schema/policy helpers, and AI nodes import the LLM infrastructure port. Do not present
+this as mechanically enforced perfect layer purity. Keep domain framework-independent;
+any tightening should be a separately reviewed bounded task, not a P24 rewrite.
+
+| Module | Current responsibility and examples |
+|---|---|
+| `api/` | transport parsing, principal/admission, safe result/error/SSE mapping; also dependency composition |
+| `application/` | tenant use cases, source validation, approval/publication phases, analytics/diagnosis/assistant coordination |
+| `domain/` | money, state, policy, identity capability and gateway/repository vocabulary |
+| `ai/` | bounded proposal/analysis graphs, prompt assets, schemas and grounding |
+| `infrastructure/` | async SQL repositories, Redis, protected vault, commerce/Meta and structured LLM transport |
+| `workers/` | lazy Celery sync/retention composition plus publication/recovery helpers awaiting scheduler wiring |
+| `core/`, `observability/` | centralized settings, errors/logs/security primitives and protected telemetry |
+| `operations/`, `runtime/` | delivery/recovery/probe libraries and trusted runtime integrations; not all have CLI mains |
+| `frontend/` | separately built seller UI; no backend tokens/secret or authority in static artifacts |
+
+### System context
+
+```mermaid
+flowchart LR
+    Seller[Seller and authorized approver] --> UI[Atlas Studio or platform frontend]
+    UI --> API[Marketing and Advertising modular monolith]
+    Identity[Existing platform identity] --> API
+    Commerce[Catalog Inventory Orders Content Hub owners] --> API
+    API --> Meta[Meta through protected gateway]
+    API --> Model[Structured LLM provider]
+    Operator[Authorized platform operator] --> API
+```
+
+### Containers
+
+```mermaid
+flowchart TD
+    Browser[Browser UI] --> Edge[Static frontend and same-origin API proxy]
+    Edge --> HTTP[FastAPI process]
+    Beat[Single Celery Beat] --> Broker[(Redis ephemeral broker and admission)]
+    Broker --> Worker[Celery worker processes]
+    HTTP --> SQL[(PostgreSQL durable authority)]
+    Worker --> SQL
+    HTTP --> Broker
+    HTTP --> Integrations[Protected commerce Meta and LLM adapters]
+    Worker --> Integrations
+    SQL --> Backup[Encrypted backups and managed PITR target]
+```
+
+This is the container boundary, not proof of deployed exporters, real providers or
+managed recovery. Docker health does not verify every business capability. HTTP and
+workers share the monolith package/release; commerce services are existing external
+owners, not proposed new microservices. Redis has no authoritative Celery result store.
+
+### Source dependency direction
+
+```mermaid
+flowchart TD
+    Entry[HTTP and worker entrypoints] --> App[Application use cases]
+    App --> Domain[Domain invariants and ports]
+    Infra[Infrastructure implementations] -. implements .-> Domain
+    Root[Composition roots and dependency factories] --> Infra
+    Root --> App
+    Graph[AI workflow adapter] --> Contracts[Typed workflow and evidence contracts]
+    App --> Contracts
+    Root --> Graph
+```
+
+Read [request lifecycles](request-lifecycles.md) for proposal, approval/publication and
+analytics diagrams. The [readiness ledger](production-readiness.md) has the Docker/
+protected-environment deployment diagram, MVP/V1/V2 separation, exact failures and
+intern/mentor handoff. [API conventions](../api/conventions.md),
+[schema](../database/schema.md), [prompt management](../ai/prompt-management.md),
+[evaluation](../ai/evaluation.md), [tool permissions](../ai/tool-permissions.md) and
+[incident index](../runbooks/incident-index.md) complete the current developer path.

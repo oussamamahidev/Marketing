@@ -1,0 +1,330 @@
+{
+  "verified_at": "2026-10-11T20:20:02.162044+00:00",
+  "runtime": "normal Docker app, PostgreSQL, Redis, worker and Beat",
+  "transport": "real curl; no pytest, simulator, overrides, seeding or writes",
+  "rows": [
+    {
+      "name": "live",
+      "method": "GET",
+      "path": "/health/live",
+      "http_status": 200,
+      "body": {
+        "status": "alive"
+      }
+    },
+    {
+      "name": "ready",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 200,
+      "body": {
+        "status": "ready",
+        "background": "available"
+      }
+    },
+    {
+      "name": "openapi",
+      "method": "GET",
+      "path": "/openapi.json",
+      "http_status": 200,
+      "body": {
+        "title": "Maroc Affiliate AI Marketing Assistant",
+        "public_operations": 31
+      }
+    },
+    {
+      "name": "browser-health",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 200,
+      "body": {
+        "status": "ready",
+        "background": "available"
+      }
+    },
+    {
+      "name": "browser-campaigns",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 200,
+      "body": {
+        "items": [],
+        "next_cursor": null
+      }
+    },
+    {
+      "name": "unapproved-origin",
+      "method": "GET",
+      "path": "/health/ready",
+      "http_status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Action is not permitted",
+          "details": []
+        },
+        "request_id": "b881912b-e657-487b-9237-8fc25ce65eb9"
+      }
+    },
+    {
+      "name": "missing-token",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required",
+          "details": []
+        },
+        "request_id": "73282fbe-e7d0-42b4-bb08-60c71cb868eb"
+      }
+    },
+    {
+      "name": "meta-connections",
+      "method": "GET",
+      "path": "/meta/connections",
+      "http_status": 200,
+      "body": []
+    },
+    {
+      "name": "meta-ad-accounts",
+      "method": "GET",
+      "path": "/meta/connections/ad-accounts",
+      "http_status": 503,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependency is unavailable",
+          "details": []
+        },
+        "request_id": "3fcc65ba-ff33-4195-80a4-f1fbec59304f"
+      }
+    },
+    {
+      "name": "meta-insights",
+      "method": "GET",
+      "path": "/meta/connections/ad-accounts/act_manual_unlinked/campaigns/manual_missing/insights?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 503,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependency is unavailable",
+          "details": []
+        },
+        "request_id": "c2b594f2-a80f-4202-ae1c-1aacbb4db787"
+      }
+    },
+    {
+      "name": "proposal-list",
+      "method": "GET",
+      "path": "/api/v1/campaign-proposals",
+      "http_status": 200,
+      "body": []
+    },
+    {
+      "name": "proposal-missing",
+      "method": "GET",
+      "path": "/api/v1/campaign-proposals/32957b91-a6e8-4bab-bcd4-00fb34fa7631",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "4f4236e3-6225-44ec-82cd-d32a8574a3f3"
+      }
+    },
+    {
+      "name": "campaign-list",
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "http_status": 200,
+      "body": {
+        "items": [],
+        "next_cursor": null
+      }
+    },
+    {
+      "name": "campaign-filters",
+      "method": "GET",
+      "path": "/api/v1/campaigns?status=ACTIVE&limit=2",
+      "http_status": 200,
+      "body": {
+        "items": [],
+        "next_cursor": null
+      }
+    },
+    {
+      "name": "campaign-missing",
+      "method": "GET",
+      "path": "/api/v1/campaigns/32957b91-a6e8-4bab-bcd4-00fb34fa7631",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "55bedb1d-e0bc-4707-bf0c-7f0fd852703f"
+      }
+    },
+    {
+      "name": "analytics-list",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 200,
+      "body": {
+        "items": [],
+        "next_cursor": null
+      }
+    },
+    {
+      "name": "analytics-missing",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns/32957b91-a6e8-4bab-bcd4-00fb34fa7631?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "7d9896fd-f399-46bd-b9fd-a828cb7d5860"
+      }
+    },
+    {
+      "name": "analytics-daily-missing",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns/32957b91-a6e8-4bab-bcd4-00fb34fa7631/daily?date_start=2026-10-11&date_end=2026-10-12",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "662fc6bd-c2e8-4b87-b394-da8a7003ac4a"
+      }
+    },
+    {
+      "name": "recommendations-missing",
+      "method": "GET",
+      "path": "/api/v1/campaigns/32957b91-a6e8-4bab-bcd4-00fb34fa7631/recommendations",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "a07ae0ab-74a7-42d5-82e3-ddd697bc3d8e"
+      }
+    },
+    {
+      "name": "assistant-thread-missing",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/32957b91-a6e8-4bab-bcd4-00fb34fa7631",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "543e66c6-f169-4199-b0c2-5e6bca724b45"
+      }
+    },
+    {
+      "name": "assistant-operation-missing",
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/32957b91-a6e8-4bab-bcd4-00fb34fa7631/operations/32957b91-a6e8-4bab-bcd4-00fb34fa7631",
+      "http_status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Resource not found",
+          "details": []
+        },
+        "request_id": "bcef13a2-2b31-4a1a-9e54-cfa99e5fb134"
+      }
+    },
+    {
+      "name": "admin-control",
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "http_status": 200,
+      "body": {
+        "disabled": false,
+        "version": 1,
+        "updated_at": "2026-10-11T15:21:31.206954Z"
+      }
+    },
+    {
+      "name": "notifications",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "http_status": 200,
+      "body": {
+        "items": [],
+        "next_cursor": null
+      }
+    },
+    {
+      "name": "invalid-dates",
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns?date_start=2026-10-12&date_end=2026-10-11",
+      "http_status": 422,
+      "body": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "Request validation failed",
+          "details": []
+        },
+        "request_id": "38a356d3-1e3e-4ce7-8601-91f098cdceb1"
+      }
+    },
+    {
+      "name": "invalid-page-limit",
+      "method": "GET",
+      "path": "/api/v1/campaigns?limit=101",
+      "http_status": 422,
+      "body": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "Request validation failed",
+          "details": []
+        },
+        "request_id": "bb4d4bad-2ac9-4eec-9404-64e2fe24e7eb"
+      }
+    }
+  ],
+  "covered_read_routes": 17,
+  "public_operations": 31,
+  "remaining_routes": [
+    ["DELETE", "/meta/connections/{connection_id}"],
+    ["POST", "/api/v1/assistant/threads"],
+    ["POST", "/api/v1/assistant/threads/{thread_id}/messages"],
+    ["POST", "/api/v1/campaign-proposals"],
+    ["POST", "/api/v1/campaign-proposals/generate"],
+    ["POST", "/api/v1/campaign-proposals/{draft_id}/approvals"],
+    [
+      "POST",
+      "/api/v1/campaign-proposals/{draft_id}/approvals/{approval_id}/decision"
+    ],
+    ["POST", "/api/v1/campaign-proposals/{draft_id}/publish"],
+    ["POST", "/api/v1/campaigns/{campaign_id}/analyze"],
+    ["POST", "/api/v1/campaigns/{campaign_id}/pause"],
+    ["POST", "/api/v1/campaigns/{campaign_id}/resume"],
+    ["POST", "/api/v1/notifications/{notification_id}/read"],
+    ["POST", "/meta/connections/start"],
+    ["PUT", "/api/v1/admin/meta-write-control"]
+  ],
+  "limitations": [
+    "Empty collections prove reads only",
+    "Missing-resource 404 and missing-dependency 503 are not successful business journeys",
+    "Mutations and paid/external workflows have not been executed"
+  ],
+  "owner_decision": "No real commerce/Meta/LLM services or credentials available yet. Prepare OpenAI with key/model/MAD tariff left owner supplied."
+}

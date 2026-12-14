@@ -1,5 +1,7 @@
 # P01 — Repository Foundation and Python Quality Toolchain
 
+> Current checkpoint: the project now contains code through P15. This chapter explains its original phase; use the [project guide](PROJECT_GUIDE.md) for current composition and gaps, the [learning index](README.md) for all chapters, and the [manual walkthrough](MANUAL_WALKTHROUGH.md) for running-stack commands. Historical validation counts below are checkpoint evidence, not a new live integration result.
+
 ## 1. What We Built
 
 P01 turns P00's architecture documents into an installable, runnable Python project. The application is deliberately small: `create_app()` constructs FastAPI and exposes its default documentation endpoints. There are no advertising operations yet.

@@ -47,15 +47,26 @@ def test_empty_database_migrates_to_head_and_matches_metadata(migration_config: 
         try:
             async with database.engine.connect() as connection:
                 tables = await connection.run_sync(lambda conn: inspect(conn).get_table_names())
-                assert tables == [
-                    "alembic_version",
-                    "meta_connections",
-                    "meta_ad_account_links",
-                    "campaign_drafts",
-                    "approvals",
-                    "campaign_executions",
-                    "idempotency_records",
-                ]
+                assert sorted(tables) == sorted(
+                    [
+                        "alembic_version",
+                        "meta_connections",
+                        "meta_ad_account_links",
+                        "campaign_drafts",
+                        "approvals",
+                        "campaign_executions",
+                        "idempotency_records",
+                        "campaign_performance_snapshots",
+                        "campaign_commerce_snapshots",
+                        "campaign_recommendations",
+                        "assistant_threads",
+                        "assistant_operations",
+                        "assistant_messages",
+                        "audit_events",
+                        "write_controls",
+                        "seller_notifications",
+                    ]
+                )
                 assert await connection.scalar(
                     text("SELECT version_num FROM alembic_version")
                 ) == single_head(migration_config)

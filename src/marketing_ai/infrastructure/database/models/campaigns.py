@@ -16,6 +16,7 @@ class CampaignDraftModel(Base):
         CheckConstraint("budget_centimes > 0", name="campaign_draft_budget_positive"),
         CheckConstraint("version > 0", name="campaign_draft_version_positive"),
         UniqueConstraint("seller_id", "idempotency_key", name="seller_draft_idempotency"),
+        UniqueConstraint("seller_id", "draft_id", name="seller_draft_identity"),
     )
     draft_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
     seller_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), index=True, nullable=False)

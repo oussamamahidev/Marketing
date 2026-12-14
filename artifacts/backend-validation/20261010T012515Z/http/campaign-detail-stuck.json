@@ -1,0 +1,40 @@
+{
+  "case": "campaign-detail-stuck",
+  "phase": "P14",
+  "timestamp": "2026-10-10T01:25:31.340119+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.008156124999004533,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaigns/dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "campaign_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "product_id": "67e5e90d-4c5b-5361-a833-17981520d2d9",
+    "ad_account_id": "act_qa_0",
+    "status": "PUBLISHING",
+    "created_at": "2026-10-10T01:25:30.881921Z",
+    "updated_at": "2026-10-10T01:25:31.001678Z",
+    "external_campaign_id": null,
+    "external_status": null,
+    "failure_code": null,
+    "upstream_state_warning": null
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "61bd44b5-ab37-4b95-b175-215612e36043",
+    "x-correlation-id": "61bd44b5-ab37-4b95-b175-215612e36043"
+  },
+  "evidence": "http/campaign-detail-stuck.json"
+}

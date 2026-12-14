@@ -1,0 +1,36 @@
+{
+  "case": "auth-tampered",
+  "phase": "P04",
+  "timestamp": "2026-10-10T00:43:48.670356+00:00",
+  "status": "PASS",
+  "expected_http": [
+    401
+  ],
+  "observed": "HTTP 401",
+  "duration_seconds": 0.0016529990007256856,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 401,
+  "response": {
+    "error": {
+      "code": "UNAUTHENTICATED",
+      "message": "Authentication required",
+      "details": []
+    },
+    "request_id": "a7334108-95ff-4829-950d-b9109b3873dd"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "a7334108-95ff-4829-950d-b9109b3873dd",
+    "x-correlation-id": "a7334108-95ff-4829-950d-b9109b3873dd",
+    "content-type": "application/json"
+  },
+  "evidence": "http/auth-tampered.json"
+}

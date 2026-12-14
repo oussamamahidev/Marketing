@@ -1,0 +1,9 @@
+[
+  {
+    "execution_id": "ff643b83-77a1-436c-a7d8-be791e1804a4",
+    "draft_id": "20b31d46-40a4-4bc6-b3f4-5e51c4940e95",
+    "status": "RECONCILIATION_REQUIRED",
+    "external_campaign_id": null,
+    "failure_code": "UPSTREAM_TIMEOUT"
+  }
+]

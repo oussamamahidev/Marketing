@@ -1,0 +1,35 @@
+{
+  "case": "chat-foreign-campaign",
+  "phase": "P18",
+  "timestamp": "2026-10-10T01:25:31.424377+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.022330363000946818,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/assistant/threads/95c78ac4-db76-4f33-8e61-58d0029c742d/messages",
+    "seller_index": 1,
+    "body": {
+      "intent": "explain_campaign",
+      "text": "Explain foreign campaign",
+      "campaign_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac"
+    },
+    "headers": {
+      "Idempotency-Key": "foreign-explain"
+    }
+  },
+  "http_status": 200,
+  "response": "id: d6a9c1bc-624f-4a49-ae9d-5a381f308db4:0\nevent: status\ndata: {\"type\":\"status\",\"operation_id\":\"d6a9c1bc-624f-4a49-ae9d-5a381f308db4\",\"request_id\":\"eaa87467-df49-4a5a-b240-7a10d54e8104\",\"data\":{\"status\":\"RUNNING\"}}\n\nid: d6a9c1bc-624f-4a49-ae9d-5a381f308db4:1\nevent: error\ndata: {\"type\":\"error\",\"operation_id\":\"d6a9c1bc-624f-4a49-ae9d-5a381f308db4\",\"request_id\":\"eaa87467-df49-4a5a-b240-7a10d54e8104\",\"data\":{\"error\":{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"Resource not found\",\"details\":[]},\"request_id\":\"eaa87467-df49-4a5a-b240-7a10d54e8104\"}}\n\nid: d6a9c1bc-624f-4a49-ae9d-5a381f308db4:2\nevent: done\ndata: {\"type\":\"done\",\"operation_id\":\"d6a9c1bc-624f-4a49-ae9d-5a381f308db4\",\"request_id\":\"eaa87467-df49-4a5a-b240-7a10d54e8104\",\"data\":{\"status\":\"FAILED\",\"poll_required\":false}}\n\n",
+  "response_headers": {
+    "cache-control": "no-store, no-transform",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-request-id": "eaa87467-df49-4a5a-b240-7a10d54e8104",
+    "x-correlation-id": "eaa87467-df49-4a5a-b240-7a10d54e8104"
+  },
+  "evidence": "http/chat-foreign-campaign.json"
+}

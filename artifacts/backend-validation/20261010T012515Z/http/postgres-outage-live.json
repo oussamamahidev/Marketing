@@ -1,0 +1,31 @@
+{
+  "case": "postgres-outage-live",
+  "phase": "P03",
+  "timestamp": "2026-10-10T01:26:22.765880+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.003497194000374293,
+  "request": {
+    "method": "GET",
+    "path": "/health/live",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "status": "alive"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "f44f3928-7341-453c-b503-34678e7abf5d",
+    "x-correlation-id": "f44f3928-7341-453c-b503-34678e7abf5d"
+  },
+  "evidence": "http/postgres-outage-live.json"
+}

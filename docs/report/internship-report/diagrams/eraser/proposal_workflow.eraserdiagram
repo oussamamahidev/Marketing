@@ -1,0 +1,46 @@
+flow-chart
+direction down
+colorMode pastel
+styleMode plain
+typeface clean
+
+Start [shape: oval, label: "Authorized manager selects product creative and account", color: blue]
+Request [label: "POST generate with stable key and exact input"]
+Authority [shape: diamond, label: "Bearer permissions and Redis admission?", color: blue]
+Existing [shape: diamond, label: "Existing matching key and digest?"]
+Replay [label: "Return existing draft receipt"]
+Usage [label: "Read successful daily usage; shared atomic ledger incomplete", color: orange]
+Context [label: "Load four required seller-scoped contexts"]
+Policy [shape: diamond, label: "References and eligibility valid?", color: green]
+Strategy [label: "Bounded strategy node calls model"]
+Validate [shape: diamond, label: "Structured and material validation valid?"]
+Retry [shape: diamond, label: "Structured retries and graph bounds remain?"]
+Marker [label: "Mark approval_required and terminate graph"]
+Persist [label: "Post-check and persist NEW unpublished AI draft"]
+Response [shape: oval, label: "Typed generated proposal response", color: green]
+Failure [shape: oval, label: "Canonical error; no publication authority", color: red]
+
+Start > Request
+Request > Authority
+Authority > Existing: Yes
+Authority > Failure: No
+Existing > Replay: Matching existing intent
+Existing > Usage: No existing intent
+Existing > Failure: Existing key changed payload
+Replay > Response
+Usage > Context: Within current admission checks
+Usage > Failure: Limit reached
+Context > Policy: Required facts retrieved
+Context > Failure: Missing or invalid source facts
+Policy > Strategy: Eligible
+Policy > Failure: Rejected
+Strategy > Validate: Provider output
+Strategy > Failure: Timeout or provider failure
+Validate > Marker: Valid
+Validate > Retry: Invalid output
+Retry > Strategy: Yes
+Retry > Failure: No
+Marker > Persist
+Persist > Response: Stored
+Persist > Failure: Rejected or persistence failure
+

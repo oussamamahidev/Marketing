@@ -1,0 +1,188 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/meta-write-control",
+      "source": "src/marketing_ai/api/v1/admin.py"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/meta-write-control",
+      "source": "src/marketing_ai/api/v1/admin.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns",
+      "source": "src/marketing_ai/api/v1/analytics.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns/{campaign_id}",
+      "source": "src/marketing_ai/api/v1/analytics.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/campaigns/{campaign_id}/daily",
+      "source": "src/marketing_ai/api/v1/analytics.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/assistant/threads",
+      "source": "src/marketing_ai/api/v1/assistant.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/{thread_id}",
+      "source": "src/marketing_ai/api/v1/assistant.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/assistant/threads/{thread_id}/messages",
+      "source": "src/marketing_ai/api/v1/assistant.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/threads/{thread_id}/operations/{operation_id}",
+      "source": "src/marketing_ai/api/v1/assistant.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaign-proposals",
+      "source": "src/marketing_ai/api/v1/campaign_proposals.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals",
+      "source": "src/marketing_ai/api/v1/campaign_proposals.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals/generate",
+      "source": "src/marketing_ai/api/v1/campaign_proposals.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaign-proposals/{draft_id}",
+      "source": "src/marketing_ai/api/v1/campaign_proposals.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals/{draft_id}/approvals",
+      "source": "src/marketing_ai/api/v1/campaign_proposals.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals/{draft_id}/approvals/{approval_id}/decision",
+      "source": "src/marketing_ai/api/v1/campaign_proposals.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaign-proposals/{draft_id}/publish",
+      "source": "src/marketing_ai/api/v1/campaign_proposals.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "source": "src/marketing_ai/api/v1/campaigns.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns/{campaign_id}",
+      "source": "src/marketing_ai/api/v1/campaigns.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/{campaign_id}/analyze",
+      "source": "src/marketing_ai/api/v1/recommendations.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/{campaign_id}/pause",
+      "source": "src/marketing_ai/api/v1/campaigns.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns/{campaign_id}/recommendations",
+      "source": "src/marketing_ai/api/v1/recommendations.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/{campaign_id}/resume",
+      "source": "src/marketing_ai/api/v1/campaigns.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "source": "src/marketing_ai/api/v1/notifications.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/read",
+      "source": "src/marketing_ai/api/v1/notifications.py"
+    },
+    {
+      "method": "GET",
+      "path": "/health/live",
+      "source": "src/marketing_ai/api/v1/health.py"
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "source": "src/marketing_ai/api/v1/health.py"
+    },
+    {
+      "method": "GET",
+      "path": "/meta/connections",
+      "source": "src/marketing_ai/api/v1/meta_connections.py"
+    },
+    {
+      "method": "GET",
+      "path": "/meta/connections/ad-accounts",
+      "source": "src/marketing_ai/api/v1/meta_connections.py"
+    },
+    {
+      "method": "GET",
+      "path": "/meta/connections/ad-accounts/{external_account_id}/campaigns/{external_campaign_id}/insights",
+      "source": "src/marketing_ai/api/v1/meta_connections.py"
+    },
+    {
+      "method": "POST",
+      "path": "/meta/connections/start",
+      "source": "src/marketing_ai/api/v1/meta_connections.py"
+    },
+    {
+      "method": "DELETE",
+      "path": "/meta/connections/{connection_id}",
+      "source": "src/marketing_ai/api/v1/meta_connections.py"
+    }
+  ],
+  "source_sha256": {
+    "src/marketing_ai/api/dependencies.py": "42f6decc9b0ba15fb3c34a91a48e3f6bd968b95d40e3ae5b548201e6e018339b",
+    "src/marketing_ai/api/error_handlers.py": "8eda70280720065b28644606f994f56827b34023b964d10a46f6dc28a6163a9f",
+    "src/marketing_ai/api/schemas/analytics.py": "c4a56d4bacdb4bca3d04b5df0fa8633e51a687b47657bfbea5c3cb17d1a18381",
+    "src/marketing_ai/api/schemas/approvals.py": "168a6a5d2a6e81f0c0f8d985f146d63027446b8390c0352879fd543d8f0598ee",
+    "src/marketing_ai/api/schemas/assistant.py": "568082bf5155df6213d740d80550e63463653e4ff421ce3f860c8f5b36a24d68",
+    "src/marketing_ai/api/schemas/campaign_proposals.py": "08b8282e5b4d76edb652a383cb54d87f165d95b1f5871842f1f9fc8ff54e7600",
+    "src/marketing_ai/api/schemas/campaigns.py": "8448ce3d8c5c0fd5d383385401823577f4de443f0b3aa3fb53fa5f027891c0d5",
+    "src/marketing_ai/api/schemas/executions.py": "af590dc62a62b5655a2b4ef3752525dc543ffa398f7814acc84efc338f94e450",
+    "src/marketing_ai/api/schemas/recommendations.py": "5daee527bc70b6e2ae225892fe70c4256c03ec321255a5b35606ef9f43812e52",
+    "src/marketing_ai/api/v1/__init__.py": "161d500fdc32b2042c08e848f7da75acd2ba28efdf9cb1274a246094735e3526",
+    "src/marketing_ai/api/v1/admin.py": "6fd2bdc0376b819d3824d988583a0146be51dd7073eb6c6496a7da3e32b88d66",
+    "src/marketing_ai/api/v1/analytics.py": "b7711e3312a3830254bff1dbc783c60f61eb5717a019de3b9a5f4dc295c8827c",
+    "src/marketing_ai/api/v1/assistant.py": "cf7b5a964733c5831fb406fd916428e0c8cacef807f7c3920b7c9fdfc800ad50",
+    "src/marketing_ai/api/v1/campaign_proposals.py": "48c78b4485ce27b4afb7591caf717dbbc2217fa18dffe2ad47858dcd7d4ea1db",
+    "src/marketing_ai/api/v1/campaigns.py": "e989cbd441acb31ed0696359be83204f96389f88a365c72a11cc1df147fa131f",
+    "src/marketing_ai/api/v1/health.py": "bb7ba6782fd947ede4cb5c7b3fdee2f7868ca2d5c1feba01b36c9c241996d7cf",
+    "src/marketing_ai/api/v1/meta_connections.py": "03a4df41fb83e0e841df65a1e4d7cfc6ff175e3c4a24f74cbe5f2a1f10aa790f",
+    "src/marketing_ai/api/v1/notifications.py": "a8e2cf73aa6f409de3b0876166424b5380c0f6626e3b8677a1c0d62799d91e1c",
+    "src/marketing_ai/api/v1/recommendations.py": "d224c17bb5a0673ef1ebf7dab86738f16719b8cc16934f46812db81333fc9730",
+    "src/marketing_ai/api/v1/router.py": "a6e935b4326e5756602e9346651e28fbfa3ff4c836aa501171d3bda676c26130",
+    "src/marketing_ai/application/campaigns/list_campaigns.py": "251efbfe8941c068050c70458ba3c55b2184f26786a38be5ff507b11090d2633",
+    "src/marketing_ai/domain/advertising/enums.py": "5e7eedf8b76a7a89318d30ac9cc631da27141ebf0c71b04194d1717844c1905a",
+    "src/marketing_ai/domain/advertising/meta_gateway.py": "f230be12f1a21b93775b1c719fe4c89e67c799116737035d561c6ca96a34cc21",
+    "src/marketing_ai/domain/identity/permissions.py": "984ec7121c01afeeefd03b92bb52514f61eab2d761559c93b54d67f647938443",
+    "src/marketing_ai/domain/identity/principal.py": "f6c62de30a88fe42a489a91eaa268863df7a91c762d569b288f227cafba50251",
+    "src/marketing_ai/main.py": "ad3af12a65a7f642f5b342f3fadf6788174024eb7720d1cf20856564b22588d2",
+    "src/marketing_ai/security/headers.py": "20cd7c151aa6bc0fdd15446bb0bb1e12176e30d264a3393bd9a0bfabbc30bdfb"
+  }
+}

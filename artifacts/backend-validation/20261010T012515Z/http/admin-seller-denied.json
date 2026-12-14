@@ -1,0 +1,36 @@
+{
+  "case": "admin-seller-denied",
+  "phase": "P19",
+  "timestamp": "2026-10-10T01:25:30.781085+00:00",
+  "status": "PASS",
+  "expected_http": [
+    403
+  ],
+  "observed": "HTTP 403",
+  "duration_seconds": 0.022812439001427265,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/meta-write-control",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 403,
+  "response": {
+    "error": {
+      "code": "FORBIDDEN",
+      "message": "Action is not permitted",
+      "details": []
+    },
+    "request_id": "b09d5239-f2e7-4cd9-9196-8d4afb3835e9"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "b09d5239-f2e7-4cd9-9196-8d4afb3835e9",
+    "x-correlation-id": "b09d5239-f2e7-4cd9-9196-8d4afb3835e9",
+    "content-type": "application/json"
+  },
+  "evidence": "http/admin-seller-denied.json"
+}

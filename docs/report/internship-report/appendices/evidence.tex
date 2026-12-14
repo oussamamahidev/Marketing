@@ -1,0 +1,56 @@
+\chapter{Evidence, Diagrams and Completion Checklist}
+\label{app:evidence}
+\section{Source register}
+The report follows the source review recorded in \source{docs/report/PROJECT_UNDERSTANDING.md} and its manifest. The input inventory contains 624 relevant text files with hashes; it is a structural inventory and selected manual-trace record, not a claim of line-by-line security review.
+
+\begin{longtable}{P{0.36\linewidth}P{0.53\linewidth}}
+\caption{Primary implementation evidence by subject}\\
+\toprule\textbf{Subject}&\textbf{Representative repository path}\\\midrule\endhead
+Product intent and limits & \source{PROJECT_CONTEXT.md}; \source{BUSINESS_CONSTANTS.md}\\
+Startup/composition & \source{src/marketing_ai/main.py}; \source{runtime/integrations.py}\\
+Identity and admission & \source{core/security.py}; \source{application/identity/authorization.py}; \source{security/rate_limit.py}\\
+Context and generation & \source{application/context/product_context.py}; \source{application/proposals/generate_ai_proposal.py}\\
+Graph and prompt & \source{ai/graphs/campaign_creation.py}; \source{ai/nodes/strategy.py}; \source{ai/nodes/approval.py}\\
+Model transport & \source{infrastructure/llm/openai_transport.py}\\
+Approval and publication & \source{application/proposals/request_approval.py}; \source{decide_approval.py}; \source{application/campaigns/publish.py}\\
+HTTP commit phases & \source{api/v1/campaign_proposals.py}\\
+Meta and credentials & \source{infrastructure/integrations/meta/mcp_client.py}; \source{gateway.py}; \source{infrastructure/crypto/token_vault.py}\\
+Observation and analytics & \source{workers/campaign_sync.py}; \source{application/analytics/metrics.py}; \source{domain/advertising/analytics.py}\\
+Diagnosis & \source{application/recommendations/analyze_campaign.py}; \source{ai/graphs/campaign_analysis.py}\\
+Assistant and receipt & \source{application/assistant/send_message.py}; \source{router.py}; \source{api/v1/assistant.py}\\
+Frontend isolation & \source{frontend/src/app/runtime.ts}; \source{features/auth/store.ts}; \source{shared/api/client.ts}\\
+UI gates and SSE & \source{features/proposals/workspace.ts}; \source{campaigns/operations.ts}; \source{assistant/sse.ts}\\
+Schema and migration & \source{infrastructure/database/models/}; \source{migrations/env.py and versions/}\\
+Delivery/recovery & \source{Dockerfile}; \source{Compose files}; \source{.github/workflows/}; \source{operations/recovery.py}\\
+Dated acceptance & \source{docs/verification/PRODUCTION_READINESS_REPORT.md} and adjacent evidence reports\\
+\bottomrule
+\end{longtable}
+
+\section{Diagram source and export workflow}
+Native Eraser sources are supplied under \source{diagrams/eraser/}. Their first line identifies the diagram type for the documented VS Code file format. When using an Eraser web code editor, select that type and paste the body below the header. The grammars were checked against official documentation; no remote rendering/export is claimed.\citep{eraser-architecture,eraser-sequence,eraser-erd,eraser-flow,eraser-vscode}
+
+Open the source in Eraser or its extension, review it, export PDF or high-resolution PNG and save the exact matching basename under \source{figures/architecture/}. Recompile the report. The figure macro automatically replaces each clearly labeled pending-export frame. A detailed source/evidence/placement register accompanies the diagram files. Never substitute an unrelated architecture image.
+
+\section{Evidence classifications}
+\begin{description}[style=nextline]
+\item[Implemented source] Relevant code and registration are present within the described scope.
+\item[Simulated] Test identity or provider behavior supports deterministic behavior but proves no real integration.
+\item[Real local] Actual local processes, HTTP, SQL, Redis or worker interaction were exercised.
+\item[Partial / blocked] A contract, guarantee, owner prerequisite or accepted integration remains missing.
+\item[Planned] A design or optional requirement has not been verified as implemented.
+\end{description}
+
+The 20 October default/backend and 17 October frontend counts remain historical. The 24 October focused domain/documentation selection passed 99 checks. A full default-suite attempt was interrupted with exit 130; no complete current rerun is implied. Report compilation is a document check, not application acceptance.
+
+\section{Author completion checklist}
+Before academic submission, the author should:
+\begin{enumerate}
+\item Fill the cover metadata and replace the reserved acknowledgments with personal text.
+\item Insert the host organization's approved factual profile, actual internship dates and verified personal responsibilities.
+\item Export/review the supplied Eraser diagrams and recompile with the matching figure filenames.
+\item Confirm that each dated evidence statement is still appropriate; retain real/simulated distinctions.
+\item Confirm school formatting and confidentiality requirements, then inspect the final PDF and bibliography.
+\end{enumerate}
+
+No commercial outcome, individual contribution, model accuracy, production benchmark or release was invented to complete an otherwise missing section.
+

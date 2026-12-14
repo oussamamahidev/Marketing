@@ -1,0 +1,48 @@
+{
+  "case": "catalog-malformed",
+  "phase": "P06",
+  "timestamp": "2026-10-10T00:45:44.795748+00:00",
+  "status": "PASS",
+  "expected_http": [
+    502
+  ],
+  "observed": "HTTP 502",
+  "duration_seconds": 0.012511484999777167,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 9,
+    "body": {
+      "product_id": "da1df0b2-ef8f-50f0-8e11-f1af74da7ce8",
+      "creative_id": "3c728a22-e754-52c5-8c70-031d638f71d1",
+      "ad_account_id": "act_qa_9",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "catalog-malformed"
+    }
+  },
+  "http_status": 502,
+  "response": {
+    "error": {
+      "code": "UPSTREAM_INVALID_RESPONSE",
+      "message": "Invalid upstream response",
+      "details": []
+    },
+    "request_id": "8cd8a7ee-87dd-41ad-9610-d12cfa01f5f8"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "8cd8a7ee-87dd-41ad-9610-d12cfa01f5f8",
+    "x-correlation-id": "8cd8a7ee-87dd-41ad-9610-d12cfa01f5f8",
+    "content-type": "application/json"
+  },
+  "evidence": "http/catalog-malformed.json"
+}

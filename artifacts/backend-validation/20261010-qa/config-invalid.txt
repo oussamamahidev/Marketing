@@ -1,0 +1,12 @@
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from marketing_ai.main import create_app; create_app()
+                                              ~~~~~~~~~~^^
+  File "/app/.venv/lib/python3.14/site-packages/marketing_ai/main.py", line 38, in create_app
+    configuration = settings if settings is not None else load_settings()
+                                                          ~~~~~~~~~~~~~^^
+  File "/app/.venv/lib/python3.14/site-packages/marketing_ai/core/config.py", line 581, in load_settings
+    raise ConfigurationError("Invalid configuration: " + "; ".join(failures)) from None
+marketing_ai.core.config.ConfigurationError: Invalid configuration: DATABASE_POOL_SIZE: int_parsing
+

@@ -12,6 +12,7 @@ from marketing_ai.core.errors import ApplicationError, ErrorCode
 from marketing_ai.domain.advertising.meta_gateway import MetaPausedCampaignRequest
 from marketing_ai.infrastructure.integrations.meta.mcp_client import MetaReadClientConfig
 from marketing_ai.infrastructure.integrations.meta.mutations import MetaMutationClient
+from tests.support.controls import AllowedWrites
 
 
 class Resolver:
@@ -59,6 +60,7 @@ async def test_publish_uses_only_the_fixed_paused_composite_tool() -> None:
             config=MetaReadClientConfig("https://meta-mcp.test", timeout_seconds=1, max_retries=3),
             http_client=http_client,
             credential_resolver=Resolver(),
+            writes=AllowedWrites(),
         ).create_paused_campaign(credential_reference="opaque-reference", request=request())
     arguments = json.loads(seen[0].content)
     assert seen[0].url.path == "/tools/call"
@@ -86,6 +88,7 @@ async def test_ambiguous_write_timeout_is_not_retried() -> None:
                 ),
                 http_client=http_client,
                 credential_resolver=Resolver(),
+                writes=AllowedWrites(),
             ).create_paused_campaign(credential_reference="opaque-reference", request=request())
     assert raised.value.code is ErrorCode.UPSTREAM_TIMEOUT
     assert calls == 1
@@ -160,6 +163,7 @@ async def test_expired_credential_blocks_publish_before_an_http_call() -> None:
                 ),
                 http_client=http_client,
                 credential_resolver=ExpiredResolver(),
+                writes=AllowedWrites(),
             ).create_paused_campaign(credential_reference="expired-reference", request=request())
 
     assert raised.value.code is ErrorCode.FORBIDDEN
@@ -183,6 +187,7 @@ async def test_publish_connection_failure_is_not_retried() -> None:
                 ),
                 http_client=http_client,
                 credential_resolver=Resolver(),
+                writes=AllowedWrites(),
             ).create_paused_campaign(credential_reference="opaque-reference", request=request())
 
     assert raised.value.code is ErrorCode.DEPENDENCY_UNAVAILABLE
@@ -207,6 +212,7 @@ async def test_publish_rate_limit_is_a_safe_non_retried_failure() -> None:
                 ),
                 http_client=http_client,
                 credential_resolver=Resolver(),
+                writes=AllowedWrites(),
             ).create_paused_campaign(credential_reference="opaque-reference", request=request())
 
     assert raised.value.code is ErrorCode.RATE_LIMITED
@@ -227,6 +233,7 @@ async def test_publish_rejects_a_malformed_meta_response() -> None:
                 ),
                 http_client=http_client,
                 credential_resolver=Resolver(),
+                writes=AllowedWrites(),
             ).create_paused_campaign(credential_reference="opaque-reference", request=request())
 
     assert raised.value.code is ErrorCode.UPSTREAM_INVALID_RESPONSE

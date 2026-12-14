@@ -1,0 +1,65 @@
+{
+  "measured_at": "2026-10-17T11:48:56.489Z",
+  "context": "Unthrottled local Chrome; built frontend with intercepted synthetic API; no approved SLO or production latency claim",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "paint": [
+    {
+      "name": "first-paint",
+      "start_ms": 36
+    },
+    {
+      "name": "first-contentful-paint",
+      "start_ms": 92
+    }
+  ],
+  "navigation": [
+    {
+      "duration_ms": 51.699999999953434
+    }
+  ],
+  "resources": [
+    {
+      "kind": "script",
+      "transfer_bytes": 95328
+    },
+    {
+      "kind": "link",
+      "transfer_bytes": 10241
+    },
+    {
+      "kind": "other",
+      "transfer_bytes": 79154
+    },
+    {
+      "kind": "fetch",
+      "transfer_bytes": 0
+    },
+    {
+      "kind": "fetch",
+      "transfer_bytes": 0
+    },
+    {
+      "kind": "fetch",
+      "transfer_bytes": 0
+    },
+    {
+      "kind": "css",
+      "transfer_bytes": 25136
+    },
+    {
+      "kind": "css",
+      "transfer_bytes": 45956
+    },
+    {
+      "kind": "css",
+      "transfer_bytes": 36920
+    },
+    {
+      "kind": "other",
+      "transfer_bytes": 580
+    }
+  ]
+}

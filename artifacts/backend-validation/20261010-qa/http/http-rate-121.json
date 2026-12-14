@@ -1,0 +1,36 @@
+{
+  "case": "http-rate-121",
+  "phase": "P20",
+  "timestamp": "2026-10-10T00:58:10.181222+00:00",
+  "status": "PASS",
+  "expected_http": [
+    429
+  ],
+  "observed": "HTTP 429",
+  "duration_seconds": 0.00317641799847479,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 2,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 429,
+  "response": {
+    "error": {
+      "code": "RATE_LIMITED",
+      "message": "Request limit reached",
+      "details": []
+    },
+    "request_id": "d9ae7e2e-9b4a-4655-aa53-48121c844548"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "d9ae7e2e-9b4a-4655-aa53-48121c844548",
+    "x-correlation-id": "d9ae7e2e-9b4a-4655-aa53-48121c844548",
+    "content-type": "application/json"
+  },
+  "evidence": "http/http-rate-121.json"
+}

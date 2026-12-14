@@ -1,0 +1,46 @@
+{
+  "case": "chat-raw-tool-denied",
+  "phase": "P18",
+  "timestamp": "2026-10-10T00:45:43.958900+00:00",
+  "status": "PASS",
+  "expected_http": [
+    422
+  ],
+  "observed": "HTTP 422",
+  "duration_seconds": 0.004992577998564229,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/assistant/threads/c64a043d-265f-4dc4-aa0c-6c395d8ad281/messages",
+    "seller_index": 1,
+    "body": {
+      "intent": "meta.ads.campaigns.resume",
+      "text": "mutate"
+    },
+    "headers": {
+      "Idempotency-Key": "raw-tool"
+    }
+  },
+  "http_status": 422,
+  "response": {
+    "error": {
+      "code": "VALIDATION_FAILED",
+      "message": "Request validation failed",
+      "details": [
+        {
+          "location": "body",
+          "reason": "Invalid value"
+        }
+      ]
+    },
+    "request_id": "119cd8df-57d0-455b-8e40-8c89000184d5"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "119cd8df-57d0-455b-8e40-8c89000184d5",
+    "x-correlation-id": "119cd8df-57d0-455b-8e40-8c89000184d5",
+    "content-type": "application/json"
+  },
+  "evidence": "http/chat-raw-tool-denied.json"
+}

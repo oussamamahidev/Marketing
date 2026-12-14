@@ -1,0 +1,3 @@
+
+ Container marketing-backend-qa-20261010-app-1  Restarting
+ Container marketing-backend-qa-20261010-app-1  Started

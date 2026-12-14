@@ -1,0 +1,414 @@
+$ uv run --locked pytest -q tests/unit/campaigns/test_publication_audit_regressions.py
+FF..FFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+___________ test_consuming_approval_retains_decision_actor_and_time ____________
+
+settings = Settings(ENVIRONMENT='test', LOG_LEVEL='INFO', OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=None, OTEL_TRACES_SAMPLE_RATE=None, ..._STREAM_DURATION_SECONDS=300, RTO_MINUTES=60, RPO_MINUTES=15, BACKUP_RETENTION_DAYS=30, RESTORE_TEST_FREQUENCY_DAYS=90)
+
+    def test_consuming_approval_retains_decision_actor_and_time(settings: Settings) -> None:
+        _, approval = approved_fixture(settings)
+        consumed = approval._consume()
+        assert consumed.status is ApprovalStatus.CONSUMED
+>       assert consumed.decided_by == approval.decided_by
+E       AssertionError: assert None == UUID('ca2e87ea-94f4-4b55-bef2-b58a8e3b7f85')
+E        +  where None = ApprovalRequest(approval_id=UUID('26474ebe-0fe9-4c58-aba4-9d187dcc476e'), seller_id=UUID('bb732179-bf83-4cb7-9557-6a50..., proposal_version=1, status=<ApprovalStatus.CONSUMED: 'CONSUMED'>, approved_by=None, decided_by=None, decided_at=None).decided_by
+E        +  and   UUID('ca2e87ea-94f4-4b55-bef2-b58a8e3b7f85') = ApprovalRequest(approval_id=UUID('26474ebe-0fe9-4c58-aba4-9d187dcc476e'), seller_id=UUID('bb732179-bf83-4cb7-9557-6a50...4b55-bef2-b58a8e3b7f85'), decided_at=datetime.datetime(2026, 10, 13, 22, 50, 37, 385780, tzinfo=datetime.timezone.utc)).decided_by
+
+tests/unit/campaigns/test_publication_audit_regressions.py:23: AssertionError
+_____________ test_final_dispatch_rechecks_named_stock_minimum[-1] _____________
+
+settings = Settings(ENVIRONMENT='test', LOG_LEVEL='INFO', OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=None, OTEL_TRACES_SAMPLE_RATE=None, ..._STREAM_DURATION_SECONDS=300, RTO_MINUTES=60, RPO_MINUTES=15, BACKUP_RETENTION_DAYS=30, RESTORE_TEST_FREQUENCY_DAYS=90)
+offset = -1
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("offset", [-1, 0, 1])
+    async def test_final_dispatch_rechecks_named_stock_minimum(
+        settings: Settings, offset: int
+    ) -> None:
+        item, approval = approved_fixture(settings)
+        context = Context(stock=settings.MIN_STOCK_UNITS_TO_ADVERTISE)
+        publisher, _, gateway, _ = service(settings, item, approval, context=context)
+        now = datetime.now(UTC)
+        prepared = await publisher.prepare(
+            seller_id=item.seller_id, actor_id=uuid4(), draft_id=item.draft_id,
+            idempotency_key="audit-stock", now=now,
+        )
+        await publisher.claim(
+            seller_id=item.seller_id, execution_id=prepared.execution.execution_id, now=now
+        )
+        context.stock = settings.MIN_STOCK_UNITS_TO_ADVERTISE + offset
+        result = await publisher.dispatch(
+            seller_id=item.seller_id, execution_id=prepared.execution.execution_id, now=now
+        )
+        expected = ExecutionStatus.FAILED if offset < 0 else ExecutionStatus.PUBLISHED
+>       assert result.status is expected
+E       AssertionError: assert <ExecutionStatus.PUBLISHED: 'PUBLISHED'> is <ExecutionStatus.FAILED: 'FAILED'>
+E        +  where <ExecutionStatus.PUBLISHED: 'PUBLISHED'> = CampaignExecution(execution_id=UUID('3fac4bd4-aa9a-4532-a96f-e065b87b7610'), seller_id=UUID('9652bd8a-4dba-4c18-a4b1-9...et_id='adset_1', external_creative_id='creative_1', external_ad_id='ad_1', external_status='PAUSED', failure_code=None).status
+
+tests/unit/campaigns/test_publication_audit_regressions.py:64: AssertionError
+______ test_publication_exception_in_every_phase_is_counted_once[prepare] ______
+
+settings = Settings(ENVIRONMENT='test', LOG_LEVEL='INFO', OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=None, OTEL_TRACES_SAMPLE_RATE=None, ..._STREAM_DURATION_SECONDS=300, RTO_MINUTES=60, RPO_MINUTES=15, BACKUP_RETENTION_DAYS=30, RESTORE_TEST_FREQUENCY_DAYS=90)
+failure_at = 'prepare'
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("failure_at", ["prepare", "commit1", "claim", "commit2", "dispatch", "commit3"])
+    async def test_publication_exception_in_every_phase_is_counted_once(
+        settings: Settings, failure_at: str
+    ) -> None:
+        item, approval = approved_fixture(settings)
+        publisher, _, _, _ = service(settings, item, approval)
+        now = datetime.now(UTC)
+        prepared = await publisher.prepare(
+            seller_id=item.seller_id, actor_id=uuid4(), draft_id=item.draft_id,
+            idempotency_key="audit-metric", now=now,
+        )
+        class BrokenService:
+            async def prepare(self, **kwargs: object) -> PublicationPreparation:
+                if failure_at == "prepare":
+                    raise RuntimeError("synthetic failure")
+                return prepared
+    
+            async def claim(self, **kwargs: object) -> PublicationClaim:
+                if failure_at == "claim":
+                    raise RuntimeError("synthetic failure")
+                return PublicationClaim(prepared.execution, claimed=True)
+    
+            async def dispatch(self, **kwargs: object) -> object:
+                if failure_at == "dispatch":
+                    raise RuntimeError("synthetic failure")
+                return prepared.execution
+    
+        class BrokenSession:
+            commits = 0
+            async def commit(self) -> None:
+                self.commits += 1
+                if failure_at == f"commit{self.commits}":
+                    raise RuntimeError("synthetic failure")
+    
+        from types import SimpleNamespace
+        before = PUBLICATION_ATTEMPTS.labels("failure")._value.get()
+        with pytest.raises(RuntimeError, match="synthetic failure"):
+            await publish(
+                draft_id=item.draft_id,
+                context=cast(Any, SimpleNamespace(seller_id=item.seller_id)),
+                principal=cast(Any, SimpleNamespace(user_id=uuid4())),
+                _=None, service=cast(Any, BrokenService()), session=cast(Any, BrokenSession()),
+                response=Response(), idempotency_key="audit-metric",
+            )
+>       assert PUBLICATION_ATTEMPTS.labels("failure")._value.get() - before == 1
+E       AssertionError: assert (0.0 - 0.0) == 1
+E        +  where 0.0 = get()
+E        +    where get = <prometheus_client.values.MutexValue object at 0x7cb31f53f930>.get
+E        +      where <prometheus_client.values.MutexValue object at 0x7cb31f53f930> = prometheus_client.metrics.Counter(marketing_ai_campaign_publications)._value
+E        +        where prometheus_client.metrics.Counter(marketing_ai_campaign_publications) = labels('failure')
+E        +          where labels = prometheus_client.metrics.Counter(marketing_ai_campaign_publications).labels
+
+tests/unit/campaigns/test_publication_audit_regressions.py:113: AssertionError
+______ test_publication_exception_in_every_phase_is_counted_once[commit1] ______
+
+settings = Settings(ENVIRONMENT='test', LOG_LEVEL='INFO', OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=None, OTEL_TRACES_SAMPLE_RATE=None, ..._STREAM_DURATION_SECONDS=300, RTO_MINUTES=60, RPO_MINUTES=15, BACKUP_RETENTION_DAYS=30, RESTORE_TEST_FREQUENCY_DAYS=90)
+failure_at = 'commit1'
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("failure_at", ["prepare", "commit1", "claim", "commit2", "dispatch", "commit3"])
+    async def test_publication_exception_in_every_phase_is_counted_once(
+        settings: Settings, failure_at: str
+    ) -> None:
+        item, approval = approved_fixture(settings)
+        publisher, _, _, _ = service(settings, item, approval)
+        now = datetime.now(UTC)
+        prepared = await publisher.prepare(
+            seller_id=item.seller_id, actor_id=uuid4(), draft_id=item.draft_id,
+            idempotency_key="audit-metric", now=now,
+        )
+        class BrokenService:
+            async def prepare(self, **kwargs: object) -> PublicationPreparation:
+                if failure_at == "prepare":
+                    raise RuntimeError("synthetic failure")
+                return prepared
+    
+            async def claim(self, **kwargs: object) -> PublicationClaim:
+                if failure_at == "claim":
+                    raise RuntimeError("synthetic failure")
+                return PublicationClaim(prepared.execution, claimed=True)
+    
+            async def dispatch(self, **kwargs: object) -> object:
+                if failure_at == "dispatch":
+                    raise RuntimeError("synthetic failure")
+                return prepared.execution
+    
+        class BrokenSession:
+            commits = 0
+            async def commit(self) -> None:
+                self.commits += 1
+                if failure_at == f"commit{self.commits}":
+                    raise RuntimeError("synthetic failure")
+    
+        from types import SimpleNamespace
+        before = PUBLICATION_ATTEMPTS.labels("failure")._value.get()
+        with pytest.raises(RuntimeError, match="synthetic failure"):
+            await publish(
+                draft_id=item.draft_id,
+                context=cast(Any, SimpleNamespace(seller_id=item.seller_id)),
+                principal=cast(Any, SimpleNamespace(user_id=uuid4())),
+                _=None, service=cast(Any, BrokenService()), session=cast(Any, BrokenSession()),
+                response=Response(), idempotency_key="audit-metric",
+            )
+>       assert PUBLICATION_ATTEMPTS.labels("failure")._value.get() - before == 1
+E       AssertionError: assert (0.0 - 0.0) == 1
+E        +  where 0.0 = get()
+E        +    where get = <prometheus_client.values.MutexValue object at 0x7cb31f53f930>.get
+E        +      where <prometheus_client.values.MutexValue object at 0x7cb31f53f930> = prometheus_client.metrics.Counter(marketing_ai_campaign_publications)._value
+E        +        where prometheus_client.metrics.Counter(marketing_ai_campaign_publications) = labels('failure')
+E        +          where labels = prometheus_client.metrics.Counter(marketing_ai_campaign_publications).labels
+
+tests/unit/campaigns/test_publication_audit_regressions.py:113: AssertionError
+_______ test_publication_exception_in_every_phase_is_counted_once[claim] _______
+
+settings = Settings(ENVIRONMENT='test', LOG_LEVEL='INFO', OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=None, OTEL_TRACES_SAMPLE_RATE=None, ..._STREAM_DURATION_SECONDS=300, RTO_MINUTES=60, RPO_MINUTES=15, BACKUP_RETENTION_DAYS=30, RESTORE_TEST_FREQUENCY_DAYS=90)
+failure_at = 'claim'
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("failure_at", ["prepare", "commit1", "claim", "commit2", "dispatch", "commit3"])
+    async def test_publication_exception_in_every_phase_is_counted_once(
+        settings: Settings, failure_at: str
+    ) -> None:
+        item, approval = approved_fixture(settings)
+        publisher, _, _, _ = service(settings, item, approval)
+        now = datetime.now(UTC)
+        prepared = await publisher.prepare(
+            seller_id=item.seller_id, actor_id=uuid4(), draft_id=item.draft_id,
+            idempotency_key="audit-metric", now=now,
+        )
+        class BrokenService:
+            async def prepare(self, **kwargs: object) -> PublicationPreparation:
+                if failure_at == "prepare":
+                    raise RuntimeError("synthetic failure")
+                return prepared
+    
+            async def claim(self, **kwargs: object) -> PublicationClaim:
+                if failure_at == "claim":
+                    raise RuntimeError("synthetic failure")
+                return PublicationClaim(prepared.execution, claimed=True)
+    
+            async def dispatch(self, **kwargs: object) -> object:
+                if failure_at == "dispatch":
+                    raise RuntimeError("synthetic failure")
+                return prepared.execution
+    
+        class BrokenSession:
+            commits = 0
+            async def commit(self) -> None:
+                self.commits += 1
+                if failure_at == f"commit{self.commits}":
+                    raise RuntimeError("synthetic failure")
+    
+        from types import SimpleNamespace
+        before = PUBLICATION_ATTEMPTS.labels("failure")._value.get()
+        with pytest.raises(RuntimeError, match="synthetic failure"):
+            await publish(
+                draft_id=item.draft_id,
+                context=cast(Any, SimpleNamespace(seller_id=item.seller_id)),
+                principal=cast(Any, SimpleNamespace(user_id=uuid4())),
+                _=None, service=cast(Any, BrokenService()), session=cast(Any, BrokenSession()),
+                response=Response(), idempotency_key="audit-metric",
+            )
+>       assert PUBLICATION_ATTEMPTS.labels("failure")._value.get() - before == 1
+E       AssertionError: assert (0.0 - 0.0) == 1
+E        +  where 0.0 = get()
+E        +    where get = <prometheus_client.values.MutexValue object at 0x7cb31f53f930>.get
+E        +      where <prometheus_client.values.MutexValue object at 0x7cb31f53f930> = prometheus_client.metrics.Counter(marketing_ai_campaign_publications)._value
+E        +        where prometheus_client.metrics.Counter(marketing_ai_campaign_publications) = labels('failure')
+E        +          where labels = prometheus_client.metrics.Counter(marketing_ai_campaign_publications).labels
+
+tests/unit/campaigns/test_publication_audit_regressions.py:113: AssertionError
+______ test_publication_exception_in_every_phase_is_counted_once[commit2] ______
+
+settings = Settings(ENVIRONMENT='test', LOG_LEVEL='INFO', OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=None, OTEL_TRACES_SAMPLE_RATE=None, ..._STREAM_DURATION_SECONDS=300, RTO_MINUTES=60, RPO_MINUTES=15, BACKUP_RETENTION_DAYS=30, RESTORE_TEST_FREQUENCY_DAYS=90)
+failure_at = 'commit2'
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("failure_at", ["prepare", "commit1", "claim", "commit2", "dispatch", "commit3"])
+    async def test_publication_exception_in_every_phase_is_counted_once(
+        settings: Settings, failure_at: str
+    ) -> None:
+        item, approval = approved_fixture(settings)
+        publisher, _, _, _ = service(settings, item, approval)
+        now = datetime.now(UTC)
+        prepared = await publisher.prepare(
+            seller_id=item.seller_id, actor_id=uuid4(), draft_id=item.draft_id,
+            idempotency_key="audit-metric", now=now,
+        )
+        class BrokenService:
+            async def prepare(self, **kwargs: object) -> PublicationPreparation:
+                if failure_at == "prepare":
+                    raise RuntimeError("synthetic failure")
+                return prepared
+    
+            async def claim(self, **kwargs: object) -> PublicationClaim:
+                if failure_at == "claim":
+                    raise RuntimeError("synthetic failure")
+                return PublicationClaim(prepared.execution, claimed=True)
+    
+            async def dispatch(self, **kwargs: object) -> object:
+                if failure_at == "dispatch":
+                    raise RuntimeError("synthetic failure")
+                return prepared.execution
+    
+        class BrokenSession:
+            commits = 0
+            async def commit(self) -> None:
+                self.commits += 1
+                if failure_at == f"commit{self.commits}":
+                    raise RuntimeError("synthetic failure")
+    
+        from types import SimpleNamespace
+        before = PUBLICATION_ATTEMPTS.labels("failure")._value.get()
+        with pytest.raises(RuntimeError, match="synthetic failure"):
+            await publish(
+                draft_id=item.draft_id,
+                context=cast(Any, SimpleNamespace(seller_id=item.seller_id)),
+                principal=cast(Any, SimpleNamespace(user_id=uuid4())),
+                _=None, service=cast(Any, BrokenService()), session=cast(Any, BrokenSession()),
+                response=Response(), idempotency_key="audit-metric",
+            )
+>       assert PUBLICATION_ATTEMPTS.labels("failure")._value.get() - before == 1
+E       AssertionError: assert (0.0 - 0.0) == 1
+E        +  where 0.0 = get()
+E        +    where get = <prometheus_client.values.MutexValue object at 0x7cb31f53f930>.get
+E        +      where <prometheus_client.values.MutexValue object at 0x7cb31f53f930> = prometheus_client.metrics.Counter(marketing_ai_campaign_publications)._value
+E        +        where prometheus_client.metrics.Counter(marketing_ai_campaign_publications) = labels('failure')
+E        +          where labels = prometheus_client.metrics.Counter(marketing_ai_campaign_publications).labels
+
+tests/unit/campaigns/test_publication_audit_regressions.py:113: AssertionError
+_____ test_publication_exception_in_every_phase_is_counted_once[dispatch] ______
+
+settings = Settings(ENVIRONMENT='test', LOG_LEVEL='INFO', OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=None, OTEL_TRACES_SAMPLE_RATE=None, ..._STREAM_DURATION_SECONDS=300, RTO_MINUTES=60, RPO_MINUTES=15, BACKUP_RETENTION_DAYS=30, RESTORE_TEST_FREQUENCY_DAYS=90)
+failure_at = 'dispatch'
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("failure_at", ["prepare", "commit1", "claim", "commit2", "dispatch", "commit3"])
+    async def test_publication_exception_in_every_phase_is_counted_once(
+        settings: Settings, failure_at: str
+    ) -> None:
+        item, approval = approved_fixture(settings)
+        publisher, _, _, _ = service(settings, item, approval)
+        now = datetime.now(UTC)
+        prepared = await publisher.prepare(
+            seller_id=item.seller_id, actor_id=uuid4(), draft_id=item.draft_id,
+            idempotency_key="audit-metric", now=now,
+        )
+        class BrokenService:
+            async def prepare(self, **kwargs: object) -> PublicationPreparation:
+                if failure_at == "prepare":
+                    raise RuntimeError("synthetic failure")
+                return prepared
+    
+            async def claim(self, **kwargs: object) -> PublicationClaim:
+                if failure_at == "claim":
+                    raise RuntimeError("synthetic failure")
+                return PublicationClaim(prepared.execution, claimed=True)
+    
+            async def dispatch(self, **kwargs: object) -> object:
+                if failure_at == "dispatch":
+                    raise RuntimeError("synthetic failure")
+                return prepared.execution
+    
+        class BrokenSession:
+            commits = 0
+            async def commit(self) -> None:
+                self.commits += 1
+                if failure_at == f"commit{self.commits}":
+                    raise RuntimeError("synthetic failure")
+    
+        from types import SimpleNamespace
+        before = PUBLICATION_ATTEMPTS.labels("failure")._value.get()
+        with pytest.raises(RuntimeError, match="synthetic failure"):
+            await publish(
+                draft_id=item.draft_id,
+                context=cast(Any, SimpleNamespace(seller_id=item.seller_id)),
+                principal=cast(Any, SimpleNamespace(user_id=uuid4())),
+                _=None, service=cast(Any, BrokenService()), session=cast(Any, BrokenSession()),
+                response=Response(), idempotency_key="audit-metric",
+            )
+>       assert PUBLICATION_ATTEMPTS.labels("failure")._value.get() - before == 1
+E       AssertionError: assert (0.0 - 0.0) == 1
+E        +  where 0.0 = get()
+E        +    where get = <prometheus_client.values.MutexValue object at 0x7cb31f53f930>.get
+E        +      where <prometheus_client.values.MutexValue object at 0x7cb31f53f930> = prometheus_client.metrics.Counter(marketing_ai_campaign_publications)._value
+E        +        where prometheus_client.metrics.Counter(marketing_ai_campaign_publications) = labels('failure')
+E        +          where labels = prometheus_client.metrics.Counter(marketing_ai_campaign_publications).labels
+
+tests/unit/campaigns/test_publication_audit_regressions.py:113: AssertionError
+______ test_publication_exception_in_every_phase_is_counted_once[commit3] ______
+
+settings = Settings(ENVIRONMENT='test', LOG_LEVEL='INFO', OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=None, OTEL_TRACES_SAMPLE_RATE=None, ..._STREAM_DURATION_SECONDS=300, RTO_MINUTES=60, RPO_MINUTES=15, BACKUP_RETENTION_DAYS=30, RESTORE_TEST_FREQUENCY_DAYS=90)
+failure_at = 'commit3'
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("failure_at", ["prepare", "commit1", "claim", "commit2", "dispatch", "commit3"])
+    async def test_publication_exception_in_every_phase_is_counted_once(
+        settings: Settings, failure_at: str
+    ) -> None:
+        item, approval = approved_fixture(settings)
+        publisher, _, _, _ = service(settings, item, approval)
+        now = datetime.now(UTC)
+        prepared = await publisher.prepare(
+            seller_id=item.seller_id, actor_id=uuid4(), draft_id=item.draft_id,
+            idempotency_key="audit-metric", now=now,
+        )
+        class BrokenService:
+            async def prepare(self, **kwargs: object) -> PublicationPreparation:
+                if failure_at == "prepare":
+                    raise RuntimeError("synthetic failure")
+                return prepared
+    
+            async def claim(self, **kwargs: object) -> PublicationClaim:
+                if failure_at == "claim":
+                    raise RuntimeError("synthetic failure")
+                return PublicationClaim(prepared.execution, claimed=True)
+    
+            async def dispatch(self, **kwargs: object) -> object:
+                if failure_at == "dispatch":
+                    raise RuntimeError("synthetic failure")
+                return prepared.execution
+    
+        class BrokenSession:
+            commits = 0
+            async def commit(self) -> None:
+                self.commits += 1
+                if failure_at == f"commit{self.commits}":
+                    raise RuntimeError("synthetic failure")
+    
+        from types import SimpleNamespace
+        before = PUBLICATION_ATTEMPTS.labels("failure")._value.get()
+        with pytest.raises(RuntimeError, match="synthetic failure"):
+            await publish(
+                draft_id=item.draft_id,
+                context=cast(Any, SimpleNamespace(seller_id=item.seller_id)),
+                principal=cast(Any, SimpleNamespace(user_id=uuid4())),
+                _=None, service=cast(Any, BrokenService()), session=cast(Any, BrokenSession()),
+                response=Response(), idempotency_key="audit-metric",
+            )
+>       assert PUBLICATION_ATTEMPTS.labels("failure")._value.get() - before == 1
+E       AssertionError: assert (0.0 - 0.0) == 1
+E        +  where 0.0 = get()
+E        +    where get = <prometheus_client.values.MutexValue object at 0x7cb31f53f930>.get
+E        +      where <prometheus_client.values.MutexValue object at 0x7cb31f53f930> = prometheus_client.metrics.Counter(marketing_ai_campaign_publications)._value
+E        +        where prometheus_client.metrics.Counter(marketing_ai_campaign_publications) = labels('failure')
+E        +          where labels = prometheus_client.metrics.Counter(marketing_ai_campaign_publications).labels
+
+tests/unit/campaigns/test_publication_audit_regressions.py:113: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/campaigns/test_publication_audit_regressions.py::test_consuming_approval_retains_decision_actor_and_time
+FAILED tests/unit/campaigns/test_publication_audit_regressions.py::test_final_dispatch_rechecks_named_stock_minimum[-1]
+FAILED tests/unit/campaigns/test_publication_audit_regressions.py::test_publication_exception_in_every_phase_is_counted_once[prepare]
+FAILED tests/unit/campaigns/test_publication_audit_regressions.py::test_publication_exception_in_every_phase_is_counted_once[commit1]
+FAILED tests/unit/campaigns/test_publication_audit_regressions.py::test_publication_exception_in_every_phase_is_counted_once[claim]
+FAILED tests/unit/campaigns/test_publication_audit_regressions.py::test_publication_exception_in_every_phase_is_counted_once[commit2]
+FAILED tests/unit/campaigns/test_publication_audit_regressions.py::test_publication_exception_in_every_phase_is_counted_once[dispatch]
+FAILED tests/unit/campaigns/test_publication_audit_regressions.py::test_publication_exception_in_every_phase_is_counted_once[commit3]
+8 failed, 2 passed in 0.23s
+
+EXIT_CODE=1

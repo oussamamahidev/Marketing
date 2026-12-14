@@ -1,0 +1,12 @@
+let epoch = identity.getSnapshot().epoch;
+const stopIsolation = identity.subscribe(() => {
+  if (epoch !== identity.getSnapshot().epoch) {
+    epoch = identity.getSnapshot().epoch;
+    api.abortAll();
+    proposals.clear();
+    monitoring.clear();
+    assistant.clear();
+    query.clear();
+  }
+});
+

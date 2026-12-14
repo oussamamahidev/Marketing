@@ -196,7 +196,7 @@ def check_links(path: Path) -> None:
 
 
 def replace_constant(document: str, name: str, value: str) -> str:
-    return re.sub(rf"^(\| `{name}` \| )[^|]+", rf"\g<1>{value} ", document, flags=re.M)
+    return re.sub(rf"^(\|\s*`{name}`\s*\|\s*)[^|]*", rf"\g<1>{value} ", document, flags=re.M)
 
 
 @pytest.fixture
@@ -269,7 +269,7 @@ def test_reject_invalid_constant_schema(constant_document: str, mutation: str) -
     row = next(
         line
         for line in constant_document.splitlines()
-        if line.startswith("| `MAX_DAILY_BUDGET_MAD` |")
+        if re.match(r"\|\s*`MAX_DAILY_BUDGET_MAD`\s*\|", line)
     )
     replacement = {
         "missing": "",
@@ -334,20 +334,70 @@ def test_stock_threshold_ordering_boundary(constant_document: str, offset: int) 
         constants(changed)
 
 
+def declared_operational_names(document: str) -> set[str]:
+    """Read every code-formatted name before a bullet's declaration colon."""
+    return {
+        name
+        for line in document.splitlines()
+        if line.startswith("- `") and ":" in line
+        for name in re.findall(r"`([A-Z][A-Z_0-9]+)`", line.split(":", 1)[0])
+    }
+
+
+def test_operational_declarations_include_shared_tariff_bullets() -> None:
+    from marketing_ai.core.config import Settings
+
+    names = declared_operational_names(
+        "- `LLM_INPUT_COST_CENTIMES_PER_MILLION_TOKENS` and "
+        "`LLM_OUTPUT_COST_CENTIMES_PER_MILLION_TOKENS`: prices.\n"
+        "- `MAX_GRAPH_STEPS`: bound; explanation mentions `NOT_A_DECLARATION`.\n"
+    )
+    assert names == {
+        "LLM_INPUT_COST_CENTIMES_PER_MILLION_TOKENS",
+        "LLM_OUTPUT_COST_CENTIMES_PER_MILLION_TOKENS",
+        "MAX_GRAPH_STEPS",
+    }
+    assert names <= Settings.model_fields.keys()
+    malformed = declared_operational_names("- `MAX_GRAPH_STEPPPS`: misspelled setting.")
+    assert malformed - Settings.model_fields.keys() == {"MAX_GRAPH_STEPPPS"}
+
+
 def test_documented_constant_references_exist(constant_document: str) -> None:
     names = constants(constant_document)
+    # Runtime settings and P22 release metadata are distinct from approved numeric policy.
+    # Keep checking names against both the binding specification and the typed config.
+    from marketing_ai.core.config import Settings
+    from marketing_ai.operations.releases import HostInputs
+
+    release_rows = markdown_table(constant_document, "Release input")
+    release_names = {row[0].strip("`") for row in release_rows}
+    assert release_names <= HostInputs.model_fields.keys()
+
+    operational_names = declared_operational_names(constant_document)
+    assert operational_names <= Settings.model_fields.keys()
     error_rows = markdown_table(
         (ARCH / "non-functional-requirements.md").read_text(), "HTTP/status"
     )
     error_codes = {code for row in error_rows for code in re.findall(r"`([A-Z_]+)`", row[1])}
-    prefixes = {name.split("_")[0] for name in names if "_" in name}
+    from marketing_ai.domain.advertising.diagnosis import DiagnosisSignal
+    from marketing_ai.operations.recovery import RECOVERY_CODES
+
+    recovery_rows = markdown_table(
+        (ARCH / "non-functional-requirements.md").read_text(), "Recovery code"
+    )
+    declared_recovery = {row[0].strip("`") for row in recovery_rows}
+    assert declared_recovery == RECOVERY_CODES
+    error_codes |= declared_recovery
+    # Diagnosis signals are domain vocabulary, not business configuration.
+    error_codes |= {signal.value for signal in DiagnosisSignal}
+    prefixes = {name.split("_")[0] for name in names.keys() | operational_names if "_" in name}
     pattern = r"\b(?:" + "|".join(sorted(prefixes)) + r")_[A-Z][A-Z_0-9]+\b"
     for path in (ROOT / "docs").rglob("*.md"):
         references = set(re.findall(pattern, path.read_text()))
         # Declared error/status codes share prefixes but are not configuration.
-        assert references <= names.keys() | error_codes, (
+        assert references <= names.keys() | operational_names | error_codes | release_names, (
             path,
-            references - names.keys() - error_codes,
+            references - names.keys() - operational_names - error_codes - release_names,
         )
 
 

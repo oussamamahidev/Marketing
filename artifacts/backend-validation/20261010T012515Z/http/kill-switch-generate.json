@@ -1,0 +1,78 @@
+{
+  "case": "kill-switch-generate",
+  "phase": "P10",
+  "timestamp": "2026-10-10T01:26:15.969318+00:00",
+  "status": "PASS",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 201",
+  "duration_seconds": 0.02763039999990724,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 14,
+    "body": {
+      "product_id": "7b6e1281-1926-5cf4-b59c-da7f97b82fe2",
+      "creative_id": "1f87b202-e91b-5a9f-bf14-7da98fb9bd07",
+      "ad_account_id": "act_qa_14",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "kill-switch"
+    }
+  },
+  "http_status": 201,
+  "response": {
+    "draft_id": "ff6e77da-2f46-46a9-b898-d1064a188f93",
+    "product_id": "7b6e1281-1926-5cf4-b59c-da7f97b82fe2",
+    "creative_id": "1f87b202-e91b-5a9f-bf14-7da98fb9bd07",
+    "ad_account_id": "act_qa_14",
+    "goal": "SALES",
+    "budget_centimes": 5000,
+    "instructions": "Synthetic fixture",
+    "status": "DRAFT",
+    "version": 1,
+    "created_at": "2026-10-10T01:26:15.946589Z",
+    "updated_at": "2026-10-10T01:26:15.946589Z",
+    "ai_proposal": {
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "currency": "MAD",
+      "targeting": {
+        "locations": [
+          "MA"
+        ]
+      },
+      "creative_id": "1f87b202-e91b-5a9f-bf14-7da98fb9bd07",
+      "headline": "Synthetic lamp",
+      "primary_text": "Discover this lamp",
+      "call_to_action": "SHOP_NOW",
+      "explanation": "Fixture product context",
+      "evidence": [
+        "product-title"
+      ],
+      "prompt_version": "p10-campaign-strategy-v1",
+      "model_version": "controlled-network-simulator-v1"
+    },
+    "ai_prompt_version": "p10-campaign-strategy-v1",
+    "ai_model_version": "controlled-network-simulator-v1",
+    "ai_input_tokens": 100,
+    "ai_output_tokens": 100,
+    "ai_estimated_cost_centimes": 1
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "2112b814-fb4c-4b9e-a42d-ea9543b7207a",
+    "x-correlation-id": "2112b814-fb4c-4b9e-a42d-ea9543b7207a"
+  },
+  "evidence": "http/kill-switch-generate.json"
+}

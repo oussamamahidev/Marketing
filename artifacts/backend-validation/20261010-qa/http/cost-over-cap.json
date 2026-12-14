@@ -1,0 +1,48 @@
+{
+  "case": "cost-over-cap",
+  "phase": "P10",
+  "timestamp": "2026-10-10T00:51:50.093586+00:00",
+  "status": "PASS",
+  "expected_http": [
+    429
+  ],
+  "observed": "HTTP 429",
+  "duration_seconds": 0.018509318000724306,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 8,
+    "body": {
+      "product_id": "f8e047e9-d268-5f1f-a448-c8fbd70c7fd5",
+      "creative_id": "deedfbb1-6df9-565f-b809-aea9f201f427",
+      "ad_account_id": "act_qa_8",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "cap-over"
+    }
+  },
+  "http_status": 429,
+  "response": {
+    "error": {
+      "code": "AI_BUDGET_EXCEEDED",
+      "message": "AI generation budget reached",
+      "details": []
+    },
+    "request_id": "ed7502f9-6d0b-46ba-a21b-75268634d0d2"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "ed7502f9-6d0b-46ba-a21b-75268634d0d2",
+    "x-correlation-id": "ed7502f9-6d0b-46ba-a21b-75268634d0d2",
+    "content-type": "application/json"
+  },
+  "evidence": "http/cost-over-cap.json"
+}

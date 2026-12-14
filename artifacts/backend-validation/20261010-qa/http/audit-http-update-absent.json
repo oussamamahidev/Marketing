@@ -1,0 +1,36 @@
+{
+  "case": "audit-http-update-absent",
+  "phase": "P19",
+  "timestamp": "2026-10-10T00:51:50.233625+00:00",
+  "status": "PASS",
+  "expected_http": [
+    404
+  ],
+  "observed": "HTTP 404",
+  "duration_seconds": 0.004007761999673676,
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/audit",
+    "seller_index": 0,
+    "body": {},
+    "headers": {}
+  },
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "RESOURCE_NOT_FOUND",
+      "message": "Resource not found",
+      "details": []
+    },
+    "request_id": "de8df3a1-4fb9-4677-b03f-785043ac90f4"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "de8df3a1-4fb9-4677-b03f-785043ac90f4",
+    "x-correlation-id": "de8df3a1-4fb9-4677-b03f-785043ac90f4",
+    "content-type": "application/json"
+  },
+  "evidence": "http/audit-http-update-absent.json"
+}

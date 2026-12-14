@@ -1,0 +1,21 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "API", color: blue] {
+  N0 [label: "Scoped account link"]
+  N1 [label: "Resolver"]
+}
+G1 [label: "Direct reads", color: green] {
+  N2 [label: "GraphReads"]
+  N3 [label: "Graph API"]
+}
+G2 [label: "Bridge path", color: orange] {
+  N4 [label: "MetaAdsGateway"]
+  N5 [label: "HTTP tools bridge"]
+}
+N0 > N1: opaque reference
+N1 > N2: credential
+N2 > N3: GET only
+N1 > N4: via client
+N4 > N5: POST tools

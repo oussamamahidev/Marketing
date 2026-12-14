@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #17334A
+skinparam ArrowColor #11776D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #D9F1EA
+skinparam ParticipantBorderColor #166859
+skinparam LifeLineBorderColor #65938B
+skinparam classBackgroundColor #E7F5F2
+skinparam classBorderColor #15685C
+skinparam activityBackgroundColor #E5F3EF
+skinparam activityBorderColor #22796C
+skinparam stateBackgroundColor #E5F3EF
+skinparam stateBorderColor #22695D
+skinparam usecaseBackgroundColor #EDF5F6
+skinparam usecaseBorderColor #136C63
+skinparam dpi 205
+participant "Wizard" as P0
+participant "GenerateAiProposal" as P1
+participant "Creation graph" as P2
+participant "Provider" as P3
+participant "SQL" as P4
+autonumber
+P0 -> P1 : command and stable key
+P1 -> P4 : find earlier request and usage
+alt new request
+P1 -> P2 : run bounded graph
+P2 -> P3 : strategy request
+P3 --> P2 : structured candidate
+P2 --> P1 : validated material
+P1 -> P4 : persist draft and provenance
+else matching receipt
+P4 --> P1 : previous draft
+end
+P1 --> P0 : proposal view
+@enduml

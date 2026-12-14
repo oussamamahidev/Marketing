@@ -1,0 +1,32 @@
+{
+  "status": "FAIL",
+  "image": "marketing-ai-p22:local-20261010T015232Z",
+  "events": [
+    {
+      "stage": "isolated-config",
+      "exit_code": 0
+    },
+    {
+      "stage": "dependencies-ready",
+      "exit_code": 0
+    },
+    {
+      "stage": "fresh-migrations",
+      "exit_code": 0
+    },
+    {
+      "stage": "api-workers-beat-health",
+      "exit_code": 1
+    },
+    {
+      "stage": "validation",
+      "status": "FAIL",
+      "message": "Inspect stage exit codes; child stderr and credentials withheld."
+    },
+    {
+      "stage": "cleanup-own-stack",
+      "exit_code": 0
+    }
+  ],
+  "limitations": "Local delivery probes only; no hosted environment approval/provenance or critical advertising sandbox acceptance claimed."
+}

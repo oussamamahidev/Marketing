@@ -1,0 +1,31 @@
+{
+  "case": "telemetry-loss-live-138",
+  "phase": "P21",
+  "timestamp": "2026-10-10T00:48:24.555902+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.0040125579998857575,
+  "request": {
+    "method": "GET",
+    "path": "/health/live",
+    "seller_index": null,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 200,
+  "response": {
+    "status": "alive"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "bbe06f82-b896-4fd4-9477-f84e3e68a4ff",
+    "x-correlation-id": "bbe06f82-b896-4fd4-9477-f84e3e68a4ff"
+  },
+  "evidence": "http/telemetry-loss-live-138.json"
+}

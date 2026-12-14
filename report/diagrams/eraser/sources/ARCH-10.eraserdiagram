@@ -1,0 +1,26 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Input", color: blue] {
+  N0 [label: "Account"]
+  N1 [label: "Product and creative"]
+  N2 [label: "Goal and budget"]
+}
+G1 [label: "Workflow", color: green] {
+  N3 [label: "Context loader"]
+  N4 [label: "Eligibility"]
+  N5 [label: "Strategy"]
+  N6 [label: "Validation"]
+}
+G2 [label: "Storage", color: orange] {
+  N7 [label: "Draft repository"]
+}
+N0 > N3: scope
+N1 > N3: lookup
+N2 > N4: constraints
+N3 > N4: facts
+N4 > N5: eligible
+N5 > N6: candidate
+N6 > N5: bounded retry
+N6 > N7: accepted

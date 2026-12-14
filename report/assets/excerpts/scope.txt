@@ -1,0 +1,7 @@
+statement = select(CampaignDraftModel).where(
+    CampaignDraftModel.seller_id == seller_id,
+    CampaignDraftModel.draft_id == draft_id,
+)
+if lock_for_update:
+    statement = statement.with_for_update()
+return cast(CampaignProposalRecord | None, await self._session.scalar(statement))

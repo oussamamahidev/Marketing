@@ -1,0 +1,260 @@
+#0 building with "default" instance using docker driver
+
+#1 [bootstrap internal] load build definition from Dockerfile.dev
+#1 transferring dockerfile: 2.62kB done
+#1 DONE 0.0s
+
+#2 [bootstrap internal] load metadata for ghcr.io/astral-sh/uv:0.11.26@sha256:3d868e555f8f1dbc324afa005066cd11e1053fc4743b9808ca8025283e65efa5
+#2 DONE 0.0s
+
+#3 [bootstrap internal] load metadata for docker.io/library/python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+#3 DONE 0.0s
+
+#4 [bootstrap builder 1/6] FROM docker.io/library/python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+#4 resolve docker.io/library/python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 0.0s done
+#4 DONE 0.0s
+
+#5 [bootstrap uv 1/1] FROM ghcr.io/astral-sh/uv:0.11.26@sha256:3d868e555f8f1dbc324afa005066cd11e1053fc4743b9808ca8025283e65efa5
+#5 resolve ghcr.io/astral-sh/uv:0.11.26@sha256:3d868e555f8f1dbc324afa005066cd11e1053fc4743b9808ca8025283e65efa5 0.0s done
+#5 DONE 0.0s
+
+#6 [bootstrap internal] load build context
+#6 transferring context: 1.12MB 0.0s done
+#6 DONE 0.0s
+
+#7 [bootstrap builder 3/6] WORKDIR /app
+#7 CACHED
+
+#8 [bootstrap builder 5/6] COPY src/ ./src/
+#8 CACHED
+
+#9 [bootstrap builder 2/6] COPY --from=uv /uv /usr/local/bin/uv
+#9 CACHED
+
+#10 [bootstrap builder 6/6] RUN uv sync --locked --no-dev --no-editable --no-cache
+#10 CACHED
+
+#11 [bootstrap builder 4/6] COPY pyproject.toml uv.lock README.md ./
+#11 CACHED
+
+#12 [bootstrap bootstrap 1/1] COPY scripts/docker/bootstrap.py scripts/docker/local-defaults.env /opt/docker/
+#12 CACHED
+
+#13 [bootstrap] exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:c99f7b100c5aa5890d3d744ca5c0567fc668fb5bfb942b2c69142751b77dcd81 done
+#13 exporting config sha256:b16d56651ddddb1d7df08bc20aebfb941587f0e326332c941b86dc138403d336 done
+#13 exporting attestation manifest sha256:5016e2867b775629646f4300644529992f2322fd2e487c15b037eae59f66e878 done
+#13 exporting manifest list sha256:fd80dda375506bb3e4ed7b0b0fc591ab76b82580df5a092655d56023d6e24054 done
+#13 naming to docker.io/library/marketing-ai-docker-local:bootstrap done
+#13 unpacking to docker.io/library/marketing-ai-docker-local:bootstrap done
+#13 DONE 0.0s
+
+#14 [bootstrap] resolving provenance for metadata file
+#14 DONE 0.0s
+Local configuration validated; private files prepared.
+#0 building with "default" instance using docker driver
+
+#1 [migrate internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.49kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load metadata for docker.io/library/python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+#2 DONE 0.0s
+
+#3 [migrate internal] load metadata for ghcr.io/astral-sh/uv:0.11.26@sha256:3d868e555f8f1dbc324afa005066cd11e1053fc4743b9808ca8025283e65efa5
+#3 DONE 0.0s
+
+#4 [migrate internal] load .dockerignore
+#4 transferring context: 302B done
+#4 DONE 0.0s
+
+#5 [migrate internal] load build context
+#5 transferring context: 56.28kB done
+#5 DONE 0.0s
+
+#6 [migrate builder 1/6] FROM docker.io/library/python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+#6 resolve docker.io/library/python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 0.0s done
+#6 DONE 0.0s
+
+#7 [migrate uv 1/1] FROM ghcr.io/astral-sh/uv:0.11.26@sha256:3d868e555f8f1dbc324afa005066cd11e1053fc4743b9808ca8025283e65efa5
+#7 resolve ghcr.io/astral-sh/uv:0.11.26@sha256:3d868e555f8f1dbc324afa005066cd11e1053fc4743b9808ca8025283e65efa5 0.0s done
+#7 DONE 0.0s
+
+#8 [migrate runtime 4/7] WORKDIR /app
+#8 CACHED
+
+#9 [migrate builder 3/6] WORKDIR /app
+#9 CACHED
+
+#10 [migrate runtime 6/7] COPY alembic.ini ./
+#10 CACHED
+
+#11 [migrate builder 4/6] COPY pyproject.toml uv.lock README.md ./
+#11 CACHED
+
+#12 [migrate builder 5/6] COPY src/ ./src/
+#12 CACHED
+
+#13 [migrate runtime 3/7] RUN install -d -o app -g app /var/lib/marketing-ai/beat
+#13 CACHED
+
+#14 [migrate builder 2/6] COPY --from=uv /uv /usr/local/bin/uv
+#14 CACHED
+
+#15 [migrate builder 6/6] RUN uv sync --locked --no-dev --no-editable --no-cache
+#15 CACHED
+
+#16 [migrate runtime 2/7] RUN groupadd --system app && useradd --system --gid app --no-create-home app
+#16 CACHED
+
+#17 [migrate runtime 5/7] COPY --from=builder /app/.venv /app/.venv
+#17 CACHED
+
+#18 [migrate runtime 7/7] COPY migrations/ ./migrations/
+#18 CACHED
+
+#19 [migrate] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:481023b3323129b8864575606350747d9d2c9e2473387f963a2733229de73aa8 done
+#19 exporting config sha256:f89b96d53e146d90941d3e2c07dbbc1d24e76d961442a8618e5c5dbd2bcb235a done
+#19 exporting attestation manifest sha256:a03e8c72b75d5265de7802f27e994eb85f3e3d1dea7f512ff8ed922aebab0648 done
+#19 exporting manifest list sha256:bfb21dd836959d7ad93228b7d17285a04476ae39ddd697a663b102f2a327a370 done
+#19 naming to docker.io/library/marketing-ai-docker-local:runtime done
+#19 unpacking to docker.io/library/marketing-ai-docker-local:runtime done
+#19 DONE 0.0s
+
+#20 [migrate] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [beat internal] load build definition from Dockerfile
+#21 transferring dockerfile: 1.49kB done
+#21 DONE 0.0s
+
+#22 [worker internal] load build definition from Dockerfile
+#22 transferring dockerfile: 1.49kB done
+#22 DONE 0.0s
+
+#23 [app internal] load build definition from Dockerfile
+#23 transferring dockerfile: 1.49kB done
+#23 DONE 0.0s
+
+#3 [beat internal] load metadata for ghcr.io/astral-sh/uv:0.11.26@sha256:3d868e555f8f1dbc324afa005066cd11e1053fc4743b9808ca8025283e65efa5
+#3 DONE 0.0s
+
+#2 [worker internal] load metadata for docker.io/library/python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+#2 DONE 0.0s
+
+#24 [worker internal] load .dockerignore
+#24 transferring context: 302B done
+#24 DONE 0.0s
+
+#25 [app internal] load .dockerignore
+#25 transferring context: 302B done
+#25 DONE 0.0s
+
+#26 [beat internal] load .dockerignore
+#26 transferring context: 302B done
+#26 DONE 0.0s
+
+#7 [beat uv 1/1] FROM ghcr.io/astral-sh/uv:0.11.26@sha256:3d868e555f8f1dbc324afa005066cd11e1053fc4743b9808ca8025283e65efa5
+#7 resolve ghcr.io/astral-sh/uv:0.11.26@sha256:3d868e555f8f1dbc324afa005066cd11e1053fc4743b9808ca8025283e65efa5 0.0s done
+#7 DONE 0.0s
+
+#6 [worker builder 1/6] FROM docker.io/library/python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+#6 resolve docker.io/library/python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 0.0s done
+#6 DONE 0.0s
+
+#27 [worker internal] load build context
+#27 transferring context: 17.13kB done
+#27 DONE 0.0s
+
+#28 [worker builder 6/6] RUN uv sync --locked --no-dev --no-editable --no-cache
+#28 CACHED
+
+#29 [worker builder 5/6] COPY src/ ./src/
+#29 CACHED
+
+#30 [worker builder 4/6] COPY pyproject.toml uv.lock README.md ./
+#30 CACHED
+
+#16 [worker runtime 2/7] RUN groupadd --system app && useradd --system --gid app --no-create-home app
+#16 CACHED
+
+#14 [worker builder 2/6] COPY --from=uv /uv /usr/local/bin/uv
+#14 CACHED
+
+#31 [worker runtime 6/7] COPY alembic.ini ./
+#31 CACHED
+
+#32 [worker runtime 5/7] COPY --from=builder /app/.venv /app/.venv
+#32 CACHED
+
+#8 [worker runtime 4/7] WORKDIR /app
+#8 CACHED
+
+#9 [worker builder 3/6] WORKDIR /app
+#9 CACHED
+
+#13 [worker runtime 3/7] RUN install -d -o app -g app /var/lib/marketing-ai/beat
+#13 CACHED
+
+#33 [beat runtime 7/7] COPY migrations/ ./migrations/
+#33 CACHED
+
+#34 [app internal] load build context
+#34 transferring context: 1.15MB 0.0s done
+#34 DONE 0.0s
+
+#35 [beat internal] load build context
+#35 transferring context: 1.15MB 0.0s done
+#35 DONE 0.0s
+
+#36 [beat] exporting to image
+#36 exporting layers done
+#36 exporting manifest sha256:33a781fe93b95471d9c3cae4d979c4b20084cdcfa443a8f73de6f1a70202e27f done
+#36 exporting config sha256:f75b62ce61dae197fd0c49a32c9a9fafecec1cfff6b99a53b5d09561e8343762 0.0s done
+#36 exporting attestation manifest sha256:a6e7be3e76e7ed925173ef693e86397339172ebc5e9e9f7540161004efe4290a 0.0s done
+#36 exporting manifest list sha256:0c35b36a9f33f5590048ec082c28fa5005b0496d04ee68fdaf6a8b497b6eadcb done
+#36 naming to docker.io/library/marketing-ai-docker-local:runtime done
+#36 unpacking to docker.io/library/marketing-ai-docker-local:runtime done
+#36 DONE 0.1s
+
+#37 [worker] exporting to image
+#37 exporting layers done
+#37 exporting manifest sha256:64c1d2f62b14c378f0e45cfdec1af5b92fe1478ea88f00ec4b9acb09b9e19c09 done
+#37 exporting config sha256:213418d59956111c345eb80907c4d8b6af6c718c2a084e77c2cd2b163d2825a3 done
+#37 exporting attestation manifest sha256:d11dd82ba6c1d95932af87bd3ea8bba2524565f3b55c25b392219feef877f42e 0.0s done
+#37 exporting manifest list sha256:22b73b294700ace842721f16a45f9e7ff561c5e0fadb8f51cb440de53bcf69a6 0.0s done
+#37 naming to docker.io/library/marketing-ai-docker-local:runtime done
+#37 unpacking to docker.io/library/marketing-ai-docker-local:runtime done
+#37 DONE 0.1s
+
+#38 [app] exporting to image
+#38 exporting layers done
+#38 exporting manifest sha256:aece6a56f31c69d7f64a97d5e1847b5f7bebf025bdec68dd47b6aaacc9931dd6 done
+#38 exporting config sha256:12d608781ce01fe5dba40d1eacde9b2231cf5b71799c3f50e48ce5a3b9c6a651 0.0s done
+#38 exporting attestation manifest sha256:996e20c5681c64c6c3471c830ae6d12fddc22eaab42204a05d934865283d34cd 0.0s done
+#38 exporting manifest list sha256:5e939f535ef22f8dd31523a0f7fcbdc2e4c45c9921321865b7115b4aed8a37d4 done
+#38 naming to docker.io/library/marketing-ai-docker-local:runtime done
+#38 unpacking to docker.io/library/marketing-ai-docker-local:runtime done
+#38 DONE 0.1s
+
+#39 [worker] resolving provenance for metadata file
+#39 DONE 0.0s
+
+#40 [app] resolving provenance for metadata file
+#40 DONE 0.0s
+
+#41 [beat] resolving provenance for metadata file
+#41 DONE 0.0s
+0011_audit_notifications (head)
+NAME                               IMAGE                               COMMAND                  SERVICE    CREATED          STATUS                     PORTS
+ma_audit_0aeee7bb1aea-app-1        marketing-ai-docker-local:runtime   "uvicorn marketing_a…"   app        17 seconds ago   Up 8 seconds (healthy)     127.0.0.1:51287->8000/tcp
+ma_audit_0aeee7bb1aea-beat-1       marketing-ai-docker-local:runtime   "celery -A marketing…"   beat       17 seconds ago   Up 8 seconds (healthy)     8000/tcp
+ma_audit_0aeee7bb1aea-migrate-1    marketing-ai-docker-local:runtime   "alembic upgrade head"   migrate    17 seconds ago   Exited (0) 8 seconds ago   
+ma_audit_0aeee7bb1aea-postgres-1   postgres:17-bookworm                "docker-entrypoint.s…"   postgres   17 seconds ago   Up 16 seconds (healthy)    5432/tcp
+ma_audit_0aeee7bb1aea-redis-1      redis:7.4-bookworm                  "docker-entrypoint.s…"   redis      17 seconds ago   Up 16 seconds (healthy)    6379/tcp
+ma_audit_0aeee7bb1aea-worker-1     marketing-ai-docker-local:runtime   "celery -A marketing…"   worker     17 seconds ago   Up 8 seconds (healthy)     8000/tcp
+
+{"result": "PASS", "scope": "isolated real Docker/API/SQL/Redis/Celery; synthetic identity; no external providers"}

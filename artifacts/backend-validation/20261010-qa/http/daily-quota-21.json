@@ -1,0 +1,48 @@
+{
+  "case": "daily-quota-21",
+  "phase": "P10",
+  "timestamp": "2026-10-10T00:55:00.037456+00:00",
+  "status": "PASS",
+  "expected_http": [
+    429
+  ],
+  "observed": "HTTP 429",
+  "duration_seconds": 0.016487684999447083,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/generate",
+    "seller_index": 19,
+    "body": {
+      "product_id": "9304dffc-faa8-5509-a3fa-6d1ca8a7e49e",
+      "creative_id": "3587518c-cf79-5018-b8fe-ed6333ad38ef",
+      "ad_account_id": "act_qa_19",
+      "objective": "SALES",
+      "daily_budget_centimes": 5000,
+      "locations": [
+        "MA"
+      ],
+      "instructions": "Synthetic fixture"
+    },
+    "headers": {
+      "Idempotency-Key": "daily-20"
+    }
+  },
+  "http_status": 429,
+  "response": {
+    "error": {
+      "code": "RATE_LIMITED",
+      "message": "Request limit reached",
+      "details": []
+    },
+    "request_id": "116e245b-1cc0-4ca0-a1cd-3bc72c12c998"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "116e245b-1cc0-4ca0-a1cd-3bc72c12c998",
+    "x-correlation-id": "116e245b-1cc0-4ca0-a1cd-3bc72c12c998",
+    "content-type": "application/json"
+  },
+  "evidence": "http/daily-quota-21.json"
+}

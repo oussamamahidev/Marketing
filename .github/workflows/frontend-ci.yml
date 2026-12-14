@@ -1,0 +1,129 @@
+# Frontend-only acceptance; no registry publish or deployment permission.
+name: Frontend CI
+on:
+  pull_request:
+    paths:
+      [
+        "frontend/**",
+        ".github/workflows/frontend-ci.yml",
+        "docs/learning/F0*.md",
+      ]
+  push:
+    branches: [main]
+    paths:
+      [
+        "frontend/**",
+        ".github/workflows/frontend-ci.yml",
+        "docs/learning/F0*.md",
+      ]
+permissions:
+  contents: read
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22.22.1"
+          package-manager-cache: false
+      - name: Pinned npm and clean locked install
+        run: |
+          npm install --global npm@10.9.4 --ignore-scripts
+          test "$(npm --version)" = "10.9.4"
+          npm ci --ignore-scripts
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.11.26"
+          python-version: "3.14"
+          enable-cache: false
+      - name: Backend dependencies for read-only contract construction
+        working-directory: .
+        run: uv sync --locked
+      - name: Format, lint, types and source contracts
+        run: |
+          npm run format:check
+          npm run lint
+          npm run typecheck
+          npm run contracts:check
+      - name: Unit and UI acceptance
+        run: npm run test:run
+      - name: Locked dependency scan (scanner/feed failure fails)
+        run: npm audit --json > npm-audit.json
+      - name: Build same-origin production bytes and immutable manifest
+        env:
+          VITE_API_BASE_URL: ""
+        run: |
+          npm run build
+          npm run artifact:create -- --source-sha "$GITHUB_SHA"
+          npm run artifact:check
+      - name: Install browser for isolated acceptance
+        run: npx --no-install playwright install --with-deps chrome
+      - name: Chrome built-app and isolated-harness journeys
+        env:
+          VITE_API_BASE_URL: ""
+        run: npm run test:e2e
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Prepare public-only static packaging context
+        id: static-context
+        run: echo "path=$(node scripts/static-context.mjs)" >> "$GITHUB_OUTPUT"
+      - name: Package tested bytes into separate static candidate
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ steps.static-context.outputs.path }}
+          file: ${{ steps.static-context.outputs.path }}/Dockerfile
+          load: true
+          tags: marketing-ai-frontend:candidate
+          build-args: SOURCE_SHA=${{ github.sha }}
+      - name: Actual static container headers, routing, integrity and SSE proxy
+        run: node scripts/static-smoke.mjs --image marketing-ai-frontend:candidate --output docs/verification/f05-static-container.json
+      - name: Verify blocked release example cannot pass preflight
+        run: |
+          if node scripts/release-pair.mjs deployment/release-pair.example.json; then
+            echo 'Incomplete release evidence incorrectly accepted' >&2
+            exit 1
+          fi
+      - name: Download checksum-verified existing-policy scanner
+        run: |
+          curl --fail --location --silent --show-error https://github.com/anchore/grype/releases/download/v0.120.1/grype_0.120.1_linux_amd64.tar.gz -o /tmp/grype.tar.gz
+          echo '0a9ee97ef5ae2ee953b0a80098105052e846cdbe319a57d808b519c33cd1343d  /tmp/grype.tar.gz' | sha256sum --check
+          tar -xzf /tmp/grype.tar.gz -C /tmp grype
+      - name: Scan exact static candidate with existing backend rejection policy
+        run: /tmp/grype docker:marketing-ai-frontend:candidate --fail-on negligible --output json > frontend-image-scan.json
+      - name: Export tested bytes without rebuilding or publishing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          docker save marketing-ai-frontend:candidate --output candidate-image.tar
+          sha256sum candidate-image.tar > candidate-image.tar.sha256
+          docker image inspect marketing-ai-frontend:candidate --format '{{.Id}}' > candidate-image.id
+      - name: Preserve safe frontend evidence even on rejection
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frontend-acceptance-evidence
+          path: |
+            frontend/npm-audit.json
+            frontend/frontend-image-scan.json
+            frontend/docs/verification/f05-*.json
+            frontend/playwright-report/
+          if-no-files-found: error
+      - name: Preserve static candidate for protected review
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frontend-tested-static-candidate
+          path: |
+            frontend/candidate-image.tar
+            frontend/candidate-image.tar.sha256
+            frontend/candidate-image.id
+            frontend/dist/
+          compression-level: 0
+          if-no-files-found: error

@@ -1,0 +1,33 @@
+{
+  "read-proposals": {
+    "requests": 50,
+    "p50_seconds": 0.021977441998387803,
+    "p95_seconds": 0.02803200000016659,
+    "p99_seconds": 0.029555568000432686,
+    "throughput_requests_per_second": 418.3801425421388,
+    "unexpected_error_rate": 0.0,
+    "includes_provider_latency": false,
+    "dataset": "Only actually created workflow drafts; analytics missing performance/commerce snapshots because publication blocked."
+  },
+  "analytics-list": {
+    "requests": 50,
+    "p50_seconds": 0.026519343000472873,
+    "p95_seconds": 0.030885636999300914,
+    "p99_seconds": 0.03265713600012532,
+    "throughput_requests_per_second": 351.6235652041715,
+    "unexpected_error_rate": 0.0,
+    "includes_provider_latency": false,
+    "dataset": "Only actually created workflow drafts; analytics missing performance/commerce snapshots because publication blocked."
+  },
+  "sse": {
+    "first_event_seconds": 0.0091828450003959,
+    "first_line": "id: 28bf84fc-a68d-4e7a-bf81-53b685312f20:0",
+    "http_status": 200,
+    "disconnect_after_first_event": true
+  },
+  "limitations": [
+    "No project-approved numeric latency/throughput SLO found; measurements are local observations, not SLO passes.",
+    "Publication/approval/sync/known-commerce/AI load and scale/soak performance incomplete because publication defect; no successful state fabricated.",
+    "Queue age/active/ETA jobs not exposed; worker queue gauge measures ready messages."
+  ]
+}

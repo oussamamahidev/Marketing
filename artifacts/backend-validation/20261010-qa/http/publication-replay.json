@@ -1,0 +1,44 @@
+{
+  "case": "publication-replay",
+  "phase": "P12",
+  "timestamp": "2026-10-10T00:43:48.992564+00:00",
+  "status": "PASS",
+  "expected_http": [
+    200
+  ],
+  "observed": "HTTP 200",
+  "duration_seconds": 0.015309698999772081,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaign-proposals/83d2a3eb-9bd4-4c5e-b457-2fd76684a2af/publish",
+    "seller_index": 0,
+    "body": null,
+    "headers": {
+      "Idempotency-Key": "seller-publication"
+    }
+  },
+  "http_status": 200,
+  "response": {
+    "execution_id": "4a81eac5-7ab6-4b1e-9168-53f8db60b401",
+    "draft_id": "83d2a3eb-9bd4-4c5e-b457-2fd76684a2af",
+    "approval_id": "544b005f-0b29-411c-8fab-50bacaca59e4",
+    "status": "EXECUTING",
+    "requested_at": "2026-10-10T00:43:48.914679Z",
+    "updated_at": "2026-10-10T00:43:48.914679Z",
+    "external_campaign_id": null,
+    "external_ad_set_id": null,
+    "external_creative_id": null,
+    "external_ad_id": null,
+    "external_status": null,
+    "failure_code": null
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "47ef249b-920d-4460-9778-6dda48342919",
+    "x-correlation-id": "47ef249b-920d-4460-9778-6dda48342919"
+  },
+  "evidence": "http/publication-replay.json"
+}

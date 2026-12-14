@@ -1,0 +1,65 @@
+vitest.log
+ Test Files  15 passed (15)
+      Tests  189 passed (189)
+   Duration  7.03s (tests 47%, environment 24%, import 12%, setup 10%, transform 6%)
+
+e2e.log
+✓ 2172 modules transformed.
+✓ built in 315ms
+  ✓   1 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 401 is redacted without mutation/retry or invented identity failure (954ms)
+  ✓   2 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 403 is redacted without mutation/retry or invented identity failure (927ms)
+  ✓   6 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 409 is redacted without mutation/retry or invented identity failure (627ms)
+  ✓   5 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 404 is redacted without mutation/retry or invented identity failure (633ms)
+  ✓   7 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 422 is redacted without mutation/retry or invented identity failure (602ms)
+  ✓   8 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 429 is redacted without mutation/retry or invented identity failure (595ms)
+  ✓   9 [chromium] › tests/acceptance.spec.ts:269:3 › adverse HTTP 502 is redacted without mutation/retry or invented identity failure (592ms)
+  ✓   4 [chromium] › tests/acceptance.spec.ts:220:1 › mobile long-label reports, warnings, focus and touch controls remain usable (3.2s)
+  ✓  11 [chromium] › tests/acceptance.spec.ts:317:1 › seller switch suppresses late in-flight assistant output and clears tab recents (662ms)
+  ✓  12 [chromium] › tests/acceptance.spec.ts:351:1 › cold help navigation waits for the lazy target and moves keyboard focus (391ms)
+  ✓  10 [chromium] › tests/acceptance.spec.ts:301:1 › offline preserves identity and adds no offline financial replay (2.0s)
+  ✓  13 [chromium] › tests/acceptance.spec.ts:367:1 › route regression: missing host preserves distinct access context without data requests (1.1s)
+  ✓  15 [chromium] › tests/foundation.spec.ts:118:1 › boots without identity and preserves honest setup states (1.0s)
+  ✓  16 [chromium] › tests/foundation.spec.ts:129:1 › renders currency blockers and restores focus after a keyboard dialog (1.3s)
+  ✓  17 [chromium] › tests/foundation.spec.ts:147:1 › sends one confirmed DELETE, handles 204 and observes the revoked read (838ms)
+  ✓  19 [chromium] › tests/foundation.spec.ts:174:1 › viewer cannot prepare a campaign (302ms)
+  ✓  18 [chromium] › tests/foundation.spec.ts:160:1 › refetches after a failed disconnect without retrying or claiming rollback (807ms)
+  ✓  20 [chromium] › tests/foundation.spec.ts:181:1 › a 401 removes seller content and returns to the existing identity boundary (572ms)
+  ✓  21 [chromium] › tests/foundation.spec.ts:192:1 › a late seller-A read cannot replace seller-B account data (608ms)
+  ✓  22 [chromium] › tests/foundation.spec.ts:224:1 › mobile navigation has keyboard access, no page overflow and reduced motion (1.1s)
+  ✓  24 [chromium] › tests/foundation.spec.ts:263:1 › seller advertising administrator remains outside platform controls (290ms)
+  ✓  23 [chromium] › tests/foundation.spec.ts:248:1 › authenticated overview remains evidence-free when no campaign is selected (1.0s)
+  ✓  25 [chromium] › tests/foundation.spec.ts:271:1 › browser network failure keeps identity and displays safe access guidance (1.6s)
+  ✓  26 [f02-isolated] › tests/proposals.spec.ts:217:1 › isolated full review follows returned values and survives route navigation only (2.3s)
+  ✓  27 [f02-isolated] › tests/proposals.spec.ts:235:1 › isolated approval offsets and paused publication are explicit with no activation (1.9s)
+  ✓  14 [chromium] › tests/acceptance.spec.ts:405:1 › route regression: distinct authenticated workflows and their precise API calls survive hard reload (9.4s)
+  ✓  28 [f02-isolated] › tests/proposals.spec.ts:253:1 › unknown response observes available state and reload never creates another write (2.1s)
+  ✓  29 [f02-isolated] › tests/proposals.spec.ts:269:1 › pending execution is not reported as confirmed publication (1.8s)
+  ✓   3 [chromium] › tests/acceptance.spec.ts:164:1 › audit every registered route, safe gates and actual desktop render with long labels (15.5s)
+  ✓  30 [f02-isolated] › tests/proposals.spec.ts:278:1 › mobile chapters, context disclosure and exact review have no overflow (2.2s)
+  ✓  32 [f04-isolated] › tests/assistant.spec.ts:162:1 › metrics and advice intents preserve their exact contexts and safe destinations (1.0s)
+  ✓  31 [f04-isolated] › tests/assistant.spec.ts:119:1 › four-intent workbench uses one keyed POST, safe nested results and no financial chat actions (1.7s)
+  ✓  34 [f04-isolated] › tests/assistant.spec.ts:237:1 › platform admin and permission are both required; seller admin makes no control request (294ms)
+  ✓  33 [f04-isolated] › tests/assistant.spec.ts:196:1 › header-only EOF recovers by durable GET and does not resend (793ms)
+  ✓  35 [f04-isolated] › tests/assistant.spec.ts:246:1 › global control confirmation is sober and stale conflicts need a fresh explicit action (911ms)
+  ✓  36 [f04-isolated] › tests/assistant.spec.ts:267:1 › mobile workbench remains keyboard usable without overflow or fictional token animation (1.3s)
+  ✓  37 [f04-isolated] › tests/assistant.spec.ts:207:1 › notification cursor/unread filtering and deliberate no-body mark-read are truthful (918ms)
+  ✓  38 [f03-isolated] › tests/monitoring.spec.ts:147:1 › campaign filters use actual contracts and reset the UUID cursor (796ms)
+  ✓  41 [f03-isolated] › tests/monitoring.spec.ts:242:1 › analysis is explicit, metered and advisory with no invented status or apply action (871ms)
+  ✓  40 [f03-isolated] › tests/monitoring.spec.ts:201:1 › daily paging uses a date cursor independent of collection UUID cursors (793ms)
+  ✓  42 [f03-isolated] › tests/monitoring.spec.ts:227:1 › ambiguous pause keeps local reconciliation and blocks resume despite external PAUSED (949ms)
+  ✓  39 [f03-isolated] › tests/monitoring.spec.ts:178:1 › editorial report preserves percent units, null gaps and snapshot provenance (2.2s)
+  ✓  43 [f03-isolated] › tests/monitoring.spec.ts:263:1 › mobile report has keyboard interpretation, reduced motion and no page overflow (1.9s)
+  43 passed (25.3s)
+
+fetype.log
+
+> maroc-affiliate-frontend@0.1.0 typecheck
+> tsc --noEmit
+
+
+build.log
+dist/assets/components-D78XpGzp.js       255.72 kB │ gzip: 79.65 kB
+dist/assets/index-pB0kzz1T.js            313.75 kB │ gzip: 95.96 kB
+
+✓ built in 570ms
+

@@ -1,0 +1,36 @@
+{
+  "case": "redis-outage-auth",
+  "phase": "P20",
+  "timestamp": "2026-10-10T00:48:20.085972+00:00",
+  "status": "PASS",
+  "expected_http": [
+    503
+  ],
+  "observed": "HTTP 503",
+  "duration_seconds": 5.005002878000596,
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaign-proposals",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 503,
+  "response": {
+    "error": {
+      "code": "DEPENDENCY_UNAVAILABLE",
+      "message": "Required dependency is unavailable",
+      "details": []
+    },
+    "request_id": "7e2adadf-25e4-4279-b453-98997e781773"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "7e2adadf-25e4-4279-b453-98997e781773",
+    "x-correlation-id": "7e2adadf-25e4-4279-b453-98997e781773",
+    "content-type": "application/json"
+  },
+  "evidence": "http/redis-outage-auth.json"
+}

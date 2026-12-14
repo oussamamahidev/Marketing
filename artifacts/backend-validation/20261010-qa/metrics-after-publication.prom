@@ -1,0 +1,487 @@
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 3861.0
+python_gc_objects_collected_total{generation="1"} 809.0
+python_gc_objects_collected_total{generation="2"} 48.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 188.0
+python_gc_collections_total{generation="1"} 17.0
+python_gc_collections_total{generation="2"} 1.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="14",patchlevel="7",version="3.14.7"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 7.35154176e+08
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 1.68267776e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79159338617e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 7.4
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 26.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1024.0
+# HELP marketing_ai_http_requests_total HTTP completions
+# TYPE marketing_ai_http_requests_total counter
+marketing_ai_http_requests_total{method="GET",status="2xx"} 15.0
+marketing_ai_http_requests_total{method="GET",status="4xx"} 2.0
+marketing_ai_http_requests_total{method="GET",status="5xx"} 1.0
+marketing_ai_http_requests_total{method="POST",status="4xx"} 7.0
+marketing_ai_http_requests_total{method="POST",status="2xx"} 41.0
+marketing_ai_http_requests_total{method="PUT",status="4xx"} 1.0
+marketing_ai_http_requests_total{method="POST",status="5xx"} 1.0
+# HELP marketing_ai_http_requests_created HTTP completions
+# TYPE marketing_ai_http_requests_created gauge
+marketing_ai_http_requests_created{method="GET",status="2xx"} 1.79159350926122e+09
+marketing_ai_http_requests_created{method="GET",status="4xx"} 1.7915935093504179e+09
+marketing_ai_http_requests_created{method="GET",status="5xx"} 1.7915935094145093e+09
+marketing_ai_http_requests_created{method="POST",status="4xx"} 1.791593509470239e+09
+marketing_ai_http_requests_created{method="POST",status="2xx"} 1.7915935095734417e+09
+marketing_ai_http_requests_created{method="PUT",status="4xx"} 1.7915935102326128e+09
+marketing_ai_http_requests_created{method="POST",status="5xx"} 1.7915937834034145e+09
+# HELP marketing_ai_http_duration_seconds HTTP including stream lifetime
+# TYPE marketing_ai_http_duration_seconds histogram
+marketing_ai_http_duration_seconds_bucket{le="0.005",method="GET"} 4.0
+marketing_ai_http_duration_seconds_bucket{le="0.01",method="GET"} 15.0
+marketing_ai_http_duration_seconds_bucket{le="0.025",method="GET"} 16.0
+marketing_ai_http_duration_seconds_bucket{le="0.05",method="GET"} 17.0
+marketing_ai_http_duration_seconds_bucket{le="0.075",method="GET"} 17.0
+marketing_ai_http_duration_seconds_bucket{le="0.1",method="GET"} 18.0
+marketing_ai_http_duration_seconds_bucket{le="0.25",method="GET"} 18.0
+marketing_ai_http_duration_seconds_bucket{le="0.5",method="GET"} 18.0
+marketing_ai_http_duration_seconds_bucket{le="0.75",method="GET"} 18.0
+marketing_ai_http_duration_seconds_bucket{le="1.0",method="GET"} 18.0
+marketing_ai_http_duration_seconds_bucket{le="2.5",method="GET"} 18.0
+marketing_ai_http_duration_seconds_bucket{le="5.0",method="GET"} 18.0
+marketing_ai_http_duration_seconds_bucket{le="7.5",method="GET"} 18.0
+marketing_ai_http_duration_seconds_bucket{le="10.0",method="GET"} 18.0
+marketing_ai_http_duration_seconds_bucket{le="+Inf",method="GET"} 18.0
+marketing_ai_http_duration_seconds_count{method="GET"} 18.0
+marketing_ai_http_duration_seconds_sum{method="GET"} 0.2091991039997083
+marketing_ai_http_duration_seconds_bucket{le="0.005",method="POST"} 2.0
+marketing_ai_http_duration_seconds_bucket{le="0.01",method="POST"} 3.0
+marketing_ai_http_duration_seconds_bucket{le="0.025",method="POST"} 12.0
+marketing_ai_http_duration_seconds_bucket{le="0.05",method="POST"} 36.0
+marketing_ai_http_duration_seconds_bucket{le="0.075",method="POST"} 44.0
+marketing_ai_http_duration_seconds_bucket{le="0.1",method="POST"} 45.0
+marketing_ai_http_duration_seconds_bucket{le="0.25",method="POST"} 49.0
+marketing_ai_http_duration_seconds_bucket{le="0.5",method="POST"} 49.0
+marketing_ai_http_duration_seconds_bucket{le="0.75",method="POST"} 49.0
+marketing_ai_http_duration_seconds_bucket{le="1.0",method="POST"} 49.0
+marketing_ai_http_duration_seconds_bucket{le="2.5",method="POST"} 49.0
+marketing_ai_http_duration_seconds_bucket{le="5.0",method="POST"} 49.0
+marketing_ai_http_duration_seconds_bucket{le="7.5",method="POST"} 49.0
+marketing_ai_http_duration_seconds_bucket{le="10.0",method="POST"} 49.0
+marketing_ai_http_duration_seconds_bucket{le="+Inf",method="POST"} 49.0
+marketing_ai_http_duration_seconds_count{method="POST"} 49.0
+marketing_ai_http_duration_seconds_sum{method="POST"} 2.3214039689955825
+marketing_ai_http_duration_seconds_bucket{le="0.005",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="0.01",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="0.025",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="0.05",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="0.075",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="0.1",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="0.25",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="0.5",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="0.75",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="1.0",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="2.5",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="5.0",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="7.5",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="10.0",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_bucket{le="+Inf",method="PUT"} 1.0
+marketing_ai_http_duration_seconds_count{method="PUT"} 1.0
+marketing_ai_http_duration_seconds_sum{method="PUT"} 0.0013390669992077164
+# HELP marketing_ai_http_duration_seconds_created HTTP including stream lifetime
+# TYPE marketing_ai_http_duration_seconds_created gauge
+marketing_ai_http_duration_seconds_created{method="GET"} 1.7915935092612407e+09
+marketing_ai_http_duration_seconds_created{method="POST"} 1.791593509470264e+09
+marketing_ai_http_duration_seconds_created{method="PUT"} 1.79159351023264e+09
+# HELP marketing_ai_meta_requests_total Meta gateway outcomes
+# TYPE marketing_ai_meta_requests_total counter
+marketing_ai_meta_requests_total{operation="publish",outcome="success"} 1.0
+# HELP marketing_ai_meta_requests_created Meta gateway outcomes
+# TYPE marketing_ai_meta_requests_created gauge
+marketing_ai_meta_requests_created{operation="publish",outcome="success"} 1.7915937833860993e+09
+# HELP marketing_ai_meta_duration_seconds Meta gateway latency
+# TYPE marketing_ai_meta_duration_seconds histogram
+marketing_ai_meta_duration_seconds_bucket{le="0.005",operation="publish"} 0.0
+marketing_ai_meta_duration_seconds_bucket{le="0.01",operation="publish"} 0.0
+marketing_ai_meta_duration_seconds_bucket{le="0.025",operation="publish"} 0.0
+marketing_ai_meta_duration_seconds_bucket{le="0.05",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="0.075",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="0.1",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="0.25",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="0.5",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="0.75",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="1.0",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="2.5",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="5.0",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="7.5",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="10.0",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_bucket{le="+Inf",operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_count{operation="publish"} 1.0
+marketing_ai_meta_duration_seconds_sum{operation="publish"} 0.025576832000297145
+# HELP marketing_ai_meta_duration_seconds_created Meta gateway latency
+# TYPE marketing_ai_meta_duration_seconds_created gauge
+marketing_ai_meta_duration_seconds_created{operation="publish"} 1.7915937833861158e+09
+# HELP marketing_ai_llm_tokens_total Validated provider usage
+# TYPE marketing_ai_llm_tokens_total counter
+marketing_ai_llm_tokens_total{direction="input"} 2900.0
+marketing_ai_llm_tokens_total{direction="output"} 2900.0
+# HELP marketing_ai_llm_tokens_created Validated provider usage
+# TYPE marketing_ai_llm_tokens_created gauge
+marketing_ai_llm_tokens_created{direction="input"} 1.7915935098086598e+09
+marketing_ai_llm_tokens_created{direction="output"} 1.7915935098086855e+09
+# HELP marketing_ai_llm_cost_centimes_total Reported estimated LLM cost in MAD centimes
+# TYPE marketing_ai_llm_cost_centimes_total counter
+marketing_ai_llm_cost_centimes_total 4422.0
+# HELP marketing_ai_llm_cost_centimes_created Reported estimated LLM cost in MAD centimes
+# TYPE marketing_ai_llm_cost_centimes_created gauge
+marketing_ai_llm_cost_centimes_created 1.79159338840019e+09
+# HELP marketing_ai_provider_requests_total LLM transport outcomes without graph double counting
+# TYPE marketing_ai_provider_requests_total counter
+marketing_ai_provider_requests_total{outcome="success"} 29.0
+# HELP marketing_ai_provider_requests_created LLM transport outcomes without graph double counting
+# TYPE marketing_ai_provider_requests_created gauge
+marketing_ai_provider_requests_created{outcome="success"} 1.7915935098088372e+09
+# HELP marketing_ai_provider_duration_seconds LLM transport latency
+# TYPE marketing_ai_provider_duration_seconds histogram
+marketing_ai_provider_duration_seconds_bucket{le="0.005"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="0.01"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="0.025"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="0.05"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="0.075"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="0.1"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="0.25"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="0.5"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="0.75"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="1.0"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="2.5"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="5.0"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="7.5"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="10.0"} 29.0
+marketing_ai_provider_duration_seconds_bucket{le="+Inf"} 29.0
+marketing_ai_provider_duration_seconds_count 29.0
+marketing_ai_provider_duration_seconds_sum 0.05595290699238831
+# HELP marketing_ai_provider_duration_seconds_created LLM transport latency
+# TYPE marketing_ai_provider_duration_seconds_created gauge
+marketing_ai_provider_duration_seconds_created 1.7915933884002006e+09
+# HELP marketing_ai_ai_structured_output_failures_total Invalid structured attempts
+# TYPE marketing_ai_ai_structured_output_failures_total counter
+marketing_ai_ai_structured_output_failures_total{workflow="proposal"} 3.0
+# HELP marketing_ai_ai_structured_output_failures_created Invalid structured attempts
+# TYPE marketing_ai_ai_structured_output_failures_created gauge
+marketing_ai_ai_structured_output_failures_created{workflow="proposal"} 1.7915935098649986e+09
+# HELP marketing_ai_db_pool_checked_out Checked out connections
+# TYPE marketing_ai_db_pool_checked_out gauge
+marketing_ai_db_pool_checked_out{component="api"} 0.0
+# HELP marketing_ai_db_pool_capacity Configured pool plus overflow
+# TYPE marketing_ai_db_pool_capacity gauge
+marketing_ai_db_pool_capacity{component="api"} 3.0
+# HELP marketing_ai_celery_tasks_total Task attempt outcomes
+# TYPE marketing_ai_celery_tasks_total counter
+# HELP marketing_ai_celery_task_duration_seconds Task attempt duration
+# TYPE marketing_ai_celery_task_duration_seconds histogram
+# HELP marketing_ai_celery_queue_ready Ready messages across Redis priority lists
+# TYPE marketing_ai_celery_queue_ready gauge
+marketing_ai_celery_queue_ready{queue="performance"} 0.0
+# HELP marketing_ai_reconciliation_backlog Stale executing or reconciliation-required SQL rows
+# TYPE marketing_ai_reconciliation_backlog gauge
+marketing_ai_reconciliation_backlog 2.0
+# HELP marketing_ai_operational_snapshot_available Last backlog observation succeeded
+# TYPE marketing_ai_operational_snapshot_available gauge
+marketing_ai_operational_snapshot_available 1.0
+# HELP marketing_ai_telemetry_failures_total Dropped operational evidence
+# TYPE marketing_ai_telemetry_failures_total counter
+# HELP marketing_ai_database_checks_total Database readiness outcomes
+# TYPE marketing_ai_database_checks_total counter
+marketing_ai_database_checks_total{outcome="success"} 3.0
+# HELP marketing_ai_database_checks_created Database readiness outcomes
+# TYPE marketing_ai_database_checks_created gauge
+marketing_ai_database_checks_created{outcome="success"} 1.7915935092606244e+09
+# HELP marketing_ai_database_check_duration_seconds Database readiness latency
+# TYPE marketing_ai_database_check_duration_seconds histogram
+marketing_ai_database_check_duration_seconds_bucket{le="0.005",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="0.01",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="0.025",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="0.05",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="0.075",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="0.1",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="0.25",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="0.5",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="0.75",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="1.0",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="2.5",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="5.0",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="7.5",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="10.0",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_bucket{le="+Inf",outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_count{outcome="success"} 3.0
+marketing_ai_database_check_duration_seconds_sum{outcome="success"} 0.006591910001588985
+# HELP marketing_ai_database_check_duration_seconds_created Database readiness latency
+# TYPE marketing_ai_database_check_duration_seconds_created gauge
+marketing_ai_database_check_duration_seconds_created{outcome="success"} 1.7915935092606566e+09
+# HELP marketing_ai_database_transactions_total Transaction context outcomes
+# TYPE marketing_ai_database_transactions_total counter
+# HELP marketing_ai_database_transaction_duration_seconds Transaction context latency
+# TYPE marketing_ai_database_transaction_duration_seconds histogram
+# HELP marketing_ai_approval_requests_total Approval request outcomes
+# TYPE marketing_ai_approval_requests_total counter
+marketing_ai_approval_requests_total{outcome="created"} 1.0
+# HELP marketing_ai_approval_requests_created Approval request outcomes
+# TYPE marketing_ai_approval_requests_created gauge
+marketing_ai_approval_requests_created{outcome="created"} 1.791593783149683e+09
+# HELP marketing_ai_approval_decisions_total Approval decision outcomes
+# TYPE marketing_ai_approval_decisions_total counter
+marketing_ai_approval_decisions_total{outcome="changed"} 1.0
+# HELP marketing_ai_approval_decisions_created Approval decision outcomes
+# TYPE marketing_ai_approval_decisions_created gauge
+marketing_ai_approval_decisions_created{outcome="changed"} 1.7915937831953566e+09
+# HELP marketing_ai_campaign_publications_total Campaign publication workflow outcomes
+# TYPE marketing_ai_campaign_publications_total counter
+marketing_ai_campaign_publications_total{outcome="replayed"} 4.0
+# HELP marketing_ai_campaign_publications_created Campaign publication workflow outcomes
+# TYPE marketing_ai_campaign_publications_created gauge
+marketing_ai_campaign_publications_created{outcome="replayed"} 1.791593783297432e+09
+# HELP http_admission_total Verified HTTP admission
+# TYPE http_admission_total counter
+http_admission_total{kind="authenticated",outcome="admitted"} 33.0
+http_admission_total{kind="ai",outcome="admitted"} 29.0
+# HELP http_admission_created Verified HTTP admission
+# TYPE http_admission_created gauge
+http_admission_created{kind="authenticated",outcome="admitted"} 1.7915935093137739e+09
+http_admission_created{kind="ai",outcome="admitted"} 1.7915935097714782e+09
+# HELP http_admission_seconds Redis admission latency
+# TYPE http_admission_seconds histogram
+http_admission_seconds_bucket{kind="authenticated",le="0.005"} 29.0
+http_admission_seconds_bucket{kind="authenticated",le="0.01"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="0.025"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="0.05"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="0.075"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="0.1"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="0.25"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="0.5"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="0.75"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="1.0"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="2.5"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="5.0"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="7.5"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="10.0"} 33.0
+http_admission_seconds_bucket{kind="authenticated",le="+Inf"} 33.0
+http_admission_seconds_count{kind="authenticated"} 33.0
+http_admission_seconds_sum{kind="authenticated"} 0.05346912599816278
+http_admission_seconds_bucket{kind="ai",le="0.005"} 28.0
+http_admission_seconds_bucket{kind="ai",le="0.01"} 29.0
+http_admission_seconds_bucket{kind="ai",le="0.025"} 29.0
+http_admission_seconds_bucket{kind="ai",le="0.05"} 29.0
+http_admission_seconds_bucket{kind="ai",le="0.075"} 29.0
+http_admission_seconds_bucket{kind="ai",le="0.1"} 29.0
+http_admission_seconds_bucket{kind="ai",le="0.25"} 29.0
+http_admission_seconds_bucket{kind="ai",le="0.5"} 29.0
+http_admission_seconds_bucket{kind="ai",le="0.75"} 29.0
+http_admission_seconds_bucket{kind="ai",le="1.0"} 29.0
+http_admission_seconds_bucket{kind="ai",le="2.5"} 29.0
+http_admission_seconds_bucket{kind="ai",le="5.0"} 29.0
+http_admission_seconds_bucket{kind="ai",le="7.5"} 29.0
+http_admission_seconds_bucket{kind="ai",le="10.0"} 29.0
+http_admission_seconds_bucket{kind="ai",le="+Inf"} 29.0
+http_admission_seconds_count{kind="ai"} 29.0
+http_admission_seconds_sum{kind="ai"} 0.021283706999383867
+# HELP http_admission_seconds_created Redis admission latency
+# TYPE http_admission_seconds_created gauge
+http_admission_seconds_created{kind="authenticated"} 1.7915935093138058e+09
+http_admission_seconds_created{kind="ai"} 1.7915935097715096e+09
+# HELP marketing_ai_write_control_checks_total Authoritative Meta write admission
+# TYPE marketing_ai_write_control_checks_total counter
+marketing_ai_write_control_checks_total{outcome="allowed"} 2.0
+# HELP marketing_ai_write_control_checks_created Authoritative Meta write admission
+# TYPE marketing_ai_write_control_checks_created gauge
+marketing_ai_write_control_checks_created{outcome="allowed"} 1.7915937833599946e+09
+# HELP marketing_ai_write_control_duration_seconds Authoritative Meta write barrier latency
+# TYPE marketing_ai_write_control_duration_seconds histogram
+marketing_ai_write_control_duration_seconds_bucket{le="0.005",outcome="allowed"} 0.0
+marketing_ai_write_control_duration_seconds_bucket{le="0.01",outcome="allowed"} 0.0
+marketing_ai_write_control_duration_seconds_bucket{le="0.025",outcome="allowed"} 1.0
+marketing_ai_write_control_duration_seconds_bucket{le="0.05",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="0.075",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="0.1",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="0.25",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="0.5",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="0.75",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="1.0",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="2.5",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="5.0",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="7.5",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="10.0",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_bucket{le="+Inf",outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_count{outcome="allowed"} 2.0
+marketing_ai_write_control_duration_seconds_sum{outcome="allowed"} 0.05947157799892011
+# HELP marketing_ai_write_control_duration_seconds_created Authoritative Meta write barrier latency
+# TYPE marketing_ai_write_control_duration_seconds_created gauge
+marketing_ai_write_control_duration_seconds_created{outcome="allowed"} 1.7915937833600283e+09
+# HELP marketing_ai_internal_reads_total Internal read adapter outcomes
+# TYPE marketing_ai_internal_reads_total counter
+marketing_ai_internal_reads_total{outcome="success",service="catalog"} 77.0
+marketing_ai_internal_reads_total{outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_reads_total{outcome="success",service="inventory"} 35.0
+marketing_ai_internal_reads_total{outcome="success",service="orders"} 35.0
+# HELP marketing_ai_internal_reads_created Internal read adapter outcomes
+# TYPE marketing_ai_internal_reads_created gauge
+marketing_ai_internal_reads_created{outcome="success",service="catalog"} 1.791593509559688e+09
+marketing_ai_internal_reads_created{outcome="success",service="content_hub"} 1.7915935095606298e+09
+marketing_ai_internal_reads_created{outcome="success",service="inventory"} 1.791593509802546e+09
+marketing_ai_internal_reads_created{outcome="success",service="orders"} 1.7915935098032753e+09
+# HELP marketing_ai_internal_read_duration_seconds Internal read adapter latency
+# TYPE marketing_ai_internal_read_duration_seconds histogram
+marketing_ai_internal_read_duration_seconds_bucket{le="0.005",outcome="success",service="catalog"} 51.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.01",outcome="success",service="catalog"} 75.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.025",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.05",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.075",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.1",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.25",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.5",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.75",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="1.0",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="2.5",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="5.0",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="7.5",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="10.0",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="+Inf",outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_count{outcome="success",service="catalog"} 77.0
+marketing_ai_internal_read_duration_seconds_sum{outcome="success",service="catalog"} 0.3666040340085601
+marketing_ai_internal_read_duration_seconds_bucket{le="0.005",outcome="success",service="content_hub"} 43.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.01",outcome="success",service="content_hub"} 74.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.025",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.05",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.075",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.1",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.25",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.5",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.75",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="1.0",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="2.5",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="5.0",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="7.5",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="10.0",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_bucket{le="+Inf",outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_count{outcome="success",service="content_hub"} 77.0
+marketing_ai_internal_read_duration_seconds_sum{outcome="success",service="content_hub"} 0.4083542920034233
+marketing_ai_internal_read_duration_seconds_bucket{le="0.005",outcome="success",service="inventory"} 28.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.01",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.025",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.05",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.075",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.1",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.25",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.5",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.75",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="1.0",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="2.5",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="5.0",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="7.5",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="10.0",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="+Inf",outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_count{outcome="success",service="inventory"} 35.0
+marketing_ai_internal_read_duration_seconds_sum{outcome="success",service="inventory"} 0.1519999310003186
+marketing_ai_internal_read_duration_seconds_bucket{le="0.005",outcome="success",service="orders"} 24.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.01",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.025",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.05",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.075",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.1",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.25",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.5",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="0.75",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="1.0",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="2.5",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="5.0",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="7.5",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="10.0",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_bucket{le="+Inf",outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_count{outcome="success",service="orders"} 35.0
+marketing_ai_internal_read_duration_seconds_sum{outcome="success",service="orders"} 0.16242176999730873
+# HELP marketing_ai_internal_read_duration_seconds_created Internal read adapter latency
+# TYPE marketing_ai_internal_read_duration_seconds_created gauge
+marketing_ai_internal_read_duration_seconds_created{outcome="success",service="catalog"} 1.7915935095597372e+09
+marketing_ai_internal_read_duration_seconds_created{outcome="success",service="content_hub"} 1.7915935095606587e+09
+marketing_ai_internal_read_duration_seconds_created{outcome="success",service="inventory"} 1.791593509802587e+09
+marketing_ai_internal_read_duration_seconds_created{outcome="success",service="orders"} 1.7915935098032975e+09
+# HELP marketing_ai_llm_requests_total Structured LLM request outcomes
+# TYPE marketing_ai_llm_requests_total counter
+marketing_ai_llm_requests_total{outcome="success"} 29.0
+# HELP marketing_ai_llm_requests_created Structured LLM request outcomes
+# TYPE marketing_ai_llm_requests_created gauge
+marketing_ai_llm_requests_created{outcome="success"} 1.791593509808728e+09
+# HELP marketing_ai_llm_request_duration_seconds Structured LLM request latency
+# TYPE marketing_ai_llm_request_duration_seconds histogram
+marketing_ai_llm_request_duration_seconds_bucket{le="0.005",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="0.01",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="0.025",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="0.05",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="0.075",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="0.1",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="0.25",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="0.5",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="0.75",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="1.0",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="2.5",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="5.0",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="7.5",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="10.0",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_bucket{le="+Inf",outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_count{outcome="success"} 29.0
+marketing_ai_llm_request_duration_seconds_sum{outcome="success"} 0.0550726439923892
+# HELP marketing_ai_llm_request_duration_seconds_created Structured LLM request latency
+# TYPE marketing_ai_llm_request_duration_seconds_created gauge
+marketing_ai_llm_request_duration_seconds_created{outcome="success"} 1.7915935098087573e+09
+# HELP assistant_runs_total Assistant dispatch outcomes
+# TYPE assistant_runs_total counter
+# HELP assistant_run_seconds Assistant dispatch latency
+# TYPE assistant_run_seconds histogram
+# HELP marketing_ai_meta_reads_total Meta read adapter outcomes
+# TYPE marketing_ai_meta_reads_total counter
+# HELP marketing_ai_meta_read_duration_seconds Meta read adapter latency
+# TYPE marketing_ai_meta_read_duration_seconds histogram
+# HELP marketing_ai_meta_writes_total Meta mutation adapter outcomes
+# TYPE marketing_ai_meta_writes_total counter
+marketing_ai_meta_writes_total{operation="create_paused_campaign",outcome="success"} 1.0
+# HELP marketing_ai_meta_writes_created Meta mutation adapter outcomes
+# TYPE marketing_ai_meta_writes_created gauge
+marketing_ai_meta_writes_created{operation="create_paused_campaign",outcome="success"} 1.7915937833859174e+09
+# HELP marketing_ai_meta_write_duration_seconds Meta mutation adapter latency
+# TYPE marketing_ai_meta_write_duration_seconds histogram
+marketing_ai_meta_write_duration_seconds_bucket{le="0.005",operation="create_paused_campaign",outcome="success"} 0.0
+marketing_ai_meta_write_duration_seconds_bucket{le="0.01",operation="create_paused_campaign",outcome="success"} 0.0
+marketing_ai_meta_write_duration_seconds_bucket{le="0.025",operation="create_paused_campaign",outcome="success"} 0.0
+marketing_ai_meta_write_duration_seconds_bucket{le="0.05",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="0.075",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="0.1",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="0.25",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="0.5",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="0.75",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="1.0",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="2.5",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="5.0",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="7.5",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="10.0",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_bucket{le="+Inf",operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_count{operation="create_paused_campaign",outcome="success"} 1.0
+marketing_ai_meta_write_duration_seconds_sum{operation="create_paused_campaign",outcome="success"} 0.025444795999646885
+# HELP marketing_ai_meta_write_duration_seconds_created Meta mutation adapter latency
+# TYPE marketing_ai_meta_write_duration_seconds_created gauge
+marketing_ai_meta_write_duration_seconds_created{operation="create_paused_campaign",outcome="success"} 1.791593783385946e+09

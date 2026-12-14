@@ -1,0 +1,5 @@
+All checks passed!
+424 files already formatted
+src/marketing_ai/operations/recovery_cli.py:56: error: Incompatible types in assignment (expression has type "dict[str, object]", variable has type "dict[str, str]")  [assignment]
+src/marketing_ai/operations/recovery_cli.py:69: error: "RecoveryFailure" has no attribute "code"  [attr-defined]
+Found 2 errors in 1 file (checked 294 source files)

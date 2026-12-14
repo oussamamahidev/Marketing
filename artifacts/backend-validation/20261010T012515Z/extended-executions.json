@@ -1,0 +1,38 @@
+[
+  {
+    "execution_id": "57a49818-2b15-4c19-bb0b-71c6354c74f6",
+    "seller_id": "12076b5d-670c-59d2-a6ae-e5da28d2d2fe",
+    "draft_id": "dcec10bc-b479-4852-8a1a-6cf377c720ac",
+    "approval_id": "60069acd-da10-4f60-a5ef-138e025c915a",
+    "requested_by": "1ae98933-d52f-5fc1-8fff-127dfa093d6c",
+    "idempotency_key": "seller-publication",
+    "payload_hash": "1fed79bc7fb4cbf8ac31597b9dd2603ea14088d277998aaa4e169d6439e3eefc",
+    "status": "EXECUTING",
+    "requested_at": "2026-10-10 01:25:31.001678+00:00",
+    "updated_at": "2026-10-10 01:25:31.001678+00:00",
+    "external_campaign_id": null,
+    "external_ad_set_id": null,
+    "external_creative_id": null,
+    "external_ad_id": null,
+    "external_status": null,
+    "failure_code": null
+  },
+  {
+    "execution_id": "dadf97d4-9f41-446b-a6ca-39e0a854dd4d",
+    "seller_id": "34f0569a-7061-5bcf-90d6-1764f63379d1",
+    "draft_id": "216b3ef1-b360-46ba-8f4a-fdfb198eb66f",
+    "approval_id": "41d72577-c610-4ac0-b530-836bce559953",
+    "requested_by": "903dae18-7db8-51fb-aaaa-9a0d40fd8f9b",
+    "idempotency_key": "ambiguous-publication",
+    "payload_hash": "63f2d98af45cc709b26cfdc5a503d311521db9dc64a7b3101e74e8ff56bfb88e",
+    "status": "RECONCILIATION_REQUIRED",
+    "requested_at": "2026-10-10 01:25:36.694499+00:00",
+    "updated_at": "2026-10-10 01:25:36.694499+00:00",
+    "external_campaign_id": null,
+    "external_ad_set_id": null,
+    "external_creative_id": null,
+    "external_ad_id": null,
+    "external_status": null,
+    "failure_code": "UPSTREAM_TIMEOUT"
+  }
+]

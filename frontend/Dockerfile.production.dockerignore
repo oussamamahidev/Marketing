@@ -1,0 +1,11 @@
+*
+!dist/
+!dist/**
+!scripts/
+!scripts/artifact.mjs
+!deployment/
+!deployment/nginx.conf.template
+!deployment/security-headers.conf
+!deployment/proxy.conf
+!deployment/start.sh
+# Only tested bytes and host config; no source, harness, deps or local env.

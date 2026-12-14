@@ -1,0 +1,29 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Application", color: blue] {
+  N0 [label: "Authorized input"]
+  N1 [label: "Evidence"]
+}
+G1 [label: "Orchestration", color: green] {
+  N2 [label: "Creation graph"]
+  N3 [label: "Analysis graph"]
+  N4 [label: "Validator"]
+}
+G2 [label: "Inference", color: orange] {
+  N5 [label: "Provider port"]
+  N6 [label: "LLM"]
+}
+G3 [label: "Results", color: gray] {
+  N7 [label: "Draft"]
+  N8 [label: "Advice"]
+}
+N0 > N2: proposal
+N1 > N3: metrics
+N2 > N5: strategy
+N3 > N5: diagnosis
+N5 > N6: JSON request
+N6 > N4: candidate
+N4 > N7: approved schema
+N4 > N8: grounded

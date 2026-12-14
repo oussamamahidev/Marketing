@@ -1,0 +1,23 @@
+{
+  "same_counts": true,
+  "before": [
+    {
+      "kind": "drafts",
+      "count": 11
+    },
+    {
+      "kind": "executions",
+      "count": 3
+    }
+  ],
+  "after": [
+    {
+      "kind": "drafts",
+      "count": 11
+    },
+    {
+      "kind": "executions",
+      "count": 3
+    }
+  ]
+}

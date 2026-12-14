@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "project": "marketing-backend-qa-20261010",
+  "only_own_project_removed": true,
+  "separate_migration_fault_database_dropped": true,
+  "retained_sanitized_evidence": true
+}

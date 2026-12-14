@@ -1,0 +1,154 @@
+[
+  {
+    "id": "system_architecture",
+    "title": "Logical System Architecture and External Boundaries",
+    "type": "cloud-architecture-diagram",
+    "source": "eraser/system_architecture.eraserdiagram",
+    "placement": "Chapter 3, Section 3.2",
+    "label": "fig:system",
+    "purpose": "Connect browser/host, API, SQL/Redis, background processes and external contracts without implying accepted live providers.",
+    "sources": [
+      "src/marketing_ai/main.py",
+      "src/marketing_ai/runtime/integrations.py",
+      "frontend/src/app/runtime.ts",
+      "docker-compose.local.yml"
+    ],
+    "explanation": "The monolith is one codebase with several processes. Solid arrows describe calls; dotted arrows describe queued dispatch. The LLM is separate from Meta financial authority. Orange external blocks are required integration contracts, not proof of operational connections.",
+    "expected_export": "../figures/architecture/system_architecture.pdf",
+    "render_status": "NOT_RENDERED_OR_EXPORTED",
+    "syntax_review": "Written against official Eraser grammar; offline structure checks are not Eraser renderer validation"
+  },
+  {
+    "id": "backend_architecture",
+    "title": "Backend Responsibilities and Adapter Boundaries",
+    "type": "cloud-architecture-diagram",
+    "source": "eraser/backend_architecture.eraserdiagram",
+    "placement": "Chapter 3, Section 3.3",
+    "label": "fig:backend",
+    "purpose": "Show actual layering, ports, infrastructure translation and concrete composition.",
+    "sources": [
+      "src/marketing_ai/api/v1/router.py",
+      "src/marketing_ai/api/v1/campaign_proposals.py",
+      "src/marketing_ai/application/proposals/generate_ai_proposal.py",
+      "src/marketing_ai/domain/advertising/meta_gateway.py"
+    ],
+    "explanation": "Domain policy and domain ports are explicit. SQL/Meta implementations depend on contracts, while route composition constructs concrete adapters. The infrastructure-owned LLM contract and its actual graph import remain visible; the picture does not claim universal architectural purity.",
+    "expected_export": "../figures/architecture/backend_architecture.pdf",
+    "render_status": "NOT_RENDERED_OR_EXPORTED",
+    "syntax_review": "Written against official Eraser grammar; offline structure checks are not Eraser renderer validation"
+  },
+  {
+    "id": "proposal_workflow",
+    "title": "Authorized Proposal Generation with Bounded Exits",
+    "type": "flow-chart",
+    "source": "eraser/proposal_workflow.eraserdiagram",
+    "placement": "Chapter 2, Section 2.7; discussed in Chapter 4.6",
+    "label": "fig:generation",
+    "purpose": "Trace input through current admission, context, graph, validation and new-draft persistence.",
+    "sources": [
+      "src/marketing_ai/application/proposals/generate_ai_proposal.py",
+      "src/marketing_ai/ai/graphs/campaign_creation.py",
+      "src/marketing_ai/ai/nodes/load_context.py",
+      "src/marketing_ai/ai/nodes/approval.py"
+    ],
+    "explanation": "The existing successful-usage check is identified without upgrading it to atomic accounting. Existing intent can replay; changed payload conflicts. Context/provider/validation failures exit explicitly. The approval marker ends the graph and does not wait natively for a human.",
+    "expected_export": "../figures/architecture/proposal_workflow.pdf",
+    "render_status": "NOT_RENDERED_OR_EXPORTED",
+    "syntax_review": "Written against official Eraser grammar; offline structure checks are not Eraser renderer validation"
+  },
+  {
+    "id": "publication_sequence",
+    "title": "Approval-Bound Publication and Ambiguous Outcomes",
+    "type": "sequence-diagram",
+    "source": "eraser/publication_sequence.eraserdiagram",
+    "placement": "Chapter 3, Section 3.10; discussed in Chapter 4.6",
+    "label": "fig:publication",
+    "purpose": "Separate human decision, three local commit boundaries and uncertain remote effects.",
+    "sources": [
+      "src/marketing_ai/application/proposals/request_approval.py",
+      "src/marketing_ai/application/proposals/decide_approval.py",
+      "src/marketing_ai/application/campaigns/publish.py",
+      "src/marketing_ai/api/v1/campaign_proposals.py"
+    ],
+    "explanation": "The diagram describes source mechanics when authorized inputs exist; canonical independent review is still blocked. No line spans SQL and Meta as one transaction. Unknown or partial results preserve reconciliation state and known progress. A final commit failure remains a recovery case.",
+    "expected_export": "../figures/architecture/publication_sequence.pdf",
+    "render_status": "NOT_RENDERED_OR_EXPORTED",
+    "syntax_review": "Written against official Eraser grammar; offline structure checks are not Eraser renderer validation"
+  },
+  {
+    "id": "database_erd",
+    "title": "Durable Entities and Actual Foreign Keys",
+    "type": "entity-relationship-diagram",
+    "source": "eraser/database_erd.eraserdiagram",
+    "placement": "Chapter 3, Section 3.7",
+    "label": "fig:erd",
+    "purpose": "Represent all 15 application tables using actual keys and selected attributes.",
+    "sources": [
+      "src/marketing_ai/infrastructure/database/models/campaigns.py",
+      "src/marketing_ai/infrastructure/database/models/executions.py",
+      "src/marketing_ai/infrastructure/database/models/assistant.py",
+      "migrations/env.py"
+    ],
+    "explanation": "Composite observation/assistant foreign keys use one entity-level edge each; comments name their scope rather than inventing independent foreign keys for each column. The idempotency/execution link is unique on the child: an execution can have zero or one such record; Eraser's simple one-to-one connector does not encode optionality. Seller/key, account and snapshot uniqueness are described in the report. Audit/notification logical object references have no fabricated SQL edges.",
+    "expected_export": "../figures/architecture/database_erd.pdf",
+    "render_status": "NOT_RENDERED_OR_EXPORTED",
+    "syntax_review": "Written against official Eraser grammar; offline structure checks are not Eraser renderer validation"
+  },
+  {
+    "id": "deployment_architecture",
+    "title": "Actual Local Docker Process Topology",
+    "type": "cloud-architecture-diagram",
+    "source": "eraser/deployment_architecture.eraserdiagram",
+    "placement": "Chapter 3, Section 3.10; discussed in Chapter 4.9",
+    "label": "fig:deployment",
+    "purpose": "Show local services, startup dependency, private storage and configured outbound calls.",
+    "sources": [
+      "docker-compose.local.yml",
+      "docker-compose.integrations.local.yml",
+      "scripts/dev-up.sh",
+      "Dockerfile"
+    ],
+    "explanation": "The optional local frontend is Vite; the browser calls the API, rather than treating Vite as the production Nginx proxy. PostgreSQL/Redis have private networking and PostgreSQL/Beat have named persistence. Redis is ephemeral. Production Compose, protected promotion and managed service intentions are separate acceptance targets.",
+    "expected_export": "../figures/architecture/deployment_architecture.pdf",
+    "render_status": "NOT_RENDERED_OR_EXPORTED",
+    "syntax_review": "Written against official Eraser grammar; offline structure checks are not Eraser renderer validation"
+  },
+  {
+    "id": "actor_capabilities",
+    "title": "Actor-Capability View and Acceptance Gates",
+    "type": "flow-chart",
+    "source": "eraser/actor_capabilities.eraserdiagram",
+    "placement": "Chapter 2, Section 2.7",
+    "label": "fig:actors",
+    "purpose": "Relate seller and platform authority to actual permitted workflows.",
+    "sources": [
+      "src/marketing_ai/domain/identity/permissions.py",
+      "src/marketing_ai/application/identity/authorization.py",
+      "frontend/src/features/auth/route-access.ts",
+      "frontend/src/features/proposals/workspace.ts"
+    ],
+    "explanation": "This is a capability/interaction aid, not complete formal UML use-case notation. Seller scope applies to every actor. Platform global control requires both authorities. Orange workflows retain production acceptance gates.",
+    "expected_export": "../figures/architecture/actor_capabilities.pdf",
+    "render_status": "NOT_RENDERED_OR_EXPORTED",
+    "syntax_review": "Written against official Eraser grammar; offline structure checks are not Eraser renderer validation"
+  },
+  {
+    "id": "assistant_sequence",
+    "title": "Assistant POST SSE and Durable Recovery",
+    "type": "sequence-diagram",
+    "source": "eraser/assistant_sequence.eraserdiagram",
+    "placement": "Chapter 4, Section 4.6",
+    "label": "fig:assistant",
+    "purpose": "Distinguish committed receipt, application asyncio execution and stream/recovery lifetime.",
+    "sources": [
+      "src/marketing_ai/application/assistant/send_message.py",
+      "src/marketing_ai/api/v1/assistant.py",
+      "src/marketing_ai/application/assistant/router.py",
+      "frontend/src/features/assistant/sse.ts"
+    ],
+    "explanation": "New work starts only after reservation. A stream is transport rather than proof of business success. Parallel blocks distinguish task persistence from client observation; abort does not necessarily cancel committed work. Receipt replay never automatically redispatches a RUNNING task.",
+    "expected_export": "../figures/architecture/assistant_sequence.pdf",
+    "render_status": "NOT_RENDERED_OR_EXPORTED",
+    "syntax_review": "Written against official Eraser grammar; offline structure checks are not Eraser renderer validation"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "case": "meta-malformed",
+  "phase": "P08",
+  "timestamp": "2026-10-10T01:25:32.031825+00:00",
+  "status": "PASS",
+  "expected_http": [
+    502
+  ],
+  "observed": "HTTP 502",
+  "duration_seconds": 0.011916077000933,
+  "request": {
+    "method": "GET",
+    "path": "/meta/connections/ad-accounts",
+    "seller_index": 8,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 502,
+  "response": {
+    "error": {
+      "code": "UPSTREAM_INVALID_RESPONSE",
+      "message": "Invalid upstream response",
+      "details": []
+    },
+    "request_id": "9c526b92-641c-4913-ba49-2b0ed13729a8"
+  },
+  "response_headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "9c526b92-641c-4913-ba49-2b0ed13729a8",
+    "x-correlation-id": "9c526b92-641c-4913-ba49-2b0ed13729a8",
+    "content-type": "application/json"
+  },
+  "evidence": "http/meta-malformed.json"
+}

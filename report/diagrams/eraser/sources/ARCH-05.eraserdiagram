@@ -1,0 +1,27 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+G0 [label: "Client", color: blue] {
+  N0 [label: "React browser"]
+}
+G1 [label: "Processes", color: green] {
+  N1 [label: "FastAPI", icon: server]
+  N2 [label: "Celery Beat"]
+  N3 [label: "Celery worker"]
+}
+G2 [label: "Stores", color: orange] {
+  N4 [label: "Redis", icon: redis]
+  N5 [label: "PostgreSQL", icon: postgresql]
+}
+G3 [label: "Providers", color: gray] {
+  N6 [label: "External APIs"]
+}
+N0 > N1: REST and SSE
+N1 > N4: admission
+N2 > N4: schedule
+N4 > N3: queued IDs
+N1 > N5: transactions
+N3 > N5: snapshots
+N3 > N6: read
+N1 > N6: HTTP

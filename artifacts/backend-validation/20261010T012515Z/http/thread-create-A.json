@@ -1,0 +1,33 @@
+{
+  "case": "thread-create-A",
+  "phase": "P18",
+  "timestamp": "2026-10-10T01:25:31.432527+00:00",
+  "status": "PASS",
+  "expected_http": [
+    201
+  ],
+  "observed": "HTTP 201",
+  "duration_seconds": 0.0068956139984948095,
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/assistant/threads",
+    "seller_index": 0,
+    "body": null,
+    "headers": {}
+  },
+  "http_status": 201,
+  "response": {
+    "thread_id": "e4918760-e890-4bf1-bac8-d5052d4e3492",
+    "created_at": "2026-10-10T01:25:31.427681Z",
+    "expires_at": "2026-10-13T01:25:31.427681Z"
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "cache-control": "no-store",
+    "x-request-id": "29b62ef0-3df1-45db-a359-7799fc934ad1",
+    "x-correlation-id": "29b62ef0-3df1-45db-a359-7799fc934ad1"
+  },
+  "evidence": "http/thread-create-A.json"
+}
