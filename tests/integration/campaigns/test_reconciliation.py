@@ -206,3 +206,41 @@ async def test_row_lock_serializes_two_recovery_workers_for_one_execution(
 
     observed = await asyncio.wait_for(task, timeout=5)
     assert observed is not None and observed.status is ExecutionStatus.PUBLISHED
+
+
+async def test_scheduled_scan_flags_only_stale_claims_once(
+    database: Database, database_settings: Settings
+) -> None:
+    from marketing_ai.workers.stale_publications import flag_stale
+
+    now = datetime.now(UTC)
+    cutoff = now - timedelta(minutes=database_settings.EXECUTING_STATE_STALE_AFTER_MINUTES)
+    seller = uuid4()
+    for updated in (cutoff, cutoff + timedelta(microseconds=1)):
+        row = await create_execution(
+            database, seller_id=seller, status=ExecutionStatus.EXECUTING, updated_at=updated
+        )
+        async with database.session() as session:
+            await CampaignDraftRepository(session).set_publication_status(
+                seller_id=seller,
+                draft_id=row.campaign_id,
+                expected_version=5,
+                status="EXECUTING",
+                now=updated,
+            )
+            await session.commit()
+        if updated == cutoff:
+            stale = row
+    async with database.session() as first, database.session() as second:
+        assert await flag_stale(first, database_settings, now) == 1
+        assert await flag_stale(second, database_settings, now) == 0
+        await first.commit()
+        assert await flag_stale(second, database_settings, now) == 0
+        draft = await CampaignDraftRepository(second).get(
+            seller_id=seller, draft_id=stale.campaign_id
+        )
+        saved = await ExecutionRepository(second).get(
+            seller_id=seller, execution_id=stale.execution_id
+        )
+        assert draft and draft.status == "RECONCILIATION_REQUIRED" and draft.version == 7
+        assert saved and saved.status is ExecutionStatus.RECONCILIATION_REQUIRED

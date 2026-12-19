@@ -20,6 +20,7 @@ from marketing_ai.infrastructure.redis.locks import buffered_request_capacity
 from marketing_ai.observability.celery import instrument_celery
 from marketing_ai.workers.assistant_retention import register_retention_task
 from marketing_ai.workers.campaign_sync import register_sync_tasks
+from marketing_ai.workers.stale_publications import register_scanner
 
 
 def create_celery_app(settings: Settings | None = None) -> Celery:
@@ -107,6 +108,10 @@ def create_celery_app(settings: Settings | None = None) -> Celery:
         worker_redirect_stdouts=False,
         worker_enable_remote_control=False,
         beat_schedule={
+            "stale-publication-scan": {
+                "task": "marketing_ai.scan_stale_publications",
+                "schedule": configuration.RECONCILIATION_SCAN_INTERVAL_MINUTES * 60,
+            },
             "assistant-history-retention": {
                 "task": "marketing_ai.purge_assistant_history",
                 "schedule": configuration.PERFORMANCE_SYNC_INTERVAL_MINUTES * 60,
@@ -125,6 +130,7 @@ def create_celery_app(settings: Settings | None = None) -> Celery:
     instrument_celery(app, configuration)
     register_sync_tasks(app, configuration)
     register_retention_task(app, configuration)
+    register_scanner(app, configuration)
     return app
 
 

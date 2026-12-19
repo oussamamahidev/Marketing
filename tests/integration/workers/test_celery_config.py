@@ -38,6 +38,9 @@ def test_safe_celery_config_and_named_business_cadence(worker_settings: Settings
         app.conf.beat_schedule["campaign-performance-sync"]["schedule"]
         == worker_settings.PERFORMANCE_SYNC_INTERVAL_MINUTES * 60
     )
+    scan = app.conf.beat_schedule["stale-publication-scan"]
+    assert scan["task"] in app.tasks
+    assert scan["schedule"] == worker_settings.RECONCILIATION_SCAN_INTERVAL_MINUTES * 60
     task = app.tasks["marketing_ai.sync_campaign_performance"]
     assert task.max_retries == worker_settings.MAX_RETRIES_META_WRITE
 
